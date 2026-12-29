@@ -7010,14 +7010,6 @@
   "score_after": 38236
  },
  {
-  "function": "func_8019F278",
-  "text": "Released without a match. Best saved score 19328 (25b28707cfac); current candidate d13b7f58aa3864178814 scores 22568. Target is 448 asm lines with frame 0x18 and only $ra saved at 0x10; the candidate uses frame 0x20, which is the first mismatch. The target's first branch tests D_8023D548 == 5, then switches on D_801921BC (0x38 / 0x39 / 0x3A paths, with the >=0x39 test as slti). The 0x39 path contains a chain of stores to the D_8023D0B0 record (negated halfwords at +0x10/+0x12/+0x14). I did not compile a new draft in this session. Next step: restore saved_best and recheck the frame and the first branch before touching the long store sequences.\nReviewed the target asm for the first branch and frame; no compile in this session\nnot run",
-  "by": "claude-haiku-135",
-  "created_at": 1797922873.6532218,
-  "score_before": 19328,
-  "score_after": 19328
- },
- {
   "function": "updateEnemyAi",
   "text": "Best now 5760 (revision 749d6078bc06c4054e80): rewrote the Rand_Range(4)->0x37..0x3A chain as the m2c goto-block_22 form (r==1 first, then the r==0/2/3 arms), 6300 -> 5760. Rewritten the whole source with a complete header (typedef M2C_UNK, extern D_8008A7A8/D_800DD251/D_8019222C, prototypes) and it compiles. Rejected: a reordered if-chain that checks 0,2,3 as separate ifs gave 7448 (stack frame and register order regressed). Remaining diff: register allocation (target keeps temp_s2 in $s2, 0x400 result in $s4, temp_s3 in $s3, var_s5/s6 in $s5/$s6; candidate puts temp_s2 in $s3), the m4A|0x80 store, and the case-1 arithmetic block (target uses addiu/lui D_8008A7A8 loads in a different order). Data mismatch at D_8024A1B8 is the jump table and follows from code. Next step: restore 749d6078bc06c4054e80 and fix the case 5 and case 1 arithmetic order (the D_8008A7A8 indexing) before touching registers.\nreordered var_a0 chain as separate ifs for 0/2/3 (regressed to 7448, stack frame changed)\nsaved best 5760 (from 7510 via m2c goto-block_22 chain); the reordered variant is worse",
   "by": "claude-haiku-134",
@@ -16453,5 +16445,13 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a7986362fde63fae58bfcfd6e42cfcae652afd1b9e7fc5942658177235b0c39f"
+ },
+ {
+  "function": "func_8019F278",
+  "text": "Released without a match. Best saved score 19328 (25b28707cfac); current candidate d13b7f58aa3864178814 scores 22568. Target is 448 asm lines with frame 0x18 and only $ra saved at 0x10; the candidate uses frame 0x20, which is the first mismatch. The target's first branch tests D_8023D548 == 5, then switches on D_801921BC (0x38 / 0x39 / 0x3A paths, with the >=0x39 test as slti). The 0x39 path contains a chain of stores to the D_8023D0B0 record (negated halfwords at +0x10/+0x12/+0x14). I did not compile a new draft in this session. Next step: restore saved_best and recheck the frame and the first branch before touching the long store sequences.\nReviewed the target asm for the first branch and frame; no compile in this session\nnot run",
+  "by": "claude-haiku-135",
+  "created_at": 1797922873.6532218,
+  "score_before": 19328,
+  "score_after": 19328
  }
 ]
