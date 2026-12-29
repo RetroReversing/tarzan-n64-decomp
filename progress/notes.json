@@ -7198,15 +7198,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:427d2db638bad98505e76702fbfe54aa4995900ebc94244ad9c6a5a6921ce940"
  },
  {
-  "function": "func_80026D50",
-  "text": "Not matched. Target is 918 instructions (3672 bytes); the best saved C (rev 3ff179ee792a, score 35595 historical, 41495 rechecked) is the m2c draft with goto-based switch state machine. My one compile this session was a mistake: I submitted a stub instead of the draft, creating rev 119839c3d9b5921242cb at 89343 (worse; saved best unchanged). Do not start from 119839. Start from saved best 3ff179ee792a. Next step: fix the draft's control flow so it compiles (the 'block_*' gotos and duplicate return nodes), then compile once and read the first mismatch, which in the draft is the prologue frame size (-0x38 vs -0x18) and the sw of s0/s1/s2/ra slots.\ncompile of a stub only (not a real attempt)\nstub scored 89343; saved best unchanged at 35595 historical",
-  "by": "claude-haiku-135",
-  "created_at": 1797924648.0909498,
-  "score_before": 35595,
-  "score_after": 35595,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:404649a3b2091280c73f38e8953c30162aac8313b46ce4766ef746482c3960fe"
- },
- {
   "function": "updateWobblePlatform",
   "text": "Not matched. Target is 1009 instructions (4036 bytes, code_801B8910 unit); my draft is a 56-instruction stub (score 96530; saved best 96320 from the machine draft). The draft's first real mismatch is the missing body: the target begins with `move $s0,$a0`, many `jal func_80167418`, `lui $a0, %hi(D_8019212C)` x38 and `beqz $v1` x56 branches that the draft does not model. Next step: redraft the function from the target assembly with the branch structure rebuilt (the 0x38 pointer block and the 0x4A/0x4C field tests look like a state machine), then compile once and read the first missing branch. Note: the function uses the `temp_v1` and `temp_a2` locals only in the stub; a C89 declaration-after-statement error occurred on the first try and is fixed in revision d8dca6c09b6b.",
   "by": "claude-haiku-135",
@@ -16480,5 +16471,14 @@
   "score_before": 62044,
   "score_after": 62044,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6763392f03c37fe2cc9024d2933d70c09d20eacfbe030b0a42d97cdba815ceb3"
+ },
+ {
+  "function": "func_80026D50",
+  "text": "Not matched. Target is 918 instructions (3672 bytes); the best saved C (rev 3ff179ee792a, score 35595 historical, 41495 rechecked) is the m2c draft with goto-based switch state machine. My one compile this session was a mistake: I submitted a stub instead of the draft, creating rev 119839c3d9b5921242cb at 89343 (worse; saved best unchanged). Do not start from 119839. Start from saved best 3ff179ee792a. Next step: fix the draft's control flow so it compiles (the 'block_*' gotos and duplicate return nodes), then compile once and read the first mismatch, which in the draft is the prologue frame size (-0x38 vs -0x18) and the sw of s0/s1/s2/ra slots.\ncompile of a stub only (not a real attempt)\nstub scored 89343; saved best unchanged at 35595 historical",
+  "by": "claude-haiku-135",
+  "created_at": 1797924648.0909498,
+  "score_before": 35595,
+  "score_after": 35595,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:404649a3b2091280c73f38e8953c30162aac8313b46ce4766ef746482c3960fe"
  }
 ]
