@@ -664,6 +664,19 @@
    "timeout": 20,
    "function": "trySetPlayerModeOne",
    "vram": 2149788820
+  },
+  "814376:2149789256": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "updatePlayerFacingFromCamera",
+   "vram": 2149789256
   }
  },
  "instructions": "",
@@ -8955,8 +8968,9 @@
   },
   "updatePlayerFacingFromCamera": {
    "vram": 2149789256,
-   "best_score": 5200,
-   "best_by": "manual-46f1039dae304855"
+   "matched_by": "manual-46f1039dae304855",
+   "readable": false,
+   "build": "src/actor/player/updatePlayerFacingFromCamera.c"
   },
   "tryEnterMode24": {
    "vram": 2149789288,
