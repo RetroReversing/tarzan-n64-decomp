@@ -1,0 +1,90 @@
+#include "common_main.h"
+
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3;
+
+typedef struct {
+    u8 pad[0x14];
+    Vec3 pos;
+} RetStruct;
+
+M2C_UNK func_80015314(void *, M2C_UNK);             /* extern */
+M2C_UNK func_80015CC0(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 isBoundingBoxVisible(void *);    /* extern */
+RetStruct *transformActorToView(void *, void *);     /* extern */
+extern s16 depthBias;
+extern s16 D_8005B4DA;
+extern M2C_UNK D_8005B4E4;
+extern s32 D_8005B4F8;
+extern s32 D_8005B4FC;
+extern s32 D_8005B500;
+extern volatile s32 D_80065360;
+extern s32 D_80065364;
+extern s32 D_80065368;
+extern s16 D_80065370;
+extern s16 D_80065372;
+extern s16 D_80065374;
+extern s32 camTargetPosX;
+extern s32 camTargetPosY;
+extern s32 camTargetPosZ;
+extern Vec3 lastActorPosX;
+extern void *lastViewMatrix;
+
+/* Draws an actor's render entry if its bounding box is on screen: first computes the actor's offset from the camera target,
+ * rotates it into view space with the camera matrix, then calls the draw routine that matches the entry's type. */
+void renderActorIfVisible(void *actor, void *entry, void *cam) {
+    RetStruct *viewRec;
+    s32 visible;
+
+    if (M2C_FIELD(entry, u16 *, 0xA) & 1) {
+        s32 dx;
+        D_80065370 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
+        D_80065372 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
+        D_80065374 = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
+        D_80065360 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
+        dx = D_80065360;
+        D_80065364 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
+        D_80065368 = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
+        lastViewMatrix = (s8 *)cam + 0x68;
+        D_8005B4F8 = ((M2C_FIELD(cam, s16 *, 0x68) * dx) + (M2C_FIELD(cam, s16 *, 0x6A) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x6C) * D_80065368)) >> 0xC;
+        D_8005B4FC = ((M2C_FIELD(cam, s16 *, 0x6E) * dx) + (M2C_FIELD(cam, s16 *, 0x70) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x72) * D_80065368)) >> 0xC;
+        D_8005B500 = ((M2C_FIELD(cam, s16 *, 0x74) * dx) + (M2C_FIELD(cam, s16 *, 0x76) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x78) * D_80065368)) >> 0xC;
+        D_8005B4F8 += M2C_FIELD(cam, s32 *, 0x7C);
+        D_8005B4FC += M2C_FIELD(cam, s32 *, 0x80);
+        D_8005B500 += M2C_FIELD(cam, s32 *, 0x84);
+        viewRec = (RetStruct *)&D_8005B4E4;
+    } else {
+        viewRec = transformActorToView(actor, cam);
+    }
+    lastViewMatrix = viewRec;
+    lastActorPosX = viewRec->pos;
+    depthBias = 0;
+    visible = isBoundingBoxVisible((s8 *)entry + (M2C_FIELD(entry, s32 *, 0xC) + 0xC));
+    if ((visible != 0) && (D_8005B4DA < 0)) {
+        if (visible & 6) {
+            if (M2C_FIELD(entry, u16 *, 8) == 2) {
+                func_80015314(entry, 0x800);
+            } else {
+                func_80015CC0(entry, 0, 0x70000000, 0x800);
+            }
+        } else {
+            if (M2C_FIELD(entry, u16 *, 8) == 2) {
+                func_80015314(entry, 0x800);
+            } else {
+                func_80015CC0(entry, 0, 0x70000000, 0x800);
+            }
+        }
+    }
+}

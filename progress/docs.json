@@ -1,0 +1,16 @@
+{
+ "format": 2,
+ "game": "44c63a89e1e8f9eeee0aa4b45442822feb3cc579",
+ "pages": {},
+ "generated": [
+  "docs/README.md",
+  "docs/assembly.md",
+  "docs/audio.md",
+  "docs/collision.md",
+  "docs/compilers.md",
+  "docs/graphics.md",
+  "docs/layout.md",
+  "docs/sdk.md",
+  "docs/types.md"
+ ]
+}

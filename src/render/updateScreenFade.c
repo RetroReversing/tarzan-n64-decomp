@@ -1,0 +1,41 @@
+#include "common_local_source_296352743455.h"
+
+void resetScreenFade(void);
+extern s32 D_80086700;
+extern s32 D_8009E7F0;
+extern u16 screenFadeRate;
+extern u16 screenFadeFlags;
+extern s16 screenFadeTimer;
+extern s32 D_800FE620;
+
+/* Advances the screen fade: while the fade-enable flag (0x8000) is set, ramps screenFadeTimer
+ * up to 0x1000 for a fade-in or down to zero for a fade-out, then holds full-scale values. */
+void updateScreenFade(void) {
+    s32 fadeTimer;
+    int fadeActive;
+
+    fadeActive = screenFadeFlags & 0x8000;
+    fadeTimer = screenFadeTimer;
+    if (fadeActive) {
+        if (screenFadeFlags & 3) {
+            if (screenFadeFlags & 1) {
+                fadeTimer += screenFadeRate;
+                if (fadeTimer >= 0x1000) {
+                    resetScreenFade();
+                }
+            } else {
+                fadeTimer = fadeTimer - screenFadeRate;
+                fadeTimer = fadeTimer & ((s32) ~fadeTimer >> 0x1F);
+            }
+        }
+        D_80086700 = 0x1000;
+        D_800FE620 = 0x1000;
+        screenFadeTimer = fadeTimer;
+    } else {
+        D_80086700 = 0x1000;
+        D_800FE620 = 0x1000;
+    }
+    if (screenFadeTimer == 0) {
+        D_8009E7F0 += 1;
+    }
+}

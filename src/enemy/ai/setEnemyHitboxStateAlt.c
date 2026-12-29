@@ -1,0 +1,47 @@
+#include "common_code_80240000_109C50.h"
+
+/* identical to startTurretAttackCycle (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 Rand_Range(M2C_UNK);                         /* extern */
+void *findComponentByTag(void *, M2C_UNK);               /* extern */
+M2C_UNK initSpawnedItemActor();                            /* extern */
+
+/* Resizes the enemy's hitbox component, starts a 100-349 frame timer and adjusts the box for the enemy's flags and parent type. */ void setEnemyHitboxStateAlt(void *enemy) {
+    void *parent;
+    void *hitbox;
+
+    initSpawnedItemActor();
+    hitbox = findComponentByTag(enemy, 0x10000000);
+    if (hitbox != NULL) {
+        M2C_FIELD(hitbox, s16 *, 0x10) = 0x28;
+        M2C_FIELD(hitbox, s16 *, 0x14) = 0x28;
+        M2C_FIELD(hitbox, s16 *, 0x16) = 0xA;
+        M2C_FIELD(enemy, u16 *, 0x4A) = (u16) (M2C_FIELD(enemy, u16 *, 0x4A) | 1);
+        M2C_FIELD(enemy, s32 *, 0x4C) = (s32) (Rand_Range(0xFA) + 0x64);
+        if (M2C_FIELD(enemy, u16 *, 0x4A) & 0x20) {
+            M2C_FIELD(hitbox, s16 *, 0x16) = 0;
+        }
+        if (M2C_FIELD(enemy, u16 *, 0x4A) & 0x200) {
+            M2C_FIELD(hitbox, s32 *, 0x24) = 0xA;
+            M2C_FIELD(hitbox, s16 *, 0x22) = 0x3E8;
+        }
+        parent = M2C_FIELD(enemy, void **, 0x34);
+        if ((parent != NULL) && (M2C_FIELD(M2C_FIELD(parent, void **, 0x10), s32 *, 4) == 0x10)) {
+            M2C_FIELD(hitbox, s16 *, 0x10) = 0x32;
+            M2C_FIELD(hitbox, s16 *, 0x14) = 0x32;
+        }
+    }
+}

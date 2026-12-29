@@ -1,0 +1,101 @@
+#include "common_code_80232018_BF808.h"
+
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#endif
+
+s32 advanceAnimScript(void);
+s32 tryAnchorStep(void);
+s32 isPlayerFacingContact(void);
+s32 steerPlayerTowardContact(void);
+M2C_UNK updateActorMotion(M2C_UNK);
+extern s32 buttonsHeld;
+extern s32 buttonsPressed;
+extern s32 buttonLatchFlags;
+extern u16 toggleButtonMask;
+extern u16 targetButtonMask;
+extern u16 playerStatusFlags;
+extern u16 playerStateFlags;
+extern s32 playerHurtActive;
+extern u16 targetMode;
+extern s32 playerFlag2;
+extern u16 playerInvulnTimer;
+extern s16 playerFlashTimer;
+extern M2C_UNK updatePlayerTagStateOverlay;
+extern M2C_UNK updatePlayerTagReturn;
+extern u16 playerMode;
+extern u16 prevPlayerMode;
+
+static inline s32 tryHurt(void) {
+    if (playerHurtActive != 0) {
+        if (playerStateFlags & 0x1000) {
+            prevPlayerMode = playerMode;
+            playerMode = 8;
+            M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x24)();
+            if (playerInvulnTimer == 0) {
+                playerInvulnTimer = 0x3C;
+                playerFlashTimer = 0x3C;
+            }
+            return 1;
+        }
+        if (playerInvulnTimer == 0) {
+            steerPlayerTowardContact();
+            prevPlayerMode = playerMode;
+            playerMode = 0xF;
+            M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x5C)();
+            return 1;
+        }
+        playerFlag2 = 1;
+        steerPlayerTowardContact();
+    }
+    return 0;
+}
+
+static inline s32 tryState1(void) {
+    if (!(playerStatusFlags & 0xF000) && (targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerFlag2 == 0)) {
+        prevPlayerMode = playerMode;
+        playerMode = 1;
+        M2C_FIELD(&updatePlayerTagStateOverlay, void (**)(), 0xE0)();
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 tryState6(void) {
+    if (!(playerStatusFlags & 0xF000) && (buttonsPressed & 0x200000)) {
+        prevPlayerMode = playerMode;
+        playerMode = 6;
+        M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x14)();
+        return 1;
+    }
+    return 0;
+}
+
+static inline s32 tryState3(void) {
+    if (!(playerStatusFlags & 0xF000) && (buttonsPressed & toggleButtonMask) && (targetMode == 2)) {
+        prevPlayerMode = playerMode;
+        playerMode = 3;
+        M2C_FIELD(&updatePlayerTagStateOverlay, void (**)(), 0xF0)();
+        return 1;
+    }
+    return 0;
+}
+
+/* Per-frame player mode update: checks for hurt, anchor step and the mode 1/6/3 entries in order, then advances the animation script. */ void updatePlayerModeFrame(void) {
+    updateActorMotion(1);
+    buttonLatchFlags &= 0xFFEFFFFF;
+    if (!tryHurt()) {
+        if (tryAnchorStep() == 0) {
+            prevPlayerMode = playerMode;
+            playerMode = 0xA;
+            M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x34)();
+        }
+        tryState1();
+        if (!tryState6()) {
+            tryState3();
+            advanceAnimScript();
+        }
+    }
+}

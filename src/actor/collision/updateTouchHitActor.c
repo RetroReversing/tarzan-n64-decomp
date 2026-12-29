@@ -1,0 +1,28 @@
+#include "common_code_801C0380_0F0124.h"
+
+/* identical to updateHitActor (matched), with its names changed by decompdecomp */
+/* identical to updateActorContactAndCull (matched), with its names changed by decompdecomp */
+s32 freeActor(void *);
+s32 isComponentOutsideBounds(void *);
+s32 checkActorHitBoxes();
+s32 recordHitScore(void *, s32);
+s32 isTouchingPlayer(s32);
+extern s32 contactActor;
+/* If the actor has a target and it is touching the player, records a score of 4 and marks the target as the contact actor; frees the actor once it is outside its bounds. */ void updateTouchHitActor(void *actor)
+{
+  s32 target;
+  target = *((s32 *) (((char *) actor) + 0x38));
+  if (target != 0)
+  {
+    checkActorHitBoxes();
+    if (isTouchingPlayer(target) != 0)
+    {
+      recordHitScore(actor, 4);
+      contactActor = target;
+    }
+  }
+  if (isComponentOutsideBounds(actor) != 0)
+  {
+ do { freeActor(actor); } while (0);
+  }
+}

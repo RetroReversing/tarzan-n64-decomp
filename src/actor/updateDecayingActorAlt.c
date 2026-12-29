@@ -1,0 +1,24 @@
+#include "common_code_8015C000.h"
+
+/* identical to updateDecayingActor (matched), with its names changed by decompdecomp */
+typedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;
+typedef struct { char p[0x38]; G_ *m38; } O_;
+typedef struct { char p[0xC]; s16 mC, mE, m10, m12; } H_;
+H_ *findComponentByTag(void *, s32);
+void freeActorWithLinkedFlag(void *);
+/* Same as updateDecayingActor: advances this actor's decay component (tag 0x10000000) toward its limit, copies the value into the actor's three timers, drains its m30 by the component's m12, and frees the actor once that reaches zero. */ void updateDecayingActorAlt(O_ *arg0) {
+    H_ *component = findComponentByTag(arg0, 0x10000000);
+    if (component != NULL) {
+        component->mC += (u16) component->mE;
+        if (component->m10 < component->mC) {
+            component->mC = component->m10;
+        }
+        arg0->m38->mA8 = component->mC + 0x1000;
+        arg0->m38->mAC = component->mC + 0x1000;
+        arg0->m38->mB0 = component->mC + 0x1000;
+        arg0->m38->m30 -= component->m12;
+        if (arg0->m38->m30 <= 0) {
+            freeActorWithLinkedFlag(arg0);
+        }
+    }
+}

@@ -1,0 +1,15 @@
+#include "common_code_8015C000.h"
+
+extern s32 entryIdTable[];
+extern u16 playerInputFlags;
+
+void deactivateEntryById(u16);
+void freeEntryById(u16);
+
+/* Looks up entryIdTable[tableIndex] and frees that entry when the 0x4000 input bit is set, otherwise just deactivates it. */ void playTableEffect(s32 tableIndex) {
+    if (playerInputFlags & 0x4000) {
+        freeEntryById(*(u16 *)((u8 *)entryIdTable + ((tableIndex & 0xFF) * 2)));
+        return;
+    }
+    deactivateEntryById(*(u16 *)((u8 *)entryIdTable + ((tableIndex & 0xFF) * 2)));
+}

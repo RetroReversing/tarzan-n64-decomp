@@ -1,0 +1,26 @@
+#include "common_code_801AC9D8_0C6B74.h"
+
+extern s32 buttonsHeld;
+extern s32 D_800DD21C;
+extern u16 playerMode;
+extern void *playerNode;
+extern s32 playerFlag2;
+extern u16 prevPlayerMode;
+extern void (*D_80235F1C)(void);
+
+/* Clears the player's flag at +0x75, refuses while a blocking state holds, and otherwise switches the player to mode 1 and runs the mode-change callback. Returns 1 on success. */ s32 trySetPlayerModeOne(void) {
+    u16 prevMode;
+
+    *(u8 *)((u8 *)playerNode + 0x75) = 0;
+    if ((D_800DD21C & 0x2000) != 0 && (buttonsHeld & 0xC00) == 0) {
+        return 0;
+    }
+    if (playerFlag2 != 0) {
+        return 0;
+    }
+    prevMode = playerMode;
+    playerMode = 1;
+    prevPlayerMode = prevMode;
+    D_80235F1C();
+    return 1;
+}

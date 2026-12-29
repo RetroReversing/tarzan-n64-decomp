@@ -1,0 +1,30 @@
+#include "common_main.h"
+
+extern s32 actorPool;
+extern u16 actorPoolCount;
+extern s32 defaultActorTemplate;
+extern char defaultActorTemplateEnd[];
+
+typedef struct { s32 w[4]; } Blk4;
+
+/**
+ * Resets every pool actor to the default template.
+ */
+void resetActorsToTemplate(void) {
+    char *src;
+    char *dst;
+    s32 i;
+
+    
+    for (i = 0; i < (s32) actorPoolCount; i += 1) {
+
+            src = (char *)&defaultActorTemplate;
+            dst = (char *)(i * 0x54 + actorPool);
+            do {
+                *(Blk4 *)dst = *(Blk4 *)src;
+                src += 0x10;
+                dst += 0x10;
+            } while (src != defaultActorTemplateEnd);
+            *(s32 *)dst = *(s32 *)src;
+}
+}
