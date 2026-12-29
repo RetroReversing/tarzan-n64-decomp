@@ -729,6 +729,19 @@
    "timeout": 20,
    "function": "stepActorAnimation",
    "vram": 2149795232
+  },
+  "820388:2149795268": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "resetPlayerMeterAndLoop",
+   "vram": 2149795268
   }
  },
  "instructions": "",
@@ -9485,8 +9498,9 @@
   },
   "resetPlayerMeterAndLoop": {
    "vram": 2149795268,
-   "best_score": 4900,
-   "best_by": "manual-13a5fd36634b4bc5"
+   "matched_by": "manual-13a5fd36634b4bc5",
+   "readable": false,
+   "build": "src/actor/player/resetPlayerMeterAndLoop.c"
   },
   "runPlayerFeedbackStep": {
    "vram": 2149795412,
