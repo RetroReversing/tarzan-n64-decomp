@@ -925,6 +925,19 @@
    "timeout": 20,
    "function": "func_80234320_code_80232018_B42F8",
    "vram": 2149794592
+  },
+  "786092:2149787324": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_802326BC_code_80232018_BF808",
+   "vram": 2149787324
   }
  },
  "instructions": "",
@@ -15563,6 +15576,11 @@
   "func_80234320_code_80232018_B42F8": {
    "vram": 2149794592,
    "matched_by": "manual-5bb99d668f52440f",
+   "readable": false
+  },
+  "func_802326BC_code_80232018_BF808": {
+   "vram": 2149787324,
+   "matched_by": "manual-f917da21250a4c19",
    "readable": false
   }
  },
