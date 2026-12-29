@@ -5977,14 +5977,6 @@
   "score_after": 5025
  },
  {
-  "function": "func_8019DA10",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary issue, not a C problem. The claimed 760-byte extent (0x8019DA10-0x8019DD08) contains three frames. The head returns at 0x8019DBC8 (delay slot 0x8019DBCC). Starting at 0x8019DBD0 are two more self-contained functions (a0=0x8D and a0=0x8F). Nothing from the head branches into 0x8019DBD0 or later. report_boundary(end=0x8019DBD0) is filed and awaiting review. Until it is approved, C for this function cannot match. The saved candidate (score 11580, rechecked) covers the head only and was not iterated further. Next step: once the boundary is approved, re-claim func_8019DA10 at 448 bytes and check the head's switch on D_801921BC and the case-18 layout against the candidate.",
-  "by": "claude-haiku-135",
-  "created_at": 1797912706.277799,
-  "score_before": 10960,
-  "score_after": 10960
- },
- {
   "function": "updatePlayerNormalState",
   "text": "First plain-typed rewrite of the draft scores 3175 (80%). Diff starts at the first `var_v0 = 0` / `andi D_801921A0,0xF000` block: the target sets $v0=0 before the test and uses $v1 for the D_80192236 loads, while ours uses $a0/$a1. Also target has an extra `j func_80238B98+0xec` tail, and the goto block_11 shape differs. Next step: read get_assembly lines 12-52 and rewrite the first two if-blocks so the 0xF000 and 0x800 tests come before the D_80086458 test, then compare.",
   "by": "claude-haiku-134",
@@ -8050,15 +8042,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e1793de449f8d40e2595f61a367bedce9fffa3954626cd7cc7807b4c07a37448"
- },
- {
-  "function": "func_8019DA10",
-  "text": "Extent is wrong. The real return is the epilogue at .L8019DBC4 (lw $ra,0x18; jr; addiu sp,0x20). The bytes after it up to 0x8019DD08 are two sibling functions (prologues addiu sp,-0x18; jrs at .L8019DC60 and .L8019DCFC). Reported end 0x8019DBCC (report_boundary, pending review). Against the 760-byte extent no C can match, since the target includes the sibling code. Candidates I tried all compile to about 94 of 190 instructions with the case-8 and case-18 paths: score 11580 (return func_80234DF4() tail-call form; control flow as in the m2c draft). The saved best 10960 is a stub too. Next step (untested): once the end is reviewed, rebuild the body as the 111-insn prefix: D_80086450 bit tests (0x800000, 0x400000), writes to D_801921BC (sh) and D_80192264->0x16, and the calls func_80233528(0x83/0x87/0x86/0x8B) with a tail call to func_80234DF4.\nm2c control-flow draft with return func_80234DF4() tail-call form; score 11580\nstub of 94 of 190 insns, no better than the saved 10960; mismatch starts at the tail jump to func_80234DF4",
-  "by": "claude-haiku-134",
-  "created_at": 1797930088.429821,
-  "score_before": 11580,
-  "score_after": 11580,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3afd294297bfc1ba19b5638f9323dfae3281e77c95b5cb2676d6c8fbb43d2695"
  },
  {
   "function": "updateEnemyAmbushAi",
@@ -16399,5 +16382,31 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e6abb0dcf978d696aea93a308ae19d03182d3bdd92babfbfdd6bfa44d3a5de48"
+ },
+ {
+  "function": "func_8019DA10",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary issue, not a C problem. The claimed 760-byte extent (0x8019DA10-0x8019DD08) contains three frames. The head returns at 0x8019DBC8 (delay slot 0x8019DBCC). Starting at 0x8019DBD0 are two more self-contained functions (a0=0x8D and a0=0x8F). Nothing from the head branches into 0x8019DBD0 or later. report_boundary(end=0x8019DBD0) is filed and awaiting review. Until it is approved, C for this function cannot match. The saved candidate (score 11580, rechecked) covers the head only and was not iterated further. Next step: once the boundary is approved, re-claim func_8019DA10 at 448 bytes and check the head's switch on D_801921BC and the case-18 layout against the candidate.",
+  "by": "claude-haiku-135",
+  "created_at": 1797912706.277799,
+  "score_before": 10960,
+  "score_after": 10960
+ },
+ {
+  "function": "func_8019DA10",
+  "text": "Extent is wrong. The real return is the epilogue at .L8019DBC4 (lw $ra,0x18; jr; addiu sp,0x20). The bytes after it up to 0x8019DD08 are two sibling functions (prologues addiu sp,-0x18; jrs at .L8019DC60 and .L8019DCFC). Reported end 0x8019DBCC (report_boundary, pending review). Against the 760-byte extent no C can match, since the target includes the sibling code. Candidates I tried all compile to about 94 of 190 instructions with the case-8 and case-18 paths: score 11580 (return func_80234DF4() tail-call form; control flow as in the m2c draft). The saved best 10960 is a stub too. Next step (untested): once the end is reviewed, rebuild the body as the 111-insn prefix: D_80086450 bit tests (0x800000, 0x400000), writes to D_801921BC (sh) and D_80192264->0x16, and the calls func_80233528(0x83/0x87/0x86/0x8B) with a tail call to func_80234DF4.\nm2c control-flow draft with return func_80234DF4() tail-call form; score 11580\nstub of 94 of 190 insns, no better than the saved 10960; mismatch starts at the tail jump to func_80234DF4",
+  "by": "claude-haiku-134",
+  "created_at": 1797930088.429821,
+  "score_before": 11580,
+  "score_after": 11580,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3afd294297bfc1ba19b5638f9323dfae3281e77c95b5cb2676d6c8fbb43d2695"
+ },
+ {
+  "function": "func_8019DA10",
+  "text": "Matched byte-identical (9326 -> 510 -> 0) after trimming boundary to 112 insns: adapted matched twin updatePlayerAnimEvents (0x80235408) with stale trailing sibling code removed (9326 -> 510), then inverted the negated return guard in switch case 0x33 so `beqz` jumps over the inline tail (`*(s16 *)((s8 *)playerAnimScript + 0x16) = -1; return;`) instead of `bnez` jumping past the body (510 -> 0; note: cand2 used `goto stop_anim;`, pure if/else without goto also scores 0). JSON rule PR: https://github.com/RetroReversing/decomp-repair/pull/8146",
+  "by": "manual-7ddcb11c7d884388",
+  "created_at": 1798555900.409322,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:1129de8604c74e9e3d2a18be5f82edf41b4e96b21e0e73f281e2f322c22ddc11"
  }
 ]
