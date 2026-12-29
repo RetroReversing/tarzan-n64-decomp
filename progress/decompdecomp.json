@@ -886,6 +886,19 @@
    "timeout": 20,
    "function": "func_802341AC_code_80232018_B42F8",
    "vram": 2149794220
+  },
+  "1280672:2149847072": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80241020_code_80240008",
+   "vram": 2149847072
   }
  },
  "instructions": "",
@@ -13089,8 +13102,8 @@
   },
   "func_80241020_code_80240008": {
    "vram": 2149847072,
-   "best_score": 26302,
-   "best_by": "autopilot"
+   "matched_by": "manual-9875085033dc4613",
+   "readable": false
   },
   "setupSpawnEntryActor": {
    "vram": 2149847076,
