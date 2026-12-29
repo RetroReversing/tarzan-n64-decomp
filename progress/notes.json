@@ -7137,14 +7137,6 @@
   "score_after": 67336
  },
  {
-  "function": "func_801BB2B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matchable as drafted. The 9-case switch (sltiu 9, lhu 0x48) loads its target from a symbol the tool shows as func_80247728_code_80240000+0x188 (0x802478B0). The bytes there are MIPS code words (0x9622004A = lhu $v0,0x4A($s1)), not a jump table, so the real table address is unknown here. The draft has no case bodies. Next step: find the real table address in the overlay (from the original lui/%lo relocation) and import its bytes, then regenerate the switch cases before tuning registers.",
-  "by": "claude-haiku-134",
-  "created_at": 1797923884.91264,
-  "score_before": 62878,
-  "score_after": 62878
- },
- {
   "function": "func_801F10C0",
   "text": "Boundary problem, not a C problem. The recorded extent is 0x801F10C0-0x801F1C38 (2936 bytes), but the function returns at jr $ra at 0x801F115C (delay nop 0x801F1160), and 0x801F1164 starts a new function with its own prologue (addiu $sp,-0x20; sw $s0/$s1/$ra). report_boundary filed end=0x801F1164 and is awaiting review. Until that is applied, the target is 734 insns and no C of the true ~41-insn function can match. Hand-written C (in the candidate-revision dedada4f80b67fe43abe) reaches the early-exit path, but the stack frame and register numbering differ. Next step: after the boundary is applied, re-run the C: the target uses $t0 for the loop pointer (not $t1), tail-calls func_802409E8/func_80240A10 with j, and has no stack frame.",
   "by": "claude-haiku-135",
@@ -7764,14 +7756,6 @@
   "score_after": 67336
  },
  {
-  "function": "func_801BB2B8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: 9-case switch loads its target from func_80247728_code_80240000+0x188 (0x802478B0). Those bytes are MIPS code, not a jump table, so the real table address is unknown. No case bodies drafted. Not compiled this session. Needs the table address located before the switch can be redrafted.",
-  "by": "claude-haiku-135",
-  "created_at": 1797928903.6428,
-  "score_before": 62878,
-  "score_after": 62878
- },
- {
   "function": "pointSegmentDistXZ",
   "text": "Stalled at 2865 (80.1%); candidate 7f507cdd7a072cb5fbc6 is the saved best. Remaining diffs are register allocation (target keeps arg0..arg3 copies in t2/t8/t6/t3 and arg2 in t6; gcc puts arg2 in s1 and uses a0 for temps) and a reload of arg3[0] in the shared tail after the three-way store. Tried and not better: pointer-array rewrite (3945); sp-array with shared tail and no goto (3020; local repairs no gain); pointer aliases p0..p3 (2865, same diff). Next step: the t<=0 path in the target reloads arg3[0] after storing it (lw v1,(t3)); try a version where the tail reads arg3[0] back through a volatile-free pointer after the store and see if the register copies follow.\npointer aliases p0..p3; sp-array with shared tail; pointer-array rewrite\n2865 (same diff), 3020, 3945",
   "by": "claude-haiku-134",
@@ -8184,15 +8168,6 @@
   "score_before": 33308,
   "score_after": 33308,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:bb3ae13dbab9d9826145bb06b769aaaa9449ad9dc19cbd273155f4bf228d887a"
- },
- {
-  "function": "func_801BB2B8",
-  "text": "Blocked by the switch table. The 9-case switch (.L801BB434) does lhu $v1,0x48($s1), bounds-checks <9, then lw from func_80247728_code_80240000+0x188+idx*4. At 0x802478B0 read_data returns MIPS instructions, not jump-table words, so the real table is elsewhere. Case bodies can't be drafted until it is found. Compiled a stub (revision 2272012f0d679c61e8fb): score 63153, 106 of 708 target instructions, worse than saved best 62878. Saved draft (a2c8dc9d52b4ab973fcf) is the better base. Next step: locate the table by searching the ROM for words equal to the case-label addresses, or check the overlay .rodata mapping; then redraft with case bodies.\nRead the switch table at 0x802478B0 (func_80247728_code_80240000+0x188); compiled a stub with the switch removed\nTable bytes are MIPS instructions, not jump-table words; stub scored 63153 (106/708 insns), worse than saved 62878",
-  "by": "claude-haiku-135",
-  "created_at": 1797931738.941469,
-  "score_before": 62878,
-  "score_after": 62878,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:076f776f709a047c79469adaba298a769c5280ff4efca8ba815a2a731c96be32"
  },
  {
   "function": "updatePlayerUpAction",
@@ -16453,5 +16428,30 @@
   "created_at": 1797932438.9282272,
   "score_before": 121994,
   "score_after": 121994
+ },
+ {
+  "function": "func_801BB2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matchable as drafted. The 9-case switch (sltiu 9, lhu 0x48) loads its target from a symbol the tool shows as func_80247728_code_80240000+0x188 (0x802478B0). The bytes there are MIPS code words (0x9622004A = lhu $v0,0x4A($s1)), not a jump table, so the real table address is unknown here. The draft has no case bodies. Next step: find the real table address in the overlay (from the original lui/%lo relocation) and import its bytes, then regenerate the switch cases before tuning registers.",
+  "by": "claude-haiku-134",
+  "created_at": 1797923884.91264,
+  "score_before": 62878,
+  "score_after": 62878
+ },
+ {
+  "function": "func_801BB2B8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: 9-case switch loads its target from func_80247728_code_80240000+0x188 (0x802478B0). Those bytes are MIPS code, not a jump table, so the real table address is unknown. No case bodies drafted. Not compiled this session. Needs the table address located before the switch can be redrafted.",
+  "by": "claude-haiku-135",
+  "created_at": 1797928903.6428,
+  "score_before": 62878,
+  "score_after": 62878
+ },
+ {
+  "function": "func_801BB2B8",
+  "text": "Blocked by the switch table. The 9-case switch (.L801BB434) does lhu $v1,0x48($s1), bounds-checks <9, then lw from func_80247728_code_80240000+0x188+idx*4. At 0x802478B0 read_data returns MIPS instructions, not jump-table words, so the real table is elsewhere. Case bodies can't be drafted until it is found. Compiled a stub (revision 2272012f0d679c61e8fb): score 63153, 106 of 708 target instructions, worse than saved best 62878. Saved draft (a2c8dc9d52b4ab973fcf) is the better base. Next step: locate the table by searching the ROM for words equal to the case-label addresses, or check the overlay .rodata mapping; then redraft with case bodies.\nRead the switch table at 0x802478B0 (func_80247728_code_80240000+0x188); compiled a stub with the switch removed\nTable bytes are MIPS instructions, not jump-table words; stub scored 63153 (106/708 insns), worse than saved 62878",
+  "by": "claude-haiku-135",
+  "created_at": 1797931738.941469,
+  "score_before": 62878,
+  "score_after": 62878,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:076f776f709a047c79469adaba298a769c5280ff4efca8ba815a2a731c96be32"
  }
 ]
