@@ -7153,15 +7153,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:06e251633bd5c1208b54f6bcb3937fc69030cf34794b018a85bdd10cc591c543"
  },
  {
-  "function": "func_8001EA18",
-  "text": "Best candidate revision e5d077d802f77780dd99 scores 11895 (662 insns vs target 684; 399 differing rows). Fixes made this session: gHuffLengthCounts is not a global; the 0x21-word histogram H is a stack local (u32 H[0x21]), which moved the score from 14403 to 11895. Target argument loads: lw $a1,0($a0), lw $v0,4($a0), lw $a3,8($a0), so the arg struct's first word is read before the input pointer. The candidate still loads out/in in the wrong order and uses register s7 where the target uses s6 at 0x94/0x9c. Next step: rebuild the argument-struct prologue to match the target loads, then the copy-loop block at .L8001EA90 (lbu/sb byte copy, loop bound from arg0+8).",
-  "by": "claude-haiku-134",
-  "created_at": 1797923510.257836,
-  "score_before": 14403,
-  "score_after": 11895,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
- },
- {
   "function": "updateSprayEmitterActor",
   "text": "Compiled the supplied m2c draft as-is: score 50335, saved best 45300. The draft emits 229 of the target's 643 insns: the control flow for the Rand_Range loop body (per-slot init with 0x34-byte stride, the 0x52C mode branch, the 0x34 clamp) is only partly right, and the stack frame is 0x48 vs the target's 0x58 (target saves $fp, $s7..$s0, $ra, $a0). Not yet worked: I did not fetch the full assembly. Next step: get_candidate(base=\"saved_best\") for the 45300 C, then grow the stack frame to 0x58 by adding the missing $fp-based D_8005BB50 table access before tuning anything else.\nsupplied m2c draft compiled as-is\nscored 50335 (229/643 insns, stack 0x48 vs 0x58), worse than saved best 45300",
   "by": "claude-haiku-135",
@@ -12828,15 +12819,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e4c97c74a67e4ec3d8f675703663a18ac6f63d259522e8f5a5504bb71cc28d1b"
  },
  {
-  "function": "func_8001EA18",
-  "text": "Progress 10613 -> 9200 -> 9135 -> 7965 -> 7665 -> 6325 -> 5675 -> 5180 -> 4805 -> 4190 (93.8% match, 684/684 insns, 0 stack diffs, 1 opcode diff, 260 reg diffs). Decisive edits: (1) added overlap-copy prologue matching _decodeEDL0 (do-while byte copy to dst+dsize-csize when src+csize-1 >= dst && dst+dsize-1 >= src+csize-1), reading csize/dsize directly from arg0+8/0xC; (2) replaced unknown global gHuffLengthCounts with stack local u32 H[33] + H[0]=0 after length-read loop and removed uninitialized u32 *lim / unused locals (in, q4, x_n3, q2); (3) fixed saved-best bugs: (i < tb) -> (i < tlim), (a >> tb) != 0 -> (a < tlim), (y_n29 < ((ent >> 4) % 8)) -> (y_n29 < (1 << ((ent >> 4) & 7))), and while (c-- > 0) -> while (c-- != 0); (4) hoisted decode-loop table pointers t1=D_800899A0, t1b=t1+0x400, t2=D_8009EF10, t2b=t2+0x100, d8e0=D_8005B8E0 and switched t1b/t2b to single subscripting (fixes 0x800899A0 vs 0x8008A1A0); (5) prove_chain steps: goto_loop_table_local (u32 *t_D_800A6C00 = D_800A6C00), guarded_body_scope, disjoint_local_merge (reused k instead of zz3), skip_join_loop_wrapper, plus flipping a>=0x200 to if (a < 0x200) { ... } else { err=-9; return; }. Compiler profile unchanged (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Scaffolding left in saved best: loop_1/goto loop_1, do { ... } while (0) around tab[i], and skip_join_1 goto wrapper (each improved register/block placement on KMC 2.7.2). Remaining diff: -9 error block inverted at end of secondary fill, sllv $s0,$fp,$s3 hoisted via tlim (vs per-loop sllv in target), srl order in secondary fill, and one register rotation starting at row 13 (lw $a1,($a0) vs $a2).",
-  "by": "manual-fc07603f36aa4f26",
-  "created_at": 1798378571.37334,
-  "score_before": 10613,
-  "score_after": 4190,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
- },
- {
   "function": "drawFontGlyph",
   "text": "Took func_8001BBBC from saved best 18112 (rechecked 21832) to 35 (99.9% match, 425/432 insns byte-for-byte identical, 7 regalloc rows left, 0 opcode/stack/operand/reorder/missing/extra diffs). Remaining diff is a single global.c priority tie-break between pseudo 96 h (3 refs / 91 live = 0.032967 -> $s4) and pseudo 79 xl (4 refs / 248 live = 0.032258 -> $s5); target puts xl in $s4 and h in $s5. Key steps: clean Gfx *pkt cursor, s32 arg1, (u32)arg3 >> 8/16, yl < 0, branchless E4 mask ((s32)x & (~((s16)x) >> 31)), exact CALC_DXT split in gDPLoadBlock, Spr34 *s34 saved after NULL check, store_value_before_stores (tlut temp before FD10), first_member_plain_store + plain byte offsets for node->unk0..unkE, and arm_block_locals_and_tail_into_arms in E1. Candidate saved at score 35 (rev 2de4756851f70ee2737e). Next agent: nudge h live_length >= 94 or xl live_length <= 242 in global.c (without reordering emitted insns) to close 35 -> 0.",
   "by": "manual-374e941eb4dd4779",
@@ -16262,24 +16244,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:5fefacce9e89b2a9a6231b81e888f971f668b4eb2f51d02239667eb39333777d"
  },
  {
-  "function": "func_8001EA18",
-  "text": "Progress 4190 -> 3770 -> 3565 -> 2960 -> 2805 -> 2770 -> 2760 -> 2655 -> 2460 -> 1690 -> 1495 -> 1465 -> 1435 -> 1310 -> 1295 -> 1210 (98.2% match, revision 8e36ca0419d8cdc662da; 684/684 insns, 0 opcode, 0 operand, 0 stack, 0 branch target, 0 missing, 0 extra, 1 reordered pair, 230 regalloc). Decisive edits: (1) sink out = *(u8 **)arg0 and sp1C = 0 after word/nxt/bits (4190 -> 3770); (2) move tlim = 1 << tb before g158 (3770 -> 3565); (3) hoist u32 o1 = ((ent >> 7) + t5) * 2; u16 *tp = (u16 *)((char *)tab + o1); above slim = 1 << ((ent >> 4) & 7) in secondary fill (3565 -> 2960); (4) per-loop tlim2 = 1 << tb + *q3 >= i in g169 (2960 -> 2805) and tlim3 = 1 << tb after a=0; i=0 (2805 -> 2760); (5) prove_chain do_while_goto_loop on loop_2 (2760 -> 2655); (6) hoist s32 e8 = -8 before tlim3 (2655 -> 2460); (7) pin -9 error block via if (a < 0x200) { goto ok_sec; } do { *(s32 *)((char *)arg0 + 0x1C) = -9; return; } while (0); ok_sec: (2460 -> 1690; plain if (a >= 0x200) relocated to prologue and scored 2640); (8) overlap copy prologue: assign in_bytes = dst + dsize - csize inside if and p = (u32 *)in_bytes after (1690 -> 1495), s before d (1495 -> 1465); (9) prove_chain disjoint_local_merge x_n31 = a & mk (1465 -> 1435); (10) max-len loop u32 *pl = D_80089500 + k; u32 *pa = D_800A6600 + k; with do { skip_join_1: pa++; pl++; k++; } while (0); (1435 -> 1295); (11) prove_chain reused_temp_split+one_web_split+initialized_local_merge (i_b1, k_1, mk reuse; 1295 -> 1210). Compiler profile unchanged (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Verified alternate flags (-fno-expensive-optimizations 1865, -fno-strength-reduce 14066, -fno-schedule-insns 1590, -fno-schedule-insns2 3485) and compilers (sn-n64-272-0004 8866, sn-n64-281 11670) all worse. Also checked TWINE decompressHuffmanLz reference (uses (i>>tb)==0, zz3, u8 cb=*src, if (a>=0x200)). Remaining diff at 1210: only 1 reordered pair (addiu $a3,$a3,4 vs lw $v0,($t6) at max-len loop tail) plus regalloc driven by p ($s0 vs $s1, 0.95), i ($t0 vs $a2, 3.75 blocked by pa 4.53 and c148 4.00), out ($s5 vs $s7, 0.42) -> reload scratch $s7 vs $s6 (73 rows). Queued repair_queue 1798552193-9dbf. Scaffolding retained: loop_1, loop_2, g158, g169, skip_join_1, ok_sec, do-while(0) on -9 return, t_D_800A6C00, s32 e8 = -8, reused mk; removed dead off vars and do-while(0) around tab[i].",
-  "by": "manual-5bfbd05782114775",
-  "created_at": 1798552204.16083,
-  "score_before": 3770,
-  "score_after": 1210,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
- },
- {
-  "function": "func_8001EA18",
-  "text": "Reduced 4190 -> 1210 (98.2%, 684/684 insns, 1 reordered pair + 230 regalloc). Queued repair_queue 1798552193-9dbf; see full note.",
-  "by": "manual-5bfbd05782114775",
-  "created_at": 1798552204.585371,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
- },
- {
   "function": "func_8021584C",
   "text": "Matched byte-identical (0, 359 insns) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Saved best (6205) was a buggy autopilot twin_fit draft that replaced case 0 (checkSegmentPairCollision + Rand_Range(2) + playSfxAt 0x164/0x165) with func_80246D18(0) and had wrong spawnActor args (0x11, 0x100 instead of 0x15F, 0x11). Decisive edits: reconstruct case 0 (2226); hoist u32 tbl = (u32)D_8005BB50 after i = 0 before angle = 0x200/0x400 and compute speed before indexing tbl (1480); use for (; i < N; i++, angle += step) (1175); y = (arg0->m38->m18 - 0x100 - ry) + Rand_Range(0x200) (1005/265); s32 angle instead of s16 (415); inline SinCos table lookup (245); block-local s32 i, angle, speed and u32 tbl inside each if (comp->m10 == 0/1) (140, drops tbl below comp in global.c); split Actor *spark for the 0x2017 spawnActor call from Actor *spawned for the 0x2AF8 calls (100, ends conflict with $v1 so spark takes $v1); scaffolding: do { i = 0; } while (0); in both loops (100 -> 50 -> 0, bumps i REG_N_REFS 9->10 in global.c so i beats angle by priority 10/80>9/78 and 10/62>9/60). Note: this match relies on do { i = 0; } while (0); scaffolding in both loops; no non-scaffolding C was found to give i > angle priority when tbl is emitted between them.",
   "by": "manual-5ff0ba116cf94274",
@@ -16296,14 +16260,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:a9d869deb08fa236e4047aed2e6d234f4d6855585027923e16dc92b073535528"
- },
- {
-  "function": "func_8001EA18",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
-  "by": "manual-84558cd26a6d4c1c",
-  "created_at": 1798554035.34983,
-  "score_before": 1210,
-  "score_after": 1210
  },
  {
   "function": "func_8019AED4",
@@ -16417,5 +16373,58 @@
   "score_before": 16218,
   "score_after": 16218,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:8659a5d35c8e99b4453572dbce4846adeb5027fc966a691dcddf500ef8fce833"
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "Best candidate revision e5d077d802f77780dd99 scores 11895 (662 insns vs target 684; 399 differing rows). Fixes made this session: gHuffLengthCounts is not a global; the 0x21-word histogram H is a stack local (u32 H[0x21]), which moved the score from 14403 to 11895. Target argument loads: lw $a1,0($a0), lw $v0,4($a0), lw $a3,8($a0), so the arg struct's first word is read before the input pointer. The candidate still loads out/in in the wrong order and uses register s7 where the target uses s6 at 0x94/0x9c. Next step: rebuild the argument-struct prologue to match the target loads, then the copy-loop block at .L8001EA90 (lbu/sb byte copy, loop bound from arg0+8).",
+  "by": "claude-haiku-134",
+  "created_at": 1797923510.257836,
+  "score_before": 14403,
+  "score_after": 11895,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "Progress 10613 -> 9200 -> 9135 -> 7965 -> 7665 -> 6325 -> 5675 -> 5180 -> 4805 -> 4190 (93.8% match, 684/684 insns, 0 stack diffs, 1 opcode diff, 260 reg diffs). Decisive edits: (1) added overlap-copy prologue matching _decodeEDL0 (do-while byte copy to dst+dsize-csize when src+csize-1 >= dst && dst+dsize-1 >= src+csize-1), reading csize/dsize directly from arg0+8/0xC; (2) replaced unknown global gHuffLengthCounts with stack local u32 H[33] + H[0]=0 after length-read loop and removed uninitialized u32 *lim / unused locals (in, q4, x_n3, q2); (3) fixed saved-best bugs: (i < tb) -> (i < tlim), (a >> tb) != 0 -> (a < tlim), (y_n29 < ((ent >> 4) % 8)) -> (y_n29 < (1 << ((ent >> 4) & 7))), and while (c-- > 0) -> while (c-- != 0); (4) hoisted decode-loop table pointers t1=D_800899A0, t1b=t1+0x400, t2=D_8009EF10, t2b=t2+0x100, d8e0=D_8005B8E0 and switched t1b/t2b to single subscripting (fixes 0x800899A0 vs 0x8008A1A0); (5) prove_chain steps: goto_loop_table_local (u32 *t_D_800A6C00 = D_800A6C00), guarded_body_scope, disjoint_local_merge (reused k instead of zz3), skip_join_loop_wrapper, plus flipping a>=0x200 to if (a < 0x200) { ... } else { err=-9; return; }. Compiler profile unchanged (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Scaffolding left in saved best: loop_1/goto loop_1, do { ... } while (0) around tab[i], and skip_join_1 goto wrapper (each improved register/block placement on KMC 2.7.2). Remaining diff: -9 error block inverted at end of secondary fill, sllv $s0,$fp,$s3 hoisted via tlim (vs per-loop sllv in target), srl order in secondary fill, and one register rotation starting at row 13 (lw $a1,($a0) vs $a2).",
+  "by": "manual-fc07603f36aa4f26",
+  "created_at": 1798378571.37334,
+  "score_before": 10613,
+  "score_after": 4190,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "Progress 4190 -> 3770 -> 3565 -> 2960 -> 2805 -> 2770 -> 2760 -> 2655 -> 2460 -> 1690 -> 1495 -> 1465 -> 1435 -> 1310 -> 1295 -> 1210 (98.2% match, revision 8e36ca0419d8cdc662da; 684/684 insns, 0 opcode, 0 operand, 0 stack, 0 branch target, 0 missing, 0 extra, 1 reordered pair, 230 regalloc). Decisive edits: (1) sink out = *(u8 **)arg0 and sp1C = 0 after word/nxt/bits (4190 -> 3770); (2) move tlim = 1 << tb before g158 (3770 -> 3565); (3) hoist u32 o1 = ((ent >> 7) + t5) * 2; u16 *tp = (u16 *)((char *)tab + o1); above slim = 1 << ((ent >> 4) & 7) in secondary fill (3565 -> 2960); (4) per-loop tlim2 = 1 << tb + *q3 >= i in g169 (2960 -> 2805) and tlim3 = 1 << tb after a=0; i=0 (2805 -> 2760); (5) prove_chain do_while_goto_loop on loop_2 (2760 -> 2655); (6) hoist s32 e8 = -8 before tlim3 (2655 -> 2460); (7) pin -9 error block via if (a < 0x200) { goto ok_sec; } do { *(s32 *)((char *)arg0 + 0x1C) = -9; return; } while (0); ok_sec: (2460 -> 1690; plain if (a >= 0x200) relocated to prologue and scored 2640); (8) overlap copy prologue: assign in_bytes = dst + dsize - csize inside if and p = (u32 *)in_bytes after (1690 -> 1495), s before d (1495 -> 1465); (9) prove_chain disjoint_local_merge x_n31 = a & mk (1465 -> 1435); (10) max-len loop u32 *pl = D_80089500 + k; u32 *pa = D_800A6600 + k; with do { skip_join_1: pa++; pl++; k++; } while (0); (1435 -> 1295); (11) prove_chain reused_temp_split+one_web_split+initialized_local_merge (i_b1, k_1, mk reuse; 1295 -> 1210). Compiler profile unchanged (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Verified alternate flags (-fno-expensive-optimizations 1865, -fno-strength-reduce 14066, -fno-schedule-insns 1590, -fno-schedule-insns2 3485) and compilers (sn-n64-272-0004 8866, sn-n64-281 11670) all worse. Also checked TWINE decompressHuffmanLz reference (uses (i>>tb)==0, zz3, u8 cb=*src, if (a>=0x200)). Remaining diff at 1210: only 1 reordered pair (addiu $a3,$a3,4 vs lw $v0,($t6) at max-len loop tail) plus regalloc driven by p ($s0 vs $s1, 0.95), i ($t0 vs $a2, 3.75 blocked by pa 4.53 and c148 4.00), out ($s5 vs $s7, 0.42) -> reload scratch $s7 vs $s6 (73 rows). Queued repair_queue 1798552193-9dbf. Scaffolding retained: loop_1, loop_2, g158, g169, skip_join_1, ok_sec, do-while(0) on -9 return, t_D_800A6C00, s32 e8 = -8, reused mk; removed dead off vars and do-while(0) around tab[i].",
+  "by": "manual-5bfbd05782114775",
+  "created_at": 1798552204.16083,
+  "score_before": 3770,
+  "score_after": 1210,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "Reduced 4190 -> 1210 (98.2%, 684/684 insns, 1 reordered pair + 230 regalloc). Queued repair_queue 1798552193-9dbf; see full note.",
+  "by": "manual-5bfbd05782114775",
+  "created_at": 1798552204.585371,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-84558cd26a6d4c1c",
+  "created_at": 1798554035.34983,
+  "score_before": 1210,
+  "score_after": 1210
+ },
+ {
+  "function": "func_8001EA18",
+  "text": "MATCHED 0 (684/684 insns, rev aef1d22eb1dff9488429, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, no profile change). Start 1210 -> 0. Decisive edits: (1) loop_1/loop_2/g169 goto loops -> real do-while loops (REG_N_REFS depth weighting); (2) tlim2 = 1<<tb; q3 = H+c; and t5 = 1<<c; inside g169 inner do-while (prevents CSE replacing const_int 1 p154 with c/i so 1 keeps $fp); (3) separate zz3 = c & 0xF and factored o = c>>7; xs = x>>10/8 in decode lookups; (4) max-len tail pl++; pa++; k++;, slim a=(ent>>4)&7; slim=1<<a;, fresh mk2 in e8=-8; (5) overlap-copy loop counter c, guard_copy_hoist i=1 above if (*q3!=0); (6) overlap-copy prologue reuses outer u32 locals i (in_bytes) and y_n29 (dst) with casts and c=0; d=...; s=...; order (95->0).",
+  "by": "manual-df66434033b644e7",
+  "created_at": 1798557216.996038,
+  "score_before": 1210,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
  }
 ]

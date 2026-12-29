@@ -47,6 +47,7 @@ void func_8001EA18(void *arg0)
   u32 n9;
   u32 k;
   u32 k_1;
+  u32 zz3;
   u32 *p;
   u32 nxt;
   u32 sp1C;
@@ -57,20 +58,18 @@ void func_8001EA18(void *arg0)
   u32 *t_D_800A6C00 = D_800A6C00;
 
   {
-    u8 *in_bytes;
-    u8 *dst;
-    in_bytes = *(u8 **)((char *)arg0 + 4) + 0xC;
-    dst = *(u8 **)((char *)arg0 + 0);
-    if (in_bytes + *(u32 *)((char *)arg0 + 8) - 1 >= dst && dst + *(u32 *)((char *)arg0 + 0xC) - 1 >= in_bytes + *(u32 *)((char *)arg0 + 8) - 1) {
+    i = (u32)(*(u8 **)((char *)arg0 + 4) + 0xC);
+    y_n29 = (u32)(*(u8 **)((char *)arg0 + 0));
+    if ((u8 *)i + *(u32 *)((char *)arg0 + 8) - 1 >= (u8 *)y_n29 && (u8 *)y_n29 + *(u32 *)((char *)arg0 + 0xC) - 1 >= (u8 *)i + *(u32 *)((char *)arg0 + 8) - 1) {
       u8 *s;
       u8 *d;
-      s = in_bytes;
-      d = dst + *(u32 *)((char *)arg0 + 0xC) - *(u32 *)((char *)arg0 + 8);
-      i = 0;
-      do { *d++ = *s++; i++; } while (i < *(u32 *)((char *)arg0 + 8));
-      in_bytes = dst + *(u32 *)((char *)arg0 + 0xC) - *(u32 *)((char *)arg0 + 8);
+      c = 0;
+      d = (u8 *)y_n29 + *(u32 *)((char *)arg0 + 0xC) - *(u32 *)((char *)arg0 + 8);
+      s = (u8 *)i;
+      do { *d++ = *s++; c++; } while (c < *(u32 *)((char *)arg0 + 8));
+      i = (u32)((u8 *)y_n29 + *(u32 *)((char *)arg0 + 0xC) - *(u32 *)((char *)arg0 + 8));
     }
-    p = (u32 *)in_bytes;
+    p = (u32 *)(u8 *)i;
   }
   word = *p++;
   nxt = *p++;
@@ -103,7 +102,7 @@ phase = 1;
           }
           i_b1 = 0;
           q1 = D_80089500;
-          loop_2: {
+          do {
             RD(a, 1, 1);
             if (a == 1) {
               RD(sp1C, 4, 0xF);
@@ -116,7 +115,7 @@ phase = 1;
  H[sp1C] = hv;
  }
             q1++;
-          } if (i_b1 < n9) goto loop_2;
+          } while (i_b1 < n9);
           H[0] = 0;
 k = 0;
           for (i_b1 = 1; i_b1 < 16; i_b1++) {
@@ -182,14 +181,12 @@ bz = D_800A5550;
 k = 0;
           c = 1;
           if (c < tb) {
-            q3 = H + 1;
-            g169: {
+            do {
               u32 tlim2 = 1 << tb;
-              if (*q3 != 0) {
-                u32 t5;
-                t5 = 1 << c;
-                i = 1;
+              q3 = H + c;
+              i = 1; if (*q3 != 0) {
                 do {
+                  u32 t5 = 1 << c;
                   a = D_800A6600[k];
                   do {
                     tab[a] = (t_D_800A6C00[k] << 7) + c;
@@ -200,9 +197,8 @@ k = 0;
                 } while (*q3 >= i);
               }
               c++;
-              q3++;
             }
- if (c < tb) goto g169;
+ while (c < tb);
           }
 m = k;
           if (c < 16) {
@@ -227,7 +223,7 @@ m = k;
                     if (D_800A5550[x_n31] < y_n29) {
                       D_800A5550[x_n31] = y_n29;
                     }
-                    pa++; pl++; k++;
+                    pl++; pa++; k++;
                   } while (*lim >= i);
                 }
               }
@@ -239,9 +235,9 @@ m = k;
             i = 0;
             {
             s32 e8;
-            
+            u32 mk2;
             e8 = -8;
-            mk = 1 << tb;
+            mk2 = 1 << tb;
             do {
               u8 b;
               b = D_800A5550[i];
@@ -256,7 +252,7 @@ m = k;
                 }
               }
               i++;
-            } while (i < mk); }
+            } while (i < mk2); }
 c = tb;
             if (a < 0x200) {
               goto ok_sec;
@@ -287,7 +283,8 @@ c = tb;
                       u32 slim;
                       o1 = ((ent >> 7) + t5) * 2;
                       tp = (u16 *)((char *)tab + o1);
-                      slim = 1 << ((ent >> 4) & 7);
+                      a = (ent >> 4) & 7;
+                      slim = 1 << a;
                       do {
                         u32 o2;
                         o2 = y_n29 * 2;
@@ -327,13 +324,13 @@ c = tb;
           x_n31 = word;
         }
         c = t1[x_n31 & 0x3FF];
-        k = c & 0xF;
-        if (k == 0) {
-          c = t1b[(c >> 7) + ((x_n31 >> 10) & ((1 << ((c >> 4) & 7)) - 1))];
-          k = c & 0xF;
+        zz3 = c & 0xF;
+        if (zz3 == 0) {
+          { u32 o = c >> 7; u32 xs = x_n31 >> 10; c = t1b[(xs & ((1 << ((c >> 4) & 7)) - 1)) + o]; }
+          zz3 = c & 0xF;
         }
-        bits -= k;
-        word >>= k;
+        bits -= zz3;
+        word >>= zz3;
         if (bits < 0) {
           word = nxt;
           nxt = *p++;
@@ -363,7 +360,7 @@ if (bits < 15) {
         y_n29 = t2[x_n31 & 0xFF];
         k_1 = y_n29 & 0xF;
         if (k_1 == 0) {
-          y_n29 = t2b[(y_n29 >> 7) + ((x_n31 >> 8) & ((1 << ((y_n29 >> 4) & 7)) - 1))];
+          { u32 o = y_n29 >> 7; u32 xs = x_n31 >> 8; y_n29 = t2b[(xs & ((1 << ((y_n29 >> 4) & 7)) - 1)) + o]; }
           k_1 = y_n29 & 0xF;
         }
         bits -= k_1;
