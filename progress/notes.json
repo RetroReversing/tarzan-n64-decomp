@@ -16453,5 +16453,14 @@
   "score_before": 168298,
   "score_after": 168298,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:df3fdd6f8489101ce9ce7a2cec916544e2424301f9fb98df9d181ec8c5f0a07b"
+ },
+ {
+  "function": "func_80235DE0_code_80232018_BF808",
+  "text": "Matched 0 (byte-identical) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from twin updatePlayerHoldModes (inlined as static inline s32 checkHoldModes(void)) followed by the playerSideFlag animation setup and meter clears. Key edit: duplicating playerAnimScript->f14 = -1; playerAnimScript->f16 = -1; into both arms dropped 740 -> 0 (one alone 650). Extended JSON rule arm_tail_stores_and_call_into_both_arms in RetroReversing/decomp-repair#8216.",
+  "by": "manual-42288b68e5fa4c7c",
+  "created_at": 1798562354.635044,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
  }
 ]
