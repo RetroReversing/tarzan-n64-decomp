@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CD8DC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void addToListHead(void **, void *);
 void attachToOwner(void *);
@@ -43,3 +43,5 @@ extern char D_80246DC4[];
     }
     addToListHead(&activeActorList, actor);
 }
+
+

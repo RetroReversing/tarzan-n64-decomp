@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11F218.h"
-
+#include "decompdecomp_sync_5c16948b604c50297bcd.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 extern s32 D_8008A780;
 
@@ -16,3 +16,4 @@ void spawnCameraComponent(SpawnedEnemy *enemy) {
         *(s32 *)((s8 *)spawned + 0xC) = 0;
     }
 }
+

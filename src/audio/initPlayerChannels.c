@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Resets an audio player's ten channels to their default instrument codes and volume. */
 void initPlayerChannels(AudioPlayer *player)
 {
@@ -44,3 +44,4 @@ void initPlayerChannels(AudioPlayer *player)
     channel[4].volume = defaultVolume;
     channel[5].active = enabled;
 }
+

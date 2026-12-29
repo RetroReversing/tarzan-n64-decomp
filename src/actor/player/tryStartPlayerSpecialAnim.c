@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void startPlayerAnim(s32); /* matched callee */
 extern s32 buttonsHeld;
 extern void *playerMeter;
@@ -27,3 +27,4 @@ extern u16 collectedFlags;
 block_8:
     return 0;
 }
+

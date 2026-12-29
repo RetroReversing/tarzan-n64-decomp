@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct AffineMatrix {
     f32 m[3][3];
     f32 t[3];
@@ -17,3 +17,4 @@ void transformPointByMatrix(AffineMatrix *matrix, Vector3 *src, Vector3 *dst) {
     dst->y = (f32) ((matrix->m[1][0] * src->x) + (matrix->m[1][1] * src->y) + (matrix->m[1][2] * src->z) + matrix->t[1]);
     dst->z = (f32) ((matrix->m[2][0] * src->x) + (matrix->m[2][1] * src->y) + (matrix->m[2][2] * src->z) + matrix->t[2]);
 }
+

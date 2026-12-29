@@ -1,5 +1,5 @@
-#include "common_local_source_296352745459.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x30]; s32 health; char pad34[0x74]; s32 unkA8, unkAC, unkB0; } ActorBody;
 typedef struct { char pad0[0x38]; ActorBody *body; } ActorBase;
 typedef struct { char pad0[0xC]; s16 value; s16 rate; s16 maxValue; s16 decay; } TimedComponent;

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK queueFileLoad(void *, M2C_UNK, s32, M2C_UNK, s32, s32); /* extern */
 /* Queues an async load of the ROM range in fileEntry, sized by getFileLoadSize, with the given callback and owner. */ void queueFileLoadForEntry(void *fileEntry, M2C_UNK callback, s32 owner) {
     queueFileLoad(fileEntry, 0, getFileLoadSize(fileEntry), callback, owner, 1);
 }
+

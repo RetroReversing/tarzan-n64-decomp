@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_125908.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000AD60(void *);
 s32 func_8000E880(void *);
 void func_80001530(s32, s32, s32);
@@ -21,3 +21,4 @@ typedef struct { char pad0[0x38]; Sub *m38; char pad3C[0xC]; s16 m48; } Obj;
         func_8000AD60(arg0);
     }
 }
+

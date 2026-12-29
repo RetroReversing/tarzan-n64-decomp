@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 s32 getAnchorDeltaSquared(void *);
 u32 randomU32Next(void);
 void *playSfxAt(s32, void *, void *);
@@ -25,3 +25,4 @@ s32 isActorOutOfBounds(void *);
         freeActor(actor);
     }
 }
+

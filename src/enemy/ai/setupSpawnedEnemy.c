@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DDA58.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char D_800DD251[];
 extern char D_80247140[];
 extern int assetBlockBase;

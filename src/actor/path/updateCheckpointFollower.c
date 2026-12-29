@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 typedef struct {
     u16 unk00;
     u8 pad02[0x0A];
@@ -92,3 +92,4 @@ do_change:
         freeActor(arg0);
     }
 }
+

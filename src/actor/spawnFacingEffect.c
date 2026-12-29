@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EA638.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { char p[0xC]; s16 mC; u16 mE; s32 m10; s32 m14; s32 m18; s32 m1C; char p2[0x54]; u8 m74; char p3[0x31]; s16 mA6; } G_;
 typedef struct { char p[0xC]; s32 mC; s32 m10; s32 m14; } H_;
 typedef struct { char p[0x38]; G_ *m38; char p2[8]; u16 m44; } O_;
@@ -79,3 +79,4 @@ void func_8000AD60(O_ *);
         }
     }
 }
+

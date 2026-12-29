@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32);
 void updateMovingObject(s32, s32, void *);
 
@@ -56,3 +56,4 @@ void updatePathMover(char *actor, s32 speed) {
         }
     }
 }
+

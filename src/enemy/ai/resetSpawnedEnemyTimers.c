@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,3 +18,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(M2C_FIELD(enemy, void **, 0x38), s16 *, 0xE) = 0;
     M2C_FIELD(enemy, s16 *, 0x48) = 0;
 }
+

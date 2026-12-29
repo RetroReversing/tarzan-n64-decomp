@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 snapTrackFollowerToPath();
 s32 seekAndSampleTrack();
 s32 snapTrackFollowerToNode();
@@ -25,3 +25,4 @@ s32 snapTrackFollowerToNode();
     *(s32 *)((u8 *)follower + 0x114) = result;
     return (result == 0) * 4;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_80049550 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainModulation in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainModulation in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -47,3 +47,4 @@ extern unsigned char D_800DD2ED[];
     }
     return result;
 }
+

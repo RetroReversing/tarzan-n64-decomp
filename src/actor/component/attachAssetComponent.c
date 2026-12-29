@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_102F6C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x10];
     s32 assetPtr;

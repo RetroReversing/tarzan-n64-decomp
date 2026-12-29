@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D99A4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 /* Frees the actor once it is out of bounds. */ void releaseActorIfOutOfBounds(void *actor) {

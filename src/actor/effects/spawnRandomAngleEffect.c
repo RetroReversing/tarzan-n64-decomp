@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,3 +37,4 @@ extern s32 D_800E18A4;
         M2C_FIELD(effect, s32 *, 0xC) = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0C61F4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char pad0[0x18]; s32 segIndex; char pad1C[0xC]; s32 segTime; } CamTrack;
 typedef struct { char pad0[0x64]; s32 segOffset; char pad68[0x2C]; s32 dataOffset; } SegHeader;
@@ -137,3 +137,4 @@ void updateCameraTrack(void) {
         }
     }
 }
+

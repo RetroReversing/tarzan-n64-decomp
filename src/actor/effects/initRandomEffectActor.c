@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D9CA8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void *func_8000B464(void *, s32, s32);
 void *func_8000E9FC(void *, void *);
@@ -40,3 +40,4 @@ typedef struct { char pad0[0xC]; s32 mC; s32 m10; s32 m14; char pad18[0xC]; s32 
     motion->mB0 = 0xC00;
     arg0->m4A = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern u8 lastPakCommand;
 extern s32 pakHandle;
 extern s32 pakParam0;
@@ -30,3 +30,4 @@ s32 queuePakCommand(u8 command, s32 handle, s32 param0, s32 param1, s32 param2, 
     }
     return 0;
 }
+

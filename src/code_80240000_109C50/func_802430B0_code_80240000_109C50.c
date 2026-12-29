@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void *initTaggedComponent(void *, void *);
 extern s32 func_8024842C_code_80240000_F2B90;
@@ -103,3 +103,4 @@ void func_802430B0_code_80240000_109C50(Actor *arg0) {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80240000_D1E20.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000BEA4(void *);
 s32 func_8000E9FC(void *, void *);
 extern s8 D_800DD251;
@@ -25,3 +25,4 @@ extern char func_80246F38_code_80240000[];
         *(s16 *)((s8 *)actor + 0x4A) = 0;
     }
 }
+

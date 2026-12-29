@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,3 +24,4 @@ void *followRelativeBlockChain(void *arg0) {
     leaf = sub + (M2C_FIELD(sub, s32 *, 4) + 4);
     return leaf + (M2C_FIELD(leaf, s32 *, 0xC) + 0xC);
 }
+

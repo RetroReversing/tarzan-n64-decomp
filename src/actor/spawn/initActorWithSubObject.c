@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DCCE4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000B3E8(void **, void *);
 void func_8000BEA4(void *);
 s32 func_8000E9FC(void *, void *);
@@ -34,3 +34,4 @@ void initActorWithSubObject(void *actor) {
     }
     func_8000B3E8(&D_8009ED00, actor);
 }
+

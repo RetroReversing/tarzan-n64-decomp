@@ -942,9 +942,10 @@
       "name": "main/func_80005188",
       "target_path": "build/asm/nonmatchings/main/func_80005188.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/func_80005188.c"
+      },
+      "base_path": "build/src/main/func_80005188.o"
     },
     {
       "name": "main/probeGroundDistance",
@@ -1984,9 +1985,10 @@
       "name": "main/initFontSystem",
       "target_path": "build/asm/nonmatchings/main/initFontSystem.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/initFontSystem.c"
+      },
+      "base_path": "build/src/main/initFontSystem.o"
     },
     {
       "name": "main/resetTextRenderState",
@@ -3716,9 +3718,10 @@
       "name": "main/func_8001D6B4",
       "target_path": "build/asm/nonmatchings/main/func_8001D6B4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/func_8001D6B4.c"
+      },
+      "base_path": "build/src/main/func_8001D6B4.o"
     },
     {
       "name": "main/noopDialogClipHook",
@@ -3840,9 +3843,10 @@
       "name": "main/func_8001EA18",
       "target_path": "build/asm/nonmatchings/main/func_8001EA18.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/func_8001EA18.c"
+      },
+      "base_path": "build/src/main/func_8001EA18.o"
     },
     {
       "name": "main/processEdlBlock",
@@ -5225,9 +5229,10 @@
       "name": "main/func_80026D50",
       "target_path": "build/asm/nonmatchings/main/func_80026D50.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/main/func_80026D50.c"
+      },
+      "base_path": "build/src/main/func_80026D50.o"
     },
     {
       "name": "main/allocPakEntry",
@@ -14323,9 +14328,10 @@
       "name": "code_80232018_B42F8/func_8019AED4",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_8019AED4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_8019AED4.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_8019AED4.o"
     },
     {
       "name": "code_80232010/updatePlayerStateTick",
@@ -14601,9 +14607,10 @@
       "name": "code_80232018_BF808/func_802326BC_code_80232018_BF808",
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_802326BC_code_80232018_BF808.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_BF808/func_802326BC_code_80232018_BF808.c"
+      },
+      "base_path": "build/src/code_80232018_BF808/func_802326BC_code_80232018_BF808.o"
     },
     {
       "name": "code_80232018_B42F8/tryEnterMode5OnPressAlt",
@@ -14753,9 +14760,10 @@
       "name": "code_80232018_BF808/func_802329D8_code_80232018_BF808",
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_802329D8_code_80232018_BF808.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_BF808/func_802329D8_code_80232018_BF808.c"
+      },
+      "base_path": "build/src/code_80232018_BF808/func_802329D8_code_80232018_BF808.o"
     },
     {
       "name": "code_80232010/tryEnterCompassMode",
@@ -14995,9 +15003,10 @@
       "name": "code_80232018_B42F8/func_8019BDBC",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_8019BDBC.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_8019BDBC.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_8019BDBC.o"
     },
     {
       "name": "code_80232010/tryEnterMode23",
@@ -15291,9 +15300,10 @@
       "name": "code_80232018_B42F8/func_80233988_code_80232018_B42F8",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_80233988_code_80232018_B42F8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_80233988_code_80232018_B42F8.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_80233988_code_80232018_B42F8.o"
     },
     {
       "name": "code_80232010/updatePlayerIdleState",
@@ -15443,9 +15453,10 @@
       "name": "code_80232018_B42F8/func_8019CE44",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_8019CE44.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_8019CE44.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_8019CE44.o"
     },
     {
       "name": "code_80232010/endPlayerMeterMode",
@@ -15495,9 +15506,10 @@
       "name": "code_80232018_B42F8/func_80234320_code_80232018_B42F8",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_80234320_code_80232018_B42F8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_80234320_code_80232018_B42F8.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_80234320_code_80232018_B42F8.o"
     },
     {
       "name": "code_80232010/enterPlayerToggleState",
@@ -15701,9 +15713,10 @@
       "name": "code_80232018_B42F8/func_8019DA10",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_8019DA10.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_8019DA10.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_8019DA10.o"
     },
     {
       "name": "code_80232018_BF808/noopPlayerTableSlot",
@@ -15997,9 +16010,10 @@
       "name": "code_80232018_BF808/func_802354E0_code_80232018_BF808",
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_802354E0_code_80232018_BF808.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_BF808/func_802354E0_code_80232018_BF808.c"
+      },
+      "base_path": "build/src/code_80232018_BF808/func_802354E0_code_80232018_BF808.o"
     },
     {
       "name": "code_80232018_B42F8/runAnchorFrameTasks",
@@ -16086,9 +16100,10 @@
       "name": "code_80232018_BF808/func_802357FC_code_80232018_BF808",
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_802357FC_code_80232018_BF808.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_BF808/func_802357FC_code_80232018_BF808.c"
+      },
+      "base_path": "build/src/code_80232018_BF808/func_802357FC_code_80232018_BF808.o"
     },
     {
       "name": "code_80232010/updatePlayerLandingState",
@@ -16256,9 +16271,10 @@
       "name": "code_80232018_BF808/func_80235DE0_code_80232018_BF808",
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_80235DE0_code_80232018_BF808.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_BF808/func_80235DE0_code_80232018_BF808.c"
+      },
+      "base_path": "build/src/code_80232018_BF808/func_80235DE0_code_80232018_BF808.o"
     },
     {
       "name": "code_80232018_B42F8/endFlaggedPlayerAnim",
@@ -16372,9 +16388,10 @@
       "name": "code_80232018_B42F8/func_802360C0_code_80232018_B42F8",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_802360C0_code_80232018_B42F8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_802360C0_code_80232018_B42F8.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_802360C0_code_80232018_B42F8.o"
     },
     {
       "name": "code_80232010/updatePlayerTimedAnim",
@@ -16578,9 +16595,10 @@
       "name": "code_80232018_B42F8/func_8019F278",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_8019F278.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_8019F278.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_8019F278.o"
     },
     {
       "name": "code_80232018_BF808/updatePlayerSpecialFrame",
@@ -17377,9 +17395,10 @@
       "name": "code_80232018_B42F8/func_801A197C",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_801A197C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_801A197C.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_801A197C.o"
     },
     {
       "name": "code_80232018_B42F8/updatePlayerTagState",
@@ -17475,9 +17494,10 @@
       "name": "code_80232018_B42F8/func_80239150_code_80232018_B42F8",
       "target_path": "build/asm/nonmatchings/code_80232018_B42F8/func_80239150_code_80232018_B42F8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80232018_B42F8/func_80239150_code_80232018_B42F8.c"
+      },
+      "base_path": "build/src/code_80232018_B42F8/func_80239150_code_80232018_B42F8.o"
     },
     {
       "name": "code_80232010/resetPlayerAfterTag",
@@ -17751,9 +17771,10 @@
       "name": "code_80240008/func_802400B8_code_80240008",
       "target_path": "build/asm/nonmatchings/code_80240008/func_802400B8_code_80240008.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240008/func_802400B8_code_80240008.c"
+      },
+      "base_path": "build/src/code_80240008/func_802400B8_code_80240008.o"
     },
     {
       "name": "code_80240000_F2B90/noopCheckpointFollowerHook",
@@ -18857,9 +18878,10 @@
       "name": "code_80240008/func_80241A68_code_80240008",
       "target_path": "build/asm/nonmatchings/code_80240008/func_80241A68_code_80240008.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240008/func_80241A68_code_80240008.c"
+      },
+      "base_path": "build/src/code_80240008/func_80241A68_code_80240008.o"
     },
     {
       "name": "code_80240000_109C50/resetCameraComponentAndFree",
@@ -19698,9 +19720,10 @@
       "name": "code_80240000_D1E20/func_80243194_code_80240000_D1E20",
       "target_path": "build/asm/nonmatchings/code_80240000_D1E20/func_80243194_code_80240000_D1E20.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_D1E20/func_80243194_code_80240000_D1E20.c"
+      },
+      "base_path": "build/src/code_80240000_D1E20/func_80243194_code_80240000_D1E20.o"
     },
     {
       "name": "code_80240000_1285A0/initEnemyAssetComponent",
@@ -19724,9 +19747,10 @@
       "name": "code_80240000_109C50/func_802432C8_code_80240000_109C50",
       "target_path": "build/asm/nonmatchings/code_80240000_109C50/func_802432C8_code_80240000_109C50.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_109C50/func_802432C8_code_80240000_109C50.c"
+      },
+      "base_path": "build/src/code_80240000_109C50/func_802432C8_code_80240000_109C50.o"
     },
     {
       "name": "code_80240000_1285A0/spawnRandomAngleEffect",
@@ -19921,9 +19945,10 @@
       "name": "code_80240000_109C50/func_801F3EF8",
       "target_path": "build/asm/nonmatchings/code_80240000_109C50/func_801F3EF8.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_109C50/func_801F3EF8.c"
+      },
+      "base_path": "build/src/code_80240000_109C50/func_801F3EF8.o"
     },
     {
       "name": "code_80240000_F2B90/updateTrackPatrol",
@@ -19947,9 +19972,10 @@
       "name": "code_80240000_1285A0/func_802438AC_code_80240000_1285A0",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_802438AC_code_80240000_1285A0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_802438AC_code_80240000_1285A0.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_802438AC_code_80240000_1285A0.o"
     },
     {
       "name": "code_80240000_112060/updateEnemyThrowAttack",
@@ -20162,9 +20188,10 @@
       "name": "code_80240000_1285A0/func_80212FA4",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_80212FA4.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_80212FA4.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_80212FA4.o"
     },
     {
       "name": "code_80240000_D1E20/setupAttachedComponentAlt",
@@ -20355,9 +20382,10 @@
       "name": "code_80240000_1285A0/func_802138A0",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_802138A0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_802138A0.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_802138A0.o"
     },
     {
       "name": "code_80240000_F2B90/updateEnemyFireAttack",
@@ -21375,9 +21403,10 @@
       "name": "code_80240000_1285A0/func_80215FF0",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_80215FF0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_80215FF0.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_80215FF0.o"
     },
     {
       "name": "code_80240000_112060/initSpawnChildByType",
@@ -21401,9 +21430,10 @@
       "name": "code_80240000_112060/func_80247084_code_80240000_112060",
       "target_path": "build/asm/nonmatchings/code_80240000_112060/func_80247084_code_80240000_112060.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_112060/func_80247084_code_80240000_112060.c"
+      },
+      "base_path": "build/src/code_80240000_112060/func_80247084_code_80240000_112060.o"
     },
     {
       "name": "code_80240000_112060/initLinkedActorState",
@@ -21737,9 +21767,10 @@
       "name": "code_80240000_1285A0/func_802490D4_code_80240000_1285A0",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_802490D4_code_80240000_1285A0.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_802490D4_code_80240000_1285A0.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_802490D4_code_80240000_1285A0.o"
     },
     {
       "name": "code_80240000_1285A0/spawnChildAtSourcePos",
@@ -21826,9 +21857,10 @@
       "name": "code_80240000_1285A0/func_80219288",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_80219288.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_80219288.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_80219288.o"
     },
     {
       "name": "code_80240000_1285A0/resetPlayerTrackFlags",
@@ -22059,9 +22091,10 @@
       "name": "code_80240000_1285A0/func_8021AD6C",
       "target_path": "build/asm/nonmatchings/code_80240000_1285A0/func_8021AD6C.o",
       "metadata": {
-        "complete": false,
-        "source_path": null
-      }
+        "complete": true,
+        "source_path": "src/code_80240000_1285A0/func_8021AD6C.c"
+      },
+      "base_path": "build/src/code_80240000_1285A0/func_8021AD6C.o"
     },
     {
       "name": "code_80240000_1285A0/func_8024C004_code_80240000_1285A0",

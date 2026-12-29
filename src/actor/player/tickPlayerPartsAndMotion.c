@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to func_8040B3FC_code_80409550 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_803CB490_code_803CAA00 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -29,3 +29,4 @@ M2C_UNK spawnPlayerPartEffects();              /* extern */
     spawnPlayerPartEffects();
     updateActorMotion(1);
 }
+

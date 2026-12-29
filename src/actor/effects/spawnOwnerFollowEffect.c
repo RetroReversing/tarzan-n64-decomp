@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E494C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 assetBlockBase;
 extern s32 cameraState;
 void *spawnComponent(void *, s32, s32);

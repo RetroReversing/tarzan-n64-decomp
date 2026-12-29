@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1259A8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000B3E8(void *, void *);
 void func_8000AD60(void *);
 extern s32 cameraState;
@@ -42,3 +42,4 @@ void activateActorSubRecord(ActorState *self) {
         func_8000AD60(self);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 extern void playSfxAt(s32, s32, void *);
 extern void recordHitScore(s32, s32);
 extern void advanceAnimScript(s32);
@@ -28,3 +28,4 @@ void resetPlayerAfterHit(void) {
     ((s16 *) playerAnimScript)[0x16 / 2] = -1;
     advanceAnimScript(D_8024EB70);
 }
+

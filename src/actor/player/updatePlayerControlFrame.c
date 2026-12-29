@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 playerFacesAwayFromCamera(void);
 void easeCameraAngles(void);
 void updatePlayerGrabTarget(void);
@@ -78,3 +78,4 @@ void updatePlayerControlFrame(void) {
         D_80192268 = 0;
     }
 }
+

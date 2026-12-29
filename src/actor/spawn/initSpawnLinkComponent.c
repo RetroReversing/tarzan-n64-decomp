@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_0FFA04.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *spawnComponent(s32, s32, s32); /* matched callee */
 void attachToOwner(void *); /* matched callee */
 void *initTaggedComponent(s32, void *); /* matched callee */
@@ -59,3 +59,4 @@ typedef struct {
         component->f40 = owner->sub->f18 + 0x800;
     }
 }
+

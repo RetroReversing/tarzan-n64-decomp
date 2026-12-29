@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 /* candidate v1 */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -193,3 +193,4 @@ extern void *const D_801921C8;
         func_8000AD60(actor);
     }
 }
+

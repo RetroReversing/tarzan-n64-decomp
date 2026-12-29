@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 struct S801921C8 {
     u8 pad[0xA2];
     s16 a2;
@@ -43,3 +43,4 @@ static inline s32 angle_diff(s32 a, s32 b) {
         toggleButtonMask |= 0xB00;
     }
 }
+

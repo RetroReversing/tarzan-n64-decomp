@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0ED118.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char activeActorList[];
 extern char D_802489E8[];
 extern int assetBlockBase;
@@ -61,3 +61,4 @@ void initSpawnedEnemy(void *enemy) {
     }
     addToListHead((void **)activeActorList, enemy);
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Swaps the two bytes of each of the count halfwords in buf, in place. */ void byteSwapHalfwords(volatile u16 *buf, s32 count) {
     u8 frame[8];
     s32 remaining;
@@ -15,3 +15,4 @@
         } while (remaining != -1);
     }
 }
+

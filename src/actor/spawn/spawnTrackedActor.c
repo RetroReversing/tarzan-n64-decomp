@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E1408.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,3 +24,4 @@ s32 spawnActor(s32, s32, s32, u16, u16);
 void spawnTrackedActor(void) {
     trackedActor = spawnActor(0, 0, 0, 0x86, 0x11);
 }
+

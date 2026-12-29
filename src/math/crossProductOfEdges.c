@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z; } Vec3s;
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct { s16 x, y, z, w; } Vec4s;
@@ -20,3 +20,4 @@ typedef struct { s16 x, y, z, w; } Vec4s;
     cross.z = edge1.x * edge2.y - edge1.y * edge2.x;
     return cross;
 }
+

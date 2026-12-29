@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 drawTextString(s32, s32, void *, s32);
 s32 runOptionsMenuMode(s32);
 
@@ -56,3 +56,4 @@ extern s32 D_8018FDE8;
         }
     }
 }
+

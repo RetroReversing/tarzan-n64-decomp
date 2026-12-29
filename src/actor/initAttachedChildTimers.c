@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CD6F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct AttachChild {
     char pad0[0xE];
     u16 flags;
@@ -51,3 +51,4 @@ void initAttachedChildTimers(AttachActor *self) {
         }
     }
 }
+

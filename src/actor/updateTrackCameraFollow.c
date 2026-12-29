@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11CE98.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* test c5 */
 typedef struct { s32 x; s32 y; s32 z; } Vec;
 s32 sampleTrackPathAtTime(s32, s32, Vec *);
@@ -76,3 +76,4 @@ extern s16 D_800866A2, D_800866A0;
         D_802459E0 = 0;
     }
 }
+

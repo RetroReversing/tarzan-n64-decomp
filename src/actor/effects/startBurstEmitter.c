@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_103EF8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* adapted from similar verified C in spawnBurstRing in TARZAN (matched), with its names changed by decompdecomp */
 u32 Rand_Range(u32);
 void *spawnComponent(void *, s32, s32);

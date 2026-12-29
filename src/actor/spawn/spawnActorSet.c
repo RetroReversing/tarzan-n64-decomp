@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D9F7C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } V3;
 typedef struct { char p[0xC]; s16 mC; } G_;
 typedef struct { char p[0x38]; G_ *m38; } O_;
@@ -31,3 +31,4 @@ P_ *findComponentByTag(void *, s32);
         }
     }
 }
+

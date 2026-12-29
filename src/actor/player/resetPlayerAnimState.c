@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad_0[0xC];
     s32 field_C;
@@ -38,3 +38,4 @@ void resetPlayerAnimState(void) {
     *(s32 *)((s8 *)playerMeter + 0x14) = 0x18;
     *(s32 *)((s8 *)playerMeter + 0x18) = 0x18;
 }
+

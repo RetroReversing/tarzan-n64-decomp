@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D9B48.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { char pad[0xC]; s16 mC; u16 mE; s32 m10; char pad2[0x1C]; s32 m30; char pad3[0x72]; s16 mA6; char pad4[0xC]; s32 mB4; } ActorBody;
 typedef struct { char pad[0x38]; ActorBody *body; } ActorRec;
 typedef struct { char pad[0xC]; s16 mC, mE, m10, m12; } SpawnedComp;
@@ -25,3 +25,4 @@ void setupActorWithComponent(ActorRec *actor) {
         actor->body->m30 = 0xFFF;
     }
 }
+

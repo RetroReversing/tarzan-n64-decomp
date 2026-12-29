@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E65F0.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -94,3 +94,4 @@ block_6:
     animPlayer = M2C_FIELD(actor, M2C_UNK **, 0x38);
     M2C_FIELD(animPlayer, s32 *, 0x6C) = (s32) (M2C_FIELD(animPlayer, s32 *, 0x6C) - 0x40);
 }
+

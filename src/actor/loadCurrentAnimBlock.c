@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     s32 romStart;
     s32 romEnd;
@@ -36,3 +36,4 @@ extern s32 D_9CE080;
     *entryPtr = runSceneGroupEntry(currentAnimTable->unk8, currentAnimTable->unkA, animBlockPtr, 0);
     startSceneTransition(entryPtr);
 }
+

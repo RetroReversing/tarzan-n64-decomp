@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EB4DC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char cameraFollowList[];
 extern char D_802481FC[];
 #ifndef M2C_DEFINES

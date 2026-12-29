@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 recordHitScore(s32, s32);
 s32 findNearestLinkedNode(s32);
 extern s32 D_800DD21C;
@@ -37,3 +37,4 @@ extern s32 D_8019233C;
     }
     return nearestDelta;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -39,3 +39,4 @@ void projectActorToScreen(void) {
     screenPosX = screenCenterX + ((s32) (viewX * projectionScale) / depth);
     screenPosY = screenCenterY + ((s32) (viewY * projectionScale) / depth);
 }
+

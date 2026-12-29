@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DB244.h"
-
+#include "decompdecomp_sync_32c2afa93b61561abd60.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 extern s32 assetBlockBase;
 

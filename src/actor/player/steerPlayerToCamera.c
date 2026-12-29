@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11D820.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { char p[0x1C]; s32 m1C; } S_;
 typedef struct { char p[0xA2]; s16 mA2; } E_;
 extern void *cameraActor;

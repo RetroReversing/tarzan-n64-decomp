@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Points the table slots at +0x1C..+0x3C of tables at the sub-tables inside the loaded level block, using the entry list picked by the index at +0x18. */ void bindEntryListTables(u8 *tables) {
     u8 *block;
     u8 *entryTable;
@@ -25,3 +25,4 @@
     *(u8 **)(tables + 0x38) = tailTable + 4;
     *(u8 **)(tailTable + 0xC) = *(u8 **)(block + 0xC);
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_104C70.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern unsigned int Rand_Range(unsigned int);
 extern void attachToOwner();
 extern void initTaggedComponent();
@@ -23,3 +23,4 @@ extern char func_802165E0[];
         *(int *)((char *)actor + 0x50) = 0;
     }
 }
+

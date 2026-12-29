@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DB590.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern void *activeActorList;
 extern char D_80246AFC[];
 extern int assetBlockBase;
@@ -49,3 +49,4 @@ void initComponentActor(void *actor) {
         }
     }
 }
+

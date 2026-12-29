@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern s32 D_800DB628;
 extern s32 D_800DB62C;
 extern s32 D_800DB634;
@@ -16,3 +16,4 @@ extern s32 D_800DB634;
     }
     return baseCount + (pendingPlusOne = pendingCount + 1);
 }
+

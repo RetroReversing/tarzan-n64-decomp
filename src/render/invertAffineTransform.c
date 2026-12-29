@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to invertAffineTransform in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Inverts a 3x4 affine transform (3x3 matrix plus translation) from src into dst. */
 /* Inverts a 3x4 affine transform (3x3 matrix plus translation) from src into dst. */ void invertAffineTransform(void *arg0, void *arg1) {
@@ -41,3 +41,4 @@
     dst[10] = ((-src[9] * dst[3]) - (src[10] * dst[4])) - (src[11] * dst[5]);
     dst[11] = ((-src[9] * dst[6]) - (src[10] * dst[7])) - (src[11] * dst[8]);
 }
+

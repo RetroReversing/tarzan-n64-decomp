@@ -1,4 +1,5 @@
-#include "common_code_80240000_1285A0.h"
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct {
@@ -236,3 +237,4 @@ void func_80240664_code_80240000_1285A0(void) {
     D_8024D6A4 = 0;
     D_8024D6A8 = 0;
 }
+

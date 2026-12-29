@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void);
 s32 tryAnchorStep(void);
 s32 isPlayerFacingContact(void);
@@ -74,3 +74,4 @@ static inline s32 checkMode6Transition(void) {
         (*(void (**)(void))(updatePlayerTagReturn + 0x34))();
     }
 }
+

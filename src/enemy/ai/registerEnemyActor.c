@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DC990.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern void attachToOwner();
 extern void initTaggedComponent();
 extern void addToListHead();
@@ -24,3 +24,4 @@ void registerEnemyActor(void *self) {
     }
     addToListHead(enemyList, self);
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 getSegmentEntries();
 s32 getNodeWorldPos(void *, s32, void *);
 s32 pointNearRotatedBox(void *, void *, void *, void *, void *, void *);
@@ -54,3 +54,4 @@ phase2:
     }
     return 0;
 }
+

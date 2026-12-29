@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_80003CE8 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B7BC0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020964 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -30,3 +30,4 @@ M2C_UNK queueIdleEntryLoad();                            /* extern */
     queueIdleEntryLoad();
     drainFileLoadQueue();
 }
+

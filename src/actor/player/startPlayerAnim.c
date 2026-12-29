@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to setPlayerAnimState (matched), with its names changed by decompdecomp */
 extern u16 collectedFlags;
 extern s16 playerAnimId;
@@ -21,3 +21,4 @@ void advanceAnimScript(void);
     *(s16 *)((char *)playerAnimScript + 0x16) = -1;
     advanceAnimScript();
 }
+

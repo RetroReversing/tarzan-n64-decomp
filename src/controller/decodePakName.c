@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern char pakCharTable[];
 
 /* Copies length pak-encoded name bytes from src into dest as text, mapping each through pakCharTable; codes 0x42 and above become '*', and dest is NUL-terminated. */ void decodePakName(u8 *dest, u8 *src, s32 length) {
@@ -24,3 +24,4 @@ extern char pakCharTable[];
         } while ((s32)dest < length);
     }
 }
+

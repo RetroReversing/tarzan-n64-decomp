@@ -1,5 +1,5 @@
-#include "common_local_source_296352743455.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 void resetScreenFade(void);
 extern s32 D_80086700;
 extern s32 D_8009E7F0;
@@ -39,3 +39,4 @@ void updateScreenFade(void) {
         D_8009E7F0 += 1;
     }
 }
+

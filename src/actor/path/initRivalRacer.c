@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     s16 m0C;
@@ -96,3 +96,4 @@ extern s16 checkpointIndex;
     }
     D_80190820 = 0;
 }
+

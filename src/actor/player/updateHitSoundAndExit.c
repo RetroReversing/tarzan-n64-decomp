@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 func_80232644(void);
 s32 releaseSoundEmitterSlot(void *);
 s32 advanceAnimScript(void);
@@ -22,3 +22,4 @@ extern s32 hitSoundEmitterSlot;
         func_80233528(30);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_122C40.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 func_80005EB0(s32, s32, void *);
 s32 func_8000B3E8(void *, void *);
 void *func_8000B464(void *, s32, s32);
@@ -48,3 +48,5 @@ extern void *D_80246244;
         appendActorChild(D_80246244, actor);
     }
 }
+
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 initSlotHandles(s32);
 extern s32 D_800A5A98;
 extern s32 D_800DB5E8;
@@ -23,3 +23,4 @@ extern s32 assetBlockBase;
         } while (remaining != -1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E52FC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void initTaggedComponent(s32, void *);
 extern char D_8024754C[];
 extern s32 assetBlockBase;
@@ -10,3 +10,4 @@ void setupEnemyComponentAsset(SpawnedEnemy *enemy) {
     enemy->component->unk10 = assetBlockBase + 0x360;
     initTaggedComponent((s32) enemy, D_8024754C);
 }
+

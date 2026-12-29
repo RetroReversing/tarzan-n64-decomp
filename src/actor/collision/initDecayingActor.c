@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D99E8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* Decay component layout used by initDecayingActor. */
 typedef struct { char pad0[0xC]; s16 unkC; u16 unkE; s32 unk10; char pad14[0x1C]; s32 unk30; char pad34[0x72]; s16 unkA6; char padA8[0xC]; s32 unkB4; } DecayComponent;
 typedef struct { char pad0[0x38]; DecayComponent *component; } DecayActor;
@@ -25,3 +25,4 @@ void initDecayingActor(DecayActor *actor) {
         actor->component->unk30 = 0xFFF;
     }
 }
+

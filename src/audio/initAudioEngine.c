@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -55,3 +55,4 @@ s32 initAudioEngine(s32 audioHeap, u8 voiceCount, s8 configA, s8 configB, u16 ar
     }
     return temp_v0;
 }
+

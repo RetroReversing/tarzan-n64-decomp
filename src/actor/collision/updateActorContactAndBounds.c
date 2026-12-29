@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0F0084.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to updateHitActor (matched), with its names changed by decompdecomp */
 /* identical to updateActorContactAndCull (matched), with its names changed by decompdecomp */
 s32 freeActor(void *);
@@ -26,3 +26,4 @@ extern s32 contactActor;
  do { freeActor(arg0); } while (0);
   }
 }
+

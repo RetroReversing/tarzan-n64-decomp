@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 dmaCopyFromRom();
 s32 memsetBytes();
 s32 osInvalDCache();
@@ -35,3 +35,4 @@ extern char initChildFromParent[];
     osInvalICache(0x8015C000, totalSize);
     dmaCopyFromRom(0x8015C000, romStart, romSize);
 }
+

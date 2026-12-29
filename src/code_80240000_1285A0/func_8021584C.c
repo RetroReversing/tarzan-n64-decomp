@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 /* Reconstructed func_8021584C from target assembly */
 u32 Rand_Range(u32);
 void *func_8000B9E8(void *, s32);
@@ -198,3 +198,4 @@ void func_8021584C(Actor *arg0) {
         func_8000AD60(arg0);
     }
 }
+

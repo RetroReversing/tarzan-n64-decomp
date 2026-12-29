@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0C98DC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s16 x, y, z, r; s32 pad8; s32 flags; } Light;
 typedef struct { s32 x, y, z, r; } Sph;
 typedef struct { char pad0[8]; s32 x, y, z; } Pos;
@@ -34,3 +34,4 @@ extern Sph anchoredSphereB;
         }
     }
 }
+

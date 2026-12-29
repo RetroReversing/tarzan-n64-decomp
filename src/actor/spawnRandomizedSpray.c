@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 u32 Rand_Range(u32);
@@ -74,3 +74,4 @@ extern s32 D_80192168;
         freeActor(sprayActor);
     }
 }
+

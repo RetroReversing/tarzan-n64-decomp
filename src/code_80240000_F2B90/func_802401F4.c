@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -135,3 +135,4 @@ s32 func_802401F4(Obj *arg0, BBox *arg1, Obj *arg2, BBox *arg3) {
     }
     return 0;
 }
+

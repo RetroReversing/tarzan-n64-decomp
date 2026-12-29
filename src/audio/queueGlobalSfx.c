@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 void clearQueuedSfx(void);
 extern s32 D_8005B970;
 extern s32 queuedSfxDelay;
@@ -16,3 +16,4 @@ extern s32 D_8005B978;
     D_8005B978 = sfxId;
     D_8005B970 = 0x64;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_296352743897.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[5];
 } Copy20;
@@ -51,3 +51,4 @@ extern Copy20 *lastViewMatrix;
         }
     }
 }
+

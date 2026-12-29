@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 freeActor();
 void *findComponentByTag();
 s32 isComponentOutsideBounds();
@@ -40,3 +40,4 @@ void tickCycleComponent(s32 actor) {
         freeActor(actor);
     }
 }
+

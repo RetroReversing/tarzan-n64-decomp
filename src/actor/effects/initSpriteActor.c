@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 void addToListHead(void **, void *);
 void *spawnComponent(s32, s32, s32);
 void attachToOwner(void *);
@@ -65,3 +65,4 @@ void initSpriteActor(u8 *actor) {
     }
     addToListHead(&activeSpriteList, actor);
 }
+

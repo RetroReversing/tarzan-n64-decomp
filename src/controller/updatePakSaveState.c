@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern unsigned char pakSaveState;
 extern s8 D_800A5518;
 extern char pakSlotInfo[];
@@ -90,3 +90,4 @@ s32 updatePakSaveState(void) {
     }
     return ret;
 }
+

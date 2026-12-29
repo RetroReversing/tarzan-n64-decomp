@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0F06D0.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char D_800DD251[];
 extern char D_80249628[];
 extern int D_800E18A4;
@@ -42,3 +42,4 @@ void resetActorComponent(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x4A) = 0;
     }
 }
+

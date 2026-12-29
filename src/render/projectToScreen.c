@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern f32 viewportParams[];
 extern f32 D_800DC0CC[];
 extern f32 D_800DC0D0;
@@ -33,3 +33,4 @@ s32 projectToScreen(s16 *pos) {
     b = D_800DC0D4 - b * D_800DC0CC[0];
     return ((s32)a << 16) | ((s32)b & 0xFFFF);
 }
+

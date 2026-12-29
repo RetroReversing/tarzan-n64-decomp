@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 typedef struct {
     s32 words[0x54 / 4];
@@ -165,3 +165,5 @@ extern StructObj *launchObject;
         }
     }
 }
+
+

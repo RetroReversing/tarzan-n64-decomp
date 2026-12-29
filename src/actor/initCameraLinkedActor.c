@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_1023CC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -57,3 +57,4 @@ void initCameraLinkedActor(void *arg0) {
         freeActor(arg0);
     }
 }
+

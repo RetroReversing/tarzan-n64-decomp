@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 #define FLD(p, t, o) (*(t *)((char *)(p) + (o)))
 
 void actorUpdateTransform(void *);
@@ -115,3 +115,4 @@ s32 applyActorRecord(void *actor, void *rec) {
     D_80192320 = FLD(playerNode, s32, 0x108);
     return recType;
 }
+

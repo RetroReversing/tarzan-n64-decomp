@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E5B3C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *func_8000B464(void *, s32, s32);
 void *attachActorDataBlock(void *, s32);
 extern s32 cameraState;
@@ -119,3 +119,4 @@ typedef struct { s32 m0, m4, m8, mC, m10; Sub *m14[3]; } W;
         }
     }
 }
+

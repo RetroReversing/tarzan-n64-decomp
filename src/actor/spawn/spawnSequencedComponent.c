@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_0FEBCC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 void *initTaggedComponent(void *, void *);
 void setSequenceIndex(void *, s32);
@@ -44,3 +44,4 @@ void spawnSequencedComponent(Obj *actor) {
         actor->sub->fA6 = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EB130.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 func_8000AD60(void *);
 void func_8000B3E8(void *, void *);
 extern char D_8009ED00[];
@@ -20,3 +20,4 @@ typedef struct { char p[0x38]; RCB *m38; char p2[8]; u16 m44; } ACB;
         func_8000AD60(emitter);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DDD38.h"
-
+#include "decompdecomp_sync_7508ebbfbdfe1f652bd3.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -44,3 +44,4 @@ void setupSpawnedChild(SpawnedEnemy *actor) {
     }
     addToListHead(&enemyList, actor);
 }
+

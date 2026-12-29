@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern u8 pakCharTable[];
 
 /* Encodes up to length characters of srcName into controller pak name codes via pakCharTable; blanks and unknown characters become the fill code. */ void encodePakName(u8 *dstName, u8 *srcName, s32 length) {
@@ -42,3 +42,4 @@ extern u8 pakCharTable[];
         }
     }
 }
+

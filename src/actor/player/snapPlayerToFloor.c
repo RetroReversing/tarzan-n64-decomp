@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 probePlayerVerticalDelta(void);
 void pushPlayerFromWalls(void);
 
@@ -104,3 +104,4 @@ static inline void link_obj(S_Obj *a, S_Obj *b) {
     }
     return 0;
 }
+

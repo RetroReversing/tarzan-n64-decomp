@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct CacheBlock
 {
   struct CacheBlock *prev;
@@ -228,3 +228,4 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
   out->len0 = pieces[1][1];
   out->len1 = pieces[1][0];
 }
+

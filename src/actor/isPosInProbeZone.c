@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* Bounding box of one probeMode zone: world X/Z limits, compared with positions relative to playerNode. */
 typedef struct ProbeZone {
     s32 minX;
@@ -56,3 +56,4 @@ s32 isPosInProbeZone(int unused, void *pos) {
     }
     return 0;
 }
+

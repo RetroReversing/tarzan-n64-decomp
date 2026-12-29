@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0ED6B4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern unsigned int Rand_Range(unsigned int);
 extern void func_8000BEA4();
 extern void func_8000E9FC();
@@ -23,3 +23,4 @@ extern char D_802489E8[];
         *(int *)((char *)arg0 + 0x50) = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* adapted from similar verified C in tryEnterMode33OnHold in TARZAN (matched), with its names changed by decompdecomp */
 extern s32 buttonsHeld;
 extern u16 targetButtonMask;
@@ -20,3 +20,4 @@ extern void (*D_8023C968)(void);
     D_8023C968();
     return 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 extern char D_8005B140[];
 extern s32 startupConfigVariant;
@@ -91,3 +91,5 @@ extern s16 hudAnimFrame;
     tallySprite[0x1C / 4] = 0;
     tallySprite[0x6C / 4] = -0x3C;
 }
+
+

@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_0FEE20.h"
-
+#include "decompdecomp_sync_1e117e2e3ec1506bd3c3.h"
+#line 1 "func.c"
 extern void *cameraState;
 extern s32 assetBlockBase;
 extern s32 func_8024476C_code_80240000;

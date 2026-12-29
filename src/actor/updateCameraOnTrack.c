@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E179C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike updateTrackCameraFollow (100% similar) by autopilot */
 /* test c5 */
 typedef struct { s32 x; s32 y; s32 z; } Vec;
@@ -78,3 +78,4 @@ void updateCameraOnTrack(void) {
         D_80246FAC = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern s32 pakFileIndex;
 
 /* Takes the next pak file index: returns 0 when none are left, otherwise decrements pakFileIndex and returns the new value's low byte. */ s32 takePakFileIndex(void) {
@@ -13,3 +13,4 @@ extern s32 pakFileIndex;
     pakFileIndex = index;
     return index & 0xFF;
 }
+

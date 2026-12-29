@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern void *lastViewMatrix;
@@ -70,3 +70,4 @@ extern void *lastViewMatrix;
     }
     return temp_v1_2;
 }
+

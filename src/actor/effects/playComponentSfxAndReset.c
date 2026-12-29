@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ M2C_UNK func_80001530(M2C_UNK, s32, s32);           /* extern */
     func_80001530(0x278, component + 0x104, component + 0x14);
     M2C_FIELD(component, s16 *, 0xE) = 0;
 }
+
