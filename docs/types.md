@@ -116,28 +116,28 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80190F00` | 58 | 324 bytes | 1 | 49: `func_80007358`, `func_800083A0`, `func_80008AFC`, `func_80008C8C`, `func_8000AD60`, … |
 | `S_D_80086670` | 8 | 54 bytes | 0 | 35: `func_80019EE4`, `func_80165B40`, `func_8016B090`, `func_8016B3A0`, `func_8016B788`, … |
 | `S_func_80003A4C_arg1` | 12 | 46 bytes | 0 | 34: `func_80003A4C`, `func_800040B4`, `func_80004198`, `func_80004254`, `func_800042B0`, … |
-| `S_D_800DD298` | 118 | 386 bytes | 1 | 31: [copyMidiController](../progress/src/copyMidiController.c "[[copyMidiController]]"), [initPlayerChannels](../progress/src/initPlayerChannels.c "[[initPlayerChannels]]"), [seqReadIndirectVar](../progress/src/seqReadIndirectVar.c "[[seqReadIndirectVar]]"), [seqWriteIndirectVar](../progress/src/seqWriteIndirectVar.c "[[seqWriteIndirectVar]]"), `func_8002EA48`, … |
+| `S_D_800DD298` | 118 | 386 bytes | 1 | 31: [copyMidiController](../src/audio/copyMidiController.c "[[copyMidiController]]"), [initPlayerChannels](../src/audio/initPlayerChannels.c "[[initPlayerChannels]]"), [seqReadIndirectVar](../src/audio/seqReadIndirectVar.c "[[seqReadIndirectVar]]"), [seqWriteIndirectVar](../src/audio/seqWriteIndirectVar.c "[[seqWriteIndirectVar]]"), `func_8002EA48`, … |
 | `S_func_80009220_arg1` | 11 | 13,732 bytes | 0 | 30: `func_80008AFC`, `func_80008C8C`, `func_80009220`, `func_8000930C`, `func_8000A59C`, … |
 | `S_D_800E20F8` | 10 | 112 bytes | 0 | 29: `func_80000930`, `func_80005188`, `func_80007594`, `func_80007968`, `func_800083A0`, … |
 | `S_D_80086650` | 26 | 180 bytes | 1 | 26: `func_80000C30`, `func_800011EC`, `func_800020FC`, `func_8000E7C4`, `func_80019B28`, … |
-| `S_D_8006B624` | 50 | 4,085 bytes | 0 | 25: `func_80027C90`, [stepSequenceTracks](../progress/src/stepSequenceTracks.c "[[stepSequenceTracks]]"), `func_800286F0`, [seqUpdateNoteList](../progress/src/seqUpdateNoteList.c "[[seqUpdateNoteList]]"), `updateSeqChannelsAlt`, … |
+| `S_D_8006B624` | 50 | 4,085 bytes | 0 | 25: `func_80027C90`, [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), `func_800286F0`, [seqUpdateNoteList](../src/audio/seqUpdateNoteList.c "[[seqUpdateNoteList]]"), `updateSeqChannelsAlt`, … |
 | `S_func_800062E8_arg1` | 17 | 324 bytes | 0 | 21: `func_800062E8`, `func_800064C8`, `func_80006564`, `func_800065B4`, `func_80006678`, … |
 | `S_D_8005B508` | 22 | 72 bytes | 2 | 20: `func_80007594`, `func_80007968`, `func_800083A0`, `func_80008C8C`, `func_80009AE4`, … |
-| `S_D_80069858` | 12 | 102 bytes | 0 | 20: [\_\_osMotorAccess](../progress/src/__osMotorAccess.c "[[__osMotorAccess]]"), [osMotorInit](../progress/src/osMotorInit.c "[[osMotorInit]]"), `osPfsAllocateFile`, `__osPfsDeclearPage`, `osPfsDeleteFile`, … |
+| `S_D_80069858` | 12 | 102 bytes | 0 | 20: [\_\_osMotorAccess](../src/controller/__osMotorAccess.c "[[__osMotorAccess]]"), [osMotorInit](../src/controller/osMotorInit.c "[[osMotorInit]]"), `osPfsAllocateFile`, `__osPfsDeclearPage`, `osPfsDeleteFile`, … |
 | `S_D_0019C000` | 39 | 12,420 bytes | 0 | 18: `func_80015314`, `func_80015CC0`, `func_800173DC`, `func_8001A914`, `func_8001AAF4`, … |
 | `S_D_800DD220` | 4 | 7 bytes | 0 | 17: `func_80000460`, `func_8000C13C`, `func_8015CA60`, `func_8015D744`, `func_8015D980`, … |
-| `S_func_80033B50_arg0` | 33 | 98 bytes | 0 | 16: `func_80033B50`, [advanceLoopPosition](../progress/src/advanceLoopPosition.c "[[advanceLoopPosition]]"), [updateAudioVoice](../progress/src/updateAudioVoice.c "[[updateAudioVoice]]"), [mixAudioBuffer](../progress/src/mixAudioBuffer.c "[[mixAudioBuffer]]"), [latchAudioVoiceTimes](../progress/src/latchAudioVoiceTimes.c "[[latchAudioVoiceTimes]]"), … |
+| `S_func_80033B50_arg0` | 33 | 98 bytes | 0 | 16: `func_80033B50`, [advanceLoopPosition](../src/audio/advanceLoopPosition.c "[[advanceLoopPosition]]"), [updateAudioVoice](../src/audio/updateAudioVoice.c "[[updateAudioVoice]]"), [mixAudioBuffer](../src/audio/mixAudioBuffer.c "[[mixAudioBuffer]]"), [latchAudioVoiceTimes](../src/audio/latchAudioVoiceTimes.c "[[latchAudioVoiceTimes]]"), … |
 | `S_D_80192338_0` | 24 | 322 bytes | 0 | 16: `func_8016D26C`, `func_8016D970`, `func_801701DC`, `func_8017184C`, `func_8017260C`, … |
 | `S_D_800E20EC` | 3 | 12 bytes | 0 | 16: `func_800083A0`, `func_80008C8C`, `func_80009AE4`, `func_80013D00`, `func_800141F8`, … |
 | `S_func_80009498_arg0` | 25 | 280 bytes | 0 | 13: `func_80009498`, `func_80160554`, `func_8016F448`, `func_80170DF0`, `func_801E3AA4`, … |
 | `S_func_80013070_arg0` | 14 | 56 bytes | 0 | 13: `func_80013070`, `func_80013194`, `func_80013400`, `func_80013464`, `func_800134D4`, … |
 | `S_D_80190528` | 10 | 86 bytes | 0 | 12: `func_80000C30`, `func_800011A0`, `func_800012EC`, `func_800029F8`, `func_80003540`, … |
 | `S_D_8009ECF4` | 2 | 8 bytes | 0 | 12: `func_8000B1B4`, `func_8016B3A0`, `func_8016D0C0`, `func_8016FAD0`, `func_801701DC`, … |
-| `S___osRunningThread` | 2 | 284 bytes | 0 | 12: `func_8003BFC0`, [osJamMesg](../progress/src/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../progress/src/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../progress/src/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, … |
-| `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: [osJamMesg](../progress/src/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../progress/src/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../progress/src/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, [osSetThreadPri](../progress/src/osSetThreadPri.c "[[osSetThreadPri]]"), … |
-| `S_func_80163064_arg0` | 8 | 84 bytes | 0 | 11: `func_80163064`, `func_8019CE44`, `func_80234320_code_80232018_B42F8`, [func\_802344D0\_code\_80232018\_B42F8](../progress/src/func_802344D0_code_80232018_B42F8.c "[[func_802344D0_code_80232018_B42F8]]"), `func_80234688_code_80232010`, … |
+| `S___osRunningThread` | 2 | 284 bytes | 0 | 12: `func_8003BFC0`, [osJamMesg](../src/libultra/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/libultra/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/libultra/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, … |
+| `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: [osJamMesg](../src/libultra/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/libultra/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/libultra/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, [osSetThreadPri](../src/libultra/osSetThreadPri.c "[[osSetThreadPri]]"), … |
+| `S_func_80163064_arg0` | 8 | 84 bytes | 0 | 11: `func_80163064`, [func\_8019CE44](../progress/src/func_8019CE44.c "[[func_8019CE44]]"), `func_80234320_code_80232018_B42F8`, [func\_802344D0\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_802344D0_code_80232018_B42F8.c "[[func_802344D0_code_80232018_B42F8]]"), `func_80234688_code_80232010`, … |
 | `S_D_800867A0` | 4 | 16 bytes | 0 | 11: `func_80013070`, `func_80013194`, `func_80013284`, `func_80013344`, `func_8001338C`, … |
-| `S_D_800833B0` | 19 | 68 bytes | 0 | 10: [computeSourceAttenuation](../progress/src/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [soundVoiceStart](../progress/src/soundVoiceStart.c "[[soundVoiceStart]]"), [playSoundEffect](../progress/src/playSoundEffect.c "[[playSoundEffect]]"), `func_8003A7B8`, `func_8003A9C8`, … |
+| `S_D_800833B0` | 19 | 68 bytes | 0 | 10: [computeSourceAttenuation](../src/audio/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [soundVoiceStart](../src/audio/soundVoiceStart.c "[[soundVoiceStart]]"), [playSoundEffect](../src/audio/playSoundEffect.c "[[playSoundEffect]]"), `func_8003A7B8`, `func_8003A9C8`, … |
 | `S_func_80004920_arg0` | 7 | 28 bytes | 0 | 10: `func_80004920`, `func_8000494C`, `func_8016F448`, `func_8016FB20`, `func_80171568`, … |
 | `S_D_80086658` | 5 | 16 bytes | 0 | 10: `func_800011EC`, `func_8000E7C4`, `func_80019C48`, `func_8001A2A4`, `func_8001A468`, … |
 | `S_func_80010BD8_arg0` | 13 | 276 bytes | 0 | 9: `func_80010BD8`, `func_80169DEC`, `func_801CD298`, `func_80205524`, `func_80205D7C`, … |
@@ -146,7 +146,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80089288` | 4 | 16 bytes | 0 | 9: `func_8000A7A0`, `func_8000A964`, `func_8000AAA4`, `func_8000AF98`, `func_8000B078`, … |
 | `S_D_8005ACC8` | 2 | 1,036 bytes | 0 | 9: `func_80002670`, `func_8016B3A0`, `func_8016B788`, `func_8016D0C0`, `func_8016D598`, … |
 | `S_D_800E185C` | 2 | 8 bytes | 0 | 9: `func_80015314`, `func_8015C000`, `func_8015C0B0`, `func_8015C110`, `func_8015C19C`, … |
-| `S_D_800630A0` | 11 | 48 bytes | 0 | 8: [viMgrMain](../progress/src/viMgrMain.c "[[viMgrMain]]"), [osViSetEvent](../progress/src/osViSetEvent.c "[[osViSetEvent]]"), [osViSetMode](../progress/src/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../progress/src/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [osViSwapBuffer](../progress/src/osViSwapBuffer.c "[[osViSwapBuffer]]"), … |
+| `S_D_800630A0` | 11 | 48 bytes | 0 | 8: [viMgrMain](../src/libultra/viMgrMain.c "[[viMgrMain]]"), [osViSetEvent](../src/libultra/osViSetEvent.c "[[osViSetEvent]]"), [osViSetMode](../src/libultra/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../src/libultra/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), [osViSwapBuffer](../src/libultra/osViSwapBuffer.c "[[osViSwapBuffer]]"), … |
 | `S_D_80172750` | 10 | 3,112 bytes | 0 | 8: `func_8000A7A0`, `func_8000A964`, `func_8000AAA4`, `func_80161F40`, `func_80163064`, … |
 | `S_D_80190850` | 9 | 56 bytes | 0 | 8: `func_800173DC`, `func_8015C4FC`, `func_8015CC7C`, `func_8015E828`, `func_8015E96C`, … |
 | `S_func_80000FA8_arg1` | 6 | 44 bytes | 0 | 8: `func_80000FA8`, `func_80001064`, `func_800083A0`, `func_8001707C`, `func_80019770`, … |
@@ -162,19 +162,19 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80162964_arg0` | 14 | 308 bytes | 0 | 6: `func_80161B58`, `func_80161D78`, `func_80162030`, `func_801622B8`, `func_80162964`, … |
 | `S_func_80001444_arg0` | 10 | 45 bytes | 0 | 6: `func_800013F8`, `func_80001444`, `func_80001494`, `func_80001530`, `func_80001664`, … |
 | `S_D_8005B140` | 8 | 108 bytes | 0 | 6: `func_8000A2AC`, `func_8000A368`, `func_8000BEA4`, `func_8000D840`, `func_8000DA5C`, … |
-| `S_D_80069E20` | 6 | 24 bytes | 0 | 6: [stepSequenceTracks](../progress/src/stepSequenceTracks.c "[[stepSequenceTracks]]"), [seqUpdateNoteList](../progress/src/seqUpdateNoteList.c "[[seqUpdateNoteList]]"), [ReleaseSoundEntity](../progress/src/ReleaseSoundEntity.c "[[ReleaseSoundEntity]]"), [sndStopEntity](../progress/src/sndStopEntity.c "[[sndStopEntity]]"), [updateSequencePlayers](../progress/src/updateSequencePlayers.c "[[updateSequencePlayers]]"), … |
-| `S_D_8008302C` | 6 | 8 bytes | 1 | 6: [audioVoiceStepTimer](../progress/src/audioVoiceStepTimer.c "[[audioVoiceStepTimer]]"), [audioApplyVoiceConfig](../progress/src/audioApplyVoiceConfig.c "[[audioApplyVoiceConfig]]"), [computeVoicePitchKey](../progress/src/computeVoicePitchKey.c "[[computeVoicePitchKey]]"), [startVoiceParamRamp](../progress/src/startVoiceParamRamp.c "[[startVoiceParamRamp]]"), [seqExecArithmetic](../progress/src/seqExecArithmetic.c "[[seqExecArithmetic]]"), … |
+| `S_D_80069E20` | 6 | 24 bytes | 0 | 6: [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), [seqUpdateNoteList](../src/audio/seqUpdateNoteList.c "[[seqUpdateNoteList]]"), [ReleaseSoundEntity](../src/audio/ReleaseSoundEntity.c "[[ReleaseSoundEntity]]"), [sndStopEntity](../src/audio/sndStopEntity.c "[[sndStopEntity]]"), [updateSequencePlayers](../src/audio/updateSequencePlayers.c "[[updateSequencePlayers]]"), … |
+| `S_D_8008302C` | 6 | 8 bytes | 1 | 6: [audioVoiceStepTimer](../src/audio/audioVoiceStepTimer.c "[[audioVoiceStepTimer]]"), [audioApplyVoiceConfig](../src/audio/audioApplyVoiceConfig.c "[[audioApplyVoiceConfig]]"), [computeVoicePitchKey](../src/audio/computeVoicePitchKey.c "[[computeVoicePitchKey]]"), [startVoiceParamRamp](../src/audio/startVoiceParamRamp.c "[[startVoiceParamRamp]]"), [seqExecArithmetic](../src/audio/seqExecArithmetic.c "[[seqExecArithmetic]]"), … |
 | `S_D_8005C352` | 6 | 12,746 bytes | 0 | 6: `func_80169454`, `func_8016B654`, `func_801CBE44`, `func_801F28EC`, `func_801F29E4`, … |
 | `S_func_80008AA4_arg0` | 5 | 60 bytes | 0 | 6: `func_80008AA4`, `func_80009AE4`, `func_80010F30`, `func_8016FAA0`, `func_8016FFFC`, … |
-| `S_func_80165980_arg0` | 5 | 84 bytes | 0 | 6: `func_80165980`, `func_801659C8`, `func_80240AA0_code_80240000_112060`, `func_801F9AC0`, [func\_80241E68\_code\_80240008](../progress/src/func_80241E68_code_80240008.c "[[func_80241E68_code_80240008]]"), … |
+| `S_func_80165980_arg0` | 5 | 84 bytes | 0 | 6: `func_80165980`, `func_801659C8`, `func_80240AA0_code_80240000_112060`, `func_801F9AC0`, [func\_80241E68\_code\_80240008](../src/code_80240008/func_80241E68_code_80240008.c "[[func_80241E68_code_80240008]]"), … |
 | `S_D_8005B4A0` | 3 | 104 bytes | 0 | 6: `func_80009AE4`, `func_80013D00`, `func_800141F8`, `func_800146D0`, `func_80014FA0`, … |
-| `S_D_800E4498` | 3 | 4 bytes | 0 | 6: [allocVoiceSlot](../progress/src/allocVoiceSlot.c "[[allocVoiceSlot]]"), [releaseAudioVoice](../progress/src/releaseAudioVoice.c "[[releaseAudioVoice]]"), [initVoiceAllocator](../progress/src/initVoiceAllocator.c "[[initVoiceAllocator]]"), [voiceRelease](../progress/src/voiceRelease.c "[[voiceRelease]]"), `func_8002F878`, … |
+| `S_D_800E4498` | 3 | 4 bytes | 0 | 6: [allocVoiceSlot](../src/audio/allocVoiceSlot.c "[[allocVoiceSlot]]"), [releaseAudioVoice](../src/audio/releaseAudioVoice.c "[[releaseAudioVoice]]"), [initVoiceAllocator](../src/audio/initVoiceAllocator.c "[[initVoiceAllocator]]"), [voiceRelease](../src/audio/voiceRelease.c "[[voiceRelease]]"), `func_8002F878`, … |
 | `S_D_8005B4A8` | 2 | 96 bytes | 0 | 6: `func_80008AFC`, `func_80009AE4`, `func_80013D00`, `func_800141F8`, `func_800146D0`, … |
 | `S_D_800A65A8` | 2 | 8 bytes | 0 | 6: `func_80023D10`, `func_80024068`, `func_80025508`, `func_8015C2A0`, `func_8015C404`, … |
 | `S_D_80086008` | 22 | 324 bytes | 0 | 5: `func_800081D8`, `func_8000B4CC`, `func_8000C258`, `func_8000E1DC`, `func_8015CA60` |
 | `S_func_801643CC_arg0` | 21 | 320 bytes | 0 | 5: `func_80163430`, `func_80163A08`, `func_801643CC`, `func_801644B8`, `func_80164A78` |
 | `S_func_801690AC_arg0` | 19 | 112 bytes | 0 | 5: `func_801690AC`, `func_801AD50C`, `func_801C8500`, `func_80204184`, `func_80219BEC` |
-| `S_D_80061E60` | 14 | 60 bytes | 0 | 5: `func_80021684`, [osViSetMode](../progress/src/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../progress/src/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), `vi_apply_context`, [\_\_osViInit](../progress/src/__osViInit.c "[[__osViInit]]") |
+| `S_D_80061E60` | 14 | 60 bytes | 0 | 5: `func_80021684`, [osViSetMode](../src/libultra/osViSetMode.c "[[osViSetMode]]"), [osViSetSpecialFeatures](../src/libultra/osViSetSpecialFeatures.c "[[osViSetSpecialFeatures]]"), `vi_apply_context`, [\_\_osViInit](../src/libultra/__osViInit.c "[[__osViInit]]") |
 | `S_D_8019054C` | 12 | 164 bytes | 0 | 5: `func_800029F8`, `func_800038A8`, `func_80003C98`, `func_801678B8`, `func_8016B3A0` |
 | `S_func_8000EC24_arg0` | 10 | 46 bytes | 0 | 5: `func_8000EC24`, `func_8000F718`, `func_801D2044`, `func_801D2368`, `func_801D24FC` |
 | `S_func_800020FC_arg2` | 9 | 91 bytes | 0 | 5: `func_800020FC`, `func_80019EE4`, `func_8001B4E4`, `func_800219C4`, `func_8016B134` |
@@ -185,16 +185,16 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80161B58_arg0` | 6 | 84 bytes | 0 | 5: `func_80161B58`, `func_80161D78`, `func_80162030`, `func_801622B8`, `func_80162A70` |
 | `S_func_8000FF7C_arg0` | 5 | 68 bytes | 0 | 5: `func_8000FF7C`, `func_80167D1C`, `func_801C08AC`, `func_801C0C88`, `func_802073E8` |
 | `S_func_800215D0_arg0` | 4 | 32 bytes | 0 | 5: `func_80019EE4`, `func_8001B4E4`, `func_800215D0`, `func_800219C4`, `func_8016B134` |
-| `S_D_80082E04` | 4 | 16 bytes | 0 | 5: `func_8002E880`, [voiceListRemove](../progress/src/voiceListRemove.c "[[voiceListRemove]]"), `func_8002EA48`, [soundResolveHandle](../progress/src/soundResolveHandle.c "[[soundResolveHandle]]"), `func_8002F878` |
-| `S_D_80077BB0` | 3 | 33 bytes | 0 | 5: [voiceStoreParam](../progress/src/voiceStoreParam.c "[[voiceStoreParam]]"), [storeMidiControllerValue](../progress/src/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../progress/src/getMidiControllerValue.c "[[getMidiControllerValue]]"), [copyMidiController](../progress/src/copyMidiController.c "[[copyMidiController]]") |
-| `S_D_80078D80` | 3 | 12 bytes | 0 | 5: [keyTableRegister](../progress/src/keyTableRegister.c "[[keyTableRegister]]"), [removeKeyTableEntry](../progress/src/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [acquireResourceEntry](../progress/src/acquireResourceEntry.c "[[acquireResourceEntry]]"), [releaseResourceById](../progress/src/releaseResourceById.c "[[releaseResourceById]]"), [findKeyRecord](../progress/src/findKeyRecord.c "[[findKeyRecord]]") |
+| `S_D_80082E04` | 4 | 16 bytes | 0 | 5: `func_8002E880`, [voiceListRemove](../src/audio/voiceListRemove.c "[[voiceListRemove]]"), `func_8002EA48`, [soundResolveHandle](../src/audio/soundResolveHandle.c "[[soundResolveHandle]]"), `func_8002F878` |
+| `S_D_80077BB0` | 3 | 33 bytes | 0 | 5: [voiceStoreParam](../src/audio/voiceStoreParam.c "[[voiceStoreParam]]"), [storeMidiControllerValue](../src/audio/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../src/audio/getMidiControllerValue.c "[[getMidiControllerValue]]"), [copyMidiController](../src/audio/copyMidiController.c "[[copyMidiController]]") |
+| `S_D_80078D80` | 3 | 12 bytes | 0 | 5: [keyTableRegister](../src/libultra/keyTableRegister.c "[[keyTableRegister]]"), [removeKeyTableEntry](../src/libultra/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [acquireResourceEntry](../src/libultra/acquireResourceEntry.c "[[acquireResourceEntry]]"), [releaseResourceById](../src/libultra/releaseResourceById.c "[[releaseResourceById]]"), [findKeyRecord](../src/libultra/findKeyRecord.c "[[findKeyRecord]]") |
 | `S_func_800020FC_arg0` | 21 | 96 bytes | 0 | 4: `func_80002080`, `func_800020FC`, `func_8001B4E4`, `func_8001D6B4` |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
-| `S_pushSceneGroup_arg0` | 11 | 40 bytes | 0 | 4: [pushSceneGroup](../progress/src/pushSceneGroup.c "[[pushSceneGroup]]"), [popAndUnloadSceneGroup](../progress/src/popAndUnloadSceneGroup.c "[[popAndUnloadSceneGroup]]"), [startSceneGroupSound](../progress/src/startSceneGroupSound.c "[[startSceneGroupSound]]"), [runSceneGroupEntry](../progress/src/runSceneGroupEntry.c "[[runSceneGroupEntry]]") |
-| `S_D_800DD1D0` | 8 | 32 bytes | 0 | 4: `osSetTimer`, `__osTimerServicesInit`, [\_\_osTimerInterrupt](../progress/src/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../progress/src/__osInsertTimer.c "[[__osInsertTimer]]") |
-| `S_D_8023C018` | 8 | 12 bytes | 0 | 4: `func_8016002C`, `func_80160350`, `func_80237DA0_code_80232010`, [func\_80238734\_code\_80232018\_B42F8](../progress/src/func_80238734_code_80232018_B42F8.c "[[func_80238734_code_80232018_B42F8]]") |
+| `S_pushSceneGroup_arg0` | 11 | 40 bytes | 0 | 4: [pushSceneGroup](../src/actor/pushSceneGroup.c "[[pushSceneGroup]]"), [popAndUnloadSceneGroup](../src/scene/popAndUnloadSceneGroup.c "[[popAndUnloadSceneGroup]]"), [startSceneGroupSound](../src/audio/startSceneGroupSound.c "[[startSceneGroupSound]]"), [runSceneGroupEntry](../src/audio/runSceneGroupEntry.c "[[runSceneGroupEntry]]") |
+| `S_D_800DD1D0` | 8 | 32 bytes | 0 | 4: `osSetTimer`, `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/libultra/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/libultra/__osInsertTimer.c "[[__osInsertTimer]]") |
+| `S_D_8023C018` | 8 | 12 bytes | 0 | 4: `func_8016002C`, `func_80160350`, `func_80237DA0_code_80232010`, [func\_80238734\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_80238734_code_80232018_B42F8.c "[[func_80238734_code_80232018_B42F8]]") |
 | `S_func_80241540_code_80240000_D1E20_arg0` | 8 | 84 bytes | 0 | 4: `func_80241540_code_80240000_D1E20`, `func_801BA89C`, `func_801BA960`, `func_802422AC_code_80240000_D1E20` |
-| `S_func_802428CC_code_80240008_arg0` | 8 | 84 bytes | 0 | 4: [func\_802428CC\_code\_80240008](../progress/src/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]"), `func_80221888`, `func_8022194C`, `func_80243638_code_80240008` |
+| `S_func_802428CC_code_80240008_arg0` | 8 | 84 bytes | 0 | 4: [func\_802428CC\_code\_80240008](../src/code_80240008/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]"), `func_80221888`, `func_8022194C`, `func_80243638_code_80240008` |
 | `S_func_80242AF0_code_80240000_112060_arg0` | 8 | 84 bytes | 0 | 4: `func_80242AF0_code_80240000_112060`, `func_801FC08C`, `func_801FC150`, `func_8024385C_code_80240000_112060` |
 | `S_func_80245238_code_80240000_109C50_arg0` | 8 | 84 bytes | 0 | 4: `func_80245238_code_80240000_109C50`, `func_801F63C4`, `func_801F6488`, `func_80245FA4_code_80240000_109C50` |
 | `S_func_80247308_arg0` | 8 | 84 bytes | 0 | 4: `func_80247308`, `func_80247D54`, `func_80247E18`, `func_80248074` |
@@ -204,40 +204,40 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800DD148` | 6 | 24 bytes | 0 | 4: `func_8000E7C4`, `func_8000E880`, `func_8000E920`, `func_8000E9A4` |
 | `S_D_800652F0` | 5 | 20 bytes | 0 | 4: `func_80002C18`, `func_80003020`, `func_800030CC`, `func_800040B4` |
 | `S_D_8005B284` | 5 | 20 bytes | 0 | 4: `func_8000C13C`, `func_8000E1DC`, `func_8016C970`, `func_8016CB9C` |
-| `S_initHeapRegion_arg0` | 5 | 24 bytes | 0 | 4: [heapAllocBlock](../progress/src/heapAllocBlock.c "[[heapAllocBlock]]"), [heapFree](../progress/src/heapFree.c "[[heapFree]]"), [sumFlaggedHeapBytes](../progress/src/sumFlaggedHeapBytes.c "[[sumFlaggedHeapBytes]]"), [initHeapRegion](../progress/src/initHeapRegion.c "[[initHeapRegion]]") |
+| `S_initHeapRegion_arg0` | 5 | 24 bytes | 0 | 4: [heapAllocBlock](../src/memory/heapAllocBlock.c "[[heapAllocBlock]]"), [heapFree](../src/memory/heapFree.c "[[heapFree]]"), [sumFlaggedHeapBytes](../src/memory/sumFlaggedHeapBytes.c "[[sumFlaggedHeapBytes]]"), [initHeapRegion](../src/memory/initHeapRegion.c "[[initHeapRegion]]") |
 | `S_D_800DB8B0` | 4 | 1,538 bytes | 0 | 4: `func_8000C614`, `func_8000D840`, `func_8000DA5C`, `func_8000DC04` |
 | `S_D_80060EC4` | 4 | 4 bytes | 0 | 4: `func_80023D10`, `func_80023F80`, `func_80024068`, `func_80024678` |
 | `S_D_80060EC8` | 4 | 4 bytes | 0 | 4: `func_80024D1C`, `func_800253C4`, `func_80025508`, `func_800263B4` |
 | `S_func_80167D1C_arg0` | 3 | 76 bytes | 0 | 4: `func_80167D1C`, `func_801C08AC`, `func_801C0C88`, `func_802073E8` |
 | `S_D_8005B4E2` | 2 | 38 bytes | 0 | 4: `func_80008AFC`, `func_800141F8`, `func_8001503C`, `func_8001A744` |
-| `S_D_8007E1F0` | 2 | 4 bytes | 0 | 4: [insertSortedEntry](../progress/src/insertSortedEntry.c "[[insertSortedEntry]]"), [releaseEntryRef](../progress/src/releaseEntryRef.c "[[releaseEntryRef]]"), `func_8002E424`, [resetAudioResourceTables](../progress/src/resetAudioResourceTables.c "[[resetAudioResourceTables]]") |
-| `S_mixAudioBuffer_ret` | 29 | 88 bytes | 1 | 3: [updateAudioVoice](../progress/src/updateAudioVoice.c "[[updateAudioVoice]]"), [mixAudioBuffer](../progress/src/mixAudioBuffer.c "[[mixAudioBuffer]]"), [updateAudioFrame](../progress/src/updateAudioFrame.c "[[updateAudioFrame]]") |
-| `S_pushWorker_arg0` | 22 | 136 bytes | 0 | 3: [computeSourceAttenuation](../progress/src/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [pushWorker](../progress/src/pushWorker.c "[[pushWorker]]"), `func_8003AEF4` |
+| `S_D_8007E1F0` | 2 | 4 bytes | 0 | 4: [insertSortedEntry](../src/libultra/insertSortedEntry.c "[[insertSortedEntry]]"), [releaseEntryRef](../src/libultra/releaseEntryRef.c "[[releaseEntryRef]]"), `func_8002E424`, [resetAudioResourceTables](../src/audio/resetAudioResourceTables.c "[[resetAudioResourceTables]]") |
+| `S_mixAudioBuffer_ret` | 29 | 88 bytes | 1 | 3: [updateAudioVoice](../src/audio/updateAudioVoice.c "[[updateAudioVoice]]"), [mixAudioBuffer](../src/audio/mixAudioBuffer.c "[[mixAudioBuffer]]"), [updateAudioFrame](../src/audio/updateAudioFrame.c "[[updateAudioFrame]]") |
+| `S_pushWorker_arg0` | 22 | 136 bytes | 0 | 3: [computeSourceAttenuation](../src/audio/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [pushWorker](../src/audio/pushWorker.c "[[pushWorker]]"), `func_8003AEF4` |
 | `S_func_80240BF8_arg0` | 18 | 308 bytes | 0 | 3: `func_80240BF8`, `func_80240CEC`, `func_80241334` |
 | `S_func_80160614_arg0` | 17 | 308 bytes | 0 | 3: `func_8015FE40`, `func_8016002C`, `func_80160614` |
 | `S_guLookAtF_arg0` | 16 | 64 bytes | 0 | 3: `guLookAtF`, `guPerspectiveF`, `func_8003FC60` |
-| `S_D_800738B0` | 12 | 134 bytes | 0 | 3: [storeMidiControllerValue](../progress/src/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../progress/src/getMidiControllerValue.c "[[getMidiControllerValue]]") |
+| `S_D_800738B0` | 12 | 134 bytes | 0 | 3: [storeMidiControllerValue](../src/audio/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../src/audio/getMidiControllerValue.c "[[getMidiControllerValue]]") |
 | `S_func_80160614_arg1` | 11 | 36 bytes | 0 | 3: `func_8015FE40`, `func_8016002C`, `func_80160614` |
 | `S_D_80192314_0` | 11 | 176 bytes | 0 | 3: `func_8016D598`, `func_80171764`, `func_801717BC` |
 | `S_func_800034B8_arg1` | 10 | 44 bytes | 0 | 3: `func_800030CC`, `func_800034B8`, `func_80003B5C` |
 | `S_func_80003540_arg1` | 9 | 44 bytes | 0 | 3: `func_80003540`, `func_80003ADC`, `func_8016B788` |
 | `S_func_8001BBBC_arg0` | 9 | 58 bytes | 0 | 3: `func_80015314`, `func_80015CC0`, `func_8001BBBC` |
 | `S_func_801644B8_arg1` | 8 | 48 bytes | 0 | 3: `func_80163430`, `func_80163A08`, `func_801644B8` |
-| `S_func_80240B0C_code_80240000_1285A0_ret` | 8 | 168 bytes | 0 | 3: `func_80240B0C_code_80240000_1285A0`, `func_8021AD6C`, [func\_8024C004\_code\_80240000\_1285A0](../progress/src/func_8024C004_code_80240000_1285A0.c "[[func_8024C004_code_80240000_1285A0]]") |
+| `S_func_80240B0C_code_80240000_1285A0_ret` | 8 | 168 bytes | 0 | 3: `func_80240B0C_code_80240000_1285A0`, `func_8021AD6C`, [func\_8024C004\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_8024C004_code_80240000_1285A0.c "[[func_8024C004_code_80240000_1285A0]]") |
 | `S_func_80241570_code_80240000_112060_arg0` | 8 | 76 bytes | 0 | 3: `func_80241570_code_80240000_112060`, `func_80241B4C_code_80240000_112060`, `func_80241FB0_code_80240000_112060` |
 | `S_func_800062E8_arg0` | 7 | 16 bytes | 0 | 3: `func_800062E8`, `func_80006564`, `func_800065B4` |
-| `S_func_80027C90_arg3` | 7 | 24 bytes | 1 | 3: `func_80027C90`, [updateSeqChannels](../progress/src/updateSeqChannels.c "[[updateSeqChannels]]"), [advanceSequenceTracks](../progress/src/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
-| `S_audioInitSlotPool_ret` | 7 | 32 bytes | 0 | 3: [audioInitSlotPool](../progress/src/audioInitSlotPool.c "[[audioInitSlotPool]]"), [slotFindOrAlloc](../progress/src/slotFindOrAlloc.c "[[slotFindOrAlloc]]"), [updateAudioFrame](../progress/src/updateAudioFrame.c "[[updateAudioFrame]]") |
+| `S_func_80027C90_arg3` | 7 | 24 bytes | 1 | 3: `func_80027C90`, [updateSeqChannels](../src/audio/updateSeqChannels.c "[[updateSeqChannels]]"), [advanceSequenceTracks](../src/audio/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
+| `S_audioInitSlotPool_ret` | 7 | 32 bytes | 0 | 3: [audioInitSlotPool](../src/audio/audioInitSlotPool.c "[[audioInitSlotPool]]"), [slotFindOrAlloc](../src/audio/slotFindOrAlloc.c "[[slotFindOrAlloc]]"), [updateAudioFrame](../src/audio/updateAudioFrame.c "[[updateAudioFrame]]") |
 | `S_func_80168468_arg0` | 7 | 40 bytes | 0 | 3: `func_80168468`, `func_80168658`, `func_80168750` |
 | `S_D_800A5520` | 6 | 24 bytes | 0 | 3: `func_8000E538`, `func_8000E690`, `func_8000E7C4` |
-| `S_audioUpdateClipSelection_arg1` | 6 | 8 bytes | 0 | 3: [audioUpdateClipSelection](../progress/src/audioUpdateClipSelection.c "[[audioUpdateClipSelection]]"), [adjustVoiceLevelAndRefreshClip](../progress/src/adjustVoiceLevelAndRefreshClip.c "[[adjustVoiceLevelAndRefreshClip]]"), `func_80030B00` |
+| `S_audioUpdateClipSelection_arg1` | 6 | 8 bytes | 0 | 3: [audioUpdateClipSelection](../src/audio/audioUpdateClipSelection.c "[[audioUpdateClipSelection]]"), [adjustVoiceLevelAndRefreshClip](../src/audio/adjustVoiceLevelAndRefreshClip.c "[[adjustVoiceLevelAndRefreshClip]]"), `func_80030B00` |
 | `S_func_80165A90_arg0` | 6 | 84 bytes | 0 | 3: `func_80165A90`, `func_80165D34`, `func_80165FF4` |
-| `S_func_80166A2C_arg1` | 6 | 280 bytes | 0 | 3: `func_80166A2C`, `func_80243194_code_80240000_D1E20`, `func_80244EE4` |
+| `S_func_80166A2C_arg1` | 6 | 280 bytes | 0 | 3: `func_80166A2C`, [func\_80243194\_code\_80240000\_D1E20](../progress/src/func_80243194_code_80240000_D1E20.c "[[func_80243194_code_80240000_D1E20]]"), `func_80244EE4` |
 | `S_func_800096C0_arg0` | 5 | 16 bytes | 0 | 3: `func_800096C0`, `func_800113AC`, `func_80160710` |
 | `S_D_8005BB34` | 5 | 14 bytes | 0 | 3: `func_80020C40`, `func_80020D10`, `func_80020DA8` |
-| `S_func_80027C90_arg0` | 5 | 6 bytes | 0 | 3: `func_80027C90`, [stepSequenceTracks](../progress/src/stepSequenceTracks.c "[[stepSequenceTracks]]"), [advanceSequenceTracks](../progress/src/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
+| `S_func_80027C90_arg0` | 5 | 6 bytes | 0 | 3: `func_80027C90`, [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), [advanceSequenceTracks](../src/audio/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
 | `S_D_80060ECC` | 4 | 4 bytes | 0 | 3: `func_800263B4`, `func_80026854`, `func_80026A18` |
-| `S_func_80027C90_arg1` | 4 | 6 bytes | 0 | 3: `func_80027C90`, [stepSequenceTracks](../progress/src/stepSequenceTracks.c "[[stepSequenceTracks]]"), [advanceSequenceTracks](../progress/src/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
+| `S_func_80027C90_arg1` | 4 | 6 bytes | 0 | 3: `func_80027C90`, [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), [advanceSequenceTracks](../src/audio/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
 | `S_func_801665E0_arg0` | 4 | 80 bytes | 0 | 3: `func_801665E0`, `func_80242ED4_code_80240000_D1E20`, `func_80244C2C` |
 | `S_D_80065350` | 3 | 12 bytes | 0 | 3: `func_80008270`, `func_80015314`, `func_80015CC0` |
 | `S_func_800090F0_arg0` | 3 | 6 bytes | 0 | 3: `func_800090F0`, `func_801D2044`, `func_801D24FC` |
@@ -245,11 +245,11 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800604F4` | 3 | 12 bytes | 0 | 3: `func_80023068`, `func_80023170`, `func_800234DC` |
 | `S_D_80192208` | 3 | 12 bytes | 0 | 3: `func_800096C0`, `func_80160710`, `func_801607C0` |
 | `S_func_80241FB0_code_80240000_112060_ret` | 3 | 24 bytes | 0 | 3: `func_80241570_code_80240000_112060`, `func_80241B4C_code_80240000_112060`, `func_80241FB0_code_80240000_112060` |
-| `S_D_800DC118` | 2 | 4 bytes | 0 | 3: `func_8002EB88`, [linkVoiceIntoGroup](../progress/src/linkVoiceIntoGroup.c "[[linkVoiceIntoGroup]]"), [allocVoiceSlot](../progress/src/allocVoiceSlot.c "[[allocVoiceSlot]]") |
-| `S_D_80083260` | 2 | 8 bytes | 0 | 3: `func_80033270`, [updateAudioFrame](../progress/src/updateAudioFrame.c "[[updateAudioFrame]]"), [stopWorkerThread](../progress/src/stopWorkerThread.c "[[stopWorkerThread]]") |
-| `S___osEepPifRam` | 2 | 13 bytes | 0 | 3: [\_\_osPackEepReadData](../progress/src/__osPackEepReadData.c "[[__osPackEepReadData]]"), [\_\_osPackEepWriteData](../progress/src/__osPackEepWriteData.c "[[__osPackEepWriteData]]"), [\_\_osEepStatus](../progress/src/__osEepStatus.c "[[__osEepStatus]]") |
+| `S_D_800DC118` | 2 | 4 bytes | 0 | 3: `func_8002EB88`, [linkVoiceIntoGroup](../src/audio/linkVoiceIntoGroup.c "[[linkVoiceIntoGroup]]"), [allocVoiceSlot](../src/audio/allocVoiceSlot.c "[[allocVoiceSlot]]") |
+| `S_D_80083260` | 2 | 8 bytes | 0 | 3: `func_80033270`, [updateAudioFrame](../src/audio/updateAudioFrame.c "[[updateAudioFrame]]"), [stopWorkerThread](../src/audio/stopWorkerThread.c "[[stopWorkerThread]]") |
+| `S___osEepPifRam` | 2 | 13 bytes | 0 | 3: [\_\_osPackEepReadData](../src/libultra/__osPackEepReadData.c "[[__osPackEepReadData]]"), [\_\_osPackEepWriteData](../src/libultra/__osPackEepWriteData.c "[[__osPackEepWriteData]]"), [\_\_osEepStatus](../src/libultra/__osEepStatus.c "[[__osEepStatus]]") |
 | `S_func_8001D378_arg1` | 26 | 96 bytes | 0 | 2: `func_8001B8F8`, `func_8001D378` |
-| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: [osCreateThread](../progress/src/osCreateThread.c "[[osCreateThread]]"), `osDestroyThread` |
+| `S_osCreateThread_arg0` | 18 | 304 bytes | 0 | 2: [osCreateThread](../src/libultra/osCreateThread.c "[[osCreateThread]]"), `osDestroyThread` |
 | `S_func_80005EB0_arg2` | 16 | 324 bytes | 0 | 2: `func_80005EB0`, `func_80006678` |
 | `S_func_800113AC_arg2` | 15 | 184 bytes | 0 | 2: `func_800113AC`, `func_80172110` |
 | `S_func_80015314_arg0` | 15 | 40 bytes | 0 | 2: `func_80015314`, `func_8001A468` |
@@ -269,17 +269,17 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000B78C_ret` | 8 | 32 bytes | 0 | 2: `func_8000B78C`, `func_8000E9FC` |
 | `S_func_8001B6CC_arg0` | 8 | 32 bytes | 0 | 2: `func_8001B6CC`, `func_8001B85C` |
 | `S_func_800228BC_arg0` | 8 | 36 bytes | 0 | 2: `func_800228BC`, `func_800228F4` |
-| `S_D_80085FD0` | 8 | 32 bytes | 0 | 2: `func_80033200`, [updateAudioFrame](../progress/src/updateAudioFrame.c "[[updateAudioFrame]]") |
+| `S_D_80085FD0` | 8 | 32 bytes | 0 | 2: `func_80033200`, [updateAudioFrame](../src/audio/updateAudioFrame.c "[[updateAudioFrame]]") |
 | `S_func_80246050_code_80240000_1285A0_arg0` | 8 | 164 bytes | 0 | 2: `func_80246050_code_80240000_1285A0`, `func_802152A4` |
 | `S_func_80006CE0_arg0` | 7 | 36 bytes | 0 | 2: `func_80006CE0`, `func_80007370` |
-| `S_D_80083010` | 7 | 25 bytes | 0 | 2: [findKeyRecord](../progress/src/findKeyRecord.c "[[findKeyRecord]]"), [audioVoiceApplyEnvelope](../progress/src/audioVoiceApplyEnvelope.c "[[audioVoiceApplyEnvelope]]") |
-| `S_voiceListRemove_arg0` | 7 | 100 bytes | 0 | 2: [voiceListRemove](../progress/src/voiceListRemove.c "[[voiceListRemove]]"), `func_8002FD30` |
-| `S_D_80083578` | 7 | 28 bytes | 0 | 2: [soundQueueInsert](../progress/src/soundQueueInsert.c "[[soundQueueInsert]]"), [soundGroupsUpdateVoices](../progress/src/soundGroupsUpdateVoices.c "[[soundGroupsUpdateVoices]]") |
+| `S_D_80083010` | 7 | 25 bytes | 0 | 2: [findKeyRecord](../src/libultra/findKeyRecord.c "[[findKeyRecord]]"), [audioVoiceApplyEnvelope](../src/audio/audioVoiceApplyEnvelope.c "[[audioVoiceApplyEnvelope]]") |
+| `S_voiceListRemove_arg0` | 7 | 100 bytes | 0 | 2: [voiceListRemove](../src/audio/voiceListRemove.c "[[voiceListRemove]]"), `func_8002FD30` |
+| `S_D_80083578` | 7 | 28 bytes | 0 | 2: [soundQueueInsert](../src/audio/soundQueueInsert.c "[[soundQueueInsert]]"), [soundGroupsUpdateVoices](../src/audio/soundGroupsUpdateVoices.c "[[soundGroupsUpdateVoices]]") |
 | `S_D_800DB63C` | 6 | 24 bytes | 0 | 2: `func_80001EF4`, `func_80001F90` |
 | `S_func_8000ECF8_arg2` | 6 | 32 bytes | 0 | 2: `func_8000EC54`, `func_8000ECF8` |
 | `S_func_8000ECF8_arg1` | 6 | 122 bytes | 0 | 2: `func_8000ECF8`, `func_8000F270` |
 | `S_func_8001B85C_arg1` | 6 | 32 bytes | 0 | 2: `func_8001B6CC`, `func_8001B85C` |
-| `S_D_80078D74` | 6 | 24 bytes | 0 | 2: [removeKeyTableEntry](../progress/src/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [releaseResourceById](../progress/src/releaseResourceById.c "[[releaseResourceById]]") |
+| `S_D_80078D74` | 6 | 24 bytes | 0 | 2: [removeKeyTableEntry](../src/libultra/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [releaseResourceById](../src/libultra/releaseResourceById.c "[[releaseResourceById]]") |
 | `S_D_800E212C` | 5 | 52 bytes | 0 | 2: `func_80018CBC`, `func_80018ECC` |
 | `S_D_80191CEC` | 5 | 52 bytes | 0 | 2: `func_8015F284`, `func_8015F44C` |
 | `S_D_80191E30` | 5 | 112 bytes | 0 | 2: `func_8015F284`, `func_8015F44C` |
@@ -297,10 +297,10 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000BCC0_arg0` | 3 | 12 bytes | 0 | 2: `func_8000BCC0`, `func_8000BE38` |
 | `S_D_800866CC` | 3 | 12 bytes | 0 | 2: `func_80019EE4`, `func_80020690` |
 | `S_func_8001B1A0_arg0` | 3 | 8 bytes | 0 | 2: `func_8001AE14`, `func_8001B1A0` |
-| `S_D_8007D5EC` | 3 | 12 bytes | 0 | 2: [insertSortedKeyEntry](../progress/src/insertSortedKeyEntry.c "[[insertSortedKeyEntry]]"), [releaseSceneGroupRef](../progress/src/releaseSceneGroupRef.c "[[releaseSceneGroupRef]]") |
-| `S_keyTableRegister_arg0` | 3 | 8 bytes | 0 | 2: [keyTableRegister](../progress/src/keyTableRegister.c "[[keyTableRegister]]"), [releaseResourceById](../progress/src/releaseResourceById.c "[[releaseResourceById]]") |
-| `S_D_80089188` | 3 | 4 bytes | 0 | 2: `func_8002EB88`, [linkVoiceIntoGroup](../progress/src/linkVoiceIntoGroup.c "[[linkVoiceIntoGroup]]") |
-| `S_func_80025804_arg3` | 3 | 10 bytes | 0 | 2: `osPfsFileState`, [osPfsNumFiles](../progress/src/osPfsNumFiles.c "[[osPfsNumFiles]]") |
+| `S_D_8007D5EC` | 3 | 12 bytes | 0 | 2: [insertSortedKeyEntry](../src/libultra/insertSortedKeyEntry.c "[[insertSortedKeyEntry]]"), [releaseSceneGroupRef](../src/libultra/releaseSceneGroupRef.c "[[releaseSceneGroupRef]]") |
+| `S_keyTableRegister_arg0` | 3 | 8 bytes | 0 | 2: [keyTableRegister](../src/libultra/keyTableRegister.c "[[keyTableRegister]]"), [releaseResourceById](../src/libultra/releaseResourceById.c "[[releaseResourceById]]") |
+| `S_D_80089188` | 3 | 4 bytes | 0 | 2: `func_8002EB88`, [linkVoiceIntoGroup](../src/audio/linkVoiceIntoGroup.c "[[linkVoiceIntoGroup]]") |
+| `S_func_80025804_arg3` | 3 | 10 bytes | 0 | 2: `osPfsFileState`, [osPfsNumFiles](../src/controller/osPfsNumFiles.c "[[osPfsNumFiles]]") |
 | `S___osPfsPifRam` | 3 | 6 bytes | 0 | 2: `__osPfsGetOneChannelData`, `__osPfsRequestData` |
 | `S__Putfld_ret` | 3 | 3 bytes | 0 | 2: `_Putfld`, `_Ldtob` |
 | `S_D_8019213C` | 3 | 12 bytes | 0 | 2: `func_8015CD6C`, `func_8015CDB4` |
@@ -312,16 +312,16 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8024F4E0` | 3 | 12 bytes | 0 | 2: `func_80218ED0`, `func_80219288` |
 | `S_D_8005B4D4` | 2 | 52 bytes | 0 | 2: `func_800146D0`, `func_80014FA0` |
 | `S_func_8001AF80_arg0` | 2 | 52 bytes | 0 | 2: `func_8001AF80`, `func_8001AFB8` |
-| `S_D_80085FF0` | 2 | 16 bytes | 0 | 2: `func_8001FF7C`, [startDmaQueue](../progress/src/startDmaQueue.c "[[startDmaQueue]]") |
+| `S_D_80085FF0` | 2 | 16 bytes | 0 | 2: `func_8001FF7C`, [startDmaQueue](../src/libultra/startDmaQueue.c "[[startDmaQueue]]") |
 | `S_D_80069770` | 2 | 2 bytes | 0 | 2: `func_80024068`, `func_80024678` |
-| `S_D_8007CDEC` | 2 | 4 bytes | 0 | 2: [insertOrCountEntry](../progress/src/insertOrCountEntry.c "[[insertOrCountEntry]]"), `func_8002D304` |
-| `S_D_8007CDE8` | 2 | 8 bytes | 0 | 2: [insertOrCountEntry](../progress/src/insertOrCountEntry.c "[[insertOrCountEntry]]"), `func_8002D304` |
-| `S_D_80078DE8` | 2 | 4 bytes | 0 | 2: [insertOrRefSortedEntry](../progress/src/insertOrRefSortedEntry.c "[[insertOrRefSortedEntry]]"), `func_8002D874` |
-| `S_D_80078DE4` | 2 | 8 bytes | 0 | 2: [insertOrRefSortedEntry](../progress/src/insertOrRefSortedEntry.c "[[insertOrRefSortedEntry]]"), `func_8002D874` |
-| `S_D_8007E9F0` | 2 | 8 bytes | 0 | 2: [insertSortedEntry](../progress/src/insertSortedEntry.c "[[insertSortedEntry]]"), [releaseEntryRef](../progress/src/releaseEntryRef.c "[[releaseEntryRef]]") |
+| `S_D_8007CDEC` | 2 | 4 bytes | 0 | 2: [insertOrCountEntry](../src/libultra/insertOrCountEntry.c "[[insertOrCountEntry]]"), `func_8002D304` |
+| `S_D_8007CDE8` | 2 | 8 bytes | 0 | 2: [insertOrCountEntry](../src/libultra/insertOrCountEntry.c "[[insertOrCountEntry]]"), `func_8002D304` |
+| `S_D_80078DE8` | 2 | 4 bytes | 0 | 2: [insertOrRefSortedEntry](../src/libultra/insertOrRefSortedEntry.c "[[insertOrRefSortedEntry]]"), `func_8002D874` |
+| `S_D_80078DE4` | 2 | 8 bytes | 0 | 2: [insertOrRefSortedEntry](../src/libultra/insertOrRefSortedEntry.c "[[insertOrRefSortedEntry]]"), `func_8002D874` |
+| `S_D_8007E9F0` | 2 | 8 bytes | 0 | 2: [insertSortedEntry](../src/libultra/insertSortedEntry.c "[[insertSortedEntry]]"), [releaseEntryRef](../src/libultra/releaseEntryRef.c "[[releaseEntryRef]]") |
 | `S_D_80083380` | 2 | 36 bytes | 0 | 2: `func_80037080`, `func_800370CC` |
-| `S_D_800838FC` | 2 | 8 bytes | 0 | 2: [soundGroupAddEntry](../progress/src/soundGroupAddEntry.c "[[soundGroupAddEntry]]"), [soundGroupsUpdateVoices](../progress/src/soundGroupsUpdateVoices.c "[[soundGroupsUpdateVoices]]") |
-| `S_osSpTaskLoad_arg0` | 2 | 60 bytes | 0 | 2: [osSpTaskLoad](../progress/src/osSpTaskLoad.c "[[osSpTaskLoad]]"), [osSpTaskYielded](../progress/src/osSpTaskYielded.c "[[osSpTaskYielded]]") |
+| `S_D_800838FC` | 2 | 8 bytes | 0 | 2: [soundGroupAddEntry](../src/audio/soundGroupAddEntry.c "[[soundGroupAddEntry]]"), [soundGroupsUpdateVoices](../src/audio/soundGroupsUpdateVoices.c "[[soundGroupsUpdateVoices]]") |
+| `S_osSpTaskLoad_arg0` | 2 | 60 bytes | 0 | 2: [osSpTaskLoad](../src/libultra/osSpTaskLoad.c "[[osSpTaskLoad]]"), [osSpTaskYielded](../src/libultra/osSpTaskYielded.c "[[osSpTaskYielded]]") |
 | `S_func_801666A0_arg0` | 2 | 84 bytes | 0 | 2: `func_801666A0`, `func_80166C0C` |
 | `S_D_8005A154` | 2 | 8 bytes | 0 | 2: `func_8000085C`, `func_8016B134` |
 | `S_func_8024062C_code_80240008_arg0` | 2 | 74 bytes | 0 | 2: `func_8024062C_code_80240008`, `func_80241830_code_80240008` |
@@ -335,7 +335,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type9220` | 21 | 232 bytes | 0 | 1: `func_80205318` |
 | `S_type7679` | 18 | 372 bytes | 0 | 1: `func_801CC62C` |
 | `S_func_8001D378_arg0` | 16 | 52 bytes | 0 | 1: `func_8001D378` |
-| `S_buildAxisTransform_arg0` | 16 | 136 bytes | 0 | 1: [buildAxisTransform](../progress/src/buildAxisTransform.c "[[buildAxisTransform]]") |
+| `S_buildAxisTransform_arg0` | 16 | 136 bytes | 0 | 1: [buildAxisTransform](../src/audio/buildAxisTransform.c "[[buildAxisTransform]]") |
 | `S_guMtxCatF_arg2` | 16 | 64 bytes | 0 | 1: `guMtxCatF` |
 | `S_func_800096C0_arg1` | 15 | 252 bytes | 0 | 1: `func_800096C0` |
 | `S_func_80009884_arg0` | 15 | 252 bytes | 0 | 1: `func_80009884` |
@@ -348,17 +348,17 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type12655` | 15 | 144 bytes | 0 | 1: `func_80217344` |
 | `S_type10799` | 14 | 76 bytes | 0 | 1: `func_80210674` |
 | `S_type11017` | 14 | 100 bytes | 0 | 1: `func_80211318` |
-| `S_processSoundRequest_arg0` | 12 | 39 bytes | 0 | 1: [processSoundRequest](../progress/src/processSoundRequest.c "[[processSoundRequest]]") |
-| `S_transformPointByMatrix_arg0` | 12 | 48 bytes | 0 | 1: [transformPointByMatrix](../progress/src/transformPointByMatrix.c "[[transformPointByMatrix]]") |
-| `S_invertAffineTransform_arg1` | 12 | 48 bytes | 0 | 1: [invertAffineTransform](../progress/src/invertAffineTransform.c "[[invertAffineTransform]]") |
-| `S_invertAffineTransform_arg0` | 12 | 48 bytes | 0 | 1: [invertAffineTransform](../progress/src/invertAffineTransform.c "[[invertAffineTransform]]") |
+| `S_processSoundRequest_arg0` | 12 | 39 bytes | 0 | 1: [processSoundRequest](../src/controller/processSoundRequest.c "[[processSoundRequest]]") |
+| `S_transformPointByMatrix_arg0` | 12 | 48 bytes | 0 | 1: [transformPointByMatrix](../src/render/transformPointByMatrix.c "[[transformPointByMatrix]]") |
+| `S_invertAffineTransform_arg1` | 12 | 48 bytes | 0 | 1: [invertAffineTransform](../src/render/invertAffineTransform.c "[[invertAffineTransform]]") |
+| `S_invertAffineTransform_arg0` | 12 | 48 bytes | 0 | 1: [invertAffineTransform](../src/render/invertAffineTransform.c "[[invertAffineTransform]]") |
 | `S_type7559` | 12 | 72 bytes | 0 | 1: `func_801CAE30` |
 | `S_type7644` | 12 | 708 bytes | 0 | 1: `func_801CBE44` |
 | `S_type11115` | 12 | 184 bytes | 0 | 1: `func_801F2CC0` |
 | `S_type12727` | 12 | 132 bytes | 0 | 1: `func_80248FA0_code_80240000_1285A0` |
 | `S_func_800036A4_arg1` | 11 | 48 bytes | 0 | 1: `func_800036A4` |
 | `S_type955` | 11 | 52 bytes | 0 | 1: `func_8000B5A8` |
-| `S___osRepairPackId_arg2` | 11 | 32 bytes | 0 | 1: [\_\_osRepairPackId](../progress/src/__osRepairPackId.c "[[__osRepairPackId]]") |
+| `S___osRepairPackId_arg2` | 11 | 32 bytes | 0 | 1: [\_\_osRepairPackId](../src/controller/__osRepairPackId.c "[[__osRepairPackId]]") |
 | `S_type5232` | 11 | 32 bytes | 0 | 1: `func_80160B44` |
 | `S_type5242` | 11 | 32 bytes | 0 | 1: `func_80160CDC` |
 | `S_type5524` | 11 | 117 bytes | 0 | 1: `func_80164A78` |
@@ -383,7 +383,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8023D528_0` | 11 | 276 bytes | 0 | 1: `func_80239150_code_80232018_B42F8` |
 | `S_type10755` | 11 | 76 bytes | 0 | 1: `func_802104FC` |
 | `S_type10782` | 11 | 44 bytes | 0 | 1: `func_80241540_code_80240000_D1E20` |
-| `S_type11167` | 11 | 44 bytes | 0 | 1: [func\_802428CC\_code\_80240008](../progress/src/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]") |
+| `S_type11167` | 11 | 44 bytes | 0 | 1: [func\_802428CC\_code\_80240008](../src/code_80240008/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]") |
 | `S_type11233` | 11 | 44 bytes | 0 | 1: `func_80242AF0_code_80240000_112060` |
 | `S_type12058` | 11 | 44 bytes | 0 | 1: `func_80245238_code_80240000_109C50` |
 | `S_type12504` | 11 | 44 bytes | 0 | 1: `func_80247308` |
@@ -422,11 +422,11 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type7691` | 9 | 372 bytes | 0 | 1: `func_801CC990` |
 | `S_type8398` | 9 | 48 bytes | 0 | 1: `func_801E3D08` |
 | `S_type8737` | 9 | 48 bytes | 0 | 1: `func_801EA250` |
-| `S_func_801F085C_arg0` | 9 | 164 bytes | 0 | 1: [func\_801F085C](../progress/src/func_801F085C.c "[[func_801F085C]]") |
-| `S_type10462` | 9 | 104 bytes | 0 | 1: [func\_80240664\_code\_80240000\_1285A0](../progress/src/func_80240664_code_80240000_1285A0.c "[[func_80240664_code_80240000_1285A0]]") |
-| `S_type10463` | 9 | 104 bytes | 0 | 1: [func\_80240664\_code\_80240000\_1285A0](../progress/src/func_80240664_code_80240000_1285A0.c "[[func_80240664_code_80240000_1285A0]]") |
+| `S_func_801F085C_arg0` | 9 | 164 bytes | 0 | 1: [func\_801F085C](../src/code_80240000_109C50/func_801F085C.c "[[func_801F085C]]") |
+| `S_type10462` | 9 | 104 bytes | 0 | 1: [func\_80240664\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_80240664_code_80240000_1285A0.c "[[func_80240664_code_80240000_1285A0]]") |
+| `S_type10463` | 9 | 104 bytes | 0 | 1: [func\_80240664\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_80240664_code_80240000_1285A0.c "[[func_80240664_code_80240000_1285A0]]") |
 | `S_type10582` | 9 | 52 bytes | 0 | 1: `func_8020FCB0` |
-| `S_type10592` | 9 | 52 bytes | 0 | 1: [func\_8020FE34](../progress/src/func_8020FE34.c "[[func_8020FE34]]") |
+| `S_type10592` | 9 | 52 bytes | 0 | 1: [func\_8020FE34](../src/code_80240000_1285A0/func_8020FE34.c "[[func_8020FE34]]") |
 | `S_type12322` | 9 | 48 bytes | 0 | 1: `func_8024665C_code_80240000_112060` |
 | `S_type12821` | 9 | 104 bytes | 0 | 1: `func_802197DC` |
 | `S_type12822` | 9 | 104 bytes | 0 | 1: `func_802197DC` |
@@ -474,14 +474,14 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type841` | 7 | 276 bytes | 0 | 1: `func_8000AAA4` |
 | `S_func_80012540_arg2` | 7 | 168 bytes | 0 | 1: `func_80012684` |
 | `S_func_8001B058_arg0` | 7 | 14 bytes | 0 | 1: `func_8001B058` |
-| `S_setupAudioStream_arg0` | 7 | 32 bytes | 0 | 1: [setupAudioStream](../progress/src/setupAudioStream.c "[[setupAudioStream]]") |
-| `S_type3814` | 7 | 9 bytes | 0 | 1: [startSoundRegionVoices](../progress/src/startSoundRegionVoices.c "[[startSoundRegionVoices]]") |
+| `S_setupAudioStream_arg0` | 7 | 32 bytes | 0 | 1: [setupAudioStream](../src/audio/setupAudioStream.c "[[setupAudioStream]]") |
+| `S_type3814` | 7 | 9 bytes | 0 | 1: [startSoundRegionVoices](../src/audio/startSoundRegionVoices.c "[[startSoundRegionVoices]]") |
 | `S_type3845` | 7 | 10 bytes | 0 | 1: `func_800386AC` |
 | `S___osEPiRawStartDma_arg0` | 7 | 16 bytes | 0 | 1: `__osEPiRawStartDma` |
-| `S_D_800653A8` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../progress/src/osPiStartDma.c "[[osPiStartDma]]") |
-| `S_D_80085ED0` | 7 | 40 bytes | 0 | 1: [osMotorInit](../progress/src/osMotorInit.c "[[osMotorInit]]") |
-| `S___osEPiRawReadIo_arg0` | 7 | 16 bytes | 0 | 1: [\_\_osEPiRawReadIo](../progress/src/__osEPiRawReadIo.c "[[__osEPiRawReadIo]]") |
-| `S___osEPiRawWriteIo_arg0` | 7 | 16 bytes | 0 | 1: [\_\_osEPiRawWriteIo](../progress/src/__osEPiRawWriteIo.c "[[__osEPiRawWriteIo]]") |
+| `S_D_800653A8` | 7 | 24 bytes | 0 | 1: [osPiStartDma](../src/libultra/osPiStartDma.c "[[osPiStartDma]]") |
+| `S_D_80085ED0` | 7 | 40 bytes | 0 | 1: [osMotorInit](../src/controller/osMotorInit.c "[[osMotorInit]]") |
+| `S___osEPiRawReadIo_arg0` | 7 | 16 bytes | 0 | 1: [\_\_osEPiRawReadIo](../src/libultra/__osEPiRawReadIo.c "[[__osEPiRawReadIo]]") |
+| `S___osEPiRawWriteIo_arg0` | 7 | 16 bytes | 0 | 1: [\_\_osEPiRawWriteIo](../src/libultra/__osEPiRawWriteIo.c "[[__osEPiRawWriteIo]]") |
 | `S_func_8015FE40_arg0` | 7 | 84 bytes | 0 | 1: `func_8015FE40` |
 | `S_func_801607C0_arg0` | 7 | 276 bytes | 0 | 1: `func_801607C0` |
 | `S_func_80160CDC_arg3` | 7 | 28 bytes | 0 | 1: `func_80160CDC` |
