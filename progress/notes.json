@@ -7215,14 +7215,6 @@
   "score_after": 87317
  },
  {
-  "function": "initFontSystem",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Target is 4316 bytes (unit main). The machine draft is almost entirely straight-line stores of 16-bit and 8-bit constants into the D_800DB8B0 / D_800DBF34 / D_80088xxx tables, plus two init loops (0x100 iterations) that store -1 and 0x1E/0x13 etc. Next step: confirm the store order against the target assembly, check the struct/array types for D_800DB8B0 (it is treated as byte-offset arithmetic here, not an array), then compile once and read the first mismatch.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924846.585078,
-  "score_before": 92170,
-  "score_after": 92170
- },
- {
   "function": "updateSprayTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session here. Target is 5008 bytes (code_801F8B50 unit). The machine draft is a sketch of the 0x38 pointer block, the 0x4A/0x4C field tests, and the D_80249A84 table lookup, but it is a partial draft (the 0x4A-nonzero branch and the switch-like dispatch on D_80249A84 are only partly modelled). Next step: check whether the dispatch is a jump table (import its data), then compile once and read the first mismatch. Its shape is close to func_80026D50/func_801B98D8 in this same family (the 0x4C countdown and the 0x38 block), so reuse those layouts.",
   "by": "claude-haiku-135",
@@ -8118,14 +8110,6 @@
   "score_after": 67925
  },
  {
-  "function": "initFontSystem",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is a long run of 16-bit and 8-bit constant stores into the D_800DB8B0 / D_800DBF34 / D_800DBB32 / D_80088xxx tables, plus two init loops of 0x100 iterations (a -1 / 0x1E / 8 / 9 / 0xC loop, then a -1 / 0x13 loop). Store order and the copies from D_800DBF.. into D_800DBB.. / D_800DBD.. are the parts to check against the assembly. Next step: compile_and_diff the draft as-is, then fix the first '<' / '>' or 'o' difference. Expect many store-order diffs.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931884.246615,
-  "score_before": 92170,
-  "score_after": 92170
- },
- {
   "function": "updateSprayTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary: the real function ends at `jr $ra` at 0x801FEBF0 (delay slot 0x801FEBF4). Code from 0x801FEBF8 is a new function (`addiu $sp,-0x20; sw $s2; addu $s2,$a0,$zero`). Reported with report_boundary(end=0x801FEBF8), pending review. The claimed 5008-byte extent is wrong. The real body is 103 instructions (0x19C bytes).\n\nDecoded body: s0 = arg0->0x38; if non-null: v = func_80163F64(); if arg0->0x4A (halfword) == 0: if v != 0: func_80001530(0x109, 0, s0+0x14); arg0->0x4C=9; arg0->0x4A=1; a3 = D_80249A84[D_80190738[arg0->0x50]]; if a3 == -1: func_8000A7A0(s0->0x14, s0->0x18-0x180, s0->0x1C, 0x14, 0x11) then func_80246078 (tail). if a3 != 0: func_80160CDC(a3, s0->0x110, s0->0x10C, &D_80249A68) then tail func_80245FDC_code_80240000. Otherwise same func_8000A7A0 call then tail func_80246078 (the 0x11 store into D_80190738 counter path is also in the code: D_80190738[s2]++ before the tail). If v == 0 jump to the tail block. If arg0->0x4A != 0: n = arg0->0x4C - 1; if n < 0 tail func_80246074 (and set 0x4A=0); else adjust s0 +0xA8 -= D_80249A54[n], +0xAC += , +0xB0 -= the same halfword, arg0->0x4C = n. Common tail: if func_8000E880(arg0) != 0: func_8000AD60(arg0).\n\nNext step: compile after review. Rewrite with a single function that ends at the jr (the next prologue is a separate function).",
   "by": "claude-haiku-134",
@@ -8191,15 +8175,6 @@
   "score_before": 6980,
   "score_after": 6980,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:332abba1c33b7245b135e107f7a39249e5ca87a23725974b33b56611528363a7"
- },
- {
-  "function": "initFontSystem",
-  "text": "Blocked, no match. Best measured on this claim: 95100 at revision 752a10567075ab8159a8 (the saved best 92170 is from an older source). Retyping D_800DB8B0 as char[] made it worse (95740) because the draft's base expression folds into D_800DBD64+0x14c. Reverted and reproduced 95100. Target is 1079 instructions, with `addiu $sp,-0x28` and the init loop counter in $fp.\nRetyped D_800DB8B0 as char[] (worse). Reverted to s16.\nBest is 95100 at 752a...; the char[] variant gave 95740.",
-  "by": "claude-haiku-134",
-  "created_at": 1797932388.2006662,
-  "score_before": 92170,
-  "score_after": 92170,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:7b75e2be0ee689490ee02a9f69a8a8f264528ab1c7ddeb6ac27e3ab86c7b8c10"
  },
  {
   "function": "updateSprayTarget",
@@ -16507,5 +16482,30 @@
   "score_before": 15,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:f6abb9f259e2754cdbcc753a6267cd42573c62cec05d6b167495b1b69eed66c0"
+ },
+ {
+  "function": "initFontSystem",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Target is 4316 bytes (unit main). The machine draft is almost entirely straight-line stores of 16-bit and 8-bit constants into the D_800DB8B0 / D_800DBF34 / D_80088xxx tables, plus two init loops (0x100 iterations) that store -1 and 0x1E/0x13 etc. Next step: confirm the store order against the target assembly, check the struct/array types for D_800DB8B0 (it is treated as byte-offset arithmetic here, not an array), then compile once and read the first mismatch.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924846.585078,
+  "score_before": 92170,
+  "score_after": 92170
+ },
+ {
+  "function": "initFontSystem",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is a long run of 16-bit and 8-bit constant stores into the D_800DB8B0 / D_800DBF34 / D_800DBB32 / D_80088xxx tables, plus two init loops of 0x100 iterations (a -1 / 0x1E / 8 / 9 / 0xC loop, then a -1 / 0x13 loop). Store order and the copies from D_800DBF.. into D_800DBB.. / D_800DBD.. are the parts to check against the assembly. Next step: compile_and_diff the draft as-is, then fix the first '<' / '>' or 'o' difference. Expect many store-order diffs.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931884.246615,
+  "score_before": 92170,
+  "score_after": 92170
+ },
+ {
+  "function": "initFontSystem",
+  "text": "Blocked, no match. Best measured on this claim: 95100 at revision 752a10567075ab8159a8 (the saved best 92170 is from an older source). Retyping D_800DB8B0 as char[] made it worse (95740) because the draft's base expression folds into D_800DBD64+0x14c. Reverted and reproduced 95100. Target is 1079 instructions, with `addiu $sp,-0x28` and the init loop counter in $fp.\nRetyped D_800DB8B0 as char[] (worse). Reverted to s16.\nBest is 95100 at 752a...; the char[] variant gave 95740.",
+  "by": "claude-haiku-134",
+  "created_at": 1797932388.2006662,
+  "score_before": 92170,
+  "score_after": 92170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:7b75e2be0ee689490ee02a9f69a8a8f264528ab1c7ddeb6ac27e3ab86c7b8c10"
  }
 ]
