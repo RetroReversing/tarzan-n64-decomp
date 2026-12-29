@@ -7289,15 +7289,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:025af25834b2356d5095c537582b33b4b8c3cbc5d8f45ba9421bc351a06447f7"
  },
  {
-  "function": "func_8019BDBC",
-  "text": "Target is 904 lines / ~845 instructions; the machine draft is a stub (79 emitted). The prologue is understood: test D_8019226C & 0x800000 (call func_8016DB90(0,5), then tail func_80233148 with D_8023C9D8), and test D_8019226C & 0x200000 (Rand_Range(4) switch). The later path (D_80192240 & 0x200, D_80086450 & 0x200000, D_801921BC/D_801922C0 stores, D_8023C8C0 call) and the big dispatcher after that are not modelled. Compile was one attempt, score 80570; the first mismatch is the call/tail for D_801921BC at target row 10.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924574.67225,
-  "score_before": 80705,
-  "score_after": 80570,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:a7bc0d13b886cadd0eee10feb5b310e34edba40ba845b9bfc4c93866571a43af"
- },
- {
   "function": "func_8001D6B4",
   "text": "Cannot get closer with local edits. Best is revision 0d4a985cafb2e2b0acdf at 43865 (from 44320, via hoisting &D_8005B4BC into a local). Two rounds of try_local_repairs (about 12 variants across loop_address_hoist, signedness, declaration_order, local_width, merge_integer_lifetimes, dead_copy_source, spill_normalization, stack_padding) gave no further gain. The remaining gap is structural: the target frame is -0x100 with saved s0-s7/fp/ra at 0xD0-0xF4 and fs0 at 0xF8, plus slots 0x7C/0x84 holding -1, and the candidate frame is -0x120. Matching needs the display-list emitter (draft ~lines 230-420, the nested loops that write G_* words via func_8001A880) rewritten with correct local lifetimes so gcc allocates the same spill slots. That is a multi-session rewrite, not a local tweak. 730 mismatch rows remain.",
   "by": "claude-haiku-134",
@@ -16408,5 +16399,14 @@
   "created_at": 1798378179.873853,
   "score_before": 60050,
   "score_after": 60050
+ },
+ {
+  "function": "func_8019BDBC",
+  "text": "Target is 904 lines / ~845 instructions; the machine draft is a stub (79 emitted). The prologue is understood: test D_8019226C & 0x800000 (call func_8016DB90(0,5), then tail func_80233148 with D_8023C9D8), and test D_8019226C & 0x200000 (Rand_Range(4) switch). The later path (D_80192240 & 0x200, D_80086450 & 0x200000, D_801921BC/D_801922C0 stores, D_8023C8C0 call) and the big dispatcher after that are not modelled. Compile was one attempt, score 80570; the first mismatch is the call/tail for D_801921BC at target row 10.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924574.67225,
+  "score_before": 80705,
+  "score_after": 80570,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:a7bc0d13b886cadd0eee10feb5b310e34edba40ba845b9bfc4c93866571a43af"
  }
 ]
