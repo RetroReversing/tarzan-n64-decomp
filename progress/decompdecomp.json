@@ -651,6 +651,19 @@
    "timeout": 20,
    "function": "updatePlayerAnchorStep",
    "vram": 2149788724
+  },
+  "813940:2149788820": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "trySetPlayerModeOne",
+   "vram": 2149788820
   }
  },
  "instructions": "",
@@ -8877,8 +8890,9 @@
   },
   "trySetPlayerModeOne": {
    "vram": 2149788820,
-   "best_score": 3300,
-   "best_by": "claude-haiku-135"
+   "matched_by": "claude-haiku-135",
+   "readable": false,
+   "build": "src/actor/player/trySetPlayerModeOne.c"
   },
   "tryEnterPlayerMode2B": {
    "vram": 2149788844,
