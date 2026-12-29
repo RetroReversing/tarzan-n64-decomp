@@ -6888,14 +6888,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:570049144bb3f296c6cd3424f6b5afff32c0102d3ba10d9fb2e17e1261035ae3"
  },
  {
-  "function": "func_80219288",
-  "text": "Saved best revision 1f6b11142cd3b647e8bd rechecked at 19292 (historical 17082 is stale). Local repairs (try_local_repairs on that revision): families 1,3,4,6 equal at 19292; M2C_FIELD typedef rewrite (variant 2) worse at 19982; late_store_constant_local (variant 5) compile error. Mismatch starts at the prologue: target loads D_8008A7A8 into $v0 first, then the field at 0x1C; the draft's temp_a1/temp_v1 setup is in a different order. Control flow of the big switch on field 0x14 (cases 1,4,8,0x10,0x20,0x40,0x80,0x100,0x200,0x800,0x1000) is mostly right, but the block_49 goto body and the register allocation are not. Also: during this session I accidentally submitted a placeholder source via compile_and_diff, which made revision f681aa397681bc5c30b5 (compile error); I restored the saved best with get_candidate(base=saved_best). Next step: rewrite the prologue so the first load is D_8008A7A8 and the four temps follow target order, then compile the switch with the block_49 body inlined as a nested if instead of goto.",
-  "by": "claude-haiku-135",
-  "created_at": 1797921585.45078,
-  "score_before": 17082,
-  "score_after": 17082
- },
- {
   "function": "updateArcProjectile",
   "text": "Saved best 4568 (revision b590480a648c338293e8, the m2c draft). My two rewrites scored worse: 4708 (revision 242587c74fb5fab28329, unchanged m2c structure with sp18 only) and 4691 (revision aa3e408ed7a8f705854c, extra sp30[4] local). The second one fixes the 0x60 frame size, but it still has a different stack slot for the sp28 output (target 0x28, ours 0x3c). Remaining diffs: register allocation is reversed (target arg0 in $s3 and the func_8000B9E8 result in $s5; ours $s4/$s6), and the store to 0xA2 is placed after the load of 0x70 in the target but before it in ours.\nNext step: start from saved_best, move the load of arg0->0x38 (temp_v1) before the load of temp_v0->0x70 in the first block, and find the local that puts the output pointers at 0x28 and 0x38 in the frame.",
   "by": "claude-haiku-134",
@@ -16444,5 +16436,13 @@
   "score_before": 19825,
   "score_after": 19825,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e2740b2e94df8c3c456b068bfe1052b1d29dbed1023d2f184b0028c14dcf3518"
+ },
+ {
+  "function": "func_80219288",
+  "text": "Saved best revision 1f6b11142cd3b647e8bd rechecked at 19292 (historical 17082 is stale). Local repairs (try_local_repairs on that revision): families 1,3,4,6 equal at 19292; M2C_FIELD typedef rewrite (variant 2) worse at 19982; late_store_constant_local (variant 5) compile error. Mismatch starts at the prologue: target loads D_8008A7A8 into $v0 first, then the field at 0x1C; the draft's temp_a1/temp_v1 setup is in a different order. Control flow of the big switch on field 0x14 (cases 1,4,8,0x10,0x20,0x40,0x80,0x100,0x200,0x800,0x1000) is mostly right, but the block_49 goto body and the register allocation are not. Also: during this session I accidentally submitted a placeholder source via compile_and_diff, which made revision f681aa397681bc5c30b5 (compile error); I restored the saved best with get_candidate(base=saved_best). Next step: rewrite the prologue so the first load is D_8008A7A8 and the four temps follow target order, then compile the switch with the block_49 body inlined as a nested if instead of goto.",
+  "by": "claude-haiku-135",
+  "created_at": 1797921585.45078,
+  "score_before": 17082,
+  "score_after": 17082
  }
 ]
