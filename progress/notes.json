@@ -7207,14 +7207,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6c910e44c88b5d3bf39b30a87286b641e3274c5f1a551a05a18661505e5a44d6"
  },
  {
-  "function": "func_80217778",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. Target is 4092 bytes (code_8020F090 unit). The machine draft contains a jump table that is not in the project: the switch is cut where its jump was, and its cases are not drafted. Until the table's bytes are imported (memory_regions for the overlay) and the switch is regenerated, no candidate can match. Next step: import the jump table data for this overlay, regenerate the draft with the switch, then compile once and read the first mismatch. The draft's helper names (func_8000B9E8, func_8000E880, func_8000AD60, func_80163F64) are matched callees and can be reused.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924827.066773,
-  "score_before": 98708,
-  "score_after": 98708
- },
- {
   "function": "func_8019AED4",
   "text": "Boundary problem, not a C problem. Claimed extent is 3736 bytes (0x8019AED4-0x8019BD6C), but the real function ends at 0x8019B10C (568 bytes, 142 instructions). Its last return is lw $ra,0x18($sp); jr $ra; addiu $sp,$sp,0x20 at 0x8019B104/0x8019B108, right after jal func_8016EA3C (asm line 138). No branch in the body targets past 0x8019B108. From 0x8019B10C on is a separate prologue-less leaf with its own internal label .L8019B114, entered from outside. The saved stub (133 instructions) matches that length. propose_change(action=split_end, end=0x8019B10C, apply=true) is queued for review: it could not apply while this claim was held. Next step: once split_end is approved, redo the C for the 142-instruction range. Start from the m2c draft's block_12/block_30 control flow; the stub already has the right shape.\nboundary review only; no compile of the 142-instruction C\nnot compiled. The claimed extent blocks scoring, so the diff against the 3736-byte range is meaningless until split_end is approved.",
   "by": "claude-haiku-134",
@@ -8126,14 +8118,6 @@
   "score_after": 67925
  },
  {
-  "function": "func_80217778",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Same blocker as func_80210674: the draft's jump table (D_8024F420 dispatch on temp_v1 < 6) is not imported, so the switch cases are missing. Next step: read the table bytes with read_data at D_8024F420 (or search_rom for the table's words), add them to the project data, then regenerate the draft and compile_and_diff.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931862.501408,
-  "score_before": 98708,
-  "score_after": 98708
- },
- {
   "function": "initFontSystem",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The draft is a long run of 16-bit and 8-bit constant stores into the D_800DB8B0 / D_800DBF34 / D_800DBB32 / D_80088xxx tables, plus two init loops of 0x100 iterations (a -1 / 0x1E / 8 / 9 / 0xC loop, then a -1 / 0x13 loop). Store order and the copies from D_800DBF.. into D_800DBB.. / D_800DBD.. are the parts to check against the assembly. Next step: compile_and_diff the draft as-is, then fix the first '<' / '>' or 'o' difference. Expect many store-order diffs.",
   "by": "claude-haiku-135",
@@ -8198,15 +8182,6 @@
   "created_at": 1797932146.910007,
   "score_before": 38236,
   "score_after": 38236
- },
- {
-  "function": "func_80217778",
-  "text": "Blocked, no match. Compiled the current candidate: score 98708, 39 of 1023 target instructions emitted. Frame is -0x20 against the target's -0xc8. The dispatch at 0x802177D4 (`sltiu $v0,$v1,6`, then `jr` through D_8024F420) is not reproducible: read_data reports 0x8024F420 is outside the loaded ROM, so the six case labels can't be mapped. The case bodies are the bulk of the ~1080 assembly lines. Nothing from this session is a match.\nCompiled the m2c draft as-is. Read the jump table address via read_data.\nScore 98708, unchanged. The draft emits 39 of 1023 target instructions, so the switch and its six cases are missing.",
-  "by": "claude-haiku-134",
-  "created_at": 1797932282.078527,
-  "score_before": 98708,
-  "score_after": 98708,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:63e4df0cf5ce6da5559955593fc4fa85fed24f15bac3b8ba369a061b7d5f96dc"
  },
  {
   "function": "pointTriDistance",
@@ -16480,5 +16455,30 @@
   "score_before": 35595,
   "score_after": 35595,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:404649a3b2091280c73f38e8953c30162aac8313b46ce4766ef746482c3960fe"
+ },
+ {
+  "function": "func_80217778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. Target is 4092 bytes (code_8020F090 unit). The machine draft contains a jump table that is not in the project: the switch is cut where its jump was, and its cases are not drafted. Until the table's bytes are imported (memory_regions for the overlay) and the switch is regenerated, no candidate can match. Next step: import the jump table data for this overlay, regenerate the draft with the switch, then compile once and read the first mismatch. The draft's helper names (func_8000B9E8, func_8000E880, func_8000AD60, func_80163F64) are matched callees and can be reused.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924827.066773,
+  "score_before": 98708,
+  "score_after": 98708
+ },
+ {
+  "function": "func_80217778",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Same blocker as func_80210674: the draft's jump table (D_8024F420 dispatch on temp_v1 < 6) is not imported, so the switch cases are missing. Next step: read the table bytes with read_data at D_8024F420 (or search_rom for the table's words), add them to the project data, then regenerate the draft and compile_and_diff.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931862.501408,
+  "score_before": 98708,
+  "score_after": 98708
+ },
+ {
+  "function": "func_80217778",
+  "text": "Blocked, no match. Compiled the current candidate: score 98708, 39 of 1023 target instructions emitted. Frame is -0x20 against the target's -0xc8. The dispatch at 0x802177D4 (`sltiu $v0,$v1,6`, then `jr` through D_8024F420) is not reproducible: read_data reports 0x8024F420 is outside the loaded ROM, so the six case labels can't be mapped. The case bodies are the bulk of the ~1080 assembly lines. Nothing from this session is a match.\nCompiled the m2c draft as-is. Read the jump table address via read_data.\nScore 98708, unchanged. The draft emits 39 of 1023 target instructions, so the switch and its six cases are missing.",
+  "by": "claude-haiku-134",
+  "created_at": 1797932282.078527,
+  "score_before": 98708,
+  "score_after": 98708,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:63e4df0cf5ce6da5559955593fc4fa85fed24f15bac3b8ba369a061b7d5f96dc"
  }
 ]
