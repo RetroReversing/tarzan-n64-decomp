@@ -16605,5 +16605,23 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
+ },
+ {
+  "function": "func_80015CC0",
+  "text": "tz-he-879: 15 -> 15 (saved rev b3a76a2a9ed246381fbe untouched; 1,111/1,114 exact, only 3 reg rows left at lines 647-649: target sltiu $v1, $t8, 1; and $v1, $v1, $t1; beqz $v1, 0xa38 vs saved $v0 / and $v0, $t1, $v0). Tested ~150 surgical variants across 6 sweeps + flags + try_local_repairs: (1) Flags ruled out (-g/-g2: 2395/2405, -g1/-O3/-funsigned-char: 15/25, -g3: 1605/1615, -fno-schedule-insns*: 8935-16874, -fno-rerun-cse-after-loop: 1100, -fno-cse-follow-jumps: 370). (2) Exact RTL/local-alloc diagnosis: in u8.c (tlutSlot == 0 && notCi4, score 25), lreg has 1467 xori 438 (4 refs/3 insns -> $v1), 1476 sltiu 440 (4 refs/3 insns) + 1481 and 445 (4 refs/2 insns -> $v0, combined), 1477 sltu 443 (6 refs/66 insns -> $t1), and sched2 ALREADY emits the exact target order (lw $t8; xori; sltu; sltiu; and; beqz) and exact and operand order ($v0, $v0, $t1) with only $v0/$v1 swapped. In mask.c (tlutSlot == 0 && notCi4 + g->w1 = (notCi4 & 1) << 15, score 15), 443 becomes gtu:SI so 438 and 440 stop overlapping and both take $v0. In nested do {} while (0) around notCi4=(texFmt!=4); (score 120), loop_depth doubles 438 to 8 refs so 438 beats 440+445 and gets 0 reg diffs across all 1,114 insns (xori $v0; sltu $t1; sltiu $v1; and $v1, $v1, $t1; beqz $v1), failing only because NOTE_INSN_LOOP_END blocks sched2 (puts xori before lw $t8 and sltiu before sltu). (3) Ruled out: nested ifs (570/670), bitwise & (380-670), !tlutSlot (25), s32/u32/s8/u16/s16/register notCi4 (25-180), inline texFmt!=4 (380/875), moving notCi4 before gDPLoadBlock (545-605), ternaries (545-935), wrapFlags types/reads/else/goto (25-505), eq4_xor1/xor_ne0/sub_ne0/double_bang (15-220), static inline helpers (15-25), g->w1 forms (15-790), D_800E1850 store order (135-260), register hints on wrapFlags/lineDiv/lrs/tlutSlot (15-25), pkt3 do-while (1855-3100), comma forms (15-25). Single do {} while (0) on notCi4: 75 (rev/mask) / 415 (tlut first). (4) Note: remaining open gap for a future compiler/source investigation is what makes gcc-2.7.2-kmc assign reg 438 (xori) to $v0 and reg 440+445 (sltiu+and) to $v1 in block 102 with lw $t8; xori; sltu; sltiu; and; beqz order and no NOTE_INSN_LOOP_END (e.g. a genuine KMC 2.7.2 qty tie-break/priority difference or macro/source shape not yet identified). Existing repair_queue entries: 1798569921-a9ce, 1798571861-57bf.",
+  "by": "manual-8e3e80e3ba3b4d62",
+  "created_at": 1798573347.278292,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
+ },
+ {
+  "function": "func_80015CC0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-8e3e80e3ba3b4d62",
+  "created_at": 1798573364.3475058,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
  }
 ]
