@@ -16444,5 +16444,14 @@
   "created_at": 1797921585.45078,
   "score_before": 17082,
   "score_after": 17082
+ },
+ {
+  "function": "func_802400B8_code_80240008",
+  "text": "Matched 17702 -> 0 (rev e8db069eec83093296f1, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, no profile change, no scaffolding). Decisive edits: (1) Split VRAM-colliding overlay globals into separate extern s32 D_80246DC8 / D_80246DBC / D_80246DA0..D_80246DD8 and table externs D_80245C64..D_80245CAC (eliminates $s0 CSE on *(s32 *)0x80246DC8). (2) Converted m2c if-ladder to switch (D_80246DC8) with default: written first (moving default: to bottom scores 10420). (3) Rewrote (G + 1 + Rand_Range(N)) % M into G += (s32)Rand_Range(N) + 1; G %= M; (single-stmt G = (G + 1 + (s32)Rand_Range(N)) % M scores 3260; temp idx scores 3440; G = (G + ((s32)Rand_Range(N) + 1)) % M also scores 0; keeping real u32 Rand_Range(u32) prototype).",
+  "by": "manual-422fe57894c24ed6",
+  "created_at": 1798560488.244018,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a7986362fde63fae58bfcfd6e42cfcae652afd1b9e7fc5942658177235b0c39f"
  }
 ]

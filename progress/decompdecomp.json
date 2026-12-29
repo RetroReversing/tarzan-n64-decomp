@@ -743,6 +743,19 @@
    "timeout": 20,
    "function": "func_80219288",
    "vram": 2149884408
+  },
+  "1276728:2149843128": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_802400B8_code_80240008",
+   "vram": 2149843128
   }
  },
  "instructions": "",
@@ -12470,8 +12483,8 @@
   },
   "func_802400B8_code_80240008": {
    "vram": 2149843128,
-   "best_score": 17702,
-   "best_by": "autopilot"
+   "matched_by": "manual-422fe57894c24ed6",
+   "readable": false
   },
   "noopCheckpointFollowerHook": {
    "vram": 2149843132,
