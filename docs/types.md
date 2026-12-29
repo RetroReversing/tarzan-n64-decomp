@@ -188,7 +188,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80082E04` | 4 | 16 bytes | 0 | 5: `func_8002E880`, [voiceListRemove](../src/audio/voiceListRemove.c "[[voiceListRemove]]"), `func_8002EA48`, [soundResolveHandle](../src/audio/soundResolveHandle.c "[[soundResolveHandle]]"), `func_8002F878` |
 | `S_D_80077BB0` | 3 | 33 bytes | 0 | 5: [voiceStoreParam](../src/audio/voiceStoreParam.c "[[voiceStoreParam]]"), [storeMidiControllerValue](../src/audio/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../src/audio/getMidiControllerValue.c "[[getMidiControllerValue]]"), [copyMidiController](../src/audio/copyMidiController.c "[[copyMidiController]]") |
 | `S_D_80078D80` | 3 | 12 bytes | 0 | 5: [keyTableRegister](../src/libultra/keyTableRegister.c "[[keyTableRegister]]"), [removeKeyTableEntry](../src/libultra/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [acquireResourceEntry](../src/libultra/acquireResourceEntry.c "[[acquireResourceEntry]]"), [releaseResourceById](../src/libultra/releaseResourceById.c "[[releaseResourceById]]"), [findKeyRecord](../src/libultra/findKeyRecord.c "[[findKeyRecord]]") |
-| `S_func_800020FC_arg0` | 21 | 96 bytes | 0 | 4: `func_80002080`, `func_800020FC`, `func_8001B4E4`, `func_8001D6B4` |
+| `S_func_800020FC_arg0` | 21 | 96 bytes | 0 | 4: `func_80002080`, `func_800020FC`, `func_8001B4E4`, [func\_8001D6B4](../progress/src/func_8001D6B4.c "[[func_8001D6B4]]") |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
 | `S_pushSceneGroup_arg0` | 11 | 40 bytes | 0 | 4: [pushSceneGroup](../src/actor/pushSceneGroup.c "[[pushSceneGroup]]"), [popAndUnloadSceneGroup](../src/scene/popAndUnloadSceneGroup.c "[[popAndUnloadSceneGroup]]"), [startSceneGroupSound](../src/audio/startSceneGroupSound.c "[[startSceneGroupSound]]"), [runSceneGroupEntry](../src/audio/runSceneGroupEntry.c "[[runSceneGroupEntry]]") |
 | `S_D_800DD1D0` | 8 | 32 bytes | 0 | 4: `osSetTimer`, `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/libultra/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/libultra/__osInsertTimer.c "[[__osInsertTimer]]") |
@@ -346,8 +346,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type9634` | 15 | 1,328 bytes | 0 | 1: `func_8020C5EC` |
 | `S_type11216` | 15 | 1,328 bytes | 0 | 1: `func_801F3200` |
 | `S_type12655` | 15 | 144 bytes | 0 | 1: `func_80217344` |
-| `S_type10799` | 14 | 76 bytes | 0 | 1: `func_80210674` |
-| `S_type11017` | 14 | 100 bytes | 0 | 1: `func_80211318` |
+| `S_type10799` | 14 | 76 bytes | 0 | 1: [func\_80210674](../progress/src/func_80210674.c "[[func_80210674]]") |
+| `S_type11017` | 14 | 100 bytes | 0 | 1: [func\_80211318](../progress/src/func_80211318.c "[[func_80211318]]") |
 | `S_processSoundRequest_arg0` | 12 | 39 bytes | 0 | 1: [processSoundRequest](../src/controller/processSoundRequest.c "[[processSoundRequest]]") |
 | `S_transformPointByMatrix_arg0` | 12 | 48 bytes | 0 | 1: [transformPointByMatrix](../src/render/transformPointByMatrix.c "[[transformPointByMatrix]]") |
 | `S_invertAffineTransform_arg1` | 12 | 48 bytes | 0 | 1: [invertAffineTransform](../src/render/invertAffineTransform.c "[[invertAffineTransform]]") |
