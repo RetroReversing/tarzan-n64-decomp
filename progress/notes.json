@@ -6523,15 +6523,6 @@
   "score_after": 14740
  },
  {
-  "function": "func_802165E0",
-  "text": "Blocked on data; cannot get closer with the current draft. The machine draft is cut at a switch whose jump table is not in the project. Its 90-instruction compile is a stub (score 16503; saved best 16218) versus the target's 239 instructions. read_data says D_8024F408 is not in a loaded part of the ROM (bss or an unsplit segment), so the table bytes cannot be read here. Next step: split or import the segment that holds the table, regenerate the draft with the cases, then compile to measure the first mismatch. Prologue facts: frame 0x60, saves s0/s1/ra, arg0 kept in $s1.",
-  "by": "claude-haiku-135",
-  "created_at": 1797918630.016913,
-  "score_before": 16218,
-  "score_after": 16218,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:8659a5d35c8e99b4453572dbce4846adeb5027fc966a691dcddf500ef8fce833"
- },
- {
   "function": "spawnHitEffect",
   "text": "Tried one full rewrite from the asm (revision 95d1ead9db25bba597be, score 4257, 78.2%). It is worse than the saved best 3783, so the saved best stays. Structure is right: a null-checked chain of three calls (func_8000A7A0 -> s1 = ->0x38, a 3-iteration loop calling func_8000B4CC with index i+0xA that fills 0x14/0x18/0x1C/0x10/0x20/0x24/0x28/0x30 with Rand_Range(0x600)+0x800, then func_8000B464(s4,0x138,0x10000000) and func_8000B5A8(s4,1,0x10), then a do/while over the second struct with stride 0x28 and output stride 0xC). The biggest visible miss is the frame: target is addiu $sp,-0x48 with saves at 0x20..0x44, but the rewrite gives -0x40. That means 8 more bytes of stack locals in the target, which is structural, not register. Next step: find which local takes the extra 8 bytes (try one s32 local whose address escapes, or split the second loop's temporaries) before tuning registers ($s4/$s6 swap at row [19]). Also the func_8000B464 prototype review says its caller type is void* while the matched definition is void(s32,s32,s32); the return value is used here, so check that before more allocation searches.",
   "by": "claude-haiku-134",
@@ -16417,5 +16408,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0fbac45489044ccf330eaf58b435ed88fee945695a7536430c5b975ca64c5d79"
+ },
+ {
+  "function": "func_802165E0",
+  "text": "Blocked on data; cannot get closer with the current draft. The machine draft is cut at a switch whose jump table is not in the project. Its 90-instruction compile is a stub (score 16503; saved best 16218) versus the target's 239 instructions. read_data says D_8024F408 is not in a loaded part of the ROM (bss or an unsplit segment), so the table bytes cannot be read here. Next step: split or import the segment that holds the table, regenerate the draft with the cases, then compile to measure the first mismatch. Prologue facts: frame 0x60, saves s0/s1/ra, arg0 kept in $s1.",
+  "by": "claude-haiku-135",
+  "created_at": 1797918630.016913,
+  "score_before": 16218,
+  "score_after": 16218,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:8659a5d35c8e99b4453572dbce4846adeb5027fc966a691dcddf500ef8fce833"
  }
 ]
