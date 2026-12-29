@@ -6905,14 +6905,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:182464d316e32d654dff72548134eca4ff59bfad32b45d2ba927fb7aeedc19bc"
  },
  {
-  "function": "func_80215FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline (saved draft, revision e62743624082bf330036) rechecked at 21175; 358 mismatched rows. Local repairs: all six variants equal at 21175, no gain (global_scalar_type on D_8008A7A8, arg0 entry copy, narrow store temp, M2C_FIELD struct-view rewrite, single-field record, m2c spelling). The first mismatch is the prologue: target saves $s4 at 0x28($sp) with a 0x38 frame and moves $a0 into $s4, while the draft uses $s5 at 0x2c. The draft's frame and callee-saved register order are wrong before any body code is reached. Next step: rebuild the prologue so the saved-register set is {s0..s4} with arg0 in s4, then fix the do-while and the goto block_57 tail.",
-  "by": "claude-haiku-135",
-  "created_at": 1797921629.5870001,
-  "score_before": 19825,
-  "score_after": 19825
- },
- {
   "function": "func_8021584C",
   "text": "Baseline (revision 7bca7e55a47322dcd4f0) rechecked at 7046; 175 mismatched rows. Local repairs: variants 1-5 equal at 7046 (D_8005BB50 as u32, arg0 entry copy, narrow store temp for the 0x7FFF mask, field-struct view, m2c spelling); variant 6 (lc0_ constant local) is a compile error (the local is declared before sp18/sp28 declarations, parse error at sp28). Mismatch starts at the prologue: target frame is 0x50 and saves $s4 at 0x40($sp) (move $s4,$a0), ours is 0x40 with $s5 at 0x34. The frame needs about 16 more bytes of stack, likely extra locals or spill slots, and the register order must follow. Next step: add locals so the frame grows to 0x50, put the arg0 copy in s4, then re-check the two do-while loops (8 and 4 iterations) and the goto block_44 tail.",
   "by": "claude-haiku-135",
@@ -8152,14 +8144,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d527a31479592693d76a16fbcbc8a22e832347e5c3ffcc690186d1349727d91c"
  },
  {
-  "function": "func_80215FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; the saved draft (rev e62743624082bf330036) rechecks at 21175 with 358 mismatched rows, and the handoff's local repairs did not move it. Observed in the target prologue: arg0 is saved in $s4 and the record from func_8000B9E8 in $s3 (the 0x10000000 call), so the draft's temp_v0 should be a long-lived s-reg rather than a temp. The dispatch is on record field +0xC (values 0, 1, 2, 3, else jump to func_80247444) with beql (branch-likely) on the first compare. Not tried: a rewrite of the dispatch as a plain if/else chain on +0xC with the saved-reg locals declared first. Next step: write the dispatch as nested ifs matching the branch order in the assembly (beq $v1,1 first, then slti 2), then fix the saved-register assignment before touching the case bodies.",
-  "by": "claude-haiku-134",
-  "created_at": 1797931531.250365,
-  "score_before": 19825,
-  "score_after": 19825
- },
- {
   "function": "armEnemyAlertTrigger",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim. Blocked on data, as the handoff says: the switch's jump table is not in the project, so the cases can't be drafted. The draft (rev 142a8a746ee3feeb2fc7, saved 38236) cuts the switch at its jump and returns early. Also the func_8000F988 prototype disagrees between callers (void * vs s32). Next step: import the jump table bytes for the code_801B8910 overlay (memory_regions), regenerate the switch cases, then compile. Not attempted here: no C was compiled.",
   "by": "claude-haiku-134",
@@ -8325,14 +8309,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b430b315b182f645a5f0b8d14ecc8db09b07a909f6d951582122c834e2f82d40"
  },
  {
-  "function": "func_80215FF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released at end of a low-effort pass. Nothing compiled on this claim. Baseline from the handoff (rev e62743624082bf330036) is 21175 with 358 mismatched rows when rechecked by the previous agent. Next step: rewrite the +0xC dispatch as nested ifs in assembly branch order, and pin arg0 and the func_8000B9E8 record to saved registers first.",
-  "by": "claude-haiku-135",
-  "created_at": 1797932132.2107992,
-  "score_before": 19825,
-  "score_after": 19825
- },
- {
   "function": "armEnemyAlertTrigger",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not started this pass. Blocked on data, not C: the switch's jump table is not in the project, so the cases cannot be drafted. Next step: import the table bytes for the code_801B8910 overlay (memory_regions), then regenerate the switch cases before compiling. func_8000F988's prototype also disagrees between callers (void * vs s32).",
   "by": "claude-haiku-135",
@@ -8400,15 +8376,6 @@
   "created_at": 1797932503.379123,
   "score_before": 38236,
   "score_after": 38236
- },
- {
-  "function": "func_80215FF0",
-  "text": "Compiled the m2c draft (rev 80cf437014c60de1bdc1, score 21175, 358 mismatched rows). Target keeps arg0 in $s4 and the func_8000B9E8 record in $s3, with $s4 saved at 0x28 and $s5 at 0x2c. The draft gives arg0 $s5 and the record $s4, and its first dispatch emits bnez/jal in a different order from the target's beql-based dispatch. Tried: local repairs (shared_base_reload, loop_minuend_constant, truth_unnest on the EBA4 calls): best 21175 (no change) or worse (21320, 21453). Not tried: a full nested-if rewrite of the +0xC dispatch in assembly branch order, which the earlier handoff suggested.\ntry_local_repairs families shared_base_reload_local, loop_minuend_constant_local, ido_u8_truth_unnest_stepped_arg\nno improvement; best remains 21175",
-  "by": "claude-haiku-134",
-  "created_at": 1797936693.5655522,
-  "score_before": 19825,
-  "score_after": 19825,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e2740b2e94df8c3c456b068bfe1052b1d29dbed1023d2f184b0028c14dcf3518"
  },
  {
   "function": "byteSwapHalfwords",
@@ -16444,5 +16411,38 @@
   "score_before": 24577,
   "score_after": 12415,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:fa338777abd05d410f1464fa6cb09f7d59a356c56734f2a70fc246d531323bdf"
+ },
+ {
+  "function": "func_80215FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline (saved draft, revision e62743624082bf330036) rechecked at 21175; 358 mismatched rows. Local repairs: all six variants equal at 21175, no gain (global_scalar_type on D_8008A7A8, arg0 entry copy, narrow store temp, M2C_FIELD struct-view rewrite, single-field record, m2c spelling). The first mismatch is the prologue: target saves $s4 at 0x28($sp) with a 0x38 frame and moves $a0 into $s4, while the draft uses $s5 at 0x2c. The draft's frame and callee-saved register order are wrong before any body code is reached. Next step: rebuild the prologue so the saved-register set is {s0..s4} with arg0 in s4, then fix the do-while and the goto block_57 tail.",
+  "by": "claude-haiku-135",
+  "created_at": 1797921629.5870001,
+  "score_before": 19825,
+  "score_after": 19825
+ },
+ {
+  "function": "func_80215FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; the saved draft (rev e62743624082bf330036) rechecks at 21175 with 358 mismatched rows, and the handoff's local repairs did not move it. Observed in the target prologue: arg0 is saved in $s4 and the record from func_8000B9E8 in $s3 (the 0x10000000 call), so the draft's temp_v0 should be a long-lived s-reg rather than a temp. The dispatch is on record field +0xC (values 0, 1, 2, 3, else jump to func_80247444) with beql (branch-likely) on the first compare. Not tried: a rewrite of the dispatch as a plain if/else chain on +0xC with the saved-reg locals declared first. Next step: write the dispatch as nested ifs matching the branch order in the assembly (beq $v1,1 first, then slti 2), then fix the saved-register assignment before touching the case bodies.",
+  "by": "claude-haiku-134",
+  "created_at": 1797931531.250365,
+  "score_before": 19825,
+  "score_after": 19825
+ },
+ {
+  "function": "func_80215FF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not started; released at end of a low-effort pass. Nothing compiled on this claim. Baseline from the handoff (rev e62743624082bf330036) is 21175 with 358 mismatched rows when rechecked by the previous agent. Next step: rewrite the +0xC dispatch as nested ifs in assembly branch order, and pin arg0 and the func_8000B9E8 record to saved registers first.",
+  "by": "claude-haiku-135",
+  "created_at": 1797932132.2107992,
+  "score_before": 19825,
+  "score_after": 19825
+ },
+ {
+  "function": "func_80215FF0",
+  "text": "Compiled the m2c draft (rev 80cf437014c60de1bdc1, score 21175, 358 mismatched rows). Target keeps arg0 in $s4 and the func_8000B9E8 record in $s3, with $s4 saved at 0x28 and $s5 at 0x2c. The draft gives arg0 $s5 and the record $s4, and its first dispatch emits bnez/jal in a different order from the target's beql-based dispatch. Tried: local repairs (shared_base_reload, loop_minuend_constant, truth_unnest on the EBA4 calls): best 21175 (no change) or worse (21320, 21453). Not tried: a full nested-if rewrite of the +0xC dispatch in assembly branch order, which the earlier handoff suggested.\ntry_local_repairs families shared_base_reload_local, loop_minuend_constant_local, ido_u8_truth_unnest_stepped_arg\nno improvement; best remains 21175",
+  "by": "claude-haiku-134",
+  "created_at": 1797936693.5655522,
+  "score_before": 19825,
+  "score_after": 19825,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e2740b2e94df8c3c456b068bfe1052b1d29dbed1023d2f184b0028c14dcf3518"
  }
 ]
