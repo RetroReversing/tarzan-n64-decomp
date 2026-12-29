@@ -7232,15 +7232,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6c910e44c88b5d3bf39b30a87286b641e3274c5f1a551a05a18661505e5a44d6"
  },
  {
-  "function": "func_8021AD6C",
-  "text": "Not matched. Target is 1016 instructions (4064 bytes, code_8020F090 unit); my hand stub emits 131 instructions (score 102774; saved best 97824 is the machine draft and remains the start point, so do not start from my revision ef2a6b969c7d). The stub reproduces only the straight-line field stores (D_801921C4, the 0xC/0x14/0x16 stores on D_80192264, the D_8024F4Fx/0x100/32 setup). The target has a 0x28-byte frame (sw $ra at 0x20($sp)), while mine is 0x18; that is the first mismatch. The target's main body is branchy: `lui $t2,%hi(D_8024D65C)` / `beqz $t2` x44, and `jal func_8016DF24` x46, which the stub lacks. Next step: fix the frame size to 0x28 and rebuild the D_8024D65C/D_80192214 null-check branches from the target assembly before tuning anything else. Also, the stored D_8024F50C pointer stores use a field offset, not an array index; check that before reusing.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924721.136401,
-  "score_before": 97824,
-  "score_after": 97824,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e557299190add18e7e46c5c81e5757b24400cf5644eb5deca81d162d8412eef8"
- },
- {
   "function": "func_80217778",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. Target is 4092 bytes (code_8020F090 unit). The machine draft contains a jump table that is not in the project: the switch is cut where its jump was, and its cases are not drafted. Until the table's bytes are imported (memory_regions for the overlay) and the switch is regenerated, no candidate can match. Next step: import the jump table data for this overlay, regenerate the draft with the switch, then compile once and read the first mismatch. The draft's helper names (func_8000B9E8, func_8000E880, func_8000AD60, func_80163F64) are matched callees and can be reused.",
   "by": "claude-haiku-135",
@@ -16453,5 +16444,14 @@
   "score_before": 62878,
   "score_after": 62878,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:076f776f709a047c79469adaba298a769c5280ff4efca8ba815a2a731c96be32"
+ },
+ {
+  "function": "func_8021AD6C",
+  "text": "Not matched. Target is 1016 instructions (4064 bytes, code_8020F090 unit); my hand stub emits 131 instructions (score 102774; saved best 97824 is the machine draft and remains the start point, so do not start from my revision ef2a6b969c7d). The stub reproduces only the straight-line field stores (D_801921C4, the 0xC/0x14/0x16 stores on D_80192264, the D_8024F4Fx/0x100/32 setup). The target has a 0x28-byte frame (sw $ra at 0x20($sp)), while mine is 0x18; that is the first mismatch. The target's main body is branchy: `lui $t2,%hi(D_8024D65C)` / `beqz $t2` x44, and `jal func_8016DF24` x46, which the stub lacks. Next step: fix the frame size to 0x28 and rebuild the D_8024D65C/D_80192214 null-check branches from the target assembly before tuning anything else. Also, the stored D_8024F50C pointer stores use a field offset, not an array index; check that before reusing.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924721.136401,
+  "score_before": 97824,
+  "score_after": 97824,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e557299190add18e7e46c5c81e5757b24400cf5644eb5deca81d162d8412eef8"
  }
 ]
