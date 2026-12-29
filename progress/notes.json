@@ -6794,14 +6794,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
  },
  {
-  "function": "func_801BCAF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The function is 301 insns with two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6 at +0x200 in the draft). The draft's table symbols point at 0x80247900 and 0x80247928, but those bytes are ordinary code of func_80247728, not a jump table, so the real .rodata tables are not in the project. Without their addresses and contents the lui/%lo table loads cannot match, and the candidate (score 22213) has the switch cut out. Also: Rand_Range, func_8000B9E8, func_8000EC54, func_80166568, func_8016644C, func_80172110 are matched callees. Next step: import the real jump table (memory_regions.json or equivalent) at its rodata address, then regenerate the draft and rewrite the switches as C switch statements.",
-  "by": "claude-haiku-134",
-  "created_at": 1797921099.626539,
-  "score_before": 22213,
-  "score_after": 22213
- },
- {
   "function": "tickBurstTrigger",
   "text": "Best candidate revision a3d6ffa2db2476e75ec1, score 3955 (86.8%). Target 301 insns, ours 301-303, structure close. Remaining diff is register allocation: target copies arg0 into s7 before the first call (move $s7,$a0) and holds temp_s6 in s6; ours is inverted. Target saves 9 callee-saved regs (frame 0x50) including fp; ours saves fewer. Tried: volatile arg0 (worse, 4806), goto loop form (worse, 4101), k=0xFFA0 local (included in best), block-scoped self=arg0 copy before first call (no effect, 3955, revision 51a3a2f39d319771644b). Untested next step: keep arg0 live across the whole function via a top-level copy used for every arg0 read, to push arg0 into s7.",
   "by": "claude-haiku-135",
@@ -7753,14 +7745,6 @@
   "score_after": 20963
  },
  {
-  "function": "func_801BCAF0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. Two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6). The draft's table symbols at 0x80247900 and 0x80247928 are code of func_80247728, not jump tables, so the real rodata tables are not imported. No C compiled this pass. Next step: locate the jtbl address from the jr sites (get_assembly focus on \"jr\" lines, page 2+), import its bytes into the project data, then regenerate the draft and write the cases.",
-  "by": "claude-haiku-135",
-  "created_at": 1797928116.864049,
-  "score_before": 22213,
-  "score_after": 22213
- },
- {
   "function": "updateShotActor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released unworked this pass; no compile run. Best attempt on record is 10745 under the function's own profile, and the closer attempt scores 9480 under -fno-schedule-insns (from the earlier handoff). The draft has mismatched switch fallthrough/goto structure (case 6 sits inside an if in the middle of case 7's block; block_73/block_74 share exits), and the record types are guesses. Next step: re-check the switch layout against the ROM jump table before editing the record types, then compile the -fno-schedule-insns variant once with try_compiler.",
   "by": "claude-haiku-135",
@@ -8149,15 +8133,6 @@
   "score_before": 20963,
   "score_after": 20963,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:508cf3e3df969089339a90573950bf08c34ab2d351a439a134a6163b6b17bed9"
- },
- {
-  "function": "func_801BCAF0",
-  "text": "Not matched; blocked on data. Two jr-through-table switches (state word at arg0+0x48, cases 0..8; a second switch on rand 0..6). The draft's table symbols (0x80247900, 0x80247928) are code of func_80247728, not jump tables, so the real .rodata tables are not imported. Compiled once: stub scored 26943 (38 of 301 instructions), worse than the saved best 22213, so the saved best stays. Next step: locate the jump-table address from the two jr sites in the target and import it as data, then redraft the switch arms before compiling.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931061.638112,
-  "score_before": 22213,
-  "score_after": 22213,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:93ba6307b866bdc4ea5c4d4201324197caefe40811726e27285393474ec0cdff"
  },
  {
   "function": "updateDebrisActor",
@@ -16426,5 +16401,39 @@
   "score_before": 1210,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:d9f0163e2fecd6d0968c5d6a8a95e526de54068ef3bce74dcbffe0d380d7346d"
+ },
+ {
+  "function": "func_801BCAF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The function is 301 insns with two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6 at +0x200 in the draft). The draft's table symbols point at 0x80247900 and 0x80247928, but those bytes are ordinary code of func_80247728, not a jump table, so the real .rodata tables are not in the project. Without their addresses and contents the lui/%lo table loads cannot match, and the candidate (score 22213) has the switch cut out. Also: Rand_Range, func_8000B9E8, func_8000EC54, func_80166568, func_8016644C, func_80172110 are matched callees. Next step: import the real jump table (memory_regions.json or equivalent) at its rodata address, then regenerate the draft and rewrite the switches as C switch statements.",
+  "by": "claude-haiku-134",
+  "created_at": 1797921099.626539,
+  "score_before": 22213,
+  "score_after": 22213
+ },
+ {
+  "function": "func_801BCAF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. Two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6). The draft's table symbols at 0x80247900 and 0x80247928 are code of func_80247728, not jump tables, so the real rodata tables are not imported. No C compiled this pass. Next step: locate the jtbl address from the jr sites (get_assembly focus on \"jr\" lines, page 2+), import its bytes into the project data, then regenerate the draft and write the cases.",
+  "by": "claude-haiku-135",
+  "created_at": 1797928116.864049,
+  "score_before": 22213,
+  "score_after": 22213
+ },
+ {
+  "function": "func_801BCAF0",
+  "text": "Not matched; blocked on data. Two jr-through-table switches (state word at arg0+0x48, cases 0..8; a second switch on rand 0..6). The draft's table symbols (0x80247900, 0x80247928) are code of func_80247728, not jump tables, so the real .rodata tables are not imported. Compiled once: stub scored 26943 (38 of 301 instructions), worse than the saved best 22213, so the saved best stays. Next step: locate the jump-table address from the two jr sites in the target and import it as data, then redraft the switch arms before compiling.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931061.638112,
+  "score_before": 22213,
+  "score_after": 22213,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:93ba6307b866bdc4ea5c4d4201324197caefe40811726e27285393474ec0cdff"
+ },
+ {
+  "function": "func_801BCAF0",
+  "text": "Matched 9825 -> 235 -> 210 -> 0 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, no profile change). Both jump tables live in overlay code_80240000_D1E20: D_80247900 (rom 0xd9720, cases 0..8) and initChildActorState+0x1C / 0x80247928 (rom 0xd9748, cases 0..6 on Rand_Range(7U)). Rewrote from target asm + matched siblings updateEnemyBehaviorState/updateEnemyLungeAi (9825 -> 235), swapped pathLength/progress loads (235 -> 210), and redirected case 2 facing!=0 goto to the cross-jumped (state=7U; setSequenceIndex(seq, 6);) block (turn_c5:/turn_c3:, 210 -> 0). Queued repair request 1798557424-3c64 (extend goto_tail_order); overlay jtbl bug already queued as 1798557255-2512.",
+  "by": "manual-f22ce26d441b458a",
+  "created_at": 1798557427.982925,
+  "score_before": 235,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e317e67c3e50eeb041d3f187bd3c605896012c17b3a9b7adb9730cc46c6c9755"
  }
 ]
