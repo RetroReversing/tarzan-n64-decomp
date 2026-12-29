@@ -7171,14 +7171,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6547e6a578eb4058987a4f717805a7b7ff99804464e4f65a089c390a1a2b06bb"
  },
  {
-  "function": "func_80211318",
-  "text": "Not solved. Target is 742 asm lines (~700 instructions), ends with jr $ra at endlabel, so the extent looks right. Blockers: (1) a 5-entry jr jump table at D_8024F378 (switch on mC-1, range < 5) whose bytes are not in the project; the m2c draft cuts that switch, so the draft's return path is wrong. (2) Tail jumps to func_80242C48, func_80242968, func_80242C30, func_802423FC_code_80240000 and func_80240000_code_80240000 treat other code as labels/calls, so the function is probably not a single clean C function. (3) The current draft (score 69084) is far from the asm. My own compile attempt failed only because my source omitted the struct typedefs and externs from the draft. I read asm lines 0-172 and 700-742 only. Next step: import the D_8024F378 table bytes, then rewrite from asm lines 172-700, using the hand-written struct offsets 0x14/0x18/0x1C/0x38/0x48-0x50/0x60 and the D_801921C8 global.\nm2c machine draft with struct recs for offsets 0x38, 0xC, 0x14, 0x18, 0x1C and a 5-way lookup via *(&D_8024F378 + idx*4)\ncompile failed on my own source (missing typedefs and extern declarations); draft score 69084 unchanged",
-  "by": "claude-haiku-134",
-  "created_at": 1797924261.108759,
-  "score_before": 69084,
-  "score_after": 69084
- },
- {
   "function": "updateActorMotion",
   "text": "Not attempted to a match. The m2c draft (candidate ab4548d0cbc557c19757) is the baseline and was not measured as a complete source. Two of my compile_and_diff calls were partial stubs that did not include the draft's defines or struct typedefs, so they measured nothing; the candidate revision is now 9ab40d587a163eacf224 or dd0395f61e2e89109003, which are broken. Use get_candidate(base=\"last_compiling\") or base=\"saved_best\" to recover the draft before editing. The function is 3092 bytes with a switch on D_80192236 (cases 1-6 plus default); the m2c draft has a goto block_32 and loop_59/loop_78 labels, which suggests the switch was reconstructed poorly. Next step: measure the full draft with its defines and typedefs, then compare each switch case against asm.",
   "by": "claude-haiku-134",
@@ -16471,5 +16463,22 @@
   "score_before": 290,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e7036cf85399824f56f9b669312316b1d681b46c9a22f8a5d5206c3d0c88c30f"
+ },
+ {
+  "function": "func_80211318",
+  "text": "Not solved. Target is 742 asm lines (~700 instructions), ends with jr $ra at endlabel, so the extent looks right. Blockers: (1) a 5-entry jr jump table at D_8024F378 (switch on mC-1, range < 5) whose bytes are not in the project; the m2c draft cuts that switch, so the draft's return path is wrong. (2) Tail jumps to func_80242C48, func_80242968, func_80242C30, func_802423FC_code_80240000 and func_80240000_code_80240000 treat other code as labels/calls, so the function is probably not a single clean C function. (3) The current draft (score 69084) is far from the asm. My own compile attempt failed only because my source omitted the struct typedefs and externs from the draft. I read asm lines 0-172 and 700-742 only. Next step: import the D_8024F378 table bytes, then rewrite from asm lines 172-700, using the hand-written struct offsets 0x14/0x18/0x1C/0x38/0x48-0x50/0x60 and the D_801921C8 global.\nm2c machine draft with struct recs for offsets 0x38, 0xC, 0x14, 0x18, 0x1C and a 5-way lookup via *(&D_8024F378 + idx*4)\ncompile failed on my own source (missing typedefs and extern declarations); draft score 69084 unchanged",
+  "by": "claude-haiku-134",
+  "created_at": 1797924261.108759,
+  "score_before": 69084,
+  "score_after": 69084
+ },
+ {
+  "function": "func_80211318",
+  "text": "Matched 58357 -> 0 (633/633 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key edits: (1) rebuilt 5-case switch from colliding overlay jump table D_8024F378 (ROM 0x137918) in target order (5,1,3,2,4); (2) count = countActiveActors(); comp->listCount = count; D_8024D668 = count; and s32 trackRes; (3) local decl order wallOut,savedPos,pushOut,outcode,worldPos; (4) moved comp->curSpeed=60 after setSequenceIndex in case 3; (5) hoisted wallRadius=0x200 before switch for the 15 wall-check calls only; (6) staged r2=Rand_Range(4)-0x39; comp->turnRate=r1-r2; to prevent GCC 2.7.2 folding a-(b-K) into (a+K)-b; (7) moved comp->counter=20 above if(comp->anim!=NULL) in case 2; (8) s32 outcode[2]; (disclosed: sphereVsRotatedBox only writes a single word at outcode, so outcode[2] is 8-byte sizing to place worldPos at 0x50($sp) instead of 0x48($sp)).",
+  "by": "manual-74c5f278fa8143bc",
+  "created_at": 1798564329.712697,
+  "score_before": 7018,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:7f6985fee3c62d07c15a944fcbc46e06afdca457e4cc8950e918431bc6c3d34a"
  }
 ]
