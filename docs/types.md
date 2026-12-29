@@ -427,7 +427,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type10463` | 9 | 104 bytes | 0 | 1: [func\_80240664\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_80240664_code_80240000_1285A0.c "[[func_80240664_code_80240000_1285A0]]") |
 | `S_type10582` | 9 | 52 bytes | 0 | 1: `func_8020FCB0` |
 | `S_type10592` | 9 | 52 bytes | 0 | 1: [func\_8020FE34](../src/code_80240000_1285A0/func_8020FE34.c "[[func_8020FE34]]") |
-| `S_type12322` | 9 | 48 bytes | 0 | 1: `func_8024665C_code_80240000_112060` |
+| `S_type12322` | 9 | 48 bytes | 0 | 1: [func\_8024665C\_code\_80240000\_112060](../progress/src/func_8024665C_code_80240000_112060.c "[[func_8024665C_code_80240000_112060]]") |
 | `S_type12821` | 9 | 104 bytes | 0 | 1: `func_802197DC` |
 | `S_type12822` | 9 | 104 bytes | 0 | 1: `func_802197DC` |
 | `S_func_800011EC_arg0` | 8 | 84 bytes | 0 | 1: `func_800011EC` |
