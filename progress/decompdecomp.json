@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798587069.752497,
- "revision": 4564,
+ "saved_at": 1798587209.338213,
+ "revision": 4567,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -586,6 +586,19 @@
    "timeout": 20,
    "function": "resetPlayerMeterForAnim1D",
    "vram": 2149806140
+  },
+  "810852:2149785732": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "updateTrackCameraTarget",
+   "vram": 2149785732
   }
  },
  "instructions": "",
@@ -8411,8 +8424,9 @@
   },
   "updateTrackCameraTarget": {
    "vram": 2149785732,
-   "best_score": 16400,
-   "best_by": "manual-2b0365f5951749f2"
+   "matched_by": "manual-2b0365f5951749f2",
+   "readable": false,
+   "build": "src/actor/updateTrackCameraTarget.c"
   },
   "updatePlayerControlFrame": {
    "vram": 2149785760,

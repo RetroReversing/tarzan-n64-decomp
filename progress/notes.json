@@ -5935,14 +5935,6 @@
   "score_after": 9835
  },
  {
-  "function": "updateTrackCameraTarget",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft is rough: it uses an m2c_initial_frame union for the func_80004554 out-params, and it treats D_8008A7A8 offsets and &func_80235F70 as data. Next step: get_function(section=\"brief\") for the struct layouts of D_8008A7A8 and D_801921E0, then redraft with those types before any compile.",
-  "by": "claude-haiku-135",
-  "created_at": 1797912411.3078961,
-  "score_before": 4590,
-  "score_after": 4590
- },
- {
   "function": "resetPlayerMeterAnimAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft has duplicated return arms and a repeated 0x20..0x2C store block that should collapse into one tail. Next step: merge the duplicated tails into a single shared block, then compile. Check the callee declarations func_80233528 and func_80237188 first.",
   "by": "claude-haiku-135",
@@ -7988,15 +7980,6 @@
   "score_before": 505,
   "score_after": 505,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d2c4f19e0fab9ca5364a248000a4879a4ebdc3ee06140af372b59a7a1b425975"
- },
- {
-  "function": "updateTrackCameraTarget",
-  "text": "Stalled at 5475 (66.6%) with my rewrite (revision 74b8fac69191167777d9); the inherited saved best is 4590 and still scores better, so restore it before continuing. Fixes from the inherited draft that helped: func_80017AB8 takes one argument (the sum of squares), not four; func_80004554 gets a 3-word local array sp10 as its out pointer; the 0x31C stores into func_802363E4 come after the D_80086650 copy; &func_80235F70 offsets are 0x3C/0x40/0x44/0x30. Reassociating `D_8008A7A8 + (p->0x94 + 0x94)` helped (6035 to 5475). A local pointer `dst = &D_80086650` changed nothing (same 5475). Remaining: the target loads D_8008A7A8 twice (once for the 0x94 field, once for the base) and reloads D_80192214 for the 0x38 field; the compiler CSEs both. Next step: break the CSE by reading D_8008A7A8 into a local after the first store (the 0xC store through temp_v0 can alias the global), and recheck the head of the function against the assembly before tuning registers.",
-  "by": "claude-haiku-134",
-  "created_at": 1797929545.3446121,
-  "score_before": 4590,
-  "score_after": 4590,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6ed23576dcafbe42b6fce8a3782910d5727c2c9aca606bd84343021d5787d5ed"
  },
  {
   "function": "updateRaceInputState",
@@ -16623,5 +16606,22 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
+ },
+ {
+  "function": "updateTrackCameraTarget",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft is rough: it uses an m2c_initial_frame union for the func_80004554 out-params, and it treats D_8008A7A8 offsets and &func_80235F70 as data. Next step: get_function(section=\"brief\") for the struct layouts of D_8008A7A8 and D_801921E0, then redraft with those types before any compile.",
+  "by": "claude-haiku-135",
+  "created_at": 1797912411.3078961,
+  "score_before": 4590,
+  "score_after": 4590
+ },
+ {
+  "function": "updateTrackCameraTarget",
+  "text": "Stalled at 5475 (66.6%) with my rewrite (revision 74b8fac69191167777d9); the inherited saved best is 4590 and still scores better, so restore it before continuing. Fixes from the inherited draft that helped: func_80017AB8 takes one argument (the sum of squares), not four; func_80004554 gets a 3-word local array sp10 as its out pointer; the 0x31C stores into func_802363E4 come after the D_80086650 copy; &func_80235F70 offsets are 0x3C/0x40/0x44/0x30. Reassociating `D_8008A7A8 + (p->0x94 + 0x94)` helped (6035 to 5475). A local pointer `dst = &D_80086650` changed nothing (same 5475). Remaining: the target loads D_8008A7A8 twice (once for the 0x94 field, once for the base) and reloads D_80192214 for the 0x38 field; the compiler CSEs both. Next step: break the CSE by reading D_8008A7A8 into a local after the first store (the 0xC store through temp_v0 can alias the global), and recheck the head of the function against the assembly before tuning registers.",
+  "by": "claude-haiku-134",
+  "created_at": 1797929545.3446121,
+  "score_before": 4590,
+  "score_after": 4590,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6ed23576dcafbe42b6fce8a3782910d5727c2c9aca606bd84343021d5787d5ed"
  }
 ]
