@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798588019.0163,
- "revision": 4589,
+ "saved_at": 1798588209.538816,
+ "revision": 4591,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -755,6 +755,19 @@
    "timeout": 20,
    "function": "cacheAnchoredHitSpheres",
    "vram": 2149800444
+  },
+  "828988:2149843036": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "tickAmbientSound",
+   "vram": 2149843036
   }
  },
  "instructions": "",
@@ -10987,8 +11000,9 @@
   },
   "tickAmbientSound": {
    "vram": 2149843036,
-   "best_score": 700,
-   "best_by": "manual-293b4e4b5e2b4516"
+   "matched_by": "manual-293b4e4b5e2b4516",
+   "readable": false,
+   "build": "src/audio/tickAmbientSound.c"
   },
   "tickAmbientSoundOverlay": {
    "vram": 2149843052,
