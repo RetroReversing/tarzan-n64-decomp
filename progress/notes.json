@@ -7290,15 +7290,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:df3fdd6f8489101ce9ce7a2cec916544e2424301f9fb98df9d181ec8c5f0a07b"
  },
  {
-  "function": "func_801BD270",
-  "text": "Cannot get closer this lease: the draft's switch jump table is not in the project, so the case bodies cannot be drafted until the table's bytes are imported (memory_regions.json for the overlay). Only one placeholder compile was made (score 173365; saved best 168298). Next step: import the jump table, regenerate the m2c draft, then rebuild the switch with the calls and the beqz $s2 guard as a first pass.",
-  "by": "claude-haiku-134",
-  "created_at": 1797925234.820926,
-  "score_before": 168298,
-  "score_after": 168298,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:339e6a309d1f3e48963269a8ee5161e9805bb47bd2eca197ef2ea279ba44170e"
- },
- {
   "function": "setupSprayTrigger",
   "text": "Cannot get closer from the current inputs. Target is 1947 instructions (7788 bytes); the best draft emits 51. My hand draft (revision 0a147cbfa0df0754bc64) scored 189936, worse than the candidate. Frame is -0x20 with saves of s0..s2 and ra; target uses s2 for the object pointer. The draft has no control flow beyond the first two branches, and the switch's jump table is not drafted. Next step: rebuild the object-pointer loop from the target assembly (move $s2,$a0 is repeated ~170 times, so there are many call sites with the same shape) before tuning registers. Do not start with register or stack fixes.",
   "by": "claude-haiku-135",
@@ -16453,5 +16444,14 @@
   "score_before": 97824,
   "score_after": 97824,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e557299190add18e7e46c5c81e5757b24400cf5644eb5deca81d162d8412eef8"
+ },
+ {
+  "function": "func_801BD270",
+  "text": "Cannot get closer this lease: the draft's switch jump table is not in the project, so the case bodies cannot be drafted until the table's bytes are imported (memory_regions.json for the overlay). Only one placeholder compile was made (score 173365; saved best 168298). Next step: import the jump table, regenerate the m2c draft, then rebuild the switch with the calls and the beqz $s2 guard as a first pass.",
+  "by": "claude-haiku-134",
+  "created_at": 1797925234.820926,
+  "score_before": 168298,
+  "score_after": 168298,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:339e6a309d1f3e48963269a8ee5161e9805bb47bd2eca197ef2ea279ba44170e"
  }
 ]
