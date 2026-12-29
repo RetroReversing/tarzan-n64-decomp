@@ -7078,15 +7078,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:af74ba0f9cf02b0bad2e30ec2aa49c8de14ea0b14e656d63258a09059cd2a330"
  },
  {
-  "function": "func_80212FA4",
-  "text": "Compiled the m2c draft (revision 82dee4fed6c66cdded14, unchanged apart from the lookup of a larger union). Score 15871 (67.2%), worse than the saved best 14596. First mismatch is the frame: target prologue uses addiu $sp,-0x80 and saves $ra at 0x78, but candidate has -0x88 with $ra at 0x80 because the m2c_initial_frame union bytes[76] is too large. Next step: reduce the union to bytes[68] so the frame is 0x80, then recheck the first branch order and the lui $a1 vs $a0 register choice.\ncompile of m2c draft with m2c_initial_frame union\nscore 15871, frame 0x88 vs target 0x80, first branch row differs",
-  "by": "claude-haiku-135",
-  "created_at": 1797923272.003476,
-  "score_before": 15871,
-  "score_after": 15871,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:73be92ab8a08dd250b031fda39f38ab028c597968a465a0ad5ae5d6dc8edc7c7"
- },
- {
   "function": "func_80005188",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released without a compile. The brief lists a -fno-strength-reduce profile result of 19347 from an earlier compile, and the candidate under the default profile scores 29200. Next step: try_compiler with that flag set on the saved candidate before any rewrite.",
   "by": "claude-haiku-135",
@@ -16435,5 +16426,23 @@
   "score_before": 235,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e317e67c3e50eeb041d3f187bd3c605896012c17b3a9b7adb9730cc46c6c9755"
+ },
+ {
+  "function": "func_80212FA4",
+  "text": "Compiled the m2c draft (revision 82dee4fed6c66cdded14, unchanged apart from the lookup of a larger union). Score 15871 (67.2%), worse than the saved best 14596. First mismatch is the frame: target prologue uses addiu $sp,-0x80 and saves $ra at 0x78, but candidate has -0x88 with $ra at 0x80 because the m2c_initial_frame union bytes[76] is too large. Next step: reduce the union to bytes[68] so the frame is 0x80, then recheck the first branch order and the lui $a1 vs $a0 register choice.\ncompile of m2c draft with m2c_initial_frame union\nscore 15871, frame 0x88 vs target 0x80, first branch row differs",
+  "by": "claude-haiku-135",
+  "created_at": 1797923272.003476,
+  "score_before": 15871,
+  "score_after": 15871,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:73be92ab8a08dd250b031fda39f38ab028c597968a465a0ad5ae5d6dc8edc7c7"
+ },
+ {
+  "function": "func_80212FA4",
+  "text": "Matched 0 (485 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Note: s32 pad[2] accounts for 8 bytes at 0x58..0x5F (0x80 vs 0x78 frame; sp18..sp48 are Vec3i aligned to 0x10). Key controlled ablations vs 0: trackRes s16=885, speed else-if=1510, sp18 field-by-field=1315, prevPos field-by-field=585, trig->sin as angleSinTable=755, no inline distSqXZ=2440, rotY u16=400, rand add reversed=225, case9 separate var=15, distSqXZ swapped=10, no pad[2]=16.",
+  "by": "manual-04c2f4b344b64d90",
+  "created_at": 1798557897.862867,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:6398b9e67e52449777a49bb50a93451f5b905dad3daa675aa8e42bfd31ddc578"
  }
 ]

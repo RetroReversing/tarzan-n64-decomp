@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798565111.477839,
- "revision": 4519,
+ "saved_at": 1798565260.545018,
+ "revision": 4520,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -651,6 +651,19 @@
    "timeout": 20,
    "function": "func_802438AC_code_80240000_1285A0",
    "vram": 2149857452
+  },
+  "1230004:2149859092": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80212FA4",
+   "vram": 2149859092
   }
  },
  "instructions": "",
@@ -13968,8 +13981,8 @@
   },
   "func_80212FA4": {
    "vram": 2149859092,
-   "best_score": 11796,
-   "best_by": "autopilot"
+   "matched_by": "manual-04c2f4b344b64d90",
+   "readable": false
   },
   "updateTimedActorSpawner": {
    "vram": 2149859240,
