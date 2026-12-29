@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798588325.837811,
- "revision": 4594,
+ "saved_at": 1798588361.373184,
+ "revision": 4595,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -794,6 +794,19 @@
    "timeout": 20,
    "function": "noopSegmentSlotHandler",
    "vram": 2149843072
+  },
+  "829032:2149843080": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "noopOverlayCallback",
+   "vram": 2149843080
   }
  },
  "instructions": "",
@@ -11073,8 +11086,9 @@
   },
   "noopOverlayCallback": {
    "vram": 2149843080,
-   "best_score": 200,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false,
+   "build": "src/actor/noopOverlayCallback.c"
   },
   "updateAmbientSoundTick": {
    "vram": 2149843084,

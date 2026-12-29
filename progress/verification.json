@@ -145793,9 +145793,9 @@
     "platform": "n64",
     "rom_sha1": "44c63a89e1e8f9eeee0aa4b45442822feb3cc579"
    },
-   "symbols_sha256": "8ec4ad59f88a1edd22e73e26e63aeeb7a6701c7fe17d6a45757ea235d79aa2df",
-   "recorded_at": 1798544731.569538,
-   "attempt_id": 296352758723,
+   "symbols_sha256": "8752eb865eb46c3ef3146e118c2892e3c72e79794067bdf605d5b7ce48b2dc68",
+   "recorded_at": 1798587687.679181,
+   "attempt_id": 296352759273,
    "source_sha256": "53186b7656c94cb9fc0d6a0876daa770bc423675d8a48bee1a0647d5bcbb1ec2",
    "header_sha256": "78c95a209fd89b0c4ebefcfb607e3d5d6d87a7d7cf0ee985149811a5af108ffc",
    "context_version": 135,
@@ -145834,7 +145834,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "settings_source": "compile invocation snapshot",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -145843,13 +145843,28 @@
      "region": "North America",
      "byte_order": "z64"
     },
+    "effective_command": [
+     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
+     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
+     "-c",
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O2",
+     "-I{include}",
+     "{src}",
+     "-o",
+     "{obj}"
+    ],
+    "language": "c",
     "context_unit": "code_801AC9D8_0CA658",
     "scoring_revision": "54afd0ad572da24310aaf0fb494767b85a61a6263ea9b5ea17b60511306833e8",
     "context_sha256": "78c95a209fd89b0c4ebefcfb607e3d5d6d87a7d7cf0ee985149811a5af108ffc"
    },
    "target_sha256": "78aa5094d5ec7291c79f799c009d04f06c2f20187988e3dcc8d35ee5efdbb378",
    "relocations_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-   "vram": 2149257560,
+   "vram": 2149843080,
    "unit": "code_801AC9D8_0CA658",
    "mode": "rom"
   },
