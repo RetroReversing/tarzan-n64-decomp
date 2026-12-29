@@ -16462,5 +16462,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
+ },
+ {
+  "function": "func_802357FC_code_80232018_BF808",
+  "text": "Matched byte-identical (0, 238 insns) with default profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from matched overlay neighbours (func_80232E34, updatePlayerStateFrame, func_8023491C) with tryHurt/tryState6/tryState3/tryState1/tryStateD inline helpers -> 290 on first compile. Two decisive fixes: (1) inlining setAnim(0x1A, M2C_FIELD(&updateTaggedPlayerFrame, s32 *, 0x68)) directly swapped playerAnimScript load before script table load (290 -> 250); (2) binding constant 8 inside the mode != 8 guard (via static inline enterState(8, fn) or local s32 st = 8;) kept playerMode != 8 as a constant compare (emitting andi 0xFFFF), moved 8 into $a0 with nop in beq delay slot, and avoided duplicating addiu $v0, $zero, 8 (250 -> 0). Also confirmed tryHurt() return value is unused (falls straight into tryState6) and the tail calls if (tryStateD()) setAnim(0x1A, ...). No scaffolding.",
+  "by": "manual-359dd3fe749d453c",
+  "created_at": 1798563050.032371,
+  "score_before": 290,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e7036cf85399824f56f9b669312316b1d681b46c9a22f8a5d5206c3d0c88c30f"
  }
 ]
