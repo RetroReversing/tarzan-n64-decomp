@@ -704,6 +704,19 @@
     "-fno-strength-reduce"
    ],
    "timeout": 20
+  },
+  "1278124:2149844524": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_8024062C_code_80240008",
+   "vram": 2149844524
   }
  },
  "instructions": "",
@@ -12579,8 +12592,8 @@
   },
   "func_8024062C_code_80240008": {
    "vram": 2149844524,
-   "best_score": 15490,
-   "best_by": "autopilot"
+   "matched_by": "manual-4a30d31fe4064e37",
+   "readable": false
   },
   "func_80240664_code_80240000_1285A0": {
    "vram": 2149844580,
