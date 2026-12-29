@@ -469,6 +469,19 @@
    "timeout": 20,
    "function": "func_802329D8_code_80232018_BF808",
    "vram": 2149788120
+  },
+  "787892:2149789124": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "startPlayerIdleAnim",
+   "vram": 2149789124
   }
  },
  "instructions": "",
@@ -8730,8 +8743,9 @@
   },
   "startPlayerIdleAnim": {
    "vram": 2149789124,
-   "best_score": 2800,
-   "best_by": "autopilot"
+   "matched_by": "autopilot",
+   "readable": false,
+   "build": "src/actor/player/startPlayerIdleAnim.c"
   },
   "tryEnterMode31OnHold": {
    "vram": 2149789176,
