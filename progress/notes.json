@@ -6224,15 +6224,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:843e85033ac74bdf32daefd2326ca8607e07f7f58b509ffbab490978d25112fc"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Best in this claim: 6380 (61.3%) from the provided m2c-based candidate; my restructurings were worse (6680 and 5040-class). Structure in the ROM: the first branch is `D_801921B8 == 2` (beq to the case-2 block), the second is `== 9`, then the default. The 0x19 threshold belongs to the ==2 arm and 0x41 to the ==9 arm and the fallback arm. Two D_80190008 jump-table entries differ, so the switch labels (case 3/2/6/4/5/9/default) also need checking.\n\nNext step: keep the 6380 candidate and fix the arm order and the ==2 / ==9 chain first (layout of the first arm, beq vs bne), then the switch-case block order. Do not repeat the swapped-arm version (6680) or the first nested version (6380 with bne 0x88).",
-  "by": "claude-haiku-134",
-  "created_at": 1797915931.0498612,
-  "score_before": 6380,
-  "score_after": 6380,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
- },
- {
   "function": "updatePathFollow",
   "text": "Best = revision 16112edc4624ba7a85b3, score 2185 (the m2c draft with the func_80169454 and D_8008A7A8 declarations; it has 4 pointer/int warnings). Target 167 insns. Remaining diff: register roles for arg0 (target loads 0x14 into $v1 and 0xC into $a0; ours the other way round), the `addiu $s5,$v1,3` placed before the loop, and `lui $s3,0x7fff` for var_s3. Tried: retyping var_s2 as void* and func_80169454 as (void*, void*, s32*) with warnings cleared -> 2505 (worse). Next step (untested): swap the declaration order of temp_v1/temp_a2 so the loads of 0x14 and 0xC come out in the target order, starting from the 2185 candidate.\nvoid* retype of var_s2 and func_80169454 signature\n2505, worse than 2185",
   "by": "claude-haiku-135",
@@ -9076,15 +9067,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3dcec7e4f95b2e3642601c9fdd53b3a54df039d24f0360f4b495910558834d60"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: this saved C scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (7 functions of this project were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797953100.756939,
-  "score_before": 6380,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
- },
- {
   "function": "updateMovingObject",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8049 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (7 functions of this project were built with it), 9230 under its own settings (the saved C: 7499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -9764,15 +9746,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3dcec7e4f95b2e3642601c9fdd53b3a54df039d24f0360f4b495910558834d60"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798129961.371639,
-  "score_before": 6380,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
- },
- {
   "function": "updateMovingObject",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8049 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), 9230 under its own settings (the saved C: 7499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10275,15 +10248,6 @@
   "score_before": 6912,
   "score_after": 8049,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:580c46c24a0cfe6cc2e353d1dc0fdc490a255f1fc0a43202212508ca69f624ef"
- },
- {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798324771.1628108,
-  "score_before": 4655,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  },
  {
   "function": "updateHealthBarHud",
@@ -11602,15 +11566,6 @@
   "score_before": 40,
   "score_after": 4060,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:15bda4539923e870ad3a1ddeb248a8fe268a6532aec2e19cb1e87c24a860c3fa"
- },
- {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (13 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798362763.825374,
-  "score_before": 4655,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  },
  {
   "function": "tryPlayerHitReaction",
@@ -16623,5 +16578,50 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Best in this claim: 6380 (61.3%) from the provided m2c-based candidate; my restructurings were worse (6680 and 5040-class). Structure in the ROM: the first branch is `D_801921B8 == 2` (beq to the case-2 block), the second is `== 9`, then the default. The 0x19 threshold belongs to the ==2 arm and 0x41 to the ==9 arm and the fallback arm. Two D_80190008 jump-table entries differ, so the switch labels (case 3/2/6/4/5/9/default) also need checking.\n\nNext step: keep the 6380 candidate and fix the arm order and the ==2 / ==9 chain first (layout of the first arm, beq vs bne), then the switch-case block order. Do not repeat the swapped-arm version (6680) or the first nested version (6380 with bne 0x88).",
+  "by": "claude-haiku-134",
+  "created_at": 1797915931.0498612,
+  "score_before": 6380,
+  "score_after": 6380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: this saved C scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (7 functions of this project were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797953100.756939,
+  "score_before": 6380,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798129961.371639,
+  "score_before": 6380,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798324771.1628108,
+  "score_before": 4655,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (13 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798362763.825374,
+  "score_before": 4655,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  }
 ]
