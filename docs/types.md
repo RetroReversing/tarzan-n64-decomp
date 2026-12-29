@@ -118,7 +118,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80003A4C_arg1` | 12 | 46 bytes | 0 | 34: `func_80003A4C`, `func_800040B4`, `func_80004198`, `func_80004254`, `func_800042B0`, … |
 | `S_D_800DD298` | 118 | 386 bytes | 1 | 31: [copyMidiController](../src/audio/copyMidiController.c "[[copyMidiController]]"), [initPlayerChannels](../src/audio/initPlayerChannels.c "[[initPlayerChannels]]"), [seqReadIndirectVar](../src/audio/seqReadIndirectVar.c "[[seqReadIndirectVar]]"), [seqWriteIndirectVar](../src/audio/seqWriteIndirectVar.c "[[seqWriteIndirectVar]]"), `func_8002EA48`, … |
 | `S_func_80009220_arg1` | 11 | 13,732 bytes | 0 | 30: `func_80008AFC`, `func_80008C8C`, `func_80009220`, `func_8000930C`, `func_8000A59C`, … |
-| `S_D_800E20F8` | 10 | 112 bytes | 0 | 29: `func_80000930`, [func\_80005188](../progress/src/func_80005188.c "[[func_80005188]]"), `func_80007594`, `func_80007968`, `func_800083A0`, … |
+| `S_D_800E20F8` | 10 | 112 bytes | 0 | 29: `func_80000930`, [func\_80005188](../src/main/func_80005188.c "[[func_80005188]]"), `func_80007594`, `func_80007968`, `func_800083A0`, … |
 | `S_D_80086650` | 26 | 180 bytes | 1 | 26: `func_80000C30`, `func_800011EC`, `func_800020FC`, `func_8000E7C4`, `func_80019B28`, … |
 | `S_D_8006B624` | 50 | 4,085 bytes | 0 | 25: `func_80027C90`, [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), `func_800286F0`, [seqUpdateNoteList](../src/audio/seqUpdateNoteList.c "[[seqUpdateNoteList]]"), `updateSeqChannelsAlt`, … |
 | `S_func_800062E8_arg1` | 17 | 324 bytes | 0 | 21: `func_800062E8`, `func_800064C8`, `func_80006564`, `func_800065B4`, `func_80006678`, … |
@@ -135,7 +135,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8009ECF4` | 2 | 8 bytes | 0 | 12: `func_8000B1B4`, `func_8016B3A0`, `func_8016D0C0`, `func_8016FAD0`, `func_801701DC`, … |
 | `S___osRunningThread` | 2 | 284 bytes | 0 | 12: `func_8003BFC0`, [osJamMesg](../src/libultra/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/libultra/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/libultra/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, … |
 | `S___osRunningThread_0` | 60 | 432 bytes | 0 | 11: [osJamMesg](../src/libultra/osJamMesg.c "[[osJamMesg]]"), [osRecvMesg](../src/libultra/osRecvMesg.c "[[osRecvMesg]]"), [osSendMesg](../src/libultra/osSendMesg.c "[[osSendMesg]]"), `func_8003EA90`, [osSetThreadPri](../src/libultra/osSetThreadPri.c "[[osSetThreadPri]]"), … |
-| `S_func_80163064_arg0` | 8 | 84 bytes | 0 | 11: `func_80163064`, [func\_8019CE44](../progress/src/func_8019CE44.c "[[func_8019CE44]]"), [func\_80234320\_code\_80232018\_B42F8](../progress/src/func_80234320_code_80232018_B42F8.c "[[func_80234320_code_80232018_B42F8]]"), [func\_802344D0\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_802344D0_code_80232018_B42F8.c "[[func_802344D0_code_80232018_B42F8]]"), `func_80234688_code_80232010`, … |
+| `S_func_80163064_arg0` | 8 | 84 bytes | 0 | 11: `func_80163064`, [func\_8019CE44](../src/code_80232018_B42F8/func_8019CE44.c "[[func_8019CE44]]"), [func\_80234320\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_80234320_code_80232018_B42F8.c "[[func_80234320_code_80232018_B42F8]]"), [func\_802344D0\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_802344D0_code_80232018_B42F8.c "[[func_802344D0_code_80232018_B42F8]]"), `func_80234688_code_80232010`, … |
 | `S_D_800867A0` | 4 | 16 bytes | 0 | 11: `func_80013070`, `func_80013194`, `func_80013284`, `func_80013344`, `func_8001338C`, … |
 | `S_D_800833B0` | 19 | 68 bytes | 0 | 10: [computeSourceAttenuation](../src/audio/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [soundVoiceStart](../src/audio/soundVoiceStart.c "[[soundVoiceStart]]"), [playSoundEffect](../src/audio/playSoundEffect.c "[[playSoundEffect]]"), `func_8003A7B8`, `func_8003A9C8`, … |
 | `S_func_80004920_arg0` | 7 | 28 bytes | 0 | 10: `func_80004920`, `func_8000494C`, `func_8016F448`, `func_8016FB20`, `func_80171568`, … |
@@ -179,7 +179,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8000EC24_arg0` | 10 | 46 bytes | 0 | 5: `func_8000EC24`, `func_8000F718`, `func_801D2044`, `func_801D2368`, `func_801D24FC` |
 | `S_func_800020FC_arg2` | 9 | 91 bytes | 0 | 5: `func_800020FC`, `func_80019EE4`, `func_8001B4E4`, `func_800219C4`, `func_8016B134` |
 | `S_D_8009F510` | 8 | 24 bytes | 0 | 5: `func_80015314`, `func_80015CC0`, `func_8001A880`, `func_8001AAF4`, `func_8001BBBC` |
-| `S__decodeEDL0_arg0` | 8 | 32 bytes | 0 | 5: `_decodeEDL0`, [func\_8001EA18](../progress/src/func_8001EA18.c "[[func_8001EA18]]"), `func_8001F4C8`, `func_8001F52C`, `func_8001F5E4` |
+| `S__decodeEDL0_arg0` | 8 | 32 bytes | 0 | 5: `_decodeEDL0`, [func\_8001EA18](../src/main/func_8001EA18.c "[[func_8001EA18]]"), `func_8001F4C8`, `func_8001F52C`, `func_8001F5E4` |
 | `S_func_8000A17C_arg0` | 7 | 56 bytes | 0 | 5: `func_8000A17C`, `func_8000A3E0`, `func_8000A470`, `func_8000BFC4`, `func_8016CB9C` |
 | `S_D_80177798` | 7 | 108 bytes | 0 | 5: `func_8000A44C`, `func_8000A470`, `func_8000BFC4`, `func_8000C068`, `func_8016CB9C` |
 | `S_func_80161B58_arg0` | 6 | 84 bytes | 0 | 5: `func_80161B58`, `func_80161D78`, `func_80162030`, `func_801622B8`, `func_80162A70` |
@@ -188,7 +188,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_80082E04` | 4 | 16 bytes | 0 | 5: `func_8002E880`, [voiceListRemove](../src/audio/voiceListRemove.c "[[voiceListRemove]]"), `func_8002EA48`, [soundResolveHandle](../src/audio/soundResolveHandle.c "[[soundResolveHandle]]"), `func_8002F878` |
 | `S_D_80077BB0` | 3 | 33 bytes | 0 | 5: [voiceStoreParam](../src/audio/voiceStoreParam.c "[[voiceStoreParam]]"), [storeMidiControllerValue](../src/audio/storeMidiControllerValue.c "[[storeMidiControllerValue]]"), `func_8002C034`, [getMidiControllerValue](../src/audio/getMidiControllerValue.c "[[getMidiControllerValue]]"), [copyMidiController](../src/audio/copyMidiController.c "[[copyMidiController]]") |
 | `S_D_80078D80` | 3 | 12 bytes | 0 | 5: [keyTableRegister](../src/libultra/keyTableRegister.c "[[keyTableRegister]]"), [removeKeyTableEntry](../src/libultra/removeKeyTableEntry.c "[[removeKeyTableEntry]]"), [acquireResourceEntry](../src/libultra/acquireResourceEntry.c "[[acquireResourceEntry]]"), [releaseResourceById](../src/libultra/releaseResourceById.c "[[releaseResourceById]]"), [findKeyRecord](../src/libultra/findKeyRecord.c "[[findKeyRecord]]") |
-| `S_func_800020FC_arg0` | 21 | 96 bytes | 0 | 4: `func_80002080`, `func_800020FC`, `func_8001B4E4`, [func\_8001D6B4](../progress/src/func_8001D6B4.c "[[func_8001D6B4]]") |
+| `S_func_800020FC_arg0` | 21 | 96 bytes | 0 | 4: `func_80002080`, `func_800020FC`, `func_8001B4E4`, [func\_8001D6B4](../src/main/func_8001D6B4.c "[[func_8001D6B4]]") |
 | `S__Putfld_arg0` | 15 | 53 bytes | 1 | 4: `_Putfld`, `_Litob`, `_Ldtob`, `_Genld` |
 | `S_pushSceneGroup_arg0` | 11 | 40 bytes | 0 | 4: [pushSceneGroup](../src/actor/pushSceneGroup.c "[[pushSceneGroup]]"), [popAndUnloadSceneGroup](../src/scene/popAndUnloadSceneGroup.c "[[popAndUnloadSceneGroup]]"), [startSceneGroupSound](../src/audio/startSceneGroupSound.c "[[startSceneGroupSound]]"), [runSceneGroupEntry](../src/audio/runSceneGroupEntry.c "[[runSceneGroupEntry]]") |
 | `S_D_800DD1D0` | 8 | 32 bytes | 0 | 4: `osSetTimer`, `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/libultra/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/libultra/__osInsertTimer.c "[[__osInsertTimer]]") |
@@ -223,7 +223,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_80003540_arg1` | 9 | 44 bytes | 0 | 3: `func_80003540`, `func_80003ADC`, `func_8016B788` |
 | `S_func_8001BBBC_arg0` | 9 | 58 bytes | 0 | 3: `func_80015314`, `func_80015CC0`, `func_8001BBBC` |
 | `S_func_801644B8_arg1` | 8 | 48 bytes | 0 | 3: `func_80163430`, `func_80163A08`, `func_801644B8` |
-| `S_func_80240B0C_code_80240000_1285A0_ret` | 8 | 168 bytes | 0 | 3: `func_80240B0C_code_80240000_1285A0`, [func\_8021AD6C](../progress/src/func_8021AD6C.c "[[func_8021AD6C]]"), [func\_8024C004\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_8024C004_code_80240000_1285A0.c "[[func_8024C004_code_80240000_1285A0]]") |
+| `S_func_80240B0C_code_80240000_1285A0_ret` | 8 | 168 bytes | 0 | 3: `func_80240B0C_code_80240000_1285A0`, [func\_8021AD6C](../src/code_80240000_1285A0/func_8021AD6C.c "[[func_8021AD6C]]"), [func\_8024C004\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_8024C004_code_80240000_1285A0.c "[[func_8024C004_code_80240000_1285A0]]") |
 | `S_func_80241570_code_80240000_112060_arg0` | 8 | 76 bytes | 0 | 3: `func_80241570_code_80240000_112060`, `func_80241B4C_code_80240000_112060`, `func_80241FB0_code_80240000_112060` |
 | `S_func_800062E8_arg0` | 7 | 16 bytes | 0 | 3: `func_800062E8`, `func_80006564`, `func_800065B4` |
 | `S_func_80027C90_arg3` | 7 | 24 bytes | 1 | 3: `func_80027C90`, [updateSeqChannels](../src/audio/updateSeqChannels.c "[[updateSeqChannels]]"), [advanceSequenceTracks](../src/audio/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
@@ -232,7 +232,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_800A5520` | 6 | 24 bytes | 0 | 3: `func_8000E538`, `func_8000E690`, `func_8000E7C4` |
 | `S_audioUpdateClipSelection_arg1` | 6 | 8 bytes | 0 | 3: [audioUpdateClipSelection](../src/audio/audioUpdateClipSelection.c "[[audioUpdateClipSelection]]"), [adjustVoiceLevelAndRefreshClip](../src/audio/adjustVoiceLevelAndRefreshClip.c "[[adjustVoiceLevelAndRefreshClip]]"), `func_80030B00` |
 | `S_func_80165A90_arg0` | 6 | 84 bytes | 0 | 3: `func_80165A90`, `func_80165D34`, `func_80165FF4` |
-| `S_func_80166A2C_arg1` | 6 | 280 bytes | 0 | 3: `func_80166A2C`, [func\_80243194\_code\_80240000\_D1E20](../progress/src/func_80243194_code_80240000_D1E20.c "[[func_80243194_code_80240000_D1E20]]"), `func_80244EE4` |
+| `S_func_80166A2C_arg1` | 6 | 280 bytes | 0 | 3: `func_80166A2C`, [func\_80243194\_code\_80240000\_D1E20](../src/code_80240000_D1E20/func_80243194_code_80240000_D1E20.c "[[func_80243194_code_80240000_D1E20]]"), `func_80244EE4` |
 | `S_func_800096C0_arg0` | 5 | 16 bytes | 0 | 3: `func_800096C0`, `func_800113AC`, `func_80160710` |
 | `S_D_8005BB34` | 5 | 14 bytes | 0 | 3: `func_80020C40`, `func_80020D10`, `func_80020DA8` |
 | `S_func_80027C90_arg0` | 5 | 6 bytes | 0 | 3: `func_80027C90`, [stepSequenceTracks](../src/audio/stepSequenceTracks.c "[[stepSequenceTracks]]"), [advanceSequenceTracks](../src/audio/advanceSequenceTracks.c "[[advanceSequenceTracks]]") |
@@ -289,7 +289,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_8001C27C_arg1` | 4 | 32 bytes | 0 | 2: `func_8001C27C`, `func_8001CD14` |
 | `S_func_800207B4_arg0` | 4 | 12 bytes | 0 | 2: `func_800207B4`, `func_80020A8C` |
 | `S_func_8016A250_ret` | 4 | 56 bytes | 0 | 2: `func_80163A08`, `func_8016A250` |
-| `S_D_8023D0B0` | 4 | 22 bytes | 0 | 2: [func\_8019F278](../progress/src/func_8019F278.c "[[func_8019F278]]"), `func_80236B08_code_80232018_B42F8` |
+| `S_D_8023D0B0` | 4 | 22 bytes | 0 | 2: [func\_8019F278](../src/code_80232018_B42F8/func_8019F278.c "[[func_8019F278]]"), `func_80236B08_code_80232018_B42F8` |
 | `S_func_80242A24_arg0` | 4 | 84 bytes | 0 | 2: `func_80242A24`, `func_80242AA8` |
 | `S_func_80212E9C_arg0` | 4 | 74 bytes | 0 | 2: `func_80212E9C`, `func_80213738` |
 | `S_func_80001530_arg2` | 3 | 12 bytes | 0 | 2: `func_80001530`, `func_800207F8` |
@@ -309,7 +309,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_func_802418EC_arg0` | 3 | 32 bytes | 0 | 2: `func_80241814`, `func_802418EC` |
 | `S_func_80167560_arg0` | 3 | 80 bytes | 0 | 2: `func_80167560`, `func_80242EF0` |
 | `S_func_80215DE8_arg0` | 3 | 60 bytes | 0 | 2: `func_801D4EDC`, `func_80215DE8` |
-| `S_D_8024F4E0` | 3 | 12 bytes | 0 | 2: `func_80218ED0`, [func\_80219288](../progress/src/func_80219288.c "[[func_80219288]]") |
+| `S_D_8024F4E0` | 3 | 12 bytes | 0 | 2: `func_80218ED0`, [func\_80219288](../src/code_80240000_1285A0/func_80219288.c "[[func_80219288]]") |
 | `S_D_8005B4D4` | 2 | 52 bytes | 0 | 2: `func_800146D0`, `func_80014FA0` |
 | `S_func_8001AF80_arg0` | 2 | 52 bytes | 0 | 2: `func_8001AF80`, `func_8001AFB8` |
 | `S_D_80085FF0` | 2 | 16 bytes | 0 | 2: `func_8001FF7C`, [startDmaQueue](../src/libultra/startDmaQueue.c "[[startDmaQueue]]") |
@@ -326,7 +326,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_D_8005A154` | 2 | 8 bytes | 0 | 2: `func_8000085C`, `func_8016B134` |
 | `S_func_8024062C_code_80240008_arg0` | 2 | 74 bytes | 0 | 2: [func\_8024062C\_code\_80240008](../progress/src/func_8024062C_code_80240008.c "[[func_8024062C_code_80240008]]"), `func_80241830_code_80240008` |
 | `S_func_80240EA0_code_80240008_arg0` | 2 | 80 bytes | 0 | 2: `func_80240EA0_code_80240008`, [func\_80241020\_code\_80240008](../progress/src/func_80241020_code_80240008.c "[[func_80241020_code_80240008]]") |
-| `S_func_802438AC_code_80240000_1285A0_arg0` | 2 | 64 bytes | 0 | 2: [func\_802438AC\_code\_80240000\_1285A0](../progress/src/func_802438AC_code_80240000_1285A0.c "[[func_802438AC_code_80240000_1285A0]]"), [func\_80212FA4](../progress/src/func_80212FA4.c "[[func_80212FA4]]") |
+| `S_func_802438AC_code_80240000_1285A0_arg0` | 2 | 64 bytes | 0 | 2: [func\_802438AC\_code\_80240000\_1285A0](../src/code_80240000_1285A0/func_802438AC_code_80240000_1285A0.c "[[func_802438AC_code_80240000_1285A0]]"), [func\_80212FA4](../src/code_80240000_1285A0/func_80212FA4.c "[[func_80212FA4]]") |
 | `S_func_80018858_arg0` | 24 | 64 bytes | 0 | 1: `func_80018858` |
 | `S_type5969` | 22 | 1,328 bytes | 0 | 1: `func_8016A52C` |
 | `S_type8818` | 22 | 1,328 bytes | 0 | 1: `func_801EAC38` |
@@ -380,7 +380,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type9127` | 11 | 108 bytes | 0 | 1: `func_80203EC8` |
 | `S_type9391` | 11 | 44 bytes | 0 | 1: `func_802073E8` |
 | `S_type9672` | 11 | 44 bytes | 0 | 1: `func_8020CC80` |
-| `S_D_8023D528_0` | 11 | 276 bytes | 0 | 1: [func\_80239150\_code\_80232018\_B42F8](../progress/src/func_80239150_code_80232018_B42F8.c "[[func_80239150_code_80232018_B42F8]]") |
+| `S_D_8023D528_0` | 11 | 276 bytes | 0 | 1: [func\_80239150\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_80239150_code_80232018_B42F8.c "[[func_80239150_code_80232018_B42F8]]") |
 | `S_type10755` | 11 | 76 bytes | 0 | 1: `func_802104FC` |
 | `S_type10782` | 11 | 44 bytes | 0 | 1: [func\_80241540\_code\_80240000\_D1E20](../progress/src/func_80241540_code_80240000_D1E20.c "[[func_80241540_code_80240000_D1E20]]") |
 | `S_type11167` | 11 | 44 bytes | 0 | 1: [func\_802428CC\_code\_80240008](../src/code_80240008/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]") |
