@@ -16438,15 +16438,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a7986362fde63fae58bfcfd6e42cfcae652afd1b9e7fc5942658177235b0c39f"
  },
  {
-  "function": "func_80235DE0_code_80232018_BF808",
-  "text": "Matched 0 (byte-identical) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from twin updatePlayerHoldModes (inlined as static inline s32 checkHoldModes(void)) followed by the playerSideFlag animation setup and meter clears. Key edit: duplicating playerAnimScript->f14 = -1; playerAnimScript->f16 = -1; into both arms dropped 740 -> 0 (one alone 650). Extended JSON rule arm_tail_stores_and_call_into_both_arms in RetroReversing/decomp-repair#8216.",
-  "by": "manual-42288b68e5fa4c7c",
-  "created_at": 1798562354.635044,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
- },
- {
   "function": "func_802357FC_code_80232018_BF808",
   "text": "Matched byte-identical (0, 238 insns) with default profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from matched overlay neighbours (func_80232E34, updatePlayerStateFrame, func_8023491C) with tryHurt/tryState6/tryState3/tryState1/tryStateD inline helpers -> 290 on first compile. Two decisive fixes: (1) inlining setAnim(0x1A, M2C_FIELD(&updateTaggedPlayerFrame, s32 *, 0x68)) directly swapped playerAnimScript load before script table load (290 -> 250); (2) binding constant 8 inside the mode != 8 guard (via static inline enterState(8, fn) or local s32 st = 8;) kept playerMode != 8 as a constant compare (emitting andi 0xFFFF), moved 8 into $a0 with nop in beq delay slot, and avoided duplicating addiu $v0, $zero, 8 (250 -> 0). Also confirmed tryHurt() return value is unused (falls straight into tryState6) and the tail calls if (tryStateD()) setAnim(0x1A, ...). No scaffolding.",
   "by": "manual-359dd3fe749d453c",
@@ -16623,5 +16614,14 @@
   "score_before": 129695,
   "score_after": 129695,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
+ },
+ {
+  "function": "func_80235DE0_code_80232018_BF808",
+  "text": "Matched 0 (byte-identical) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from twin updatePlayerHoldModes (inlined as static inline s32 checkHoldModes(void)) followed by the playerSideFlag animation setup and meter clears. Key edit: duplicating playerAnimScript->f14 = -1; playerAnimScript->f16 = -1; into both arms dropped 740 -> 0 (one alone 650). Extended JSON rule arm_tail_stores_and_call_into_both_arms in RetroReversing/decomp-repair#8216.",
+  "by": "manual-42288b68e5fa4c7c",
+  "created_at": 1798562354.635044,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
  }
 ]
