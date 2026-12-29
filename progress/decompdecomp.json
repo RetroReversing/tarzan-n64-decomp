@@ -495,6 +495,19 @@
    "timeout": 20,
    "function": "func_80234018_code_80232018_BF808",
    "vram": 2149793816
+  },
+  "793496:2149794728": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "resetPlayerAfterModeExit",
+   "vram": 2149794728
   }
  },
  "instructions": "",
@@ -9193,8 +9206,9 @@
   },
   "resetPlayerAfterModeExit": {
    "vram": 2149794728,
-   "best_score": 6600,
-   "best_by": "manual-6ea12a16144f494b"
+   "matched_by": "manual-6ea12a16144f494b",
+   "readable": false,
+   "build": "src/actor/player/resetPlayerAfterModeExit.c"
   },
   "advancePlayerMeter": {
    "vram": 2149794776,
