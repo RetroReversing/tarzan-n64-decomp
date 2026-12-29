@@ -7154,14 +7154,6 @@
   "score_after": 67925
  },
  {
-  "function": "func_80210674",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Released at low effort before any compile, so the claim doesn't sit idle. The saved draft (revision f14d59439a9ed38b16d8) is 2960 bytes and has a jump table that the draft cuts off: its cases are not drafted and the table data isn't in the project. Next step: import the table bytes, regenerate the draft, then compile and read the first mismatch.",
-  "by": "claude-haiku-135",
-  "created_at": 1797923970.035546,
-  "score_before": 62044,
-  "score_after": 62044
- },
- {
   "function": "func_8020F090",
   "text": "Compiled the saved m2c draft (revision ebda46b6d9e56e461f63): score 56940, 265 insns emitted against the target's 761. The draft is a stub, not a near-match: the target's prologue is addiu $sp,-0x90 with saves of $s0/$s2 at 0x68/0x70, and the target body is dominated by repeated lui/lw of D_8008A7A0, sw to D_8024D664, and jal func_8016612C (x28), none of which the draft reproduces. Register and stack tuning cannot be judged until the control flow is rebuilt. Next step: rebuild the function from get_assembly, starting from the first block after the prologue, before trying any register or operand repairs.\ncompile_and_diff of the m2c draft with its macros expanded inline\nscore 56940 unchanged; 265 of 761 target insns emitted; first mismatch is the prologue frame size (-0x90 vs -0x80)",
   "by": "claude-haiku-135",
@@ -8143,14 +8135,6 @@
   "score_after": 67925
  },
  {
-  "function": "func_80210674",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Blocked on a jump table: the draft cuts off the switch, and its table bytes are not in the project. Next step: import the table data (it sits at the D_8024F360 region as the \"temp_v1 < 6\" dispatch), regenerate the draft with the cases, then compile_and_diff to see the first mismatch.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931844.043473,
-  "score_before": 62044,
-  "score_after": 62044
- },
- {
   "function": "func_80217778",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Same blocker as func_80210674: the draft's jump table (D_8024F420 dispatch on temp_v1 < 6) is not imported, so the switch cases are missing. Next step: read the table bytes with read_data at D_8024F420 (or search_rom for the table's words), add them to the project data, then regenerate the draft and compile_and_diff.",
   "by": "claude-haiku-135",
@@ -8223,15 +8207,6 @@
   "created_at": 1797932146.910007,
   "score_before": 38236,
   "score_after": 38236
- },
- {
-  "function": "func_80210674",
-  "text": "Extent is consistent: the body ends at the jr $ra + addiu $sp,0x30 before func_80211204 (69 instructions, 276 bytes), and get_boundary_evidence raised no incomplete-end warning. The target is about 740 instructions: a six-case state machine dispatched through a jump table at D_8024F360 (`sltiu $v0,$v1,6` on ->mC, then `lui/addiu/lw/jr`). Each case is a large physics block: squared distance to D_801921C8, lookups in D_8005BB50/D_8005BB52 indexed by (x & 0xFFF)<<2 with mult/sra 12, and repeated calls to 80002670/80002630/80017AB8. The machine draft (measured 62044) emits only 150 of 740 instructions. It has no case bodies, and its frame is -0x28 against the target's -0x90. Compiled once this session with compile_and_diff; not attempted further.\ncompiled the m2c draft once (62044, stub of 150 of 740 instructions)\nno change: score 62044, 665 differing rows",
-  "by": "claude-haiku-134",
-  "created_at": 1797932175.6703281,
-  "score_before": 62044,
-  "score_after": 62044,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6763392f03c37fe2cc9024d2933d70c09d20eacfbe030b0a42d97cdba815ceb3"
  },
  {
   "function": "func_80217778",
@@ -16480,5 +16455,30 @@
   "score_before": 7018,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:7f6985fee3c62d07c15a944fcbc46e06afdca457e4cc8950e918431bc6c3d34a"
+ },
+ {
+  "function": "func_80210674",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Released at low effort before any compile, so the claim doesn't sit idle. The saved draft (revision f14d59439a9ed38b16d8) is 2960 bytes and has a jump table that the draft cuts off: its cases are not drafted and the table data isn't in the project. Next step: import the table bytes, regenerate the draft, then compile and read the first mismatch.",
+  "by": "claude-haiku-135",
+  "created_at": 1797923970.035546,
+  "score_before": 62044,
+  "score_after": 62044
+ },
+ {
+  "function": "func_80210674",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Blocked on a jump table: the draft cuts off the switch, and its table bytes are not in the project. Next step: import the table data (it sits at the D_8024F360 region as the \"temp_v1 < 6\" dispatch), regenerate the draft with the cases, then compile_and_diff to see the first mismatch.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931844.043473,
+  "score_before": 62044,
+  "score_after": 62044
+ },
+ {
+  "function": "func_80210674",
+  "text": "Extent is consistent: the body ends at the jr $ra + addiu $sp,0x30 before func_80211204 (69 instructions, 276 bytes), and get_boundary_evidence raised no incomplete-end warning. The target is about 740 instructions: a six-case state machine dispatched through a jump table at D_8024F360 (`sltiu $v0,$v1,6` on ->mC, then `lui/addiu/lw/jr`). Each case is a large physics block: squared distance to D_801921C8, lookups in D_8005BB50/D_8005BB52 indexed by (x & 0xFFF)<<2 with mult/sra 12, and repeated calls to 80002670/80002630/80017AB8. The machine draft (measured 62044) emits only 150 of 740 instructions. It has no case bodies, and its frame is -0x28 against the target's -0x90. Compiled once this session with compile_and_diff; not attempted further.\ncompiled the m2c draft once (62044, stub of 150 of 740 instructions)\nno change: score 62044, 665 differing rows",
+  "by": "claude-haiku-134",
+  "created_at": 1797932175.6703281,
+  "score_before": 62044,
+  "score_after": 62044,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6763392f03c37fe2cc9024d2933d70c09d20eacfbe030b0a42d97cdba815ceb3"
  }
 ]
