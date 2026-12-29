@@ -15863,14 +15863,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5aa5f952496e8ea73d05404bc3efe4e37b7a8880804e6f7e7c2ac8c12c8fb976:2b9d1a20ee495f2fd9147859ec1ba24856ad1ab61a7c23899a6175df245a2bc9"
  },
  {
-  "function": "restartPlayerAnimScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable. The polish draft was refused: the target at 0x801AD8E8 uses playerMeter and 0x10/0x60 constants, not the draft's animation script reset. Rename to resetPlayerAnimScript failed because that name is already at 0x80204468. Check the address and the claimed target before retrying.",
-  "by": "claude-haiku-277",
-  "created_at": 1798539197.46508,
-  "score_before": 0,
-  "score_after": 0
- },
- {
   "function": "updateCoinPickup",
   "text": "Matched byte-identical (6051 -> 0, 219 insns) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Note: the start-boundary warning (func_801EB7D0 points at +0x8) is a false positive; 0x802433A0 is the real prologue (addiu $sp, $sp, -0x58; sw $s3, 0x44($sp)). Key edits from clean typed rewrite (twin: spawnArrivalBurst): (1) stale column-0 func_80169B08() call removed and mangled state-0/state-1 control flow restored (switch on comp->state); (2) angleSinTable/angleCosTable: (angleSinTable[(comp->m18 & 0xFFF) * 2] * 0x80) >> 12 instead of >> 5 (eliminates KMC lhu; sll 16; sra 21 and emits lh; sra 5, 538 -> 78); (3) separate Actor *smoke in case 1 so it stays in $a0 instead of stealing $s1; (4) inline arg0->data->x/y/z in case 1 calls; (5) hoist cosTab = (u32)angleCosTable before loop and place i = 0 before cosTab/angle (78 -> 18); (6) s32 pushOut[4]; s32 outcode; for checkSegmentPairCollision gives exact -0x58 frame (18 -> 0).",
   "by": "manual-5a72e7bfc3094189",
@@ -16623,5 +16615,13 @@
   "score_before": 7363,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
+ },
+ {
+  "function": "restartPlayerAnimScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable. The polish draft was refused: the target at 0x801AD8E8 uses playerMeter and 0x10/0x60 constants, not the draft's animation script reset. Rename to resetPlayerAnimScript failed because that name is already at 0x80204468. Check the address and the claimed target before retrying.",
+  "by": "claude-haiku-277",
+  "created_at": 1798539197.46508,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
