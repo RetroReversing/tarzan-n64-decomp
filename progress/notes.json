@@ -7238,14 +7238,6 @@
   "score_after": 67925
  },
  {
-  "function": "func_801A197C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Claimed automatically and released at low effort before any compile. The saved best is the m2c field-record draft at 66745 (revision 59ac0e472a3f59b30016). It is a 2968-byte function, and the draft's control flow has a duplicate return node (#23) and a block_22 goto that have not been checked against the target. Next step: compile the saved draft once, read the first mismatch with get_assembly(focus=\"mismatch\"), then rebuild the control flow from the target before tuning registers.",
-  "by": "claude-haiku-135",
-  "created_at": 1797923955.37663,
-  "score_before": 66745,
-  "score_after": 66745
- },
- {
   "function": "func_80210674",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Released at low effort before any compile, so the claim doesn't sit idle. The saved draft (revision f14d59439a9ed38b16d8) is 2960 bytes and has a jump table that the draft cuts off: its cases are not drafted and the table data isn't in the project. Next step: import the table bytes, regenerate the draft, then compile and read the first mismatch.",
   "by": "claude-haiku-135",
@@ -8351,15 +8343,6 @@
   "created_at": 1797931862.501408,
   "score_before": 98708,
   "score_after": 98708
- },
- {
-  "function": "func_801A197C",
-  "text": "Boundary: the real function ends at jr $ra at 0x801A1AFC, delay slot 0x801A1B00. Code from 0x801A1B00 is a new function (addiu $sp,-0x18; sw $ra; jal func_802334C0). Reported with report_boundary(end=0x801A1B00). The claimed 742-instruction extent is wrong, so no C can match until that is approved. The real body is 97 instructions (0x184 bytes).\n\nDecoded control flow for the real body: (1) if D_80192340 non-null, copy 0x110/0x10C from its 0x38 sub-object into D_801921C8 when that is non-null; (2) t=func_8000B9E8(D_80192340, 0x08000000); if t non-null: clamp t->0x14 to (t->0x20>>3), set t->0xE=2, D_801921C4=0; if D_801922C0 in [7,9) or ==0x17: clamp t->0x14 to min(t->0x20, C->0x10) when t->0x14 < C->0x10, set t->0x14 = t->0x20>>1, set t->0x10 = ctx->0x75 ? 0x74 : 0x6B and tail-call func_80238CDC(t); otherwise t->0x10 = ctx->0x75 ? 0x5A : 0x49, call func_80001530(0x269,0,0); (3) fall through to func_80160350(D_80192340) on all non-tail paths; (4) tail block: D_8018FA54=0, D_80192248=10, ctx->0x78=0 (halfword), D_80192264->0x1E=0 (halfword), C->0x10/0x14/0x20/0x24=0, return 10 in v0 (v0 is 0xA from the D_80192248 store).\n\nCandidate status: saved best 65845 at revision 158e42452c7db156099c (void return). The s32-return variant scored 66010 and is worse.\nRewrote the 97-instruction body with void return, D_801921C8+0x75 ternary for 0x74/0x6B, and a tail call; also tried returning s32 with 'return func_80238CDC(...)' and 'return 0xA'.\nVoid version scored 65845 (best). s32 return scored 66010 (worse): the tail call now compiles to j but the 0xA return reorders the tail-block registers.",
-  "by": "claude-haiku-134",
-  "created_at": 1797931876.097396,
-  "score_before": 66745,
-  "score_after": 65845,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:9b44114ba9117d1321e4fe3d7ee2ce1e32a6055298c5b5b189e3e704995ca47f"
  },
  {
   "function": "initFontSystem",
@@ -12854,22 +12837,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:c81bea86b07c3ed17fe2c3d2003802c99b22a116a89513d95941142fa803783e"
  },
  {
-  "function": "func_801A197C",
-  "text": "Overlay VRAM mismatch confirmed before compiling: all 18 internal j instructions target 0x80238CDC..0x80239730 (code_80232010), shifted by +0x97224 to +0x97230 relative to func_801A197C split VRAM 0x801A197C..0x801A2514 (742 insns / 2968 B). Because splat did not recognize those shifted j targets as internal labels, the extent also merges 6 functions (jr $ra epilogues at 0x801A1B00, 0x801A1C64, 0x801A1C94, 0x801A1E64, 0x801A1F18, 0x801A250C). Concrete deltas: .L801A1AB8 -> .L80238CDC (+0x97224), .L801A1C0C -> func_80238E3C (+0x97230), .L801A1E54 -> .L8023907C (+0x97228), .L801A1E68/.L801A1F14 -> .L8023908C/.L80239144 (+0x97224/+0x97230), .L801A2500 -> .L80239730 (+0x97230). Also calls overlay functions func_802334C0 and func_80233528. Needs overlay VRAM fix / resplit before matching.",
-  "by": "manual-b979058dd3774c53",
-  "created_at": 1798378175.992692,
-  "score_before": 60050,
-  "score_after": 60050
- },
- {
-  "function": "func_801A197C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Overlay VRAM mismatch: all 18 internal j targets point into 0x80238CDC..0x80239730 (code_80232010), shifted +0x97224 to +0x97230 from split VRAM 0x801A197C..0x801A2514; 6 functions merged (epilogues at 0x801A1B00..0x801A250C). Released immediately without compiling.",
-  "by": "manual-b979058dd3774c53",
-  "created_at": 1798378179.873853,
-  "score_before": 60050,
-  "score_after": 60050
- },
- {
   "function": "allocEffectElements",
   "text": "MATCHED (230 -> 120 -> 10 -> 0, 81/81 insns byte-identical, ZERO scaffolding, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2).\n\nDecisive clean-C edits from saved best 230:\n1. Narrow loop bound in for header: `for (i = 0; i < last + 1; i++, e++)` -> `for (i = 0; i < (u16)last + 1; i++, e++)` (also `(last & 0xFFFF) + 1`): 230 -> 120. Triggers loop.c preheader copy `move $t3, $a1` cleanly without `do {} while (0)` scaffolding.\n2. Split `if (node != NULL && node->blk == NULL)` and hoist `t = arg2 - 1;` between the two checks (`if (node != NULL) { t = arg2 - 1; if (node->blk == NULL) { last = t & 0xFFFF; ... } }`): 120 -> 10. Fixes `bnez $v0, 0x120` delay slot from `move $v0, $zero` (target) to `addiu $a1, $s3, -1` (fallthrough).\n3. Use a separate local `s32 t;` for `t = arg2 - 1;` instead of reusing loop counter `i`: 10 -> 0. Gives `arg2 - 1` its own pseudo (not tied to loop counter `i`), so GCC local-alloc picks `$a1` instead of `$a3`.",
   "by": "manual-321e1c66e4104315",
@@ -16408,5 +16375,38 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:1129de8604c74e9e3d2a18be5f82edf41b4e96b21e0e73f281e2f322c22ddc11"
+ },
+ {
+  "function": "func_801A197C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Claimed automatically and released at low effort before any compile. The saved best is the m2c field-record draft at 66745 (revision 59ac0e472a3f59b30016). It is a 2968-byte function, and the draft's control flow has a duplicate return node (#23) and a block_22 goto that have not been checked against the target. Next step: compile the saved draft once, read the first mismatch with get_assembly(focus=\"mismatch\"), then rebuild the control flow from the target before tuning registers.",
+  "by": "claude-haiku-135",
+  "created_at": 1797923955.37663,
+  "score_before": 66745,
+  "score_after": 66745
+ },
+ {
+  "function": "func_801A197C",
+  "text": "Boundary: the real function ends at jr $ra at 0x801A1AFC, delay slot 0x801A1B00. Code from 0x801A1B00 is a new function (addiu $sp,-0x18; sw $ra; jal func_802334C0). Reported with report_boundary(end=0x801A1B00). The claimed 742-instruction extent is wrong, so no C can match until that is approved. The real body is 97 instructions (0x184 bytes).\n\nDecoded control flow for the real body: (1) if D_80192340 non-null, copy 0x110/0x10C from its 0x38 sub-object into D_801921C8 when that is non-null; (2) t=func_8000B9E8(D_80192340, 0x08000000); if t non-null: clamp t->0x14 to (t->0x20>>3), set t->0xE=2, D_801921C4=0; if D_801922C0 in [7,9) or ==0x17: clamp t->0x14 to min(t->0x20, C->0x10) when t->0x14 < C->0x10, set t->0x14 = t->0x20>>1, set t->0x10 = ctx->0x75 ? 0x74 : 0x6B and tail-call func_80238CDC(t); otherwise t->0x10 = ctx->0x75 ? 0x5A : 0x49, call func_80001530(0x269,0,0); (3) fall through to func_80160350(D_80192340) on all non-tail paths; (4) tail block: D_8018FA54=0, D_80192248=10, ctx->0x78=0 (halfword), D_80192264->0x1E=0 (halfword), C->0x10/0x14/0x20/0x24=0, return 10 in v0 (v0 is 0xA from the D_80192248 store).\n\nCandidate status: saved best 65845 at revision 158e42452c7db156099c (void return). The s32-return variant scored 66010 and is worse.\nRewrote the 97-instruction body with void return, D_801921C8+0x75 ternary for 0x74/0x6B, and a tail call; also tried returning s32 with 'return func_80238CDC(...)' and 'return 0xA'.\nVoid version scored 65845 (best). s32 return scored 66010 (worse): the tail call now compiles to j but the 0xA return reorders the tail-block registers.",
+  "by": "claude-haiku-134",
+  "created_at": 1797931876.097396,
+  "score_before": 66745,
+  "score_after": 65845,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:9b44114ba9117d1321e4fe3d7ee2ce1e32a6055298c5b5b189e3e704995ca47f"
+ },
+ {
+  "function": "func_801A197C",
+  "text": "Overlay VRAM mismatch confirmed before compiling: all 18 internal j instructions target 0x80238CDC..0x80239730 (code_80232010), shifted by +0x97224 to +0x97230 relative to func_801A197C split VRAM 0x801A197C..0x801A2514 (742 insns / 2968 B). Because splat did not recognize those shifted j targets as internal labels, the extent also merges 6 functions (jr $ra epilogues at 0x801A1B00, 0x801A1C64, 0x801A1C94, 0x801A1E64, 0x801A1F18, 0x801A250C). Concrete deltas: .L801A1AB8 -> .L80238CDC (+0x97224), .L801A1C0C -> func_80238E3C (+0x97230), .L801A1E54 -> .L8023907C (+0x97228), .L801A1E68/.L801A1F14 -> .L8023908C/.L80239144 (+0x97224/+0x97230), .L801A2500 -> .L80239730 (+0x97230). Also calls overlay functions func_802334C0 and func_80233528. Needs overlay VRAM fix / resplit before matching.",
+  "by": "manual-b979058dd3774c53",
+  "created_at": 1798378175.992692,
+  "score_before": 60050,
+  "score_after": 60050
+ },
+ {
+  "function": "func_801A197C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Overlay VRAM mismatch: all 18 internal j targets point into 0x80238CDC..0x80239730 (code_80232010), shifted +0x97224 to +0x97230 from split VRAM 0x801A197C..0x801A2514; 6 functions merged (epilogues at 0x801A1B00..0x801A250C). Released immediately without compiling.",
+  "by": "manual-b979058dd3774c53",
+  "created_at": 1798378179.873853,
+  "score_before": 60050,
+  "score_after": 60050
  }
 ]
