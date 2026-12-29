@@ -547,6 +547,19 @@
    "timeout": 20,
    "function": "func_802443EC_code_80240000_109C50",
    "vram": 2149860332
+  },
+  "1142552:2149863096": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80244EB8_code_80240000_112060",
+   "vram": 2149863096
   }
  },
  "instructions": "",
@@ -14085,8 +14098,8 @@
   },
   "func_80244EB8_code_80240000_112060": {
    "vram": 2149863096,
-   "best_score": 9678,
-   "best_by": "autopilot"
+   "matched_by": "manual-8d1618c5173e417f",
+   "readable": false
   },
   "updatePatrolActorAi": {
    "vram": 2149863140,
