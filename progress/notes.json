@@ -7373,14 +7373,6 @@
   "score_after": 117946
  },
  {
-  "function": "func_801A9528",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 5396 bytes (code_801A62F8 unit). The machine draft has a switch whose jump table is not in the project (cut at the jump; its cases are not drafted). Next step: import the table bytes for this overlay, regenerate the switch, then compile once and read the first mismatch.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924978.2626,
-  "score_before": 129695,
-  "score_after": 129695
- },
- {
   "function": "func_802138A0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 6428 bytes (code_8020F090 unit). The machine draft is a large partial draft (the D_801921C8/D_80192214 comparisons, the 0x58 dispatch, and many goto blocks) and is not compilable as-is: its inline assignments inside conditions and its temp_* declarations need cleanup first. Next step: restructure the goto blocks, then compile once and read the first mismatch.",
   "by": "claude-haiku-135",
@@ -8384,15 +8376,6 @@
   "created_at": 1797931958.908799,
   "score_before": 117946,
   "score_after": 117946
- },
- {
-  "function": "func_801A9528",
-  "text": "Not matched. Measured on candidate revision e3a64e8011c21110339b (the switch case returns 0 instead of the table dispatch): score 129815, 63 candidate instructions vs 1349 target. The target is far larger than the C stub, so the assigned extent likely covers several functions (the 5396-byte unit). The first real mismatch is the missing body: the target starts with `lui $v1, %hi(D_801921C8)` / `lw $v1` and reuses $v1 as the base pointer for the D_801921C8 and D_80192188 stores. The jump table is still unresolved: `lui $at, %hi(...+0x130)` points at code in read_data, not table words. Next step: resolve the overlay's jump-table bytes, or report the boundary if the body is several functions, then regenerate the switch and recompile. Do not tune registers until the control flow matches.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931984.44363,
-  "score_before": 129695,
-  "score_after": 129695,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
  },
  {
   "function": "func_802138A0",
@@ -16623,5 +16606,22 @@
   "score_before": 4655,
   "score_after": 3200,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
+  "function": "func_801A9528",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 5396 bytes (code_801A62F8 unit). The machine draft has a switch whose jump table is not in the project (cut at the jump; its cases are not drafted). Next step: import the table bytes for this overlay, regenerate the switch, then compile once and read the first mismatch.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924978.2626,
+  "score_before": 129695,
+  "score_after": 129695
+ },
+ {
+  "function": "func_801A9528",
+  "text": "Not matched. Measured on candidate revision e3a64e8011c21110339b (the switch case returns 0 instead of the table dispatch): score 129815, 63 candidate instructions vs 1349 target. The target is far larger than the C stub, so the assigned extent likely covers several functions (the 5396-byte unit). The first real mismatch is the missing body: the target starts with `lui $v1, %hi(D_801921C8)` / `lw $v1` and reuses $v1 as the base pointer for the D_801921C8 and D_80192188 stores. The jump table is still unresolved: `lui $at, %hi(...+0x130)` points at code in read_data, not table words. Next step: resolve the overlay's jump-table bytes, or report the boundary if the body is several functions, then regenerate the switch and recompile. Do not tune registers until the control flow matches.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931984.44363,
+  "score_before": 129695,
+  "score_after": 129695,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
  }
 ]
