@@ -6785,15 +6785,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:90bc1f2c16e50b28b83580609b04fd94d0b5c2d55c4e83132832359baccb1c3d"
  },
  {
-  "function": "updateCameraTrack",
-  "text": "Not matched. Best saved candidate (historical 7363; rechecks at 9628 with current inputs) is 156 differing rows from the target. Local repairs (global_scalar_type, staged_narrow_store, field_struct_view) changed nothing. My one measured compile was a quick hand stub (score 27471, 13 insns vs 277), not an improvement; the saved best remains the reference. Target frame is 0x50 and saves s4-s7 and ra. It loads D_8008A7A8 first, and the m2c draft's M2C_FIELD artifacts (`&func_802363E4 + 0x31C`, `&func_80235F70` as struct views) make the data layout unreliable. Next step: rewrite from get_assembly with explicit struct types for D_8008A7A8 (fields 0x64, 0x94, 0x98) and the D_80086650/D_80086670/func_802363E4/func_80235F70 globals, keeping the target's prologue and load order, then compile.\ntry_local_repairs compare=true (3 families); hand stub compile\nno local-repair improvement (9628 all variants); hand stub 27471",
-  "by": "claude-haiku-134",
-  "created_at": 1797920935.145739,
-  "score_before": 7363,
-  "score_after": 7363,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
- },
- {
   "function": "func_801BCAF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The function is 301 insns with two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6 at +0x200 in the draft). The draft's table symbols point at 0x80247900 and 0x80247928, but those bytes are ordinary code of func_80247728, not a jump table, so the real .rodata tables are not in the project. Without their addresses and contents the lui/%lo table loads cannot match, and the candidate (score 22213) has the switch cut out. Also: Rand_Range, func_8000B9E8, func_8000EC54, func_80166568, func_8016644C, func_80172110 are matched callees. Next step: import the real jump table (memory_regions.json or equivalent) at its rodata address, then regenerate the draft and rewrite the switches as C switch statements.",
   "by": "claude-haiku-134",
@@ -12227,15 +12218,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:fc8a365dcaf8b1b6a3fe89e14a72ba5b9074b5ae3f24645b4052f697b292da89"
  },
  {
-  "function": "updateCameraTrack",
-  "text": "Matched byte-identically (7363 -> 9628 recheck -> 4733 -> 3025 -> 1910 -> 1230 -> 482 -> 380 -> 240 -> 0, 277 insns, 1108 B) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Decisive fixes from matched neighbour func_801ACA54 and target asm: (1) typed rewrite using Vec3/Track/Head/Cam/Target/SegEntry/CamOut structs and D_80235F98/F9C/FA0/FAC/FB0/FB4/D_80236700/D_80086650/D_800866A0/D_800866A2; (2) h = *(Head **)&D_8008A7A8 to reload D_8008A7A8 twice; (3) local s = 270 assigned before func_8000B9E8 so 0x10E hoists to $s6 in beqz delay slot; (4) local CamOut *cam = &D_80086650 inside if (t != NULL) so $s7 holds &D_80086650 for the trailing m14/m10 zero stores; (5) lerp deltas into x/y/z in x,y,z order then assign D_80236700 in x,z,y order; (6) separate yaw/pitch locals before func_80002630 calls; (7) static inline void change_state(s32 state) for D_801922C0 = D_801921BC; D_801921BC = state; D_80235F1C(); (reuses $s3 in jalr delay slot instead of addiu $v0,1); (8) local s32 off = D_80235FB4 + 2500 before r = ((v * s) >> 8) + off.",
-  "by": "manual-7b31cc33d6344735",
-  "created_at": 1798372351.077003,
-  "score_before": 7363,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
- },
- {
   "function": "updateProjectileActor",
   "text": "Matched byte-identically (7905 -> 0, 343 insns, 1372 B) under existing profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no compiler change). Decisive edits: (1) typed rewrite from target with Vec3i struct copies for node->next->pos/m3C, SinCos struct array D_8005BB50, and case 6/default fallthrough inside if (node->m13C & 2) (7905 -> 2074); (2) compute dx/dz before reading D_801921C8->mA2, swap target->m00 & 1 if/else for beql, compute phys->m20 before phys->m10 (2074 -> 939); (3) preload s32 sinv before absSpeed check (939 -> 540); (4) write if (arg0->m4A & 8) / else with if (phys->m10 < 2) (540 -> 320 with pad, 334 without); (5) prove_chain block_local_merge on Obj *target (334 -> 229) and abs_idiom abs(absSpeed) (229 -> 159); (6) merge Node *next and FxData *fxData into single Node *next (159 -> 14); (7) int pad[2] for the 8-byte unreferenced frame gap between 0x14($sp) and 0x20($sp) (14 -> 0). Also aligned func_80002670, func_80009884, func_8000A7A0 caller prototypes to matched definitions. Scaffolding: int pad[2] remains (no stack accesses at 0x18/0x1C($sp)); __builtin_abs(absSpeed) also matches 0.",
   "by": "manual-e30925940c7e43d4",
@@ -16623,5 +16605,23 @@
   "score_before": 4590,
   "score_after": 4590,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6ed23576dcafbe42b6fce8a3782910d5727c2c9aca606bd84343021d5787d5ed"
+ },
+ {
+  "function": "updateCameraTrack",
+  "text": "Not matched. Best saved candidate (historical 7363; rechecks at 9628 with current inputs) is 156 differing rows from the target. Local repairs (global_scalar_type, staged_narrow_store, field_struct_view) changed nothing. My one measured compile was a quick hand stub (score 27471, 13 insns vs 277), not an improvement; the saved best remains the reference. Target frame is 0x50 and saves s4-s7 and ra. It loads D_8008A7A8 first, and the m2c draft's M2C_FIELD artifacts (`&func_802363E4 + 0x31C`, `&func_80235F70` as struct views) make the data layout unreliable. Next step: rewrite from get_assembly with explicit struct types for D_8008A7A8 (fields 0x64, 0x94, 0x98) and the D_80086650/D_80086670/func_802363E4/func_80235F70 globals, keeping the target's prologue and load order, then compile.\ntry_local_repairs compare=true (3 families); hand stub compile\nno local-repair improvement (9628 all variants); hand stub 27471",
+  "by": "claude-haiku-134",
+  "created_at": 1797920935.145739,
+  "score_before": 7363,
+  "score_after": 7363,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
+ },
+ {
+  "function": "updateCameraTrack",
+  "text": "Matched byte-identically (7363 -> 9628 recheck -> 4733 -> 3025 -> 1910 -> 1230 -> 482 -> 380 -> 240 -> 0, 277 insns, 1108 B) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Decisive fixes from matched neighbour func_801ACA54 and target asm: (1) typed rewrite using Vec3/Track/Head/Cam/Target/SegEntry/CamOut structs and D_80235F98/F9C/FA0/FAC/FB0/FB4/D_80236700/D_80086650/D_800866A0/D_800866A2; (2) h = *(Head **)&D_8008A7A8 to reload D_8008A7A8 twice; (3) local s = 270 assigned before func_8000B9E8 so 0x10E hoists to $s6 in beqz delay slot; (4) local CamOut *cam = &D_80086650 inside if (t != NULL) so $s7 holds &D_80086650 for the trailing m14/m10 zero stores; (5) lerp deltas into x/y/z in x,y,z order then assign D_80236700 in x,z,y order; (6) separate yaw/pitch locals before func_80002630 calls; (7) static inline void change_state(s32 state) for D_801922C0 = D_801921BC; D_801921BC = state; D_80235F1C(); (reuses $s3 in jalr delay slot instead of addiu $v0,1); (8) local s32 off = D_80235FB4 + 2500 before r = ((v * s) >> 8) + off.",
+  "by": "manual-7b31cc33d6344735",
+  "created_at": 1798372351.077003,
+  "score_before": 7363,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
  }
 ]
