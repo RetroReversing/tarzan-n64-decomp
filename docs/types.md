@@ -193,7 +193,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_pushSceneGroup_arg0` | 11 | 40 bytes | 0 | 4: [pushSceneGroup](../src/actor/pushSceneGroup.c "[[pushSceneGroup]]"), [popAndUnloadSceneGroup](../src/scene/popAndUnloadSceneGroup.c "[[popAndUnloadSceneGroup]]"), [startSceneGroupSound](../src/audio/startSceneGroupSound.c "[[startSceneGroupSound]]"), [runSceneGroupEntry](../src/audio/runSceneGroupEntry.c "[[runSceneGroupEntry]]") |
 | `S_D_800DD1D0` | 8 | 32 bytes | 0 | 4: `osSetTimer`, `__osTimerServicesInit`, [\_\_osTimerInterrupt](../src/libultra/__osTimerInterrupt.c "[[__osTimerInterrupt]]"), [\_\_osInsertTimer](../src/libultra/__osInsertTimer.c "[[__osInsertTimer]]") |
 | `S_D_8023C018` | 8 | 12 bytes | 0 | 4: `func_8016002C`, `func_80160350`, `func_80237DA0_code_80232010`, [func\_80238734\_code\_80232018\_B42F8](../src/code_80232018_B42F8/func_80238734_code_80232018_B42F8.c "[[func_80238734_code_80232018_B42F8]]") |
-| `S_func_80241540_code_80240000_D1E20_arg0` | 8 | 84 bytes | 0 | 4: `func_80241540_code_80240000_D1E20`, `func_801BA89C`, `func_801BA960`, `func_802422AC_code_80240000_D1E20` |
+| `S_func_80241540_code_80240000_D1E20_arg0` | 8 | 84 bytes | 0 | 4: [func\_80241540\_code\_80240000\_D1E20](../progress/src/func_80241540_code_80240000_D1E20.c "[[func_80241540_code_80240000_D1E20]]"), `func_801BA89C`, `func_801BA960`, `func_802422AC_code_80240000_D1E20` |
 | `S_func_802428CC_code_80240008_arg0` | 8 | 84 bytes | 0 | 4: [func\_802428CC\_code\_80240008](../src/code_80240008/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]"), `func_80221888`, `func_8022194C`, `func_80243638_code_80240008` |
 | `S_func_80242AF0_code_80240000_112060_arg0` | 8 | 84 bytes | 0 | 4: `func_80242AF0_code_80240000_112060`, `func_801FC08C`, `func_801FC150`, `func_8024385C_code_80240000_112060` |
 | `S_func_80245238_code_80240000_109C50_arg0` | 8 | 84 bytes | 0 | 4: `func_80245238_code_80240000_109C50`, `func_801F63C4`, `func_801F6488`, `func_80245FA4_code_80240000_109C50` |
@@ -382,7 +382,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type9672` | 11 | 44 bytes | 0 | 1: `func_8020CC80` |
 | `S_D_8023D528_0` | 11 | 276 bytes | 0 | 1: `func_80239150_code_80232018_B42F8` |
 | `S_type10755` | 11 | 76 bytes | 0 | 1: `func_802104FC` |
-| `S_type10782` | 11 | 44 bytes | 0 | 1: `func_80241540_code_80240000_D1E20` |
+| `S_type10782` | 11 | 44 bytes | 0 | 1: [func\_80241540\_code\_80240000\_D1E20](../progress/src/func_80241540_code_80240000_D1E20.c "[[func_80241540_code_80240000_D1E20]]") |
 | `S_type11167` | 11 | 44 bytes | 0 | 1: [func\_802428CC\_code\_80240008](../src/code_80240008/func_802428CC_code_80240008.c "[[func_802428CC_code_80240008]]") |
 | `S_type11233` | 11 | 44 bytes | 0 | 1: `func_80242AF0_code_80240000_112060` |
 | `S_type12058` | 11 | 44 bytes | 0 | 1: `func_80245238_code_80240000_109C50` |
