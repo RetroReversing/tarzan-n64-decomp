@@ -1120,6 +1120,19 @@
    "timeout": 20,
    "function": "initFontSystem",
    "vram": 2147534356
+  },
+  "123572:2147604148": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_8001D6B4",
+   "vram": 2147604148
   }
  },
  "instructions": "",
@@ -3912,8 +3925,8 @@
   },
   "func_8001D6B4": {
    "vram": 2147604148,
-   "best_score": 42955,
-   "best_by": "autopilot"
+   "matched_by": "manual-57176cfdc3ef4b2c",
+   "readable": false
   },
   "noopDialogClipHook": {
    "vram": 2147607480,

@@ -7189,15 +7189,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:025af25834b2356d5095c537582b33b4b8c3cbc5d8f45ba9421bc351a06447f7"
  },
  {
-  "function": "func_8001D6B4",
-  "text": "Cannot get closer with local edits. Best is revision 0d4a985cafb2e2b0acdf at 43865 (from 44320, via hoisting &D_8005B4BC into a local). Two rounds of try_local_repairs (about 12 variants across loop_address_hoist, signedness, declaration_order, local_width, merge_integer_lifetimes, dead_copy_source, spill_normalization, stack_padding) gave no further gain. The remaining gap is structural: the target frame is -0x100 with saved s0-s7/fp/ra at 0xD0-0xF4 and fs0 at 0xF8, plus slots 0x7C/0x84 holding -1, and the candidate frame is -0x120. Matching needs the display-list emitter (draft ~lines 230-420, the nested loops that write G_* words via func_8001A880) rewritten with correct local lifetimes so gcc allocates the same spill slots. That is a multi-session rewrite, not a local tweak. 730 mismatch rows remain.",
-  "by": "claude-haiku-134",
-  "created_at": 1797924581.067497,
-  "score_before": 44320,
-  "score_after": 43865,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:427d2db638bad98505e76702fbfe54aa4995900ebc94244ad9c6a5a6921ce940"
- },
- {
   "function": "updateWobblePlatform",
   "text": "Not matched. Target is 1009 instructions (4036 bytes, code_801B8910 unit); my draft is a 56-instruction stub (score 96530; saved best 96320 from the machine draft). The draft's first real mismatch is the missing body: the target begins with `move $s0,$a0`, many `jal func_80167418`, `lui $a0, %hi(D_8019212C)` x38 and `beqz $v1` x56 branches that the draft does not model. Next step: redraft the function from the target assembly with the branch structure rebuilt (the 0x38 pointer block and the 0x4A/0x4C field tests look like a state machine), then compile once and read the first missing branch. Note: the function uses the `temp_v1` and `temp_a2` locals only in the stub; a C89 declaration-after-statement error occurred on the first try and is fixed in revision d8dca6c09b6b.",
   "by": "claude-haiku-135",
@@ -16507,5 +16498,14 @@
   "score_before": 92170,
   "score_after": 92170,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:7b75e2be0ee689490ee02a9f69a8a8f264528ab1c7ddeb6ac27e3ab86c7b8c10"
+ },
+ {
+  "function": "func_8001D6B4",
+  "text": "Cannot get closer with local edits. Best is revision 0d4a985cafb2e2b0acdf at 43865 (from 44320, via hoisting &D_8005B4BC into a local). Two rounds of try_local_repairs (about 12 variants across loop_address_hoist, signedness, declaration_order, local_width, merge_integer_lifetimes, dead_copy_source, spill_normalization, stack_padding) gave no further gain. The remaining gap is structural: the target frame is -0x100 with saved s0-s7/fp/ra at 0xD0-0xF4 and fs0 at 0xF8, plus slots 0x7C/0x84 holding -1, and the candidate frame is -0x120. Matching needs the display-list emitter (draft ~lines 230-420, the nested loops that write G_* words via func_8001A880) rewritten with correct local lifetimes so gcc allocates the same spill slots. That is a multi-session rewrite, not a local tweak. 730 mismatch rows remain.",
+  "by": "claude-haiku-134",
+  "created_at": 1797924581.067497,
+  "score_before": 44320,
+  "score_after": 43865,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:427d2db638bad98505e76702fbfe54aa4995900ebc94244ad9c6a5a6921ce940"
  }
 ]
