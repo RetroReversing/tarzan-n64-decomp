@@ -6776,15 +6776,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:fc8a365dcaf8b1b6a3fe89e14a72ba5b9074b5ae3f24645b4052f697b292da89"
  },
  {
-  "function": "func_801FFEBC",
-  "text": "Blocked: the target has a 7-way switch through a jump table (`*(&D_8024A340 + idx)`) whose bytes are not in the project, so the switch cases cannot be drafted. Best candidate rev 1dede6b65980f2ac6591 scores 18158 (35.1%) but is a stub: 127 of 280 target instructions. Declarations fixed: externs D_8008A7A8, D_801921C8, D_8019222C, D_8024A340 and prototypes must be included or the compile fails. Still differs at the prologue: target frame is 0x38 with sw $ra/$s7/$s6/$s5/$s4 saves; candidate 0x28.",
-  "by": "claude-haiku-134",
-  "created_at": 1797920827.515004,
-  "score_before": 18218,
-  "score_after": 18158,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:90bc1f2c16e50b28b83580609b04fd94d0b5c2d55c4e83132832359baccb1c3d"
- },
- {
   "function": "updateCameraTrack",
   "text": "Not matched. Best saved candidate (historical 7363; rechecks at 9628 with current inputs) is 156 differing rows from the target. Local repairs (global_scalar_type, staged_narrow_store, field_struct_view) changed nothing. My one measured compile was a quick hand stub (score 27471, 13 insns vs 277), not an improvement; the saved best remains the reference. Target frame is 0x50 and saves s4-s7 and ra. It loads D_8008A7A8 first, and the m2c draft's M2C_FIELD artifacts (`&func_802363E4 + 0x31C`, `&func_80235F70` as struct views) make the data layout unreliable. Next step: rewrite from get_assembly with explicit struct types for D_8008A7A8 (fields 0x64, 0x94, 0x98) and the D_80086650/D_80086670/func_802363E4/func_80235F70 globals, keeping the target's prologue and load order, then compile.\ntry_local_repairs compare=true (3 families); hand stub compile\nno local-repair improvement (9628 all variants); hand stub 27471",
   "by": "claude-haiku-134",
@@ -16444,5 +16435,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:6398b9e67e52449777a49bb50a93451f5b905dad3daa675aa8e42bfd31ddc578"
+ },
+ {
+  "function": "func_801FFEBC",
+  "text": "Blocked: the target has a 7-way switch through a jump table (`*(&D_8024A340 + idx)`) whose bytes are not in the project, so the switch cases cannot be drafted. Best candidate rev 1dede6b65980f2ac6591 scores 18158 (35.1%) but is a stub: 127 of 280 target instructions. Declarations fixed: externs D_8008A7A8, D_801921C8, D_8019222C, D_8024A340 and prototypes must be included or the compile fails. Still differs at the prologue: target frame is 0x38 with sw $ra/$s7/$s6/$s5/$s4 saves; candidate 0x28.",
+  "by": "claude-haiku-134",
+  "created_at": 1797920827.515004,
+  "score_before": 18218,
+  "score_after": 18158,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:90bc1f2c16e50b28b83580609b04fd94d0b5c2d55c4e83132832359baccb1c3d"
  }
 ]
