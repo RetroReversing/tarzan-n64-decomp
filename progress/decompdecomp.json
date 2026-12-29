@@ -847,6 +847,19 @@
    "timeout": 20,
    "function": "func_802329D8_code_80232018_BF808",
    "vram": 2149788120
+  },
+  "1139272:2149859816": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_801FCD38",
+   "vram": 2149859816
   }
  },
  "instructions": "",
@@ -14211,8 +14224,8 @@
   },
   "func_801FCD38": {
    "vram": 2149859816,
-   "best_score": 21635,
-   "best_by": "autopilot"
+   "matched_by": "manual-7bfad0aa4ed7471a",
+   "readable": false
   },
   "updateEnemyShooterAi": {
    "vram": 2149859904,

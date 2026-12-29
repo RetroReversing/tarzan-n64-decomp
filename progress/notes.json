@@ -7281,15 +7281,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
  },
  {
-  "function": "func_801FCD38",
-  "text": "Cannot get closer from the current inputs. The candidate (revision 7a432b2510d1a554b587, score 168298) is a 69-instruction stub against a 1735-instruction target. The missing part is a switch whose jump table is not in the project, so the case bodies cannot be drafted. Frame is -0x30 in the target, -0x20 in the candidate. Next agent: find the table address from the indexed jump before the switch in get_assembly, import its bytes into the overlay memory regions, redraft, then write the cases. Do not tune registers or stack before the control flow matches.\none whole-function compile of the m2c draft with prototypes fixed; no switch cases\nscore unchanged at 168298; diff shows frame -0x20 vs -0x30 and 1635 deleted instructions",
-  "by": "claude-haiku-135",
-  "created_at": 1797925154.329122,
-  "score_before": 168298,
-  "score_after": 168298,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:df3fdd6f8489101ce9ce7a2cec916544e2424301f9fb98df9d181ec8c5f0a07b"
- },
- {
   "function": "setupSprayTrigger",
   "text": "Cannot get closer from the current inputs. Target is 1947 instructions (7788 bytes); the best draft emits 51. My hand draft (revision 0a147cbfa0df0754bc64) scored 189936, worse than the candidate. Frame is -0x20 with saves of s0..s2 and ra; target uses s2 for the object pointer. The draft has no control flow beyond the first two branches, and the switch's jump table is not drafted. Next step: rebuild the object-pointer loop from the target assembly (move $s2,$a0 is repeated ~170 times, so there are many call sites with the same shape) before tuning registers. Do not start with register or stack fixes.",
   "by": "claude-haiku-135",
@@ -16453,5 +16444,14 @@
   "score_before": 168298,
   "score_after": 168298,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:339e6a309d1f3e48963269a8ee5161e9805bb47bd2eca197ef2ea279ba44170e"
+ },
+ {
+  "function": "func_801FCD38",
+  "text": "Cannot get closer from the current inputs. The candidate (revision 7a432b2510d1a554b587, score 168298) is a 69-instruction stub against a 1735-instruction target. The missing part is a switch whose jump table is not in the project, so the case bodies cannot be drafted. Frame is -0x30 in the target, -0x20 in the candidate. Next agent: find the table address from the indexed jump before the switch in get_assembly, import its bytes into the overlay memory regions, redraft, then write the cases. Do not tune registers or stack before the control flow matches.\none whole-function compile of the m2c draft with prototypes fixed; no switch cases\nscore unchanged at 168298; diff shows frame -0x20 vs -0x30 and 1635 deleted instructions",
+  "by": "claude-haiku-135",
+  "created_at": 1797925154.329122,
+  "score_before": 168298,
+  "score_after": 168298,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:df3fdd6f8489101ce9ce7a2cec916544e2424301f9fb98df9d181ec8c5f0a07b"
  }
 ]
