@@ -16408,5 +16408,14 @@
   "score_before": 80705,
   "score_after": 80570,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:a7bc0d13b886cadd0eee10feb5b310e34edba40ba845b9bfc4c93866571a43af"
+ },
+ {
+  "function": "func_80241540_code_80240000_D1E20",
+  "text": "Matched at 0 (11648 -> 1330 -> 0) from matched twin enemySetupAttack (code_80240000_F2B90) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Scaffolding note: keeps do { if (res != NULL) { ... } } while (0); loop-depth weight wrapper so state/res allocate to $s2/$s0 instead of $s0/$s2.",
+  "by": "manual-eeaab4fe43c347ac",
+  "created_at": 1798556393.408432,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0fbac45489044ccf330eaf58b435ed88fee945695a7536430c5b975ca64c5d79"
  }
 ]

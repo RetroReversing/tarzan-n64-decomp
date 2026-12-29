@@ -521,6 +521,19 @@
    "timeout": 20,
    "function": "func_8019BDBC",
    "vram": 2149789676
+  },
+  "865120:2149848384": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "func_80241540_code_80240000_D1E20",
+   "vram": 2149848384
   }
  },
  "instructions": "",
@@ -12830,8 +12843,8 @@
   },
   "func_80241540_code_80240000_D1E20": {
    "vram": 2149848384,
-   "best_score": 11648,
-   "best_by": "autopilot"
+   "matched_by": "manual-eeaab4fe43c347ac",
+   "readable": false
   },
   "updateTaggedActorSpawn": {
    "vram": 2149848432,
