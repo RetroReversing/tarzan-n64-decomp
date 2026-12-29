@@ -83,6 +83,8 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
     Gfx *gfx;
     ClipRect clip;
     u16 *tilePtr;
+    s32 row, col;
+    s32 curX, curY;
     void *lastTex;
     void *lastPal;
     u32 lastFill;
@@ -91,8 +93,9 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
     s32 dsdx;
     s32 tileW;
     s32 tileH;
-    s32 row, col;
-    s32 curX, curY;
+    u16 id;
+    s32 c16;
+    s32 ulx, lrx, uly, lry;
 
     gfx = gfxWritePtr;
     clip = D_80063DF0;
@@ -127,60 +130,61 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
             PKT(gfx, 0xFCFFFFFF, 0xFFFCF279);
         }
     }
-    PKT(gfx, 0xE2001E01, arg0->flags & 1);
+    { u8 fl = arg0->flags; PKT(gfx, 0xE2001E01, fl & 1); }
+    c16 = 16;
     curY = arg3->y;
     tileW = 1 << arg0->shiftW;
     tileH = 1 << arg0->shiftH;
     for (row = 0; row < arg0->height; row++) {
         curX = arg3->x;
         for (col = 0; col < arg0->width; col++) {
-            u16 id = *tilePtr;
+            id = *tilePtr;
             if (!(id & 0x8000)) {
                 Tile *t = &arg1->tiles[id];
                 register S16Pair pos;
                 pos.x = t->x + curX;
-                if (pos.x < viewportW && pos.x + tileW >= viewportX) {
+                if ((s16)pos.x < viewportW && (s16)pos.x + tileW >= viewportX) {
                     pos.y = t->y + curY;
                     if (pos.y < viewportH && pos.y + tileH >= viewportY) {
-                        s32 ulx = (s32)((f32)pos.x * scale);
-                        s32 lrx = (s32)((f32)(pos.x + t->w - isHiRes) * scale);
-                        s32 uly = pos.y * 4;
-                        s32 lry = (pos.y + t->h - isHiRes) * 4;
+                        ulx = (s32)((f32)pos.x * scale);
+                        lrx = (s32)((f32)(pos.x + t->w - isHiRes) * scale);
+                        uly = pos.y * 4;
                         t->frame = frameCounter;
+                        lry = (pos.y + t->h - isHiRes) * 4;
                         if (lrx < 0 || ulx > screenWidth * 4 || lry < 0 || uly > screenHeight * 4) {
                             continue;
                         }
                         {
-                            u8 *texBase = (u8 *)arg1->texData;
-                            s32 tw = t->texW;
-                            u8 *dir = texBase + *(s32 *)(texBase + 0x14) + 0x14;
-                            s32 *palDir = (s32 *)(dir + *(s32 *)dir + t->palIdx * 4);
-                            u32 *texEntry = (u32 *)(dir + 4 + t->texIdx * 4);
-                            s32 th = t->texH;
+                            s32 *texBase = (s32 *)arg1->texData;
+                            s32 *dir = (s32 *)((u8 *)(texBase + 5) + texBase[5]);
+                            s32 *palBase = (s32 *)((u8 *)dir + *dir);
+                            u32 *texList = (u32 *)(dir + 1);
+                            u32 *texEntry = texList + t->texIdx;
                             u32 texInfo = *texEntry;
-                            void *palPtr = (u8 *)palDir + *palDir;
+                            s32 *palDir = palBase + t->palIdx;
                             u8 *texPtr = (u8 *)texEntry + (texInfo >> 8);
+                            void *palPtr = (u8 *)palDir + *palDir;
+                            s32 tw = t->texW;
+                            s32 th = t->texH;
                             s32 palette = texInfo & 0xFF;
                             if (texPtr != lastTex) {
                                 s32 fmt = t->flags != 0;
                                 s32 width = tw << (2 - fmt);
-                                s32 line = width / (16 >> fmt);
+                                s32 line = width / (c16 >> fmt);
                                 PKT(gfx, 0xFD500000, texPtr);
                                 PKT(gfx, 0xE6000000, 0);
                                 {
                                     Gfx *_g = gfx++;
-                                    s32 dxt = line > 0 ? line + 0x7FF : 0x800;
-                                    s32 lrs = (((width * th) + 3 - fmt * 2) >> (2 >> fmt)) - 1;
+                                    s32 dxt;
+                                    s32 lrs;
                                     _g->w0 = 0xF3000000;
-                                    if (lrs >= 0x800) {
-                                        lrs = 0x7FF;
-                                    }
-                                    _g->w1 = (((fmt + 4) & 7) << 24) | ((lrs & 0xFFF) << 12) | ((line > 0 ? dxt / line : dxt) & 0xFFF);
+                                    dxt = line > 0 ? line + 0x7FF : 0x800;
+                                    lrs = ((((width * th) + (3 - (fmt << 1))) >> (2 >> fmt)) - 1);
+                                    _g->w1 = (((fmt + 4) & 7) << 24) | (((lrs < 0x800 ? lrs : 0x7FF) & 0xFFF) << 12) | ((line > 0 ? dxt / line : dxt) & 0xFFF);
                                 }
                                 if (palette == 0) {
-                                    s32 w2 = tw << (2 - fmt);
-                                    PKT(gfx, (fmt << 19) | (((((w2 >> 1) << fmt) + 7) >> 3) & 0x1FF) << 9 | 0xF5400000, 0x000C0300);
-                                    PKT(gfx, 0xF2000000, ((((w2 - 1) * 4) & 0xFFF) << 12) | (((th - 1) * 4) & 0xFFF));
+                                    PKT(gfx, 0xF5400000 | (fmt << 19) | (((((((tw << (2 - fmt)) >> 1) << fmt) + 7) >> 3) & 0x1FF) << 9), 0x000C0300);
+                                    PKT(gfx, 0xF2000000, (((((tw << (2 - fmt)) - 1) * 4) & 0xFFF) << 12) | (((th - 1) * 4) & 0xFFF));
                                 }
                                 lastTex = texPtr;
                             }
@@ -192,35 +196,36 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
                                 lastPal = palPtr;
                             }
                             {
-                                s32 clampedUlx = ulx < 0 ? 0 : ulx;
-                                s32 clampedUly = uly < 0 ? 0 : uly;
-                                s32 clampedLrx = lrx < 0 ? 0 : lrx;
-                                s32 clampedLry = lry < 0 ? 0 : lry;
-                                PKT(gfx, 0xE4000000 | ((clampedLrx & 0xFFF) << 12) | (clampedLry & 0xFFF),
-                                    ((palette & 7) << 24) | ((clampedUlx & 0xFFF) << 12) | (clampedUly & 0xFFF));
                                 {
                                     Gfx *_g = gfx++;
+                                    _g->w0 = 0xE4000000 | ((((s32)lrx & (~((s16)lrx) >> 31)) & 0xFFF) << 12) | (((s32)lry & (~((s16)lry) >> 31)) & 0xFFF);
+                                    _g->w1 = ((palette & 7) << 24) | ((((s32)ulx & (~((s16)ulx) >> 31)) & 0xFFF) << 12) | (((s32)uly & (~((s16)uly) >> 31)) & 0xFFF);
+                                }
+                                {
+                                    Gfx *_g = gfx++;
+                                    s32 _sval;
                                     _g->w0 = 0xE1000000;
                                     if ((s16)ulx < 0) {
                                         if ((s16)dsdx < 0) {
                                             s32 _s = ((s16)ulx * (s16)dsdx) >> 7;
                                             if (_s < 0) _s = 0;
-                                            _g->w1 = (-_s) << 16;
+                                            _sval = (-_s) << 16;
                                         } else {
                                             s32 _s = ((s16)ulx * (s16)dsdx) >> 7;
                                             if (_s > 0) _s = 0;
-                                            _g->w1 = (-_s) << 16;
+                                            _sval = (-_s) << 16;
                                         }
                                     } else {
-                                        _g->w1 = 0;
+                                        _sval = 0;
                                     }
-                                    if ((s16)uly < 0) {
-                                        s32 _t = ((s16)uly * 0x400) >> 7;
+                                    _g->w1 = _sval;
+                                    if (uly < 0) {
+                                        s32 _t = ((s16)uly << 3);
                                         if (_t > 0) _t = 0;
-                                        _g->w1 |= ((-_t) & 0xFFFF);
+                                        _g->w1 = _sval | ((-_t) & 0xFFFF);
                                     }
                                 }
-                                PKT(gfx, 0xF1000000, (dsdx << 16) | 0x400);
+                                { u16 _d = dsdx; PKT(gfx, 0xF1000000, (_d << 16) | 0x400); }
                             }
                         }
                     }
@@ -241,33 +246,39 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
     for (row = 0; row < arg0->height; row++) {
         curX = arg3->x;
         for (col = 0; col < arg0->width; col++) {
-            u16 id = *tilePtr;
+            id = *tilePtr;
             if (id & 0x8000) {
                 if ((u32)id != 0x8000) {
-                    s32 x0 = (s32)((f32)curX * scale);
-                    s32 x1 = (s32)((f32)(curX + tileW) * scale);
-                    s32 y1 = curY + tileH;
-                    if (!(x0 >= screenWidth || x1 < 0) && !(curY >= screenHeight || y1 < 0)) {
-                        s32 cx0 = x0 < 0 ? 0 : x0;
-                        s32 cy0 = curY < 0 ? 0 : curY;
-                        if (x1 > screenWidth) x1 = screenWidth;
-                        if (y1 > screenHeight) y1 = screenHeight;
+                    ulx = (s32)((f32)curX * scale);
+                    lrx = (s32)((f32)(curX + tileW) * scale);
+                    lry = curY + tileH;
+                    if (ulx >= screenWidth || lrx < 0) {
+                    } else if (curY >= screenHeight || lry < 0) {
+                    } else {
+                        ulx = ulx < 0 ? 0 : ulx;
+                        if (lrx > screenWidth) lrx = screenWidth;
+                        uly = curY < 0 ? 0 : curY;
+                        if (lry > screenHeight) lry = screenHeight;
                         if (lastFill != id) {
-                            u32 c;
+                            u32 r, g, b, c;
                             lastFill = id;
-                            c = ((lastFill << 11) & 0xF800) | ((lastFill << 1) & 0x7C0) | ((lastFill >> 9) & 0x3E);
+                            r = lastFill << 11;
+                            g = lastFill << 1;
+                            b = lastFill >> 9;
+                            c = (r & 0xF800) | (g & 0x7C0) | (b & 0x3E);
                             PKT(gfx, 0xF7000000, ((c | 1) << 16) | (c | 1));
                         }
-                        PKT(gfx, 0xF6000000 | (((x1 - 1) & 0x3FF) << 14) | (((y1 - 1) & 0x3FF) << 2),
-                            ((cx0 & 0x3FF) << 14) | ((cy0 & 0x3FF) << 2));
+                        PKT(gfx, 0xF6000000 | (((lrx - 1) & 0x3FF) << 14) | (((lry - 1) & 0x3FF) << 2),
+                            ((ulx & 0x3FF) << 14) | ((uly & 0x3FF) << 2));
                     }
                 }
             }
-            tilePtr++;
             curX += tileW;
+            tilePtr++;
         }
         curY += tileH;
     }
     PKT(gfx, 0xDE010000, &D_8005FDE8);
     gfxWritePtr = gfx;
 }
+

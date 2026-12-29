@@ -1,970 +1,751 @@
-/* its saved C fitted to the target by autopilot */
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    u32 w0;
+    u32 w1;
+} Gfx;
 
 typedef struct {
-    s32 m0;
-    s32 m4;
-    s16 m8;
-    u16 mA;
-    u16 mC;
-} Rec_func_8001A880_D_80086718;
+    s16 x;
+    s16 y;
+    s16 z;
+    u16 flag;
+    s16 s;
+    s16 t;
+    u32 color;
+} Vtx16; /* 0x10 bytes */
+
 typedef struct {
-    char pad0[0xE];
-    s16 mE;
-    s16 m10;
-    char pad12[0x2];
-    s32 m14;
-} Rec_func_8001A880_temp_v1;
+    s32 xy;
+    s16 z;
+} SrcVert; /* 0x8 bytes stride */
+
+typedef struct {
+    s16 kind;     /* +0x0 */
+    s16 age;      /* +0x2 */
+    s32 unk4;     /* +0x4 */
+    s32 unk8;     /* +0x8 */
+    s32 unkC;     /* +0xC */
+    s32 unk10;    /* +0x10 */
+    void *next;   /* +0x14 */
+    s32 unk18;    /* +0x18 */
+    s32 unk1C;    /* +0x1C */
+    s32 slotId;   /* +0x20 */
+} QuadBlock;
+
+typedef struct {
+    u32 cacheSlot; /* +0x0 */
+    u32 unk4;      /* +0x4 */
+    u16 unk8;      /* +0x8 */
+    u16 unkA;      /* +0xA */
+    s32 vertOff;   /* +0xC */
+    u8 pad10[0x14];
+    u32 modelOff;  /* +0x24 */
+} ActorObj;
+
+typedef struct {
+    u16 magic;     /* +0x0 */
+    u16 flags;     /* +0x2 */
+    s16 numVerts;  /* +0x4 */
+    u8 firstCmd;   /* +0x6 */
+} ModelHdr;
+
+typedef struct {
+    u8 pad0[0x10];
+    void *texInfo; /* +0x10 */
+    u8 pad14[0xC];
+    s32 *texPack;  /* +0x20 */
+} Holder5B4AC;
+
+typedef struct {
+    u8 pad0[0x8];
+    u8 *texTable;  /* +0x8 */
+} TexInfo;
+
+typedef struct {
+    u8 pad0[0x18];
+    s16 w;         /* +0x18 */
+    s16 h;         /* +0x1A */
+} TexDesc; /* 0x3C bytes */
+
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3i;
+
+typedef struct {
+    void *dlPtr;     /* +0x0 */
+    void *srcName;   /* +0x4 */
+    s16 mtxIdx;      /* +0x8 */
+    s16 uCoord;      /* +0xA */
+    s16 vCoord;      /* +0xC */
+    s16 depthBucket; /* +0xE */
+    s16 projScale;   /* +0x10 */
+    s16 pad12;       /* +0x12 */
+    s32 arg2;     /* +0x14 */
+} DrawEntry; /* 0x18 bytes */
+
+typedef struct {
+    u32 renderMode[4]; /* +0x0..0xF */
+    s32 combineMode;   /* +0x10 */
+} MatModeRow; /* 0x14 bytes */
+
+typedef struct {
+    u8 pad0[0x13088];
+    u8 mtx[0x1BF][0x40];
+    u8 pad1A048[0x40];
+    s32 mtxCount; /* +0x1A088 */
+} ViewMtxPool;
+
 extern s32 *quadBlockTable;
+extern Vec3i *blendSourcePtr;
 extern s32 blendWeight;
+extern u8 blendFlags;
 extern s16 depthBias;
 extern char quadBlockHeap[];
-extern s32 D_800A5A58;
+extern QuadBlock *quadBlockList;
 extern u32 quadBlockCount;
+extern s32 D_800A5A58;
 extern s32 projectionScale;
-void appendDrawEntry();
-void *heapAlloc();
-s32 projectToScreen();
-s32 updateViewportMatrix();
-s32 setTransformFromViewMatrix();
-extern char D_8005B2F0[];
-extern char D_8005B300[];
-extern void *D_8005B4AC;
-extern void *blendSourcePtr;
-extern u8 blendFlags;
-extern char D_8005FB50[];
-extern char D_8005FB70[];
-extern void *drawEntryWritePtr;
-extern void *quadBlockList;
-extern void *D_800E1830;
-extern void *D_800E1834;
-extern s32 D_800E1850;
-extern s32 D_800E1840;
-extern s32 D_800E1844;
-extern void *D_800E1848;
-extern s32 D_800E183C;
-extern s32 D_800E1850;
+extern Gfx *gfxWritePtr;
+extern ViewMtxPool *viewMtxAddr;
+extern DrawEntry *drawEntryWritePtr;
+extern Holder5B4AC *D_8005B4AC;
+extern s32 D_8005FB50;
+extern s32 D_8005FB70;
 extern s32 D_800E18D0;
 extern s32 D_800E2050;
-extern u16 D_800E20FE;
-extern u16 D_800E2102;
-extern void *gfxWritePtr;
-extern void *viewMtxAddr;
+extern s16 D_800E20FE;
+extern s16 D_800E2102;
+extern u8 *D_800E1830[];
+extern u8 *D_800E1834;
+extern s32 D_800E1838[];
+extern u32 D_800E183C[];
+extern s32 D_800E1840;
+extern s32 D_800E1844[];
+extern Gfx *D_800E1848;
+extern u32 D_800E184C[];
+extern s32 D_800E1850;
+extern MatModeRow D_8005B2F0[];
 
-typedef struct {
-    char pad0[0x1A088];
-    s32 m1A088;
-} Rec_func_80015CC0_D_800FE558;
-typedef struct {
-    u32 m0;
-    char pad4[0x4];
-    u16 m8;
-    char padA[0x2];
-    s32 mC;
-    char pad10[0x14];
-    u32 m24;
-} Rec_func_80015CC0_arg0;
-typedef struct {
-    char pad0[0x20];
-    void *m20;
-} Rec_func_80015CC0_D_8005B4AC;
-typedef struct {
-    s32 m0;
-    char pad4[0x10];
-    s32 m14;
-} Rec_func_80015CC0_temp_a0;
-typedef struct {
-    char pad0[0x2];
-    u16 m2;
-    s16 m4;
-    u8 m6;
-} Rec_func_80015CC0_sp9C;
-typedef struct {
-    s16 m0;
-    char pad2[0x2];
-    s32 m4;
-} Rec_func_80015CC0_temp_v0_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-    s32 m8;
-} Rec_func_80015CC0_D_8005B4B4;
-typedef struct {
-    void *m0;
-    void *m4;
-    u16 m8;
-    u16 mA;
-    u16 mC;
-    s16 mE;
-    s16 m10;
-    char pad12[0x2];
-    s32 m14;
-} Rec_func_80015CC0_D_80086718;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_4;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_5;
-typedef struct {
-    u8 m0;
-    u8 m1;
-} Rec_func_80015CC0_var_s1_3;
-typedef struct {
-    char pad0[0x4];
-    void *m4;
-} Rec_func_80015CC0_temp_s2;
-typedef struct {
-    u8 m0;
-    u8 m1;
-} Rec_func_80015CC0_var_s1_4;
-typedef struct {
-    char pad0[0x1];
-    u8 m1;
-} Rec_func_80015CC0_temp_s1_2;
-typedef struct {
-    s32 m0;
-    s16 m4;
-} Rec_func_80015CC0_temp_v0_4;
-typedef struct {
-    char pad0[0x8];
-    s32 m8;
-} Rec_func_80015CC0_sp8C;
-typedef struct {
-    char pad0[0x18];
-    s16 m18;
-    s16 m1A;
-} Rec_func_80015CC0_temp_v1_6;
-typedef struct {
-    s32 m0;
-    void *m4;
-} Rec_func_80015CC0_temp_a0_3;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_a1;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_t2_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_a1_2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_a2;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_a1_3;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_7;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_phi_a0;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_8;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-    s32 m8;
-} Rec_func_80015CC0_temp_s2_5;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-    s32 m8;
-} Rec_func_80015CC0_temp_s2_6;
-typedef struct {
-    char pad0[0x4];
-    s32 m4;
-} Rec_func_80015CC0_temp_s2_7;
-typedef struct {
-    char pad0[0x4];
-    u32 m4;
-} Rec_func_80015CC0_D_800E1848;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_10;
-typedef struct {
-    char pad0[0x1];
-    u8 m1;
-} Rec_func_80015CC0_temp_s1_3;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_11;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_15;
-typedef struct {
-    s32 m0;
-    s32 m4;
-} Rec_func_80015CC0_temp_v1_16;
+void *heapAlloc(s32, void *);
+s32 projectToScreen(s16 *);
+void updateViewportMatrix(s32);
+void setTransformFromViewMatrix(void *);
+void appendDrawEntry(Gfx *, void *, s16, s32, s32, s32, s32);
 
-s32 *func_80015CC0(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 unksp56;
-    s32 sp24;
-    s32 sp2C;
-    s32 sp34;
-    s32 sp3C;
-    s32 sp44;
-    s32 sp4C;
-    s32 sp54;
-    s32 sp5C;
-    s32 sp64;
-    s32 sp6C;
-    u32 sp74;
-    u32 sp7C;
-    void *sp84;
-    void *sp8C;
-    s32 *sp94;
-    u16 *sp9C;
-    u32 *spA4;
-    void *spAC;
-    s32 *spB4;
-    u8 spBF;
-    u8 spC7;
-    u8 spCF;
-    s32 *var_s3;
-    s16 temp_s0_2;
-    s32 *temp_v0_6;
-    char *var_a3;
-    s32 *var_s6;
-    char *var_s7;
-    s32 temp_a0_7;
-    s32 temp_a0_8;
-    s32 temp_a1_4;
-    s32 temp_lo;
-    s32 temp_s3;
-    s32 temp_t0_2;
-    s32 temp_t1_3;
-    s32 temp_t4;
-    s32 temp_t8_2;
-    s32 temp_v0_3;
-    s32 temp_v0_9;
-    s32 temp_v1_12;
-    s32 temp_v1_13;
-    s32 temp_v1_14;
-    s32 var_a0_2;
-    s32 var_a1;
-    s32 var_a1_2;
-    s32 var_a1_4;
-    s32 var_a2_2;
-    s32 var_a2_3;
-    s32 var_a3_2;
-    s32 var_a3_3;
-    s32 var_fp;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s5;
-    s32 var_t3;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 *temp_v0;
-    u16 temp_s0;
-    u32 *temp_a0_2;
-    u32 *temp_v0_5;
-    u32 temp_t8;
-    u32 temp_v0_7;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    u32 temp_v1_9;
-    u32 var_a0;
-    u32 var_s0;
-    u32 var_v0;
-    char *var_s1_3;
-    u8 temp_a0_9;
-    u8 temp_a1_5;
-    u8 temp_a1_6;
-    u8 temp_a2_3;
-    u8 temp_s4;
-    u8 temp_t0;
-    u8 temp_t0_3;
-    u8 temp_t1;
-    u8 temp_t1_4;
-    u8 temp_t2;
-    u8 temp_t5;
-    u8 temp_t8_3;
-    u8 temp_v0_8;
-    u8 var_a1_3;
-    u8 var_a2;
-    u8 var_a2_4;
-    u8 var_s3_2;
-    u8 var_s5_2;
-    u8 var_t6;
-    u8 var_v0_2;
-    void *temp_a0;
-    void *temp_a0_3;
-    void *temp_a0_4;
-    void *temp_a0_5;
-    void *temp_a0_6;
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_a1_3;
-    void *temp_a2;
-    void *temp_a2_2;
-    void *temp_s1;
-    void *temp_s1_2;
-    void *temp_s1_3;
-    void *temp_s2;
-    void *temp_s2_2;
-    void *temp_s2_3;
-    void *temp_s2_4;
-    void *temp_s2_5;
-    void *temp_s2_6;
-    void *temp_s2_7;
-    void *temp_t1_2;
-    void *temp_t2_2;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *temp_v1_10;
-    void *temp_v1_11;
-    void *temp_v1_15;
-    void *temp_v1_16;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    void *temp_v1_6;
-    void *temp_v1_7;
-    void *temp_v1_8;
-    void *var_a0_3;
-    void *var_s1_4;
-    void *var_s2;
-    void *var_t2;
-    void *var_v1_3;
-    void *phi_a0;
+s32 *func_80015CC0(ActorObj *arg0, s32 *arg1, s32 arg2, s32 arg3) {
+    s32 *outEnd;
+    s32 bFlags;
+    s32 reused;
+    s32 depth;
+    s32 otherState;
+    s32 cullState;
+    s32 mtxIdx;
+    s32 blendR, blendB, blendG;
+    s32 tlutSlot;
+    u32 passFlag;
+    SrcVert *vertBase;
+    TexInfo *texInfo;
+    Vtx16 *vtxCur;
+    ModelHdr *hdr;
+    u32 *texOffsets;
+    u8 *palBase;
+    s32 *retPtr;
+    s32 *tp;
+    s32 blendAmt;
+    QuadBlock *block;
+    u32 slot;
+    u32 i;
+    u16 flags;
+    Gfx *gfx;
+    Vtx16 *vtxOut;
+    void *dlTag;
+    s32 depthBucket;
+    s32 cmd;
+    u8 *cmdPtr;
+    s32 texFmt;
+    s32 k;
+    u8 triR, triG, triB;
+    u32 primColor;
 
-    var_s1 = arg2;
-    sp24 = arg1;
-    if (arg1 == 0) {
-        var_s6 = &D_800E18D0;
+    if (arg1 == NULL) {
+        outEnd = &D_800E18D0;
     } else {
-        var_s6 = sp24 + 0x80;
+        outEnd = (s32 *)((u8 *)arg1 + 0x80);
     }
-    if ((u32) &D_800E2050 < (u32) var_s6) {
-        var_s6 = &D_800E2050;
+    if ((u32)&D_800E2050 < (u32)outEnd) {
+        outEnd = &D_800E2050;
     }
-    spB4 = var_s6;
-    if (((((Rec_func_80015CC0_D_800FE558 *) viewMtxAddr)->m1A088) < 0x1BF) && (temp_v1 = (((Rec_func_80015CC0_arg0 *) arg0)->m24), (temp_v1 != 0)) && ((((Rec_func_80015CC0_arg0 *) arg0)->m8) != 0) && (temp_v0 = arg0 + ((temp_v1 >> 8) + 0x24), sp9C = temp_v0, (*temp_v0 == 0x1F)) && (temp_a0 = (((Rec_func_80015CC0_D_8005B4AC *) D_8005B4AC)->m20), sp8C = (s8 *)D_8005B4AC + 0x10, (temp_a0 != NULL)) && ((((Rec_func_80015CC0_temp_a0 *) temp_a0)->m0) == 5)) {
-        temp_a0_2 = temp_a0 + ((((Rec_func_80015CC0_temp_a0 *) temp_a0)->m14) + 0x14);
-        spA4 = temp_a0_2;
-        spAC = (s8 *)temp_a0_2 + *temp_a0_2;
-        spA4 = temp_a0_2 + (1);
-        if (blendSourcePtr != NULL) {
-            var_fp = blendWeight;
-            if (blendWeight == 0) {
-                if (blendFlags != 0) {
+    retPtr = outEnd;
 
-                } else {
-                    goto block_15;
-                }
-            }
+    if (viewMtxAddr->mtxCount < 0x1BF &&
+        arg0->modelOff != 0 &&
+        arg0->unk8 != 0 &&
+        (hdr = (ModelHdr *)((u8 *)&arg0->modelOff + (arg0->modelOff >> 8)))->magic == 0x1F &&
+        (texInfo = (TexInfo *)((u8 *)D_8005B4AC + 0x10), (tp = D_8005B4AC->texPack) != NULL) &&
+        tp[0] == 5) {
+        texOffsets = (u32 *)((u8 *)tp + (tp[5] + 0x14));
+        palBase = (u8 *)texOffsets + texOffsets[0];
+        texOffsets++;
+
+        if (blendSourcePtr != NULL && (blendWeight != 0 || blendFlags != 0)) {
+            blendAmt = blendWeight;
         } else {
-block_15:
-            var_fp = -1;
+            blendAmt = -1;
         }
-        if (var_fp < 0) {
-            temp_v1_2 = (((Rec_func_80015CC0_arg0 *) arg0)->m0);
-            if (temp_v1_2 != 0) {
-                var_a1 = quadBlockTable[temp_v1_2];
-                if ((u32) (var_a1 + 1) >= 2U) {
-                    M2C_FIELD(var_a1, s16 *, -0x1E) = 2;
-                    sp34 = 1;
-                    goto block_39;
-                }
+
+        if (blendAmt < 0 && arg0->cacheSlot != 0) {
+            block = (QuadBlock *)quadBlockTable[arg0->cacheSlot];
+            if ((u32)((s32)block + 1) >= 2U) {
+                *(s16 *)((u8 *)block - 0x1E) = 2;
+                reused = 1;
+                goto ready;
             }
         }
-        temp_v0_2 = heapAlloc(((((Rec_func_80015CC0_sp9C *) sp9C)->m4) * 0x10) | 8, quadBlockHeap);
-        if (temp_v0_2 == NULL) {
-            var_a1 = 0;
-        } else {
-            var_a1 = (s32) (temp_v0_2 + 0x8);
-            (((Rec_func_80015CC0_temp_v0_2 *) temp_v0_2)->m4) = -1;
-            (((Rec_func_80015CC0_temp_v0_2 *) temp_v0_2)->m0) = 4294967295;
-        }
-        if (var_a1 != 0) {
-            M2C_FIELD(var_a1, s16 *, -0x1E) = 2;
-            M2C_FIELD(var_a1, s32 **, -0xC) = (void *) quadBlockList;
-            quadBlockList = var_a1 - 0x20;
-            if (var_fp >= 0) {
-                M2C_FIELD(var_a1, u32 *, 0) = 0U;
-                sp5C = (s32) (((Rec_func_80015CC0_D_8005B4B4 *) blendSourcePtr)->m0) >> 4;
-                sp6C = (s32) (((Rec_func_80015CC0_D_8005B4B4 *) blendSourcePtr)->m4) >> 4;
-                sp64 = (s32) (((Rec_func_80015CC0_D_8005B4B4 *) blendSourcePtr)->m8) >> 4;
-                goto block_38;
+
+        {
+            s32 kind = 8;
+            QuadBlock *raw = heapAlloc((hdr->numVerts << 4) | 8, quadBlockHeap);
+            if (raw == NULL) {
+                block = NULL;
+            } else {
+                block = (QuadBlock *)((u8 *)raw + 0x20);
+                raw->unk4 = -1;
+                raw->kind = kind;
             }
-            var_v0 = (((Rec_func_80015CC0_arg0 *) arg0)->m0);
-            if (var_v0 == 0) {
-                var_a0 = 0;
-                if (var_v0 < (u32) gfxWritePtr) {
-loop_30:
-                    temp_v0_3 = D_800A5A58 + 1;
-                    D_800A5A58 = temp_v0_3;
-                    if ((u32) temp_v0_3 >= (u32) quadBlockCount) {
-                        D_800A5A58 = 1;
+        }
+        if (block != NULL) {
+            QuadBlock *prev = quadBlockList;
+            *(s16 *)((u8 *)block - 0x1E) = 2;
+            *(QuadBlock **)((u8 *)block - 0xC) = prev;
+            quadBlockList = (QuadBlock *)((u8 *)block - 0x20);
+            if (blendAmt < 0) {
+                slot = arg0->cacheSlot;
+                if (slot == 0) {
+                    i = 0;
+                    if (slot < quadBlockCount) {
+                        do {
+                            D_800A5A58++;
+                            if ((u32)D_800A5A58 >= quadBlockCount) {
+                                D_800A5A58 = 1;
+                            }
+                            i++;
+                            if (quadBlockTable[D_800A5A58] == 0) {
+                                slot = D_800A5A58;
+                                arg0->cacheSlot = slot;
+                                goto found_slot;
+                            }
+                        } while (i < quadBlockCount);
                     }
-                    var_a0 += 1;
-                    if (quadBlockTable[D_800A5A58] != 0) {
-                        if (var_a0 < (u32) quadBlockCount) {
-                            goto loop_30;
-                        }
-                        goto block_171;
-                    }
-                    var_v0 = (u32) D_800A5A58;
-                    (((Rec_func_80015CC0_arg0 *) arg0)->m0) = var_v0;
-                    goto block_36;
+                    goto done;
                 }
-                goto block_171;
+found_slot:
+                *(u32 *)block = slot;
+                quadBlockTable[slot] = (s32)block;
+            } else {
+                *(s32 *)block = 0;
+                blendR = blendSourcePtr->x >> 4;
+                blendG = blendSourcePtr->y >> 4;
+                blendB = blendSourcePtr->z >> 4;
             }
-block_36:
-            M2C_FIELD(var_a1, u32 *, 0) = var_v0;
-            quadBlockTable[var_v0] = var_a1;
-block_38:
-            sp34 = 0;
-block_39:
-            temp_s0 = (((Rec_func_80015CC0_sp9C *) sp9C)->m2);
-            var_s2 = gfxWritePtr;
-            temp_t8 = temp_s0 >> 8;
-            sp7C = temp_t8;
-            sp2C = (s32) blendFlags;
-            var_s7 = var_a1 + 8;
-            sp3C = 0;
-            if (temp_t8 == 0) {
+            reused = 0;
+
+ready:
+            flags = hdr->flags;
+            gfx = gfxWritePtr;
+            passFlag = flags >> 8;
+            bFlags = blendFlags;
+            vtxOut = (Vtx16 *)((u8 *)block + 8);
+            depth = 0;
+            if (passFlag == 0) {
                 if (arg3 & 0x100) {
-                    sp7C = 1;
+                    passFlag = 1;
                 }
-                if (sp7C != 0) {
-                    goto block_43;
-                }
-                if (sp2C & 1) {
-                    var_s1 = 0x40000000;
-                }
-                if (temp_s0 & 8) {
-                    var_s1 = 0x50000000;
-                }
-                var_s3 = D_8005FB50;
-                sp3C = (s32) (s16) (u16) depthBias;
-                var_s1_2 = var_s1 | (((depthBias / 20) & 0xF) << 0x18);
-            } else {
-block_43:
-                var_s3 = D_8005FB70;
-                var_s1_2 = sp7C << 0x18;
             }
-            temp_t8_2 = (((Rec_func_80015CC0_D_800FE558 *) viewMtxAddr)->m1A088);
-            sp54 = temp_t8_2;
-            (((Rec_func_80015CC0_D_800FE558 *) viewMtxAddr)->m1A088) = (s32) (temp_t8_2 + 1);
-            if (temp_s0 & 0x10) {
-                updateViewportMatrix(sp54, (void *) var_a1);
-                sp54 |= 0x8000;
+            if (passFlag != 0) {
+                dlTag = &D_8005FB70;
+                arg2 = passFlag << 24;
             } else {
-                setTransformFromViewMatrix((s8 *)viewMtxAddr + ((sp54 << 6) + 0x13088), (void *) var_a1);
+                if (bFlags & 1) {
+                    arg2 = 0x40000000;
+                }
+                if (flags & 8) {
+                    arg2 = 0x50000000;
+                }
+                dlTag = &D_8005FB50;
+                depth = depthBias;
+                arg2 |= (((depth / 20) & 0xF) << 24);
             }
-            if (var_s1_2 != (*(s32 *) &D_800E1848)) {
-                (*(s32 *) &D_800E1848) = var_s1_2;
-                D_800E1830 = (void *)-1;
-                D_800E1834 = (void *)-1;
-                D_800E1840 = -2;
-                D_800E1844 = -1;
-                D_800E183C = -1;
-                D_800E1850 = NULL;
-                D_800E1850 = 0;
+
+            mtxIdx = viewMtxAddr->mtxCount;
+            viewMtxAddr->mtxCount = mtxIdx + 1;
+            if (flags & 0x10) {
+                updateViewportMatrix(mtxIdx);
+                mtxIdx |= 0x8000;
+            } else {
+                setTransformFromViewMatrix(&viewMtxAddr->mtx[mtxIdx]);
+            }
+
+            if (arg2 != D_800E1838[0]) {
+                D_800E1838[0] = arg2;
+                D_800E1830[0] = (u8 *)-1;
+                D_800E1834 = (u8 *)-1;
+                D_800E1840 = -1;
+                D_800E1844[0] = -1;
+                D_800E184C[0] = -1;
+                D_800E1848 = NULL;
+                D_800E183C[0] = 0;
                 D_800E1850 = -2;
             }
-            var_a1_2 = sp3C;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->m0) = var_s2;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->m4) = var_s3;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->mA) = (u16) D_800E20FE;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->mC) = (u16) D_800E2102;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->m8) = unksp56;
-            if (sp3C != 0) {
-                var_a1_2 = sp3C / 20;
-                if (var_a1_2 < -3) {
-                    var_a1_2 = -3;
+
+            {
+                DrawEntry *e;
+                {
+                    s16 u = D_800E20FE;
+                    s16 v = D_800E2102;
+                    drawEntryWritePtr->dlPtr = gfx;
+                    drawEntryWritePtr->srcName = dlTag;
+                    drawEntryWritePtr->mtxIdx = mtxIdx;
+                    drawEntryWritePtr->uCoord = u;
+                    drawEntryWritePtr->vCoord = v;
                 }
-                if (var_a1_2 >= 4) {
-                    var_a1_2 = 3;
-                }
-            }
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->mE) = (s16) var_a1_2;
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->m14) = (s32) (var_s1_2 | 1);
-            (((Rec_func_80015CC0_D_80086718 *) drawEntryWritePtr)->m10) = (s16) projectionScale;
-            drawEntryWritePtr = (void *)((s8 *)drawEntryWritePtr + 0x18);
-            if (sp7C != 0) {
-                sp7C = 1;
-            }
-            if (temp_s0 & 0x20) {
-                sp7C |= 2;
-            }
-            sp4C = 1;
-            sp44 = 0x40;
-            var_s3_2 = (((Rec_func_80015CC0_sp9C *) sp9C)->m6);
-            sp84 = (((Rec_func_80015CC0_arg0 *) arg0)->mC) + arg0 + 0x18;
-            var_s1_3 = (s8 *)sp9C + 7;
-            if (var_s3_2 != 6) {
-loop_64:
-                temp_v1_3 = var_s3_2 & 0xF;
-                switch (temp_v1_3) {
-                case 0:
-                    if (var_s3_2 & 0x20) {
-                        temp_v1_4 = var_s2;
-                        if (sp4C == 0) {
-                            var_s2 += 8;
-                            (((Rec_func_80015CC0_temp_v1_4 *) temp_v1_4)->m0) = 0xD9FFF9FF;
-                            (((Rec_func_80015CC0_temp_v1_4 *) temp_v1_4)->m4) = 0x400;
-                        }
-                        temp_v1_5 = var_s2;
-                        if (sp44 != 0x40) {
-                            var_s2 += 8;
-                            (((Rec_func_80015CC0_temp_v1_5 *) temp_v1_5)->m0) = 0xE3001801;
-                            (((Rec_func_80015CC0_temp_v1_5 *) temp_v1_5)->m4) = 0x40;
-                        }
-                        sp4C = 1;
-                        M2C_FIELD(var_s2, s32 *, 0) = 0xDF000000;
-                        M2C_FIELD(var_s2, s32 *, 4) = 0;
-                        sp44 = 0x40;
-                        var_s2 += 8;
-                        sp7C = 0;
-                        (*(s32 *) &D_800E1848) = ((*(s32 *) &D_800E1848) & 0x0FFFFFFF) | 0x40000000;
-                        appendDrawEntry((s32) var_s2, (s32) &D_8005FB50, (s16) sp54, (*(s32 *) &D_800E1848), (u16) (s32) (s16) D_800E20FE, (u16) (s32) (s16) D_800E2102, sp3C);
-                        D_800E1850 = -2;
-                        D_800E183C = -1;
-                        D_800E1844 = -1;
-                        D_800E1840 = -1;
-                        D_800E1830 = (void *)-1;
-                        D_800E1834 = (void *)-1;
-                        D_800E1848 = NULL;
-                        D_800E1850 = 0;
+                depthBucket = depth;
+                if (depthBucket != 0) {
+                    depthBucket = depth / 20;
+                    if (depthBucket < -3) {
+                        depthBucket = -3;
                     }
-                    temp_t2 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                    temp_s2 = var_s2 + 8;
-                    M2C_FIELD(var_s2, s32 *, 0) = 0xE7000000;
-                    M2C_FIELD(var_s2, s32 *, 4) = 0;
-                    (((Rec_func_80015CC0_temp_s2 *) temp_s2)->m4) = var_s7;
-                    M2C_FIELD(var_s2, s32 *, 8) = (s32) ((temp_t2 << 0xC) | (((temp_t2 & 0x7F) * 2) | 0x01000000));
-                    temp_s1 = var_s1_3 + 1;
-                    var_s2 = temp_s2 + 8;
-                    sp94 = var_s7;
-                    if (sp34 != 0) {
-                        var_s7 += temp_t2 * 4;
-                        var_s1_3 = temp_s1 + 1 + (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1);
+                    if (depthBucket >= 4) {
+                        depthBucket = 3;
+                    }
+                }
+                e = drawEntryWritePtr; do { } while (0);
+                e->depthBucket = depthBucket;
+                e->arg2 = arg2 | 1;
+                drawEntryWritePtr = e + 1;
+                e->projScale = projectionScale;
+            }
+
+            if (passFlag != 0) {
+                passFlag = 1;
+            }
+            if (flags & 0x20) {
+                passFlag |= 2;
+            }
+            cullState = 1;
+            otherState = 0x40;
+            vertBase = (SrcVert *)(arg0->vertOff + (u32)arg0 + 0x18);
+            cmdPtr = (u8 *)hdr + 6;
+
+            while ((cmd = *cmdPtr++) != 6) {
+                switch (cmd & 0xF) {
+                case 0: {
+                    u32 count;
+                    if (cmd & 0x20) {
+                        goto flush_mid;
+                    }
+case0_body:
+                    count = *cmdPtr++;
+                    {
+                        Gfx *g = gfx++;
+                        g->w0 = 0xE7000000;
+                        g->w1 = 0;
+                    }
+                    {
+                        Gfx *g = gfx++;
+                        g->w1 = (u32)vtxOut;
+                        g->w0 = 0x01000000 | (count << 12) | ((count & 0x7F) << 1);
+                    }
+                    vtxCur = vtxOut;
+                    if (reused) {
+                        s32 sk = *cmdPtr;
+                        cmdPtr++;
+                        vtxOut += count;
+                        cmdPtr += sk;
                     } else {
-                        var_s1_3 = temp_s1 + 1;
-                        var_s0 = 0;
-                        if (temp_t2 != 0) {
-                            var_a3 = sp94 + (3);
-                            do {
-                                var_v0_2 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                                var_s1_4 = var_s1_3 + 1;
-                                if (var_s3_2 & 0x80) {
-                                    var_s1_4 += 1;
-                                    var_v0_2 = (var_v0_2 << 8) | (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1);
+                        cmdPtr++;
+                        {
+                            for (k = 0; (u32)k < count; k++) {
+                                u32 vidx = *cmdPtr++;
+                                u8 u, v;
+                                SrcVert *sv;
+                                s32 xy, z;
+                                if (cmd & 0x80) {
+                                    vidx = (vidx << 8) | *cmdPtr++;
                                 }
-                                temp_t1 = (((Rec_func_80015CC0_var_s1_4 *) var_s1_4)->m0);
-                                temp_s1_2 = var_s1_4 + 1;
-                                temp_t0 = (((Rec_func_80015CC0_var_s1_4 *) var_s1_4)->m1);
-                                temp_v0_4 = (var_v0_2 * 8) + sp84;
-                                var_s1_3 = temp_s1_2 + 1;
-                                if (temp_t0 & 0x80) {
-                                    var_s5_2 = (((Rec_func_80015CC0_temp_s1_2 *) temp_s1_2)->m1);
-                                    var_s1_3 += 1;
-                                    if (temp_t1 & 0x80) {
-                                        var_a1_3 = var_s5_2;
-                                        var_a2 = var_s5_2;
+                                u = *cmdPtr++;
+                                v = *cmdPtr++;
+                                sv = (SrcVert *)((vidx << 3) + (u32)vertBase);
+                                xy = sv->xy;
+                                z = sv->z;
+                                if (v & 0x80) {
+                                    s32 g, b, a;
+                                    primColor = *cmdPtr++;
+                                    if (u & 0x80) {
+                                        g = primColor;
+                                        b = primColor;
                                     } else {
-                                        var_a1_3 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                                        var_a2 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1);
-                                        var_s1_3 = var_s1_3 + 1 + 1;
+                                        g = *cmdPtr++;
+                                        b = *cmdPtr++;
                                     }
-                                    if (var_fp >= 0) {
-                                        var_s5_2 += (u32) ((sp5C - var_s5_2) * var_fp) >> 0xC;
-                                        var_a1_3 += (u32) ((sp6C - var_a1_3) * var_fp) >> 0xC;
-                                        var_a2 += (u32) ((sp64 - var_a2) * var_fp) >> 0xC;
+                                    if (blendAmt >= 0) {
+                                        primColor += (u32)((blendR - (s32)primColor) * blendAmt) >> 12;
+                                        g += (u32)((blendG - g) * blendAmt) >> 12;
+                                        b += (u32)((blendB - b) * blendAmt) >> 12;
                                     }
-                                    var_a0_2 = 0x80;
-                                    if (var_s3_2 & 0x40) {
-                                        var_v0_3 = (var_s5_2 * 3) + (var_a2 * 2) + (var_a1_3 * 3);
-                                        if (var_v0_3 < 0) {
-                                            var_v0_3 += 7;
-                                        }
-                                        var_a0_2 = var_v0_3 >> 3;
+                                    a = 0x80;
+                                    if (cmd & 0x40) {
+                                        a = ((s32)primColor * 3 + b * 2 + g * 3) / 8;
                                     }
-                                    var_s5 = (var_s5_2 << 0x18) | (var_a1_3 << 0x10) | (var_a2 << 8) | var_a0_2;
+                                    primColor = (primColor << 24) | (g << 16) | (b << 8) | a;
                                 }
-                                *(s32 *)var_s7 = (((Rec_func_80015CC0_temp_v0_4 *) temp_v0_4)->m0);
-                                M2C_FIELD(var_a3, s32 *, -8) = (s32) ((((Rec_func_80015CC0_temp_v0_4 *) temp_v0_4)->m4) << 0x10);
-                                M2C_FIELD(var_a3, s32 *, -4) = (s32) (((temp_t0 & 0x7F) << 6) | ((temp_t1 & 0x7F) << 0x16));
-                                M2C_FIELD(var_a3, s32 *, 0) = var_s5;
-                                var_a3 += 4;
-                                var_s0 += 1;
-                                var_s7 += 4;
-                            } while (var_s0 < temp_t2);
+                                *(s32 *)&vtxOut->x = xy;
+                                *(s32 *)&vtxOut->z = z << 16;
+                                *(s32 *)&vtxOut->s = ((v & 0x7F) << 6) | ((u & 0x7F) << 22);
+                                vtxOut->color = primColor;
+                                vtxOut++;
+                            }
                         }
                     }
-block_165:
-                    var_s3_2 = *(u8 *)var_s1_3;
-                    var_s1_3 += 1;
-                    if (var_s3_2 == 6) {
-                        goto block_166;
-                    }
-                    goto loop_64;
+                    break;
+                }
                 case 9:
-                    var_t3 = 4;
-block_95:
-                    temp_t5 = *(u8 *)var_s1_3;
-                    temp_v0_5 = &spA4[temp_t5];
-                    temp_t1_2 = (s8 *)temp_v0_5 + ((u32) *temp_v0_5 >> 8);
-                    var_s1_3 += 1;
-                    if (temp_t1_2 != D_800E1830) {
-                        D_800E1830 = temp_t1_2;
-                        temp_t0_2 = (var_s3_2 & 0xF) == 4;
-                        temp_v1_6 = (temp_t5 * 0x3C) + (((Rec_func_80015CC0_sp8C *) sp8C)->m8);
-                        temp_t4 = (((Rec_func_80015CC0_temp_v1_6 *) temp_v1_6)->m18) << (2 - temp_t0_2);
-                        temp_lo = temp_t4 / (s32) (0x10 >> temp_t0_2);
-                        var_t6 = 0;
-                        var_a2_2 = 0x800;
-                        temp_s0_2 = (((Rec_func_80015CC0_temp_v1_6 *) temp_v1_6)->m1A);
-                        temp_a0_3 = var_s2;
-                        temp_s2_2 = var_s2 + 8;
-                        temp_a1 = temp_s2_2;
-                        temp_s2_3 = temp_s2_2 + 8;
-                        temp_t2_2 = temp_s2_3;
-                        var_s2 = temp_s2_3 + 8;
-                        (((Rec_func_80015CC0_temp_a0_3 *) temp_a0_3)->m0) = (s32) (((var_t3 & 7) << 0x15) | 0xFD100000);
-                        (((Rec_func_80015CC0_temp_a0_3 *) temp_a0_3)->m4) = temp_t1_2;
-                        (((Rec_func_80015CC0_temp_a1 *) temp_a1)->m0) = 0xE6000000;
-                        (((Rec_func_80015CC0_temp_a1 *) temp_a1)->m4) = 0;
-                        (((Rec_func_80015CC0_temp_t2_2 *) temp_t2_2)->m0) = 0xF3000000;
-                        if (temp_lo > 0) {
-                            var_a2_2 = temp_lo + 0x7FF;
+                    texFmt = 4;
+                    goto load_tex;
+                case 3:
+                case 4: {
+                    u32 *pe = (u32 *)(palBase + (*cmdPtr++ << 2));
+                    u8 *palAddr = (u8 *)pe + *pe;
+                    if (palAddr != D_800E1834) {
+                        u32 nColors;
+                        u32 halfDiff;
+                        if ((cmd & 0xF) == 4) {
+                            nColors = 0x100;
+                            goto load_tlut;
                         }
-                        var_v1 = ((s32) (((temp_t4 * temp_s0_2) + 3) - (temp_t0_2 * 2)) >> (2 >> temp_t0_2)) - 1;
-                        if (var_v1 >= 0x800) {
-                            var_v1 = 0x7FF;
-                        }
-                        if (temp_lo > 0) {
-                            var_v0_4 = (var_a2_2 / temp_lo) & 0xFFF;
+                        halfDiff = (u32)(palAddr - D_800E1834) >> 1;
+                        nColors = 0x10;
+                        if (halfDiff >= 0x100U) {
+load_tlut:
+                            {
+                                {
+                                    Gfx *g1 = gfx++;
+                                    Gfx *g2 = gfx++;
+                                    g1->w0 = 0xFD100000;
+                                    g1->w1 = (u32)palAddr;
+                                    g2->w0 = 0xE6000000;
+                                    g2->w1 = 0;
+                                }
+                                do {} while (0);
+                                {
+                                    Gfx *g3 = gfx;
+                                    Gfx *g4;
+                                    D_800E1848 = gfx;
+                                    gfx++;
+                                    g4 = gfx++;
+                                    g3->w0 = 0xF0000000;
+                                    g3->w1 = (((nColors - 1) & 0x3FF) << 14) | 0x06000000;
+                                    g4->w0 = 0xE7000000;
+                                    g4->w1 = 0;
+                                }
+                            }
+                            D_800E1834 = palAddr;
                         } else {
-                            var_v0_4 = var_a2_2 & 0xFFF;
+                            u32 cur = (D_800E1848->w1 >> 14) & 0x3FF;
+                            if (cur < halfDiff) {
+                                D_800E1848->w1 = (((halfDiff + 0xF) & 0x3FF) << 14) | 0x06000000;
+                            }
                         }
-                        (((Rec_func_80015CC0_temp_t2_2 *) temp_t2_2)->m4) = (s32) ((((temp_t0_2 + 4) & 7) << 0x18) | ((var_v1 & 0xFFF) << 0xC) | var_v0_4);
-                        temp_t1_3 = var_t3 != 4;
-                        if ((sp74 == 0) & temp_t1_3) {
-                            var_t6 = M2C_FIELD(&spA4[temp_t5], u8 *, 3);
+                    }
+                    texFmt = 2;
+                    tlutSlot = (u32)(palAddr - D_800E1834) >> 5;
+                    if (tlutSlot >= 0x10U) {
+                        tlutSlot = 0;
+                    }
+                }
+load_tex: {
+                    u32 tidx = *cmdPtr++;
+                    u32 *te = &texOffsets[tidx];
+                    u8 *texAddr = (u8 *)te + (*te >> 8);
+                    if (texAddr != D_800E1830[0]) {
+                        s32 is4bit;
+                        TexDesc *td;
+                        s32 w, h, lineDiv, lrs, dxt, tmemOff;
+                        u32 wrapFlags;
+                        u8 notCi4;
+                        D_800E1830[0] = texAddr;
+                        is4bit = ((cmd & 0xF) == 4);
+                        td = (TexDesc *)(tidx * 0x3C + (u32)texInfo->texTable);
+                        w = td->w << (2 - is4bit);
+                        lineDiv = w / (0x10 >> is4bit);
+                        wrapFlags = 0;
+                        h = td->h;
+                        {
+                            Gfx *g = gfx++;
+                            g->w1 = (u32)texAddr;
+                            g->w0 = ((texFmt & 7) << 21) | 0xFD100000;
                         }
-                        temp_a1_2 = var_s2;
-                        if (var_t6 == 0) {
-                            temp_s2_4 = var_s2 + 8;
-                            temp_a2 = temp_s2_4;
-                            var_s2 = temp_s2_4 + 8;
-                            (((Rec_func_80015CC0_temp_a1_2 *) temp_a1_2)->m0) = (s32) (((var_t3 & 7) << 0x15) | (((temp_t0_2 & 3) << 0x13) | 0xF5000000) | ((((s32) (((temp_t4 >> 1) << temp_t0_2) + 7) >> 3) & 0x1FF) << 9));
-                            (((Rec_func_80015CC0_temp_a1_2 *) temp_a1_2)->m4) = (s32) (((sp74 & 0xF) << 0x14) | 0xC0300);
-                            (((Rec_func_80015CC0_temp_a2 *) temp_a2)->m0) = 0xF2000000;
-                            (((Rec_func_80015CC0_temp_a2 *) temp_a2)->m4) = (s32) (((((temp_t4 - 1) * 4) & 0xFFF) << 0xC) | (((temp_s0_2 - 1) * 4) & 0xFFF));
+                        {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xE6000000;
+                            g->w1 = 0;
                         }
-                        temp_a1_3 = var_s2;
-                        if (var_t6 != D_800E183C) {
-                            var_s2 += 8;
-                            (((Rec_func_80015CC0_temp_a1_3 *) temp_a1_3)->m0) = (s32) (((var_t6 & 7) << 8) | 0xD7000002);
-                            (((Rec_func_80015CC0_temp_a1_3 *) temp_a1_3)->m4) = 0x80008000;
-                            D_800E183C = (s32) var_t6;
+                        {
+                            Gfx *g = gfx++;
+                            tmemOff = 0x800;
+                            g->w0 = 0xF3000000;
+                            if (lineDiv > 0) {
+                                tmemOff = lineDiv + 0x7FF;
+                            }
+                            {
+                                s32 num = w * h;
+                                num += 3;
+                                num -= is4bit << 1;
+                                lrs = (num >> (2 >> is4bit)) - 1;
+                            }
+                            g->w1 = (((is4bit + 4) & 7) << 24) | (((lrs < 0x800 ? lrs : 0x7FF) & 0xFFF) << 12) | (((lineDiv > 0) ? (tmemOff / lineDiv) : tmemOff) & 0xFFF);
                         }
-                        if (var_t3 != D_800E1850) {
-                            M2C_FIELD(var_s2, s32 *, 0) = 0xE3001001;
-                            M2C_FIELD(var_s2, s32 *, 4) = (s32) (temp_t1_3 << 0xF);
-                            D_800E1850 = var_t3;
-                            var_s2 += 8;
+                        notCi4 = (texFmt != 4);
+                        if (notCi4 && tlutSlot == 0) {
+                            wrapFlags = ((u8 *)&texOffsets[tidx])[3];
+                        }
+                        if (wrapFlags == 0) {
+                            {
+                                Gfx *g = gfx++;
+                                g->w0 = 0xF5000000 | ((texFmt & 7) << 21) | ((is4bit & 3) << 19) | (((((w >> 1) << is4bit) + 7) >> 3) & 0x1FF) << 9;
+                                g->w1 = ((tlutSlot & 0xF) << 20) | 0xC0300;
+                            }
+                            {
+                                Gfx *g = gfx++;
+                                g->w0 = 0xF2000000;
+                                g->w1 = ((((w - 1) << 2) & 0xFFF) << 12) | (((h - 1) << 2) & 0xFFF);
+                            }
+                        }
+                        if (wrapFlags != D_800E184C[0]) {
+                            Gfx *g = gfx++;
+                            g->w0 = ((wrapFlags & 7) << 8) | 0xD7000002;
+                            g->w1 = 0x80008000;
+                            D_800E184C[0] = wrapFlags;
+                        }
+                        if (texFmt != D_800E1850) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xE3001001;
+                            g->w1 = notCi4 << 15;
+                            D_800E1850 = texFmt;
                         }
                     } else {
-                    case 10:
-                        temp_v1_7 = var_s2;
-                        var_s2 += 8;
-                        (((Rec_func_80015CC0_temp_v1_7 *) temp_v1_7)->m0) = 0xE7000000;
-                        (((Rec_func_80015CC0_temp_v1_7 *) temp_v1_7)->m4) = 0;
+                case 10: {
+                        Gfx *g = gfx++;
+                        g->w0 = 0xE7000000;
+                        g->w1 = 0;
                     }
-block_112:
-                    var_a2_3 = (s32) var_s3_2 >> 4;
-                    if (sp2C != 0) {
-                        var_a2_3 |= 8;
                     }
-                    temp_a1_4 = *(s32 *)((s8 *)D_8005B300 + (var_a2_3 * 0x14));
-                    if (D_800E1840 != temp_a1_4) {
-                        if (temp_a1_4 != 0) {
-                            if (temp_a1_4 != 1) {
-                                if (temp_a1_4 != 2) {
-                                    phi_a0 = var_s2;
-                                    if (temp_a1_4 == 3) {
-                                        var_s2 += 8;
-                                        var_v1_2 = 0xFCFFB9FF;
-                                        var_v0_5 = 0xFF71FEFF;
-                                        goto block_129;
-                                    }
-                                } else {
-                                    temp_a0_4 = var_s2;
-                                    var_s2 += 8;
-                                    var_v1_2 = 0xFC323864;
-                                    var_v0_5 = 0xFF73FFFF;
-                                    phi_a0 = temp_a0_4;
-                                    goto block_129;
-                                }
-                            } else {
-                                temp_a0_5 = var_s2;
-                                var_s2 += 8;
-                                var_v1_2 = 0xFCFF99FF;
-                                var_v0_5 = 0xFF327F3F;
-                                phi_a0 = temp_a0_5;
-                                goto block_129;
-                            }
-                        } else {
-                            temp_a0_6 = var_s2;
-                            var_s2 += 8;
-                            var_v1_2 = 0xFC121824;
-                            var_v0_5 = 0xFF33FFFF;
-                            phi_a0 = temp_a0_6;
-block_129:
-                            (((Rec_func_80015CC0_phi_a0 *) phi_a0)->m0) = var_v1_2;
-                            (((Rec_func_80015CC0_phi_a0 *) phi_a0)->m4) = var_v0_5;
+                }
+apply_mode: {
+                    s32 rowIdx = cmd >> 4;
+                    s32 combine;
+                    u32 render;
+                    if (bFlags != 0) {
+                        rowIdx |= 8;
+                    }
+                    combine = D_8005B2F0[rowIdx].combineMode;
+                    if (D_800E1840 != combine) {
+                        if (combine == 0) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xFC121824;
+                            g->w1 = 0xFF33FFFF;
+                        } else if (combine == 1) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xFCFF99FF;
+                            g->w1 = 0xFF327F3F;
+                        } else if (combine == 2) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xFC323864;
+                            g->w1 = 0xFF73FFFF;
+                        } else if (combine == 3) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xFCFFB9FF;
+                            g->w1 = 0xFF71FEFF;
                         }
-                        D_800E1840 = temp_a1_4;
+                        D_800E1840 = combine;
                     }
-                    temp_a0_7 = *(s32 *)((sp7C * 4) + ((var_a2_3 * 0x14) + (s8 *)&D_8005B2F0));
-                    temp_v1_8 = var_s2;
-                    if (temp_a0_7 != D_800E1844) {
-                        var_s2 += 8;
-                        (((Rec_func_80015CC0_temp_v1_8 *) temp_v1_8)->m0) = 0xE200001C;
-                        (((Rec_func_80015CC0_temp_v1_8 *) temp_v1_8)->m4) = temp_a0_7;
-                        D_800E1844 = temp_a0_7;
+                    render = (D_8005B2F0 + rowIdx)->renderMode[passFlag];
+                    if (render != D_800E1844[0]) {
+                        Gfx *g = gfx++;
+                        g->w0 = 0xE200001C;
+                        g->w1 = render;
+                        D_800E1844[0] = render;
                     }
-                    goto block_165;
-                case 3:
-                case 4:
-                    temp_v0_6 = spAC + ((((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0) * 4);
-                    temp_a2_2 = (s8 *)temp_v0_6 + *temp_v0_6;
-                    var_s1_3 += 1;
-                    if (temp_a2_2 != D_800E1834) {
-                        if ((var_s3_2 & 0xF) == 4) {
-                            var_a3_2 = 0x100;
-                            goto block_91;
-                        }
-                        temp_v1_9 = (u32) (temp_a2_2 - D_800E1834) >> 1;
-                        var_a3_2 = 0x10;
-                        if (temp_v1_9 >= 0x100U) {
-block_91:
-                            temp_s2_5 = var_s2 + 8;
-                            temp_s2_6 = temp_s2_5 + 8;
-                            M2C_FIELD(var_s2, s32 *, 0) = 0xFD100000;
-                            M2C_FIELD(var_s2, s32 **, 4) = temp_a2_2;
-                            M2C_FIELD(var_s2, s32 *, 8) = 0xE6000000;
-                            (((Rec_func_80015CC0_temp_s2_5 *) temp_s2_5)->m4) = 0;
-                            D_800E1848 = temp_s2_6;
-                            temp_s2_7 = temp_s2_6 + 8;
-                            (((Rec_func_80015CC0_temp_s2_5 *) temp_s2_5)->m8) = 0xF0000000;
-                            (((Rec_func_80015CC0_temp_s2_6 *) temp_s2_6)->m4) = (s32) ((((var_a3_2 - 1) & 0x3FF) << 0xE) | 0x06000000);
-                            (((Rec_func_80015CC0_temp_s2_6 *) temp_s2_6)->m8) = 0xE7000000;
-                            (((Rec_func_80015CC0_temp_s2_7 *) temp_s2_7)->m4) = 0;
-                            D_800E1834 = temp_a2_2;
-                            var_s2 = temp_s2_7 + 8;
-                        } else if ((u32) (((u32) (((Rec_func_80015CC0_D_800E1848 *) D_800E1848)->m4) >> 0xE) & 0x3FF) < temp_v1_9) {
-                            (((Rec_func_80015CC0_D_800E1848 *) D_800E1848)->m4) = (u32) ((((temp_v1_9 + 0xF) & 0x3FF) << 0xE) | 0x06000000);
-                        }
-                    }
-                    var_t3 = 2;
-                    temp_v0_7 = (u32) (temp_a2_2 - D_800E1834) >> 5;
-                    sp74 = temp_v0_7;
-                    sp74 &= -(temp_v0_7 < 0x10U);
-                    goto block_95;
-                case 8:
-                    temp_v1_10 = var_s2;
-                    sp4C = (s32) var_s3_2 >> 4;
-                    (((Rec_func_80015CC0_temp_v1_10 *) temp_v1_10)->m0) = 0xD9FFF9FF;
-                    var_s2 += 8;
-                    (((Rec_func_80015CC0_temp_v1_10 *) temp_v1_10)->m4) = (s32) (sp4C << 0xA);
-                    goto block_165;
+                    break;
+                }
+                case 8: {
+                    Gfx *g;
+                    cullState = cmd >> 4;
+                    g = gfx++;
+                    g->w0 = 0xD9FFF9FF;
+                    g->w1 = cullState << 10;
+                    break;
+                }
                 case 1:
-                case 7:
-                    temp_s1_3 = var_s1_3 + 1;
-                    temp_a0_8 = ((((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0) << 0x18) | ((((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1) << 0x10) | ((((Rec_func_80015CC0_temp_s1_3 *) temp_s1_3)->m1) << 8) | 0xFF;
-                    var_s1_3 = temp_s1_3 + 1 + 1;
-                    if (temp_a0_8 != D_800E1850) {
-                        var_v1_3 = var_s2;
-                        if ((var_s3_2 & 0xF) == 1) {
-                            var_s2 += 8;
-                            M2C_FIELD(var_v1_3, s32 *, 0) = 0xE7000000;
-                            M2C_FIELD(var_v1_3, s32 **, 4) = NULL;
-                            var_v1_3 = var_s2;
+                case 7: {
+                    u8 r = *cmdPtr++;
+                    u8 g0 = *cmdPtr++;
+                    u8 b = *cmdPtr++;
+                    u32 col = (r << 24) | (g0 << 16) | (b << 8) | 0xFF;
+                    if (col != D_800E183C[0]) {
+                        if ((cmd & 0xF) == 1) {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xE7000000;
+                            g->w1 = 0;
                         }
-                        var_s2 += 8;
-                        M2C_FIELD(var_v1_3, s32 *, 0) = 0xFA00FFFF;
-                        M2C_FIELD(var_v1_3, s32 *, 4) = temp_a0_8;
-                        D_800E1850 = temp_a0_8;
+                        {
+                            Gfx *g = gfx++;
+                            g->w0 = 0xFA00FFFF;
+                            g->w1 = col;
+                        }
+                        D_800E183C[0] = col;
                     }
-                    goto block_112;
-                case 2:
-                    temp_v1_11 = var_s2;
-                    sp44 = var_s3_2 & 0xF0;
-                    (((Rec_func_80015CC0_temp_v1_11 *) temp_v1_11)->m0) = 0xE3001801;
-                    var_s2 += 8;
-                    (((Rec_func_80015CC0_temp_v1_11 *) temp_v1_11)->m4) = sp44;
-                    goto block_165;
-                case 14:
-                    var_a2_4 = ((s32) var_s3_2 >> 4) + 1;
-block_141:
-                    var_t2 = var_s2 - 4;
-                    if (var_a2_4 != 0) {
-                        do {
-                            temp_a1_5 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                            temp_v0_8 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1);
-                            var_s1_3 = var_s1_3 + 1 + 1;
-                            var_a1_4 = temp_a1_5 | (temp_v0_8 << 8);
-loop_143:
-                            var_a3_3 = 5;
-                            var_a2_4 -= 1;
-                            temp_v1_12 = (var_a1_4 >> 5) & 0x1F;
-                            temp_t0_3 = (var_a1_4 >> 0xA) & 0x1F;
-                            temp_t1_4 = var_a1_4 & 0x1F;
-                            if (var_a1_4 & 0x8000) {
-                                temp_t8_3 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                                var_s1_3 += 1;
-                                var_a3_3 = 7;
-                                var_a2_4 -= 1;
-                                spC7 = temp_t1_4;
-                                spCF = temp_t0_3;
-                                spBF = temp_t8_3;
-                            } else if (var_a2_4 != 0) {
-                                var_a1_4 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0) | ((((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m1) << 8);
-                                var_s1_3 = var_s1_3 + 1 + 1;
-                                if (var_a1_4 & 0x8000) {
-                                    var_a3_3 = 0x85;
-                                } else {
-                                    var_a3_3 = 6;
-                                    var_a2_4 -= 1;
-                                    spC7 = (var_a1_4 >> 5) & 0x1F;
-                                    spBF = var_a1_4 & 0x1F;
-                                    spCF = (var_a1_4 >> 0xA) & 0x1F;
-                                }
-                            }
-                            var_t2 += 8;
-                            M2C_FIELD(var_t2, s32 *, -4) = (s32) (((var_a3_3 & 0x7F) << 0x18) | ((temp_t1_4 << 0x11) | (temp_v1_12 << 9) | (temp_t0_3 * 2)));
-                            var_s2 += 8;
-                            M2C_FIELD(var_t2, s32 *, 0) = (s32) ((((spBF * 2) & 0xFE) << 0x10) | ((spC7 << 9) & 0xFE00) | ((spCF * 2) & 0xFE));
-                            if (var_a3_3 & 0x80) {
-                                goto loop_143;
-                            }
-                        } while (var_a2_4 != 0);
-                    }
-                    goto block_165;
+                    goto apply_mode;
+                }
+                case 2: {
+                    Gfx *g;
+                    otherState = cmd & 0xF0;
+                    g = gfx++;
+                    g->w0 = 0xE3001801;
+                    g->w1 = otherState;
+                    break;
+                }
+                case 14: {
+                    s32 nTris = (cmd >> 4) + 1;
+                    goto emit_tris;
                 case 5:
-                    var_a2_4 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                    var_s1_3 += 1;
-                    goto block_141;
-                case 13:
-                    temp_a0_9 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                    var_s1_3 += 1;
-                    temp_v1_13 = (s32) var_s3_2 >> 4;
-                    var_s0_2 = 0;
-                    if (temp_v1_13 != 0) {
+                    nTris = *cmdPtr++;
+emit_tris:
+                    if (nTris != 0) {
                         do {
-                            temp_v0_9 = *(s32 *)(((temp_a0_9 + var_s0_2) * 4) + sp24);
-                            var_s0_2 += 1;
-                            *var_s6 = temp_v0_9;
-                            var_s6 += 1;
-                        } while (var_s0_2 < temp_v1_13);
-                    }
-                    goto block_165;
-                case 12:
-                    temp_a2_3 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                    var_s1_3 += 1;
-                    temp_v1_14 = (s32) var_s3_2 >> 4;
-                    var_s0_3 = 0;
-                    if (temp_v1_14 != 0) {
-                        var_a0_3 = var_s2 - 4;
-                        do {
-                            temp_a1_6 = *(u8 *)var_s1_3;
-                            var_s1_3 += 1;
-                            if (sp24 != 0) {
-                                var_a0_3 += 8;
-                                M2C_FIELD(var_a0_3, s32 *, -4) = (s32) ((((temp_a2_3 + var_s0_3) * 2) & 0xFFFF) | 0x02180000);
-                                var_s2 += 8;
-                                M2C_FIELD(var_a0_3, s32 *, 0) = (s32) *(s32 *)((temp_a1_6 * 4) + sp24);
+                            s32 packed = *cmdPtr++;
+                            packed |= *cmdPtr++ << 8;
+inner_tri: {
+                                s32 op = 5;
+                                s32 v0 = packed & 0x1F;
+                                s32 v1 = (packed >> 5) & 0x1F;
+                                s32 v2 = (packed >> 10) & 0x1F;
+                                nTris--;
+                                if (packed & 0x8000) {
+                                    triR = *cmdPtr++;
+                                    op = 7;
+                                    nTris--;
+                                    triG = v0;
+                                    triB = v2;
+                                } else if (nTris != 0) {
+                                    packed = *cmdPtr++;
+                                    packed |= *cmdPtr++ << 8;
+                                    if (packed & 0x8000) {
+                                        op = 0x85;
+                                    } else {
+                                        op = 6;
+                                        nTris--;
+                                        triR = packed & 0x1F;
+                                        triG = (packed >> 5) & 0x1F;
+                                        triB = (packed >> 10) & 0x1F;
+                                    }
+                                }
+                                {
+                                    Gfx *g = gfx++;
+                                    g->w0 = ((op & 0x7F) << 24) | ((v0 << 17) | (v1 << 9) | (v2 << 1));
+                                    g->w1 = (((triR << 1) & 0xFE) << 16) | ((triG << 9) & 0xFE00) | ((triB << 1) & 0xFE);
+                                }
+                                if (op & 0x80) goto inner_tri;
                             }
-                            var_s0_3 += 1;
-                        } while (var_s0_3 < temp_v1_14);
+                        } while (nTris != 0);
                     }
-                    goto block_165;
-                case 11:
-                    temp_s4 = (((Rec_func_80015CC0_var_s1_3 *) var_s1_3)->m0);
-                    var_s1_3 += 1;
-                    temp_s3 = (s32) var_s3_2 >> 4;
-                    var_s0_4 = 0;
-                    if (temp_s3 != 0) {
-                        do {
-                            *var_s6 = projectToScreen(sp94 + ((temp_s4 + var_s0_4) * 4));
-                            var_s0_4 += 1;
-                            var_s6 += 1;
-                        } while (var_s0_4 < temp_s3);
+                    break;
+                }
+                case 13: {
+                    u32 base = *cmdPtr++;
+                    s32 n = cmd >> 4;
+                    for (k = 0; k < n; k++) {
+                        *outEnd++ = arg1[base + k];
                     }
-                    goto block_165;
+                    break;
+                }
+                case 12: {
+                    u32 base = *cmdPtr++;
+                    s32 n = cmd >> 4;
+                    for (k = 0; k < n; k++) {
+                        u32 idx = *cmdPtr++;
+                        if (arg1 != NULL) {
+                            Gfx *g = gfx++;
+                            g->w0 = (((base + k) << 1) & 0xFFFF) | 0x02180000;
+                            g->w1 = arg1[idx];
+                        }
+                    }
+                    break;
+                }
+                case 11: {
+                    u32 base = *cmdPtr++;
+                    s32 n = cmd >> 4;
+                    for (k = 0; k < n; k++) {
+                        *outEnd++ = projectToScreen((s16 *)&vtxCur[base + k]);
+                    }
+                    break;
+                }
                 default:
-loop_164:
-                    goto loop_164;
+                    while (1) {
+                    }
                 }
-            } else {
-block_166:
-                temp_v1_15 = var_s2;
-                if (sp4C == 0) {
-                    var_s2 += 8;
-                    (((Rec_func_80015CC0_temp_v1_15 *) temp_v1_15)->m0) = 0xD9FFF9FF;
-                    (((Rec_func_80015CC0_temp_v1_15 *) temp_v1_15)->m4) = 0x400;
-                }
-                temp_v1_16 = var_s2;
-                if (sp44 != 0x40) {
-                    var_s2 += 8;
-                    (((Rec_func_80015CC0_temp_v1_16 *) temp_v1_16)->m0) = 0xE3001801;
-                    (((Rec_func_80015CC0_temp_v1_16 *) temp_v1_16)->m4) = 0x40;
-                }
-                M2C_FIELD(var_s2, s32 *, 0) = 0xDF000000;
-                M2C_FIELD(var_s2, s32 *, 4) = 0;
-                gfxWritePtr = var_s2 + 8;
-                goto block_171;
             }
-        } else {
-            goto block_171;
+
+            if (cullState == 0) {
+                Gfx *g = gfx++;
+                g->w0 = 0xD9FFF9FF;
+                g->w1 = 0x400;
+            }
+            if (otherState != 0x40) {
+                Gfx *g = gfx++;
+                g->w0 = 0xE3001801;
+                g->w1 = 0x40;
+            }
+            {
+                Gfx *g = gfx++;
+                g->w0 = 0xDF000000;
+                g->w1 = 0;
+            }
+            gfxWritePtr = gfx;
         }
-    } else {
-block_171:
-        return spB4;
     }
+done:
+    return retPtr;
+
+flush_mid:
+    if (cullState == 0) {
+        Gfx *g = gfx++;
+        g->w0 = 0xD9FFF9FF;
+        g->w1 = 0x400;
+    }
+    if (otherState != 0x40) {
+        Gfx *g = gfx++;
+        g->w0 = 0xE3001801;
+        g->w1 = 0x40;
+    }
+    {
+        Gfx *g = gfx++;
+        g->w0 = 0xDF000000;
+        g->w1 = 0;
+    }
+    D_800E1838[0] = (D_800E1838[0] & 0x0FFFFFFF) | 0x40000000;
+    appendDrawEntry(gfx, &D_8005FB50, mtxIdx, D_800E1838[0], D_800E20FE, D_800E2102, depth);
+    cullState = 1;
+    otherState = 0x40;
+    passFlag = 0;
+    texFmt = -1;
+    D_800E1850 = -2;
+    D_800E184C[0] = texFmt;
+    D_800E1844[0] = texFmt;
+    D_800E1840 = texFmt;
+    D_800E1830[0] = (u8 *)texFmt;
+    D_800E1834 = (u8 *)texFmt;
+    D_800E1848 = NULL;
+    D_800E183C[0] = 0;
+    goto case0_body;
 }
