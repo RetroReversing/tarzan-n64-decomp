@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798607062.618091,
- "revision": 4878,
+ "saved_at": 1798607182.938277,
+ "revision": 4880,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -443,6 +443,19 @@
     "-O2",
     "-fno-schedule-insns"
    ]
+  },
+  "892796:2149844716": {
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2"
+   ],
+   "timeout": 20,
+   "function": "spawnActorSet",
+   "vram": 2149844716
   }
  },
  "instructions": "",
