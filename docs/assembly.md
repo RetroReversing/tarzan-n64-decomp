@@ -25,7 +25,7 @@ Code of the game itself that no C is expected to give. SDK routines are on their
 | `0x800472A4` | `mul64_low_first` | 52 bytes | Exact signature of the low-word-first 64-bit multiply assembly helper. | Its instructions or the project's files |
 | `0x800474A0` | `func_800474A0` | 356 bytes | clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly | Its instructions or the project's files |
 | `0x80047630` | `func_80047630` | 64 bytes | clears a register with xor of itself: compilers load zero from $zero, so this is hand-written assembly | Its instructions or the project's files |
-| `0x801AC9D8` | `func_801AC9D8` | 124 bytes | reads v0 before setting it: compiled code gets its arguments in a0-a3 | Its instructions or the project's files |
+| `0x80232008` | `func_801AC9D8` | 124 bytes | reads v0 before setting it: compiled code gets its arguments in a0-a3 | Its instructions or the project's files |
 | `0x80232010` | `func_80232010_code_80232010` | 256 bytes | reads v0 before setting it: compiled code gets its arguments in a0-a3 | Its instructions or the project's files |
 | `0x80232018` | `func_8019ADE8` | 236 bytes | reads v0 before setting it: compiled code gets its arguments in a0-a3 | Its instructions or the project's files |
 | `0x80232018` | `func_801A62F8` | 136 bytes | reads v0 before setting it: compiled code gets its arguments in a0-a3 | Its instructions or the project's files |
