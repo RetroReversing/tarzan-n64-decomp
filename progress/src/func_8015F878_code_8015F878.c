@@ -1,0 +1,108 @@
+void clearInputSlots(void);
+void func_8015CB90_code_8015CB90(void);
+void initSlotHandles(void *);
+void initSoundEmitterPool(void);
+void loadAssetObjectFromRecord(void *);
+void queueIdleLoadAndDrain(void *);
+void resetRenderBuffers(void *, void *);
+void resetTextState(void *);
+void resetTextStateFont1(void *);
+void selectAnimTableForId(s32);
+void setActiveViewport(void *);
+void setScreenBlack(s32);
+void func_8015CC40_code_8015CC40(void);
+void func_801637AC_code_801637AC(void);
+void initStageState(void);
+void noopDialogHook(void);
+
+extern s32 D_80049A74;
+extern u8 D_8005A15C;
+extern s32 D_80060208;
+extern s32 D_8006028C;
+extern s32 D_800DD1F0;
+extern u16 D_800DD22C;
+extern s8 D_800DD253;
+extern s32 D_8016DC44;
+extern void *D_80171E88;
+extern s32 D_80171EDC;
+extern s32 D_80172140;
+extern s32 dmaReplyQueue;
+extern s32 D_80166730;
+extern s32 D_8016675C;
+extern s32 D_801667CC;
+extern s32 D_8016686C;
+extern s32 D_80166948;
+extern s8 probeMode;
+extern s32 spawnTrailEffectAtComponent;
+extern s32 startupConfigVariant;
+extern s32 stepPathFollower;
+extern s32 updatePathSegmentProgress;
+extern s32 updateProbeActor;
+
+typedef struct LevelEntry {
+    s32 f0;
+    u8 pad[0x38];
+} LevelEntry;
+
+void func_8015F878_code_8015F878(void) {
+    s32 *viewport;
+    s32 idx;
+
+    resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
+    func_8015CB90_code_8015CB90();
+    initSoundEmitterPool();
+    if ((D_800DD253 >= 0) && (((LevelEntry *)&D_80049A74)[(idx = D_800DD253 + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
+        selectAnimTableForId(0x14);
+    } else {
+        selectAnimTableForId(0x15);
+    }
+    viewport = &D_80060208;
+    D_800DD1F0 = 0;
+    if (startupConfigVariant == 1) {
+        viewport = &D_8006028C;
+    }
+    setActiveViewport(viewport);
+    initSlotHandles((u8 *)&updatePathSegmentProgress + 0xA8);
+    queueIdleLoadAndDrain((u8 *)&updatePathSegmentProgress + 0xA8);
+    initSlotHandles((u8 *)&spawnTrailEffectAtComponent + 0x50);
+    queueIdleLoadAndDrain((u8 *)&spawnTrailEffectAtComponent + 0x50);
+    initSlotHandles(&D_8016686C);
+    queueIdleLoadAndDrain(&D_8016686C);
+    resetTextStateFont1(&D_8016686C);
+    initSlotHandles(&D_801667CC);
+    queueIdleLoadAndDrain(&D_801667CC);
+    resetTextState(&D_801667CC);
+    loadAssetObjectFromRecord(&D_80166730);
+    func_8015CC40_code_8015CC40();
+    clearInputSlots();
+    D_8016DC44 = 0;
+    if (D_8005A15C == 0) {
+        D_80172140 = 0;
+        D_8005A15C = 1;
+        loadAssetObjectFromRecord(&D_8016675C);
+    } else {
+        D_80172140 = 0xF;
+    }
+    if ((D_800DD22C & 0x8080) == 0x8080) {
+        D_80172140 = 0x18;
+    }
+    if (D_800DD253 >= 0) {
+        if (D_800DD22C == 0x8001) {
+            if (D_800DD253 & 1) {
+                D_80171EDC = 1;
+            } else {
+                D_80171EDC = 0;
+            }
+            D_8016DC44 = 0;
+            D_80171E88 = (u8 *)&updateProbeActor + 0xA8;
+            setScreenBlack(0);
+            initStageState();
+            return;
+        }
+    }
+    probeMode = 0x15;
+    D_80171E88 = (u8 *)&stepPathFollower + 0xD4;
+    func_801637AC_code_801637AC();
+    noopDialogHook();
+    setScreenBlack(0);
+}

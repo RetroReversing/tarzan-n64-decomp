@@ -1,8 +1,8 @@
 
 
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2657 matching function(s), 116 best attempt(s)
-- **Completion:** 2,657 / 2,742 functions (96.9%). 90 set aside, excluded from completion.
+- **Progress:** 2706 matching function(s), 67 best attempt(s)
+- **Completion:** 2,706 / 2,742 functions (98.7%). 90 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->

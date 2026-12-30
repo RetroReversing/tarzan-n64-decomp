@@ -32,24 +32,29 @@ extern Vec3 D_80247DA0;
 
 extern int D_80246FC4;
 extern int D_80246FDC;
+
+/* Aims the track camera. Keeps a camera component that follows the nearest path point to the
+ * camera actor. When a track component is present, the camera target moves along the track by
+ * its segment progress (plus a fixed 0xBB8 lead), then yaw is set to face the target from the
+ * player anchor and pitch is zeroed. */
 void updateCameraOnTrack(void) {
-    Node *camComp;
+    Node *cameraComp;
     Track *trackComp;
     Vec3 targetPos;
-    u8 *pathBase;
-    u8 *segBase;
-    Head *pathHead;
-    s32 segLen, totalLen, progress, scale, targetOffset;
+    u8 *pathData;
+    u8 *segmentBase;
+    Head *pathHeader;
+    s32 segmentLen, pathLength, segmentProgress, lengthScale, targetDist;
     s32 dx, dy, dz, horizDist;
 
     if (findComponentByTag(cameraActor, 0x10000017) == NULL) {
         spawnComponent(cameraActor, 0x34, 0x10000017);
     }
-    camComp = findComponentByTag(cameraActor, 0x10000017);
-    if (camComp != NULL) {
-        camComp->mC = cellEntryOffsets[1] + (((Head *)trackPathTable)->m94 + 0x4);
-        findNearestPathPoint(camComp, cameraActor->m38 + 0x14);
-        camTargetPosX = camComp->pos;
+    cameraComp = findComponentByTag(cameraActor, 0x10000017);
+    if (cameraComp != NULL) {
+        cameraComp->mC = cellEntryOffsets[1] + (((Head *)trackPathTable)->m94 + 0x4);
+        findNearestPathPoint(cameraComp, cameraActor->m38 + 0x14);
+        camTargetPosX = cameraComp->pos;
     }
 
 D_80246FC4 = 0;
@@ -60,24 +65,24 @@ D_80246FDC = 0;
         D_80246FA4 = 0xBB8;
         D_80246FA8 = 0xBB8;
 
-        pathHead = *(Head **)&trackPathTable;
-        pathBase = (u8 *)(*(s32 *)((u8 *)pathHead + 0x4) + (u32)trackPathTable);
-        segBase = *(s32 *)((u8 *)pathHead + 0x10) + 0x10 + trackPathTable;
+        pathHeader = *(Head **)&trackPathTable;
+        pathData = (u8 *)(*(s32 *)((u8 *)pathHeader + 0x4) + (u32)trackPathTable);
+        segmentBase = *(s32 *)((u8 *)pathHeader + 0x10) + 0x10 + trackPathTable;
         {
- u8 *node = segBase + trackComp->m18 * 0x1C;
- progress = *(s32 *)(node + 0x3C) + trackComp->m28;
+ u8 *node = segmentBase + trackComp->m18 * 0x1C;
+ segmentProgress = *(s32 *)(node + 0x3C) + trackComp->m28;
  }
-        totalLen = *(s32 *)(pathBase + 0x8);
-        segLen = *(s32 *)(segBase + 4);
-        scale = (totalLen << 8) / segLen;
-        if (progress > segLen) {
-            progress = segLen;
+        pathLength = *(s32 *)(pathData + 0x8);
+        segmentLen = *(s32 *)(segmentBase + 4);
+        lengthScale = (pathLength << 8) / segmentLen;
+        if (segmentProgress > segmentLen) {
+            segmentProgress = segmentLen;
         }
-        targetOffset = ((progress * scale) >> 8) + 0xBB8;
-        if (totalLen < targetOffset) {
-            targetOffset = totalLen;
+        targetDist = ((segmentProgress * lengthScale) >> 8) + 0xBB8;
+        if (pathLength < targetDist) {
+            targetDist = pathLength;
         }
-        sampleTrackPathAtTime(0, targetOffset, &targetPos);
+        sampleTrackPathAtTime(0, targetDist, &targetPos);
         camTargetPosX = targetPos;
         D_80247DA0 = camTargetPosX;
         dx = targetPos.x - playerAnchorNode->pos.x;

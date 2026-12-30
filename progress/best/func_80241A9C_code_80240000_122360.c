@@ -29,7 +29,7 @@ M2C_UNK func_8015C864_code_8015C000(void *, M2C_UNK); /* extern */
 s32 func_80163F64_code_8015C000(void *);            /* extern */
 M2C_UNK func_8016DB90_code_8015C000();              /* extern */
 s32 func_80172110_code_8015C000(void *);            /* extern */
-s32 func_80240F74_code_80240000_122360(void *, s32 *); /* extern */
+s32 steerAroundNearbyActors(void *, s32 *); /* extern */
 s32 func_802414D0_code_80240000_122360(void *);     /* extern */
 extern M2C_UNK D_80245ADC;
 extern s32 D_80246254;
@@ -161,7 +161,7 @@ block_15:
         temp_v1_3 = M2C_FIELD(temp_v0, s32 *, 0xC);
         switch (temp_v1_3) {                        /* switch 3; irregular */
         case 10:                                    /* switch 3 */
-            if (func_80240F74_code_80240000_122360(arg0, &sp10) == 0) {
+            if (steerAroundNearbyActors(arg0, &sp10) == 0) {
                 temp_v1_4 = (u16) M2C_FIELD(temp_s3, s16 *, 0xA2) + (angleDelta((s32) M2C_FIELD(temp_s3, s16 *, 0xA2), (arcTan2(sp10 - M2C_FIELD(temp_s3, s32 *, 0x14), sp18 - M2C_FIELD(temp_s3, s32 *, 0x1C)) & 0xFFF) + 0x800) >> 3);
                 M2C_FIELD(temp_s3, s16 *, 0xA2) = temp_v1_4;
                 var_s0 = 0;
@@ -274,7 +274,7 @@ block_86:
             break;
         case 11:                                    /* switch 3 */
             D_80246270 = 1;
-            if ((temp_v0_4 == temp_v1_3) && (func_80240F74_code_80240000_122360(arg0, &sp20) == 0)) {
+            if ((temp_v0_4 == temp_v1_3) && (steerAroundNearbyActors(arg0, &sp20) == 0)) {
                 M2C_FIELD(arg0, u16 *, 0x4A) = 0U;
                 temp_a0_3 = M2C_FIELD(playerAnchorNode, s32 *, 8) - M2C_FIELD(temp_s3, s32 *, 0x14);
                 temp_v0_8 = D_80246254 - M2C_FIELD(temp_s3, s32 *, 0x1C);

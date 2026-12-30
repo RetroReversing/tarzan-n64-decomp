@@ -1,146 +1,153 @@
-/* its saved C fitted to the target by autopilot */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 f00;
+    s32 f04;
+    u8 pad[0x14];
+} Entry1C;
 
-u32 Rand_Range(u32); /* matched callee */
-void * findComponentByTag(void *, s32); /* matched callee */
-s32 freeActor(void *); /* matched callee */
-s32 isComponentOutsideBounds(s32); /* matched callee */
-void * playSfxAt(s32, void **, void *); /* matched callee */
-void * resolveEntryList(void *); /* matched callee */
-s16 stepCmdStream(void *); /* matched callee */
-void transformOffsetByMatrix(void *, void *, void *); /* matched callee */
-extern void *D_801921EC;
+typedef struct {
+    s16 count;
+    s16 pad;
+    u8 items[1][8];
+} EntryList;
+
+typedef struct {
+    u8 pad0[0x18];
+    void *f18;
+    u8 *f1C;
+    u8 pad20[8];
+    s16 f28;
+    s16 f2A;
+} Comp;
+
+typedef struct {
+    u8 pad0[0x42];
+    u16 f42;
+    u8 pad44[4];
+    u16 f48;
+    u16 f4A;
+    s32 f4C;
+} Actor;
+
+typedef struct {
+    u8 pad0[0x74];
+    s32 f74;
+    u8 pad78[0x18];
+    s32 f90;
+} Platform;
+
+u32 Rand_Range(u32);
+void *findComponentByTag(void *, s32);
+s32 freeActor(void *);
+s32 isComponentOutsideBounds(Actor *);
+void *playSfxAt(s32, void **, void *);
+EntryList *resolveEntryList(void *);
+s16 stepCmdStream(void *);
+void transformOffsetByMatrix(void *, void *, void *);
+
+extern Platform *D_801921EC;
 extern s32 D_80192220;
-extern M2C_UNK (*D_8023C8B8)(M2C_UNK, M2C_UNK);
-extern s32 playerEventSource;
+extern void (*D_8023C8B8)(s32);
+extern u8 *playerEventSource;
 extern u16 playerMode;
-extern void *playerNode;
-extern M2C_UNK playerProbePos;
+extern u8 *playerNode;
+extern s32 playerProbePos;
 extern u16 prevPlayerMode;
 
-void func_801D2044(void *arg0) {
-    int pad[4];
-    s16 *temp_v0_3;
+void func_801D2044(Actor *arg0) {
+    Comp *comp;
+    s32 idx;
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_v1_2;
     s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s1;
-    s32 var_s2;
-    u16 temp_s1;
-    u16 temp_v1;
-    u16 temp_v1_3;
-    u16 var_v0;
-    u32 temp_v0_2;
-    void *temp_s5;
-    void *temp_v0;
-    void *temp_v0_4;
+    s32 i;
+    u16 flags;
+    u16 tmp_pm;
+    void *f18;
+    EntryList *list;
+    void *probe;
 
-    temp_v0 = findComponentByTag(arg0, 0x200);
-    if (temp_v0 != NULL) {
-        temp_s1 = M2C_FIELD(arg0, u16 *, 0x48);
-        if (temp_s1 == 2) {
-            temp_v1 = M2C_FIELD(arg0, u16 *, 0x42);
-            var_s0 = M2C_FIELD(arg0, s32 *, 0x4C);
-            if (temp_v1 & 0x80) {
-                M2C_FIELD(temp_v0, M2C_UNK **, 0x1C) = (void *) D_801921EC;
+    comp = findComponentByTag(arg0, 0x200);
+    if (comp != NULL) {
+        if (arg0->f48 == 2) {
+            flags = arg0->f42;
+            var_s0 = arg0->f4C;
+            if (flags & 0x80) {
+                comp->f1C = (u8 *)D_801921EC;
                 if (D_801921EC != NULL) {
-                    temp_a0 = M2C_FIELD(D_801921EC, s32 *, 0x90);
-                    temp_v1_2 = temp_a0 - M2C_FIELD(D_801921EC, s32 *, 0x74);
-                    if ((((s32)((s32)playerEventSource - (s32)0xFFFFFFD0) - (s32)D_801921EC) / 28) < 3) {
-                        temp_a0_2 = temp_a0 - M2C_FIELD(playerNode, s32 *, 0x10C);
+                    idx = (Entry1C *)playerEventSource - (Entry1C *)((u8 *)D_801921EC + 0x30);
+                    temp_a0 = D_801921EC->f90;
+                    temp_v1_2 = temp_a0 - D_801921EC->f74;
+                    if (idx < 3) {
+                        temp_a0_2 = temp_a0 - *(s32 *)(playerNode + 0x10C);
                         if (temp_a0_2 >= temp_v1_2) {
-                            var_s0 = 4;
-                            if (M2C_FIELD(arg0, u16 *, 0x4A) & 1) {
-                                temp_v0_2 = Rand_Range(4U);
-                                temp_v1_3 = playerMode;
+                            if (arg0->f4A & 1) {
+                                { u32 r = Rand_Range(4U);
+                                prevPlayerMode = playerMode;
                                 playerMode = 0x30;
-                                prevPlayerMode = temp_v1_3;
-                                D_8023C8B8(0x30, D_8023C8B8);
-                                playSfxAt(0x22F, NULL, (unsigned char *)(temp_v0) + 0xC);
-                                if (temp_v0_2 == 0) {
-                                    playSfxAt(0x185, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                D_8023C8B8(0x30);
+                                var_s0 = r; }
+                                playSfxAt(0x22F, NULL, (u8 *)comp + 0xC);
+                                if (var_s0 == 0) {
+                                    playSfxAt(0x185, (void **)(playerNode + 0x104), playerNode + 0x14);
                                 }
-                                if (temp_v0_2 == 1) {
-                                    playSfxAt(0x186, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                if (var_s0 == 1) {
+                                    playSfxAt(0x186, (void **)(playerNode + 0x104), playerNode + 0x14);
                                 }
-                                if (temp_v0_2 == temp_s1) {
-                                    playSfxAt(0x187, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                if (var_s0 == 2) {
+                                    playSfxAt(0x187, (void **)(playerNode + 0x104), playerNode + 0x14);
                                 }
-                                if (temp_v0_2 == 3) {
-                                    playSfxAt(0x188, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                if (var_s0 == 3) {
+                                    playSfxAt(0x188, (void **)(playerNode + 0x104), playerNode + 0x14);
                                 }
-                                M2C_FIELD(arg0, u16 *, 0x48) = 4U;
-                                var_s0 = 4;
+                                arg0->f48 = 4;
                             }
+                            var_s0 = 4;
+                        } else {
+                            var_s0 = (temp_a0_2 * 4) / temp_v1_2;
                         }
- else {
-                            var_s0 = (s32) (temp_a0_2 * 4) / temp_v1_2;
-                        }
-                    }
- else {
+                    } else {
                         var_s0 = 0;
                     }
                 }
-                M2C_FIELD(arg0, u16 *, 0x4A) = (u16) (M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFE);
-            }
- else {
-                if (temp_v1 & 0x40) {
-                    var_v0 = M2C_FIELD(arg0, u16 *, 0x4A) | 1;
+                arg0->f4A &= ~1;
+            } else {
+                if (flags & 0x40) {
+                    arg0->f4A |= 1;
+                } else {
+                    arg0->f4A &= ~1;
                 }
- else {
-                    var_v0 = M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFE;
+                if (var_s0 > 0) {
+                    var_s0--;
                 }
-                M2C_FIELD(arg0, u16 *, 0x4A) = var_v0;
-                var_s0 -= var_s0 > 0;
             }
-            M2C_FIELD(arg0, s32 *, 0x4C) = var_s0;
-            M2C_FIELD(temp_v0, s16 *, 0x2A) = (s16) (var_s0 >> 1);
-            M2C_FIELD(temp_v0, s16 *, 0x28) = -1;
+            arg0->f4C = var_s0;
+            comp->f2A = var_s0 >> 1;
+            comp->f28 = -1;
         }
-        if ((stepCmdStream(temp_v0) << 0x10) != 0) {
-            M2C_FIELD(arg0, u16 *, 0x48) = 2U;
+        if (stepCmdStream(comp) != 0) {
+            arg0->f48 = 2;
         }
-        temp_s5 = M2C_FIELD(temp_v0, M2C_UNK **, 0x18);
-        if (temp_s5 != NULL) {
-            temp_v0_3 = resolveEntryList(temp_s5);
-            if (temp_v0_3 != NULL) {
-                var_s0_2 = 0;
-                if (*temp_v0_3 > 0) {
-                    var_s2 = 0;
-                    var_s1 = 4;
+        f18 = comp->f18;
+        if (f18 != NULL) {
+            list = resolveEntryList(f18);
+            if (list != NULL) {
+                i = 0;
+                if (i < list->count) {
+                    probe = &playerProbePos;
                     do {
-                        transformOffsetByMatrix((s16 *)((unsigned char *)temp_v0_3 + var_s1), temp_s5, &playerProbePos);
-                        temp_v0_4 = M2C_FIELD(temp_v0, M2C_UNK **, 0x1C);
-                        if (temp_v0_4 != NULL) {
-                            M2C_FIELD(((unsigned char *)(temp_v0_4) + var_s2), s32 *, 0x34) = (s32) D_80192220;
+                        transformOffsetByMatrix(&list->items[i], f18, probe);
+                        if (comp->f1C != NULL) {
+                            u8 *p = comp->f1C + i * 0x1C;
+                            *(s32 *)(p + 0x34) = D_80192220;
                         }
-                        var_s2 += 0x1C;
-                        var_s0_2 += 1;
-                        var_s1 += 8;
-                    } while (var_s0_2 < *temp_v0_3);
+                        i++;
+                    } while (i < list->count);
                 }
             }
         }
     }
-    if (isComponentOutsideBounds((s32) arg0) != 0) {
+    if (isComponentOutsideBounds(arg0) != 0) {
         freeActor(arg0);
     }
 }

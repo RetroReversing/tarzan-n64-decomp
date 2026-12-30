@@ -1,4 +1,5 @@
 typedef struct { char pad0[0x14]; s32 x; char pad18[0x4]; s32 z; char pad20[0x82]; s16 angle; } PN;
+typedef struct { char pad0[0x1C]; s32 target; } PM;
 s32 angleDelta(s32, s32); /* matched callee */
 s32 arcTan2(s32, s32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
@@ -13,7 +14,7 @@ extern void (*D_802473C4)(void);
 extern s32 buttonsHeld[];
 extern s32 buttonsPressed;
 extern void *cameraActor;
-extern void *volatile playerMeter;
+extern PM *playerMeter;
 extern u16 playerMode;
 extern PN *playerNode;
 extern u16 prevPlayerMode;
@@ -33,10 +34,7 @@ void func_80241C90_code_80240000_E1400(void) {
         }
         targetAngle = (-*(s32 *)((s8 *)comp + 0x1C) + 0x800) & 0xFFF;
         if (D_80246FDC == 0) {
-            *(s32 *)((s8 *)playerMeter + 0x1C) = -0x3C00;
-            if (buttonsHeld[0] & 0x800) {
-                *(s32 *)((s8 *)playerMeter + 0x1C) = -0x1E00;
-            }
+            { s32 *p = (s32 *)playerMeter; p += 7; *p = -0x3C00; if (buttonsHeld[0] & 0x800) { p = (s32 *)playerMeter; p[7] = -0x1E00; } }
             if (findComponentByTag(cameraActor, 0x10000018) != NULL) {
                 if (buttonsHeld[0] & 0x100) {
                     targetAngle = ((-*(s32 *)((s8 *)comp + 0x1C) + 0x800) & 0xFFF) - 0x1C2;
@@ -54,7 +52,7 @@ void func_80241C90_code_80240000_E1400(void) {
             playerNode->angle = (s16)((u16)playerNode->angle + (angleDelta((s32)playerNode->angle, targetAngle) >> 3));
         } else {
             playerNode->angle = (s16)((u16)playerNode->angle + (angleDelta((s32)playerNode->angle, (arcTan2(0x505B - playerNode->x, 0xFFFDB5F4 - playerNode->z) + 0x800) & 0xFFF) >> 3));
-            *(s32 *)((s8 *)playerMeter + 0x1C) = -0x4600;
+            playerMeter->target = -0x4600;
         }
         func_802411C0_code_80240000_E1400();
         advanceCameraAnchorByHeading();

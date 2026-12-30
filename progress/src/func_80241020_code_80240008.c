@@ -34,12 +34,12 @@ u32 randomU32Next(void);
 s32 *spawnActor(s32, s32, s32, u16, u16);
 void updatePlayerMeterTrack(void *);
 
-extern s32 D_80246DA0;
+extern s32 ambientTriggered;
 extern s32 D_80246DA8;
 extern s32 D_80246DB8;
 extern s32 D_80246DC4;
-extern s32 D_80246DC8;
-extern s32 D_80246DD0;
+extern s32 ambientSoundMode;
+extern s32 ambientStartDelay;
 extern s32 * volatile trackPathTable;
 extern u16 D_800DD22C[];
 extern u16 playerStatusFlags;
@@ -177,8 +177,8 @@ void func_80241020_code_80240008(MainActor *arg0, void *arg1) {
                     arg0->st = 0x22;
                     setActorTrack((s32)arg0, 0x15);
                     if (D_80246DB8 & 1) {
-                        D_80246DC8 = 7;
-                        D_80246DD0 = 0x1E;
+                        ambientSoundMode = 7;
+                        ambientStartDelay = 0x1E;
                     }
                 } else {
                     arg0->st = 0x36;
@@ -203,7 +203,7 @@ void func_80241020_code_80240008(MainActor *arg0, void *arg1) {
                 updateTrackMotion(arg1, rem);
             }
         } else {
-            if (D_80246DA0 == 0) {
+            if (ambientTriggered == 0) {
                 updateTrackMotion(arg1, ((dx * 0x28) / 3328) + 0x32);
             } else {
                 updateTrackMotion(arg1, 0x3F);

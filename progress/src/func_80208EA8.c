@@ -6,7 +6,7 @@ extern s32 D_8006032C;
 extern u16 D_80246240;
 extern s16 D_80246242;
 extern s16 D_80246248;
-extern s32 D_8024624C;
+extern s32 effectVariantCounter;
 extern s32 D_80246250;
 extern s32 wobbleOffset;
 extern s32 D_8024625C;
@@ -53,7 +53,7 @@ void func_80208EA8(void) {
     D_80246268 = 0;
     D_80246250 = 0;
     D_8024625C = 0;
-    D_8024624C = 1;
+    effectVariantCounter = 1;
     D_80246240 = trackFindIndex(0x46);
     D_8024626C = trackFindIndex(0x47);
     D_80246248 = trackFindIndex(0x48);

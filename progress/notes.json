@@ -5919,7 +5919,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:627e46cf4207375e8776c2f8699f413e31e5096ae29c3abf2809867ba4014efd"
  },
  {
-  "function": "func_801F0CFC",
+  "function": "updateLaunchStateActor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft cuts off at a switch on arg0->0x48 (cases below 0x10), and the jump table is not in the project's data. Next step: import the jump table bytes for 0x80248144 + 0xBC, then redraft the switch arms before any compile. The three matched callees func_8000613C, func_8000B38C and func_8000B3B4 are already in the draft.",
   "by": "claude-haiku-135",
   "created_at": 1797912207.117158,
@@ -7341,7 +7341,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6c910e44c88b5d3bf39b30a87286b641e3274c5f1a551a05a18661505e5a44d6"
  },
  {
-  "function": "func_8021AD6C",
+  "function": "startCameraArcToTarget",
   "text": "Not matched. Target is 1016 instructions (4064 bytes, code_8020F090 unit); my hand stub emits 131 instructions (score 102774; saved best 97824 is the machine draft and remains the start point, so do not start from my revision ef2a6b969c7d). The stub reproduces only the straight-line field stores (D_801921C4, the 0xC/0x14/0x16 stores on D_80192264, the D_8024F4Fx/0x100/32 setup). The target has a 0x28-byte frame (sw $ra at 0x20($sp)), while mine is 0x18; that is the first mismatch. The target's main body is branchy: `lui $t2,%hi(D_8024D65C)` / `beqz $t2` x44, and `jal func_8016DF24` x46, which the stub lacks. Next step: fix the frame size to 0x28 and rebuild the D_8024D65C/D_80192214 null-check branches from the target assembly before tuning anything else. Also, the stored D_8024F50C pointer stores use a field offset, not an array index; check that before reusing.",
   "by": "claude-haiku-135",
   "created_at": 1797924721.136401,
@@ -7948,7 +7948,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:79321e130de115d70668cdff6118344af55cc6e4a5e860a6060fe5ee33a13a81"
  },
  {
-  "function": "func_801F0CFC",
+  "function": "updateLaunchStateActor",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on the jump table, not on the non-switch code. The switch at arg0->0x48 (sltiu 0x10, sll 2, lw from func_80248144_code_80240000+0xBC, jr) reads a table that is not in ROM data here: read_data at 0x80248200 (table base +0xBC) returns MIPS instruction words (0x18600004, 0x00020 ...), not case addresses. So the 16 arms and their order cannot be recovered from this ROM view; the table is probably filled at runtime or lives in another overlay. Everything around the switch is draftable (the prologue, the func_80009884/func_8000B9E8/func_8000EC54 setup, the trailing func_8000FA28 and the 0x2DC test). Next step: import the table's real bytes from the overlay (memory_regions.json or the overlay that owns code_801F0740) and redraft the 16 arms; until then the candidate cannot match.",
   "by": "claude-haiku-134",
   "created_at": 1797929312.264512,
@@ -8149,7 +8149,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:c0e3f4e9ab64fb50231bb6b2df13df756490c591ea4f2d6428f5b7182c7d9cad"
  },
  {
-  "function": "func_801F0CFC",
+  "function": "updateLaunchStateActor",
   "text": "Not matched; the blocker is the missing jump table. The switch on arg0->0x48 (sltiu 0x10, table at func_80248144_code_80240000+0xBC) has no case data in the project, so the C cannot be completed. My compile of a table-less partial body scored 12054 (74 of 182 instructions), worse than the saved best 11654, so the saved best stays. Next step: import the jump-table bytes at 0x80248144+0xBC (data unit, not instruction words), then redraft the 16 case arms and their order before any compile. Callees func_8000613C, func_8000B38C and func_8000B3B4 are already matched.",
   "by": "claude-haiku-135",
   "created_at": 1797930799.668043,
@@ -16295,7 +16295,7 @@
   "score_after": 53002
  },
  {
-  "function": "func_80203BFC",
+  "function": "updateTrackCameraAim",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped per coordinator skip list: unsplit concatenated overlay segment code_80202EB0_11D10C.",
   "by": "manual-09f3a66e153c471b",
   "created_at": 1798549339.7875688,
@@ -16491,7 +16491,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:ad21c92e70c2d3e6a5c4b9a38699ccc2da707656da75d844e4bd8acfaead9ac6"
  },
  {
-  "function": "func_802400B8_code_80240008",
+  "function": "updateAmbientSoundCycle",
   "text": "Matched 17702 -> 0 (rev e8db069eec83093296f1, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, no profile change, no scaffolding). Decisive edits: (1) Split VRAM-colliding overlay globals into separate extern s32 D_80246DC8 / D_80246DBC / D_80246DA0..D_80246DD8 and table externs D_80245C64..D_80245CAC (eliminates $s0 CSE on *(s32 *)0x80246DC8). (2) Converted m2c if-ladder to switch (D_80246DC8) with default: written first (moving default: to bottom scores 10420). (3) Rewrote (G + 1 + Rand_Range(N)) % M into G += (s32)Rand_Range(N) + 1; G %= M; (single-stmt G = (G + 1 + (s32)Rand_Range(N)) % M scores 3260; temp idx scores 3440; G = (G + ((s32)Rand_Range(N) + 1)) % M also scores 0; keeping real u32 Rand_Range(u32) prototype).",
   "by": "manual-422fe57894c24ed6",
   "created_at": 1798560488.244018,
@@ -16625,7 +16625,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
  },
  {
-  "function": "func_801B39D8",
+  "function": "updatePatrolEnemyAlt",
   "text": "[func_801B39D8 before reimport: saved C]\n/* identical to updateTrackEnemyOverlay (matched), with its names changed by decompdecomp */\nvoid *findComponentByTag(void *, s32);\ns16 stepActorTrack(void *);\nvoid setActorMoveSpeed(void *, void *, s32, s32);\nvoid applyActorCommand(void *, void *, s16);\ns32 isTouchingPlayer(void *);\nvoid recordHitScore(void *, s32);\nvoid checkActorHitBoxes(void *);\nvoid explodeActor(void *, s32);\nvoid playSfxAt(s32, s32, void *);\ns32 Rand_Range(s32);\nvoid setSequenceIndex(void *, s32);\ns32 isActorOutOfBounds(void *);\nvoid freeActor(void *);\nvoid freeActorWithLinkedFlag(void *);\nextern s32 trackPathTable;\nextern s32 D_802469B4[];\n\nvoid func_801B39D8(void *arg0) {\n    void *temp_s2;\n    void *temp_v0;\n    s32 temp_s0;\n    s32 temp_s0_2;\n    s32 temp_s4;\n    s32 temp_v0_3;\n    s32 temp_v0_4;\n    s32 t;\n    s32 t2;\n    u8 temp_a0;\n\n    temp_s2 = *(void **)((s8 *)arg0 + 0x38);\n    if ((temp_s2 != NULL) && (temp_v0 = findComponentByTag(arg0, 0x400), (temp_v0 != NULL))) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x50, 0x50);\n        applyActorCommand(arg0, temp_s2, temp_s0);\n        t = *(s32 *)((s8 *)temp_s2 + 0x110) * 4 + trackPathTable;\n        temp_s0_2 = *(s32 *)((s8 *)temp_s2 + 0x10C);\n        t2 = *(s32 *)((s8 *)t + 4);\n        temp_s4 = *(s32 *)((s8 *)t + t2 + 8);\n        if (isTouchingPlayer(temp_s2) != 0) {\n            recordHitScore(arg0, 2);\n        }\n        checkActorHitBoxes(arg0);\n        if (*(s16 *)((s8 *)arg0 + 0x3E) <= 0) {\n            explodeActor(arg0, 3);\n            playSfxAt(0x96, 0, (s8 *)temp_s2 + 0x14);\n            freeActorWithLinkedFlag(arg0);\n            return;\n        }\n        switch (*(u16 *)((s8 *)arg0 + 0x48)) {\n        case 0:\n            *(s32 *)((s8 *)arg0 + 0x4C) = Rand_Range(0xC) + 2;\n            *(u16 *)((s8 *)arg0 + 0x48) = 1;\n            setSequenceIndex(temp_v0, 0);\n            break;\n        case 1:\n            temp_a0 = *(u8 *)((s8 *)temp_s2 + 0x75);\n            if (temp_a0 != 0 && temp_s0_2 < 0x201) {\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else if (temp_a0 == 0 && (temp_s4 - temp_s0_2) < 0x201) {\n                if (*(u16 *)((s8 *)arg0 + 0x4A) & 0x200) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else {\n                temp_v0_3 = *(s32 *)((s8 *)arg0 + 0x4C) - 1;\n                *(s32 *)((s8 *)arg0 + 0x4C) = temp_v0_3;\n                if (temp_v0_3 <= 0) {\n                    setSequenceIndex(temp_v0, 1);\n                    *(u16 *)((s8 *)arg0 + 0x48) = 2;\n                    *(s32 *)((s8 *)arg0 + 0x50) = 0;\n                    playSfxAt(0x98, 0, (s8 *)temp_s2 + 0x14);\n                }\n            }\n            break;\n        case 2:\n            if (*(u16 *)((s8 *)arg0 + 0x4A) & 2) {\n                temp_v0_4 = *(s32 *)((s8 *)arg0 + 0x50);\n                *(s32 *)((s8 *)arg0 + 0x50) = temp_v0_4 + 1;\n                *(s32 *)((s8 *)temp_s2 + 0x40) = -D_802469B4[temp_v0_4] * 8;\n            } else {\n                *(s32 *)((s8 *)temp_s2 + 0x40) = 0;\n            }\n            if (*(s16 *)((s8 *)temp_v0 + 0x18) == 0) {\n                *(u16 *)((s8 *)arg0 + 0x48) = 0;\n            }\n            break;\n        }\n    } else {\n        if (isActorOutOfBounds(arg0) != 0) {\n            freeActor(arg0);\n        }\n        return;\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
   "by": "",
   "created_at": 1798588682.637592,
@@ -16649,7 +16649,7 @@
   "score_after": null
  },
  {
-  "function": "func_801B3EC0",
+  "function": "runTrackEnemyAi",
   "text": "[func_801B3EC0 before reimport: saved C]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 Rand_Range(u32); /* matched callee */\ns32 checkActorHitBoxes(void *); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\ns32 freeActor(void *); /* matched callee */\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\ns16 stepActorTrack(void *); /* matched callee */\nvoid explodeActor(void *); /* matched callee */\ns32 applyActorCommand(void *, void *, s32); /* matched callee */\nvoid setActorMoveSpeed(void *, s32, s32, s32); /* matched callee */\nvoid recordHitScore(s32, s32); /* matched callee */\ns32 getSignedPlayerDistance(void *); /* matched callee */\ns32 isActorOutOfBounds(void *); /* matched callee */\ns32 isTouchingPlayer(void *); /* matched callee */\nvoid * playSfxAt(s32, void **, void *); /* matched callee */\nvoid setSequenceIndex(void *, s32); /* matched callee */\n/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */\ns32 func_802430F0();                                /* extern */\nextern M2C_UNK func_80247688_code_80240000_F2B90;\nextern s32 contactActor;\n\ns32 func_801B3EC0(void *arg0) {\n    s16 temp_s0;\n    s32 temp_s2;\n    s32 var_v0;\n    u16 temp_v1;\n\n    temp_s2 = M2C_FIELD(arg0, s32 *, 0x38);\n    if ((temp_s2 != 0) && (findComponentByTag(arg0, 0x400) != NULL)) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x28, 0x1E);\n        applyActorCommand(arg0, (void *) temp_s2, (s32) temp_s0);\n        if (isTouchingPlayer((void *) temp_s2) != 0) {\n            recordHitScore((s32) arg0, 7);\n            contactActor = temp_s2;\n            if (M2C_FIELD(arg0, u16 *, 0x48) != 1) {\n                M2C_FIELD(arg0, u16 *, 0x48) = 0U;\n                M2C_FIELD(arg0, u16 *, 0x4A) = (u16) (M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFC);\n            }\n        }\n        if (checkActorHitBoxes(arg0) != 0) {\n            playSfxAt(0xB1, NULL, temp_s2 + 0x14);\n            if (M2C_FIELD(arg0, u16 *, 0x4A) & 8) {\n                applyActorCommand(arg0, (void *) temp_s2, 0x107);\n            }\n            M2C_FIELD(arg0, u16 *, 0x48) = 6U;\n        }\n        if (M2C_FIELD(arg0, s16 *, 0x3E) <= 0) {\n            explodeActor(arg0);\n            return func_802430F0();\n        }\n        temp_v1 = M2C_FIELD(arg0, u16 *, 0x48);\n        if (temp_v1 < 9U) {\n            return M2C_FIELD(((unsigned char *)(&func_80247688_code_80240000_F2B90) + (temp_v1 * 4)), s32 *, 0);\n        }\n    }\n    var_v0 = isActorOutOfBounds(arg0);\n    if (var_v0 != 0) {\n        var_v0 = freeActor(arg0);\n    }\n    return var_v0;\n}",
   "by": "",
   "created_at": 1798588723.860511,
@@ -17015,7 +17015,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:85a89704531ff1193b5024d8f5df6085aab9318ed293da84362e8ac5fcd96a61"
  },
  {
-  "function": "func_80164B74_code_80164B74",
+  "function": "initStageState",
   "text": "Profile probe: this saved C scores 7789 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8893 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798589228.369376,
@@ -17048,7 +17048,7 @@
   "score_after": null
  },
  {
-  "function": "func_801CD810",
+  "function": "updateProbingChaseEnemy",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 5932 under its own settings (the saved C: 1626); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798589320.84017,
@@ -17089,7 +17089,7 @@
   "score_after": null
  },
  {
-  "function": "func_801D0C74",
+  "function": "updateEnemyChargeBurst",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7336 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 8255 under its own settings (the saved C: 400); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798589381.532581,
@@ -17277,7 +17277,7 @@
   "score_after": null
  },
  {
-  "function": "func_801C45CC",
+  "function": "updatePatrolEnemyAlt2",
   "text": "[func_801C45CC before reimport: saved C]\n/* identical to updateTrackEnemyOverlay (matched), with its names changed by decompdecomp */\nvoid *findComponentByTag(void *, s32);\ns16 stepActorTrack(void *);\nvoid setActorMoveSpeed(void *, void *, s32, s32);\nvoid applyActorCommand(void *, void *, s16);\ns32 isTouchingPlayer(void *);\nvoid recordHitScore(void *, s32);\nvoid checkActorHitBoxes(void *);\nvoid explodeActor(void *, s32);\nvoid playSfxAt(s32, s32, void *);\ns32 Rand_Range(s32);\nvoid setSequenceIndex(void *, s32);\ns32 isActorOutOfBounds(void *);\nvoid freeActor(void *);\nvoid freeActorWithLinkedFlag(void *);\nextern s32 trackPathTable;\nextern s32 D_802470D0[];\n\nvoid func_801C45CC(void *arg0) {\n    void *temp_s2;\n    void *temp_v0;\n    s32 temp_s0;\n    s32 temp_s0_2;\n    s32 temp_s4;\n    s32 temp_v0_3;\n    s32 temp_v0_4;\n    s32 t;\n    s32 t2;\n    u8 temp_a0;\n\n    temp_s2 = *(void **)((s8 *)arg0 + 0x38);\n    if ((temp_s2 != NULL) && (temp_v0 = findComponentByTag(arg0, 0x400), (temp_v0 != NULL))) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x50, 0x50);\n        applyActorCommand(arg0, temp_s2, temp_s0);\n        t = *(s32 *)((s8 *)temp_s2 + 0x110) * 4 + trackPathTable;\n        temp_s0_2 = *(s32 *)((s8 *)temp_s2 + 0x10C);\n        t2 = *(s32 *)((s8 *)t + 4);\n        temp_s4 = *(s32 *)((s8 *)t + t2 + 8);\n        if (isTouchingPlayer(temp_s2) != 0) {\n            recordHitScore(arg0, 2);\n        }\n        checkActorHitBoxes(arg0);\n        if (*(s16 *)((s8 *)arg0 + 0x3E) <= 0) {\n            explodeActor(arg0, 3);\n            playSfxAt(0x96, 0, (s8 *)temp_s2 + 0x14);\n            freeActorWithLinkedFlag(arg0);\n            return;\n        }\n        switch (*(u16 *)((s8 *)arg0 + 0x48)) {\n        case 0:\n            *(s32 *)((s8 *)arg0 + 0x4C) = Rand_Range(0xC) + 2;\n            *(u16 *)((s8 *)arg0 + 0x48) = 1;\n            setSequenceIndex(temp_v0, 0);\n            break;\n        case 1:\n            temp_a0 = *(u8 *)((s8 *)temp_s2 + 0x75);\n            if (temp_a0 != 0 && temp_s0_2 < 0x201) {\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else if (temp_a0 == 0 && (temp_s4 - temp_s0_2) < 0x201) {\n                if (*(u16 *)((s8 *)arg0 + 0x4A) & 0x200) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else {\n                temp_v0_3 = *(s32 *)((s8 *)arg0 + 0x4C) - 1;\n                *(s32 *)((s8 *)arg0 + 0x4C) = temp_v0_3;\n                if (temp_v0_3 <= 0) {\n                    setSequenceIndex(temp_v0, 1);\n                    *(u16 *)((s8 *)arg0 + 0x48) = 2;\n                    *(s32 *)((s8 *)arg0 + 0x50) = 0;\n                    playSfxAt(0x98, 0, (s8 *)temp_s2 + 0x14);\n                }\n            }\n            break;\n        case 2:\n            if (*(u16 *)((s8 *)arg0 + 0x4A) & 2) {\n                temp_v0_4 = *(s32 *)((s8 *)arg0 + 0x50);\n                *(s32 *)((s8 *)arg0 + 0x50) = temp_v0_4 + 1;\n                *(s32 *)((s8 *)temp_s2 + 0x40) = -D_802470D0[temp_v0_4] * 8;\n            } else {\n                *(s32 *)((s8 *)temp_s2 + 0x40) = 0;\n            }\n            if (*(s16 *)((s8 *)temp_v0 + 0x18) == 0) {\n                *(u16 *)((s8 *)arg0 + 0x48) = 0;\n            }\n            break;\n        }\n    } else {\n        if (isActorOutOfBounds(arg0) != 0) {\n            freeActor(arg0);\n        }\n        return;\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
   "by": "",
   "created_at": 1798590525.126281,
@@ -17541,7 +17541,7 @@
   "score_after": null
  },
  {
-  "function": "func_801D36FC",
+  "function": "updateTrackFollowerEnemy",
   "text": "[func_801D36FC before reimport: saved C]\n/* identical to updateEnemyBehaviorState (matched), with its names changed by decompdecomp */\nu32 Rand_Range(u32); /* matched callee */\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\nvoid explodeActor(void *, s32); /* matched callee */\nvoid setActorMoveSpeed(void *, s32, s32, s32); /* matched callee */\ns32 getSignedPlayerDistance(void *); /* matched callee */\ns32 playSfxAt(s32, s32, void *);    /* extern */\ns32 freeActor(void *);                      /* extern */\ns32 isActorOutOfBounds(void *);                          /* extern */\ns32 setSequenceIndex(void *, s32);             /* extern */\ns16 stepActorTrack(void *);                          /* extern */\ns32 checkActorHitBoxes(void *);                          /* extern */\ns32 applyActorCommand(void *, s32, s16);            /* extern */\ns32 recordHitScore(void *, s32);             /* extern */\ns32 isTouchingPlayer(s32);                             /* extern */\nextern s32 trackPathTable;\nextern s32 contactActor;\n\ntypedef struct {\n    char pad0[0x38];\n    s32 m38;\n    char pad3C[0x2];\n    s16 m3E;\n    char pad40[0x8];\n    u16 m48;\n    u16 m4A;\n    s32 m4C;\n} Rec_func_80246FE0_arg0;\ntypedef struct {\n    char pad0[0x18];\n    s16 m18;\n} Rec_func_80246FE0_temp_v0;\ntypedef struct {\n    char pad0[0x75];\n    u8 m75;\n    char pad76[0x96];\n    s32 m10C;\n    s32 m110;\n} Rec_func_80246FE0_temp_s2;\ntypedef struct {\n    char pad0[0x4];\n    s32 m4;\n} Rec_func_80246FE0_temp_v0_2;\n\nvoid func_801D36FC(void *arg0) {\n    s32 temp_s0;\n    s32 temp_s5;\n    s32 temp_s2;\n    s32 temp_s4;\n    s32 temp_s6;\n    s32 temp_v0_3;\n    s32 var_v0;\n    u16 temp_v1;\n    u8 temp_a0;\n    void *temp_s0_2;\n    void *temp_v0;\n    void *temp_v0_2;\n\n    temp_s2 = (((Rec_func_80246FE0_arg0 *) arg0)->m38);\n    if ((temp_s2 != 0) && (temp_v0 = findComponentByTag(arg0, 0x400), (temp_v0 != NULL))) {\n        temp_s0 = stepActorTrack(arg0);\n        temp_s5 = (((Rec_func_80246FE0_temp_v0 *) temp_v0)->m18);\n        setActorMoveSpeed(arg0, temp_s2, 0x28, 0x1E);\n        applyActorCommand(arg0, temp_s2, temp_s0);\n        temp_v0_2 = ((((Rec_func_80246FE0_temp_s2 *) temp_s2)->m110) * 4) + trackPathTable;\n        temp_s4 = (((Rec_func_80246FE0_temp_s2 *) temp_s2)->m10C);\n        temp_s6 = *(s32 *)((s8 *)(temp_v0_2 + (((Rec_func_80246FE0_temp_v0_2 *) temp_v0_2)->m4)) + 8);\n        if (isTouchingPlayer(temp_s2) != 0) {\n            recordHitScore(arg0, 7);\n            contactActor = temp_s2;\n            if ((((Rec_func_80246FE0_arg0 *) arg0)->m48) != 1) {\n                (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 0U;\n                (((Rec_func_80246FE0_arg0 *) arg0)->m4A) = (u16) ((((Rec_func_80246FE0_arg0 *) arg0)->m4A) & 0xFFFC);\n            }\n        }\n        if (checkActorHitBoxes(arg0) != 0) {\n            playSfxAt(0xB1, 0, (void *)(temp_s2 + 0x14));\n            if ((((Rec_func_80246FE0_arg0 *) arg0)->m4A) & 8) {\n                applyActorCommand(arg0, temp_s2, 0x107);\n            }\n            (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 6U;\n        }\n        if ((((Rec_func_80246FE0_arg0 *) arg0)->m3E) <= 0) {\n            explodeActor(arg0, 1);\n            return;\n        }\n        temp_v1 = (((Rec_func_80246FE0_arg0 *) arg0)->m48);\n        switch (temp_v1) {\n        case 0:\n            setSequenceIndex(temp_v0, 0);\n            (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 1U;\n            (((Rec_func_80246FE0_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x14U) + 0xF);\n            break;\n        case 1:\n            temp_v0_3 = (((Rec_func_80246FE0_arg0 *) arg0)->m4C) - 1;\n            (((Rec_func_80246FE0_arg0 *) arg0)->m4C) = temp_v0_3;\n            if ((temp_v0_3 < 0) || ((((Rec_func_80246FE0_arg0 *) arg0)->m4A) & 0x200)) {\n                temp_s0_2 = (void *)(temp_s2 + 0x14);\n                playSfxAt(0xB2, 0, temp_s0_2);\n                var_v0 = getSignedPlayerDistance(temp_s0_2);\n                temp_a0 = (((Rec_func_80246FE0_temp_s2 *) temp_s2)->m75);\n                if (temp_a0 != 0) {\n                    var_v0 = ~var_v0 + 1;\n                }\n                if ((u32) (var_v0 - 1) < 0x1F3U) {\n                    if (temp_a0 != 0) {\n                        if ((temp_s6 - temp_s4) < 0x259) {\n                            (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 0U;\n                        } else {\n                            goto block_26;\n                        }\n                    } else if (temp_s4 >= 0x259) {\nblock_26:\n                        setSequenceIndex(temp_v0, 7);\n                        (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 7U;\n                    } else {\n                        (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 0U;\n                    }\n                } else {\n                    (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 2U;\n                }\n            }\n            break;\n        case 2:\n            setSequenceIndex(temp_v0, 1);\n            (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 3U;\n            (((Rec_func_80246FE0_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0xAU) + 5);\n            break;\n        case 3:\n            if ((((Rec_func_80246FE0_temp_s2 *) temp_s2)->m75) != 0) {\n                if (temp_s4 < 0x227) {\n                    (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 7U;\n                    setSequenceIndex(temp_v0, 6);\n                }\n            } else if ((temp_s6 - temp_s4) < 0x227) {\n                if ((((Rec_func_80246FE0_arg0 *) arg0)->m4A) & 0x200) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n                (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 7U;\n                setSequenceIndex(temp_v0, 6);\n            }\n            break;\n        case 6:\n            (((Rec_func_80246FE0_arg0 *) arg0)->m4A) = (u16) ((((Rec_func_80246FE0_arg0 *) arg0)->m4A) & 0xFFFC);\n            setSequenceIndex(temp_v0, 0xA);\n            (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 8U;\n            break;\n        case 7:\n            if (temp_s5 == 0) {\n                (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 0U;\n            }\n            break;\n        case 8:\n            if (temp_s5 == 0) {\n                (((Rec_func_80246FE0_arg0 *) arg0)->m48) = 0U;\n            }\n            break;\n        }\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
   "by": "",
   "created_at": 1798591536.3378801,
@@ -17685,7 +17685,7 @@
   "score_after": null
  },
  {
-  "function": "func_801D7244",
+  "function": "updatePatrolEnemyAlt3",
   "text": "[func_801D7244 before reimport: saved C]\n/* identical to updateTrackEnemyOverlay (matched), with its names changed by decompdecomp */\nvoid *findComponentByTag(void *, s32);\ns16 stepActorTrack(void *);\nvoid setActorMoveSpeed(void *, void *, s32, s32);\nvoid applyActorCommand(void *, void *, s16);\ns32 isTouchingPlayer(void *);\nvoid recordHitScore(void *, s32);\nvoid checkActorHitBoxes(void *);\nvoid explodeActor(void *, s32);\nvoid playSfxAt(s32, s32, void *);\ns32 Rand_Range(s32);\nvoid setSequenceIndex(void *, s32);\ns32 isActorOutOfBounds(void *);\nvoid freeActor(void *);\nvoid freeActorWithLinkedFlag(void *);\nextern s32 trackPathTable;\nextern s32 D_802495B8[];\n\nvoid func_801D7244(void *arg0) {\n    void *temp_s2;\n    void *temp_v0;\n    s32 temp_s0;\n    s32 temp_s0_2;\n    s32 temp_s4;\n    s32 temp_v0_3;\n    s32 temp_v0_4;\n    s32 t;\n    s32 t2;\n    u8 temp_a0;\n\n    temp_s2 = *(void **)((s8 *)arg0 + 0x38);\n    if ((temp_s2 != NULL) && (temp_v0 = findComponentByTag(arg0, 0x400), (temp_v0 != NULL))) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x50, 0x50);\n        applyActorCommand(arg0, temp_s2, temp_s0);\n        t = *(s32 *)((s8 *)temp_s2 + 0x110) * 4 + trackPathTable;\n        temp_s0_2 = *(s32 *)((s8 *)temp_s2 + 0x10C);\n        t2 = *(s32 *)((s8 *)t + 4);\n        temp_s4 = *(s32 *)((s8 *)t + t2 + 8);\n        if (isTouchingPlayer(temp_s2) != 0) {\n            recordHitScore(arg0, 2);\n        }\n        checkActorHitBoxes(arg0);\n        if (*(s16 *)((s8 *)arg0 + 0x3E) <= 0) {\n            explodeActor(arg0, 3);\n            playSfxAt(0x96, 0, (s8 *)temp_s2 + 0x14);\n            freeActorWithLinkedFlag(arg0);\n            return;\n        }\n        switch (*(u16 *)((s8 *)arg0 + 0x48)) {\n        case 0:\n            *(s32 *)((s8 *)arg0 + 0x4C) = Rand_Range(0xC) + 2;\n            *(u16 *)((s8 *)arg0 + 0x48) = 1;\n            setSequenceIndex(temp_v0, 0);\n            break;\n        case 1:\n            temp_a0 = *(u8 *)((s8 *)temp_s2 + 0x75);\n            if (temp_a0 != 0 && temp_s0_2 < 0x201) {\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else if (temp_a0 == 0 && (temp_s4 - temp_s0_2) < 0x201) {\n                if (*(u16 *)((s8 *)arg0 + 0x4A) & 0x200) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else {\n                temp_v0_3 = *(s32 *)((s8 *)arg0 + 0x4C) - 1;\n                *(s32 *)((s8 *)arg0 + 0x4C) = temp_v0_3;\n                if (temp_v0_3 <= 0) {\n                    setSequenceIndex(temp_v0, 1);\n                    *(u16 *)((s8 *)arg0 + 0x48) = 2;\n                    *(s32 *)((s8 *)arg0 + 0x50) = 0;\n                    playSfxAt(0x98, 0, (s8 *)temp_s2 + 0x14);\n                }\n            }\n            break;\n        case 2:\n            if (*(u16 *)((s8 *)arg0 + 0x4A) & 2) {\n                temp_v0_4 = *(s32 *)((s8 *)arg0 + 0x50);\n                *(s32 *)((s8 *)arg0 + 0x50) = temp_v0_4 + 1;\n                *(s32 *)((s8 *)temp_s2 + 0x40) = -D_802495B8[temp_v0_4] * 8;\n            } else {\n                *(s32 *)((s8 *)temp_s2 + 0x40) = 0;\n            }\n            if (*(s16 *)((s8 *)temp_v0 + 0x18) == 0) {\n                *(u16 *)((s8 *)arg0 + 0x48) = 0;\n            }\n            break;\n        }\n    } else {\n        if (isActorOutOfBounds(arg0) != 0) {\n            freeActor(arg0);\n        }\n        return;\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
   "by": "",
   "created_at": 1798591596.103918,
@@ -18325,7 +18325,7 @@
   "score_after": null
  },
  {
-  "function": "func_80244F24_code_80240008",
+  "function": "updateTrackEnemyAlt2",
   "text": "[func_80244F24_code_80240008 before reimport: saved C]\ntypedef struct {\n    u8 pad0[0x18];\n    s16 m18;\n} SeqTrack;\n\ntypedef struct {\n    u8 pad0[0x14];\n    u8 m14[4];\n    s32 m18;\n    u8 pad1C[0x59];\n    u8 m75;\n    u8 pad76[0x96];\n    s32 m10C;\n    s32 m110;\n} AiData;\n\ntypedef struct {\n    u8 pad0[0x38];\n    AiData *m38;\n    u8 pad3C[0x2];\n    s16 m3E;\n    u8 pad40[0x8];\n    u16 m48;\n    u16 m4A;\n    s32 m4C;\n} Enemy;\n\ntypedef struct {\n    u8 pad0[0x4];\n    s32 off;\n} PathEntry;\n\ntypedef struct {\n    u8 pad0[0x8];\n    s32 m8;\n} PathInfo;\n\nextern s32 trackPathTable;\nextern AiData *contactActor;\n\nu32 Rand_Range(u32);\ns32 checkActorHitBoxes(void *);\nSeqTrack *findComponentByTag(void *, s32);\ns32 freeActor(void *);\ns16 stepActorTrack(void *);\nvoid updateMirroredComponent(void *, s32);\nvoid steerActorMotion(void *, s32);\nvoid explodeActor(void *, s32);\ns32 applyActorCommand(void *, void *, s32);\nvoid setActorMoveSpeed(void *, void *, s32, s32);\nvoid deactivateEntryById(s32);\nvoid recordHitScore(s32, s32);\ns32 isActorOutOfBounds(void *);\ns32 isTouchingPlayer(void *);\nvoid *playSfxAt(s32, void **, void *);\nvoid setSequenceIndex(void *, s32);\n\nvoid func_80244F24_code_80240008(Enemy *enemy) {\n    AiData *aiData;\n    SeqTrack *seqTrack;\n    s32 stateTag;\n    s32 seqIndex;\n    s32 cmdRes;\n    s32 trackPos;\n    s32 trackLen;\n    PathEntry *entry;\n    PathInfo *info;\n\n    deactivateEntryById(0x1016);\n    aiData = enemy->m38;\n    if (aiData == NULL) {\n        goto end;\n    }\n    seqTrack = findComponentByTag(enemy, 0x400);\n    if (seqTrack == NULL) {\n        goto end;\n    }\n    stateTag = stepActorTrack(enemy);\n    seqIndex = seqTrack->m18;\n    setActorMoveSpeed(enemy, aiData, 0x24, 0x14);\n    cmdRes = applyActorCommand(enemy, aiData, stateTag);\n    entry = (PathEntry *)((aiData->m110 * 4) + trackPathTable);\n    info = (PathInfo *)((u8 *)entry + entry->off);\n    trackLen = info->m8;\n    trackPos = aiData->m10C;\n    if (isTouchingPlayer(aiData) != 0) {\n        contactActor = aiData;\n        recordHitScore((s32)enemy, 0x2006);\n    }\n    if (checkActorHitBoxes(enemy) != 0) {\n        if (enemy->m3E > 0) {\n            playSfxAt(0xF0, NULL, aiData->m14);\n        }\n        if (enemy->m4A & 8) {\n            applyActorCommand(enemy, aiData, 0x107);\n        }\n    }\n    if (enemy->m3E <= 0) {\n        playSfxAt(0xEE, NULL, aiData->m14);\n        aiData->m18 += 0x100;\n        explodeActor(enemy, 1);\n        return;\n    }\n    switch (stateTag) {\n    case 0x10C:\n        steerActorMotion(enemy, 0x12C);\n        break;\n    case 0x10D:\n        updateMirroredComponent(enemy, -0xC0);\n        break;\n    }\n    switch (enemy->m48) {\n    case 0:\n        if (enemy->m4A & 0x80) {\n            enemy->m48 = 6;\n        } else {\n            setSequenceIndex(seqTrack, 0);\n            enemy->m48 = 1;\n            enemy->m4C = Rand_Range(0x1E) + 0x1E;\n        }\n        break;\n    case 1:\n        if (--enemy->m4C <= 0) {\n            enemy->m48 = 6;\n        }\n        break;\n    case 6:\n        setSequenceIndex(seqTrack, 1);\n        enemy->m48 = 7;\n        enemy->m4C = Rand_Range(6) + 6;\n        break;\n    case 7:\n        if (((cmdRes & 0xFF) != 0) | (stateTag == 0x110)) {\n            s32 near;\n            if (aiData->m75 != 0) {\n                near = trackPos < 0x320;\n            } else {\n                near = (trackLen - trackPos) < 0x320;\n            }\n            if (near) {\n                enemy->m48 = 0xB;\n                setSequenceIndex(seqTrack, 9);\n            } else if (!(enemy->m4A & 0x80)) {\n                if (--enemy->m4C <= 0) {\n                    if (stateTag == 0x110) {\n                        setSequenceIndex(seqTrack, 6);\n                        enemy->m48 = 0xD;\n                    } else {\n                        setSequenceIndex(seqTrack, 3);\n                        enemy->m48 = 0xD;\n                    }\n                }\n            }\n        }\n        break;\n    case 0xD:\n        if (seqIndex == 0) {\n            enemy->m48 = 0;\n        }\n        break;\n    case 0xB:\n        if (seqIndex == 2) {\n            enemy->m48 = 7;\n        }\n        break;\n    }\nend:\n    if (isActorOutOfBounds(enemy) != 0) {\n        freeActor(enemy);\n    }\n}\n",
   "by": "",
   "created_at": 1798593615.48029,
@@ -18350,7 +18350,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a592e5f5b23fd5bf842cf0f76260ae1e2e96cf6eb4d463824b15a7d1c5da0164"
  },
  {
-  "function": "func_80164B74_code_80164B74",
+  "function": "initStageState",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 7789 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8893 under its own settings (the saved C: 3840); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798598669.888323,
@@ -18710,7 +18710,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80240C10_code_80240000_E1400",
+  "function": "resetTrackCameraSetup",
   "text": "Matched byte-identical (score 0, 205 insns, case_id=296352745173) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Decisive steps: (1) Fixed corrupted twin_fit base pointers (cameraActor+0x4C, cellEntryOffsets[1]+Head->{m8,mC,m10}, anim->mC, 1-arg stepPathFollower) and imported Node/Anim/Head/Sub structs from matched initPlayerNodes. (2) Kept cameraActor/playerNode as void* (struct pointers regressed 560->3125). (3) void *pn = playerNode; for the +0xA0/+0xA4 stores only (560->130; replacing all uses regressed to 1972). (4) s32 one; one = 1; shared constant local for playerMode/D_80246F90 (130->30). (5) do { savedMode = playerMode; } while (0); paired with sinking one = 1; past D_80246FC8 = 0 (30->0; do-while alone hoisted addiu $s0,1 above sw $ra -> 110). Scaffolding note: exact match relies on do { savedMode = playerMode; } while (0);, void *pn = playerNode;, and s32 one; one = 1;. Queued repair requests 1798608464-fc86 (app: twin_fit) and 1798608466-0c7b (extend: constant_local_weight_scope).",
   "by": "manual-1f127ba6155048e8",
   "created_at": 1798608471.99422,
@@ -18808,5 +18808,139 @@
   "score_before": 1875,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:7a10c0df37583bd0a22902f774962b5df0284d0699ed0b9f0ffc766d23856572"
+ },
+ {
+  "function": "func_8023329C_code_80232008",
+  "text": "Matched 2344 -> 0 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Decisive edits: (1) drop 4 bogus m2c stale-register args on func_8016DF24_code_8015C000 (advanceAnimScript takes void); (2) add s32 pad[2]; matching neighbour func_80233740_code_80232008 for 0x20 frame size; (3) cache playerMeter, playerAnimScript, playerAnchorNode, playerNode, and s32 prev = prevPlayerMode (s32 avoids andi 0xffff from u16) in target load order (score 60, zero instruction/order diffs); (4) scaffolding: 4x nested do{}while(0) on meter->mD = 0; and 7x nested do{}while(0) on node = playerNode; to raise local-alloc.c priorities node (10/20=1.50) > meter (11/24=1.375) > const 8 (4/6=1.333) so registers become node=, meter=, 8= (60 -> 45 -> 0).",
+  "by": "manual-4fcd8fa86321433f",
+  "created_at": 1798612055.554084,
+  "score_before": 2344,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:f57c4ef99af8b1cfeff2e2f359a518d86367f9b5c80b4f051b5cddf0d99300e2"
+ },
+ {
+  "function": "func_801E5750",
+  "text": "Matched to score 0 (byte-identical, 112 insns) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, no scaffolding or profile change. Saved best (2656) had uninitialized temp_a2, stale unrenamed 3-arg func_801689F0_code_8015C000 (matched callee isInFrontArc takes 2 args), and bogus autopilot case 2. Clean typed rewrite: cand1 (s16 step, 3-arg isInFrontArc) = 1285; dropping 3rd arg alone = 915; widening step to s32 alone = 370; both = 0. Existing rule m2c_s16_callee_result_local_s32 handles the s16->s32 step widening (verified on only_2arg.c). Dropping the bogus 3rd arg on isInFrontArc frees $a2 so GCC keeps arg0->target in $a2 and schedules sh $v1, 0xa2($a2) into the jal delay slot.",
+  "by": "manual-0d8d9fa3bee24023",
+  "created_at": 1798612372.422297,
+  "score_before": 2656,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:ffc428c211391339f7a6de156c25915ac98b22fefe7f4726a899b1d44fee0eb0"
+ },
+ {
+  "function": "func_80241C90_code_80240000_E1400",
+  "text": "Progress: 2105 -> 50 (clean C, saved best rev 17d61f783285e48ae1e4, 135/135 insns, 99.6% match, zero volatile/PMBox/do-while scaffolding). Steps: (1) 2105 -> 510: drop m2c shared block_13 var_a0/var_v1 exit and stale fn arg on D_802473C4/D_802473BC (keep buttonsHeld[] array). (2) 510 -> 445: prevPlayerMode = playerMode; playerMode = 3/2; without u16 oldMode local. (3) 445 -> 315/250: type playerNode as struct PN*. (4) 250 -> 60 -> 50: GCC 2.7.2 cse.c:7571 note_mem_written sets writes->all=1 only when store addr is non-PLUS and non-MEM_IN_STRUCT_P, so `s32 *p = (s32 *)playerMeter; p += 7; *p = -0x3C00; if (buttonsHeld[0] & 0x800) { p = (s32 *)playerMeter; p[7] = -0x1E00; }` reloads playerMeter in the if, keeps addiu $v0, -0x1e00 in the beqz delay slot, lets sched hoist lw playerMeter in else, and puts playerMeter in $v1. Also landed JSON rule PR https://github.com/RetroReversing/decomp-repair/pull/8506 (rules/gcc_non_plus_pointer_store_reload.json; 510 -> 320 on cand2.c, 250 -> 60 on clean_base.c). Tested further (not submitted): adding `do { _b = buttonsHeld[0]; } while (0);` and `do { _c = *(s32 *)((s8 *)comp + 0x1C); } while (0);` flips $s0=comp (6/38=0.316) > $s1=&buttonsHeld (4/26=0.308) > $s2=targetAngle (4/31=0.258) -> score 10 (135/135 insns, 2 reg rows left: target `addiu $a0, $zero, -0x3c00; sw $a0, 0x1c($v1)` vs ours `addiu $v0, $zero, -0x3c00; sw $v0, 0x1c($v1)`). Remaining blocker: in gcc-2.7.2-kmc-source local-alloc.c, find_free_reg scans from $v0 (2) and $v0 is free across insn 77..79 (playerMeter is $v1), so no pure-C edit/flag tested could place -0x3C00 in $a0 (same class as docs/learnings/finding/tail-store-sched1-priority-and-a0-pointer.md). All other installed compilers tested worse (sn-n64-272-0001 1420, 0004 3947, 0006 4937, 970404 5338, gcc-2.8.1-pm 2055) and 30+ KMC flag combos didn't change -0x3C00 from $v0.",
+  "by": "manual-611fe920305849df",
+  "created_at": 1798612410.378435,
+  "score_before": 2105,
+  "score_after": 50,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:b2158b09ca9ee8223b02170c612cf253642da91db3ce6073837069e58fa7e6cb"
+ },
+ {
+  "function": "func_80241C90_code_80240000_E1400",
+  "text": "Improved 2105 -> 50 (clean C, 135/135 insns, 99.6% match; zero volatile/PMBox/do-while scaffolding) and reached 10 in isolated judge with do-while(0) weight fences on buttonsHeld[0] and comp->m1C. Remaining 2 reg rows (addiu $a0, $zero, -0x3c00; sw $a0, 0x1c($v1) vs $v0) stalled in gcc-2.7.2-kmc local-alloc.c where find_free_reg always scans from $v0 (free at insn 77..79). Tried 30+ KMC flags, 5 other compilers, PMBox/volatile/non-PLUS pointer staging, local reuse, inline helpers, prove_chain, try_local_repairs. Landed JSON rule PR https://github.com/RetroReversing/decomp-repair/pull/8506.",
+  "by": "manual-611fe920305849df",
+  "created_at": 1798612429.698296,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:b2158b09ca9ee8223b02170c612cf253642da91db3ce6073837069e58fa7e6cb"
+ },
+ {
+  "function": "updateOverlayChaseEnemy",
+  "text": "Renamed from func_801E65B0 (still matches). Readable rewrite not done. Renaming locals in place broke the match: gcc 2.7.2 frame size changed when I merged the temp_a2_* sound-actor temps into one variable or changed declaration order. Next: keep the exact declaration list and rename only each temp in place, or use polish_function on single renames.\n\n[Released without compiling it once; notes not checked by a compile.] Still unreadable. polish_function refuses even a param rename (arg0->enemy) here, and make_readable needs the full 300-line body with the exact declaration list, since I broke the match and got a redeclaration error when I retyped it. Next: paste the claim C verbatim and change only the param name plus a comment via make_readable, or split the two temp_a2 sound blocks into a helper if the shape allows.",
+  "by": "claude-haiku-276",
+  "created_at": 1798612709.393164,
+  "score_before": 1315,
+  "score_after": 1315
+ },
+ {
+  "function": "updateEffectSpawnerActor",
+  "text": "Matched byte-identically (1725 -> 0, 153 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Note: the +8 start boundary warning (0x80242268) is a false positive; lui/lw playerAnchorNode before addiu $sp,-0x28 is normal GCC scheduling. Fix vs best.c: sink post-switch arg0->m50 = var_v0 into each switch case directly (dropping var_v0; 1725 -> 250) and move arg0->m50 = 0x1C after temp_s2->m70 = 0 in case 1 (250 -> 0). Already covered in pinned decomp-repair v0.6.716 by switch_post_store_into_cases > statement_slide (1725 -> 250 -> 0) and arm_result_constant_sink > switch_post_store_into_cases (1725 -> 1725 -> 0).",
+  "by": "manual-e799a9dd9f2a4510",
+  "created_at": 1798613070.955745,
+  "score_before": 1725,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:7629fe8d88b494c2482a261c0b7527110ae717d6acc96738f8fecb709e553406"
+ },
+ {
+  "function": "updateEnemyChargeBurstAlt",
+  "text": "Matched byte-identical (0, 299 insns; renamed from func_80206E3C to updateEnemyChargeBurstAlt). Path: 1738 -> 1018 (call_result_above_store+typed_draft) -> 55 (m2c_value_temporaries_readback) -> 0. CRITICAL: m2c draft had a sign bug on Y spawn offset: addiu $s0,$s0,-0x100; subu $s1,$s1,$s0 was emitted as pos->y - (temp_s0_2 + 0x100) instead of pos->y + 0x100 - temp_s0_2 (confirmed by the 4 other +0x100 offsets in the function). Diff scorer hid it because $s0 held pos->y in pc55 and r0 in target, producing identical addiu $s0,$s0,-0x100 text. Fixed to pos->y + 0x100 - Rand_Range(0x100U) + Rand_Range(0x100U) and inlined all 3 Rand_Range pairs in spawnActor (cleanest exact match; y+0x100-temp_s0_2 alone also scored 0). Note: look-alike func_80205D7C has the exact same asm sequence.",
+  "by": "manual-a98b13899c4248d5",
+  "created_at": 1798613276.340463,
+  "score_before": 1738,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0389834e089b5458dc5ef7a274b9c80d1185e74ce7707e3609950fdb4b3fa22a"
+ },
+ {
+  "function": "func_8016169C_code_8016169C",
+  "text": "Matched 3185 -> 0 (412 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key fixes: (1) Call signatures verified against target asm: drop extra args on func_80162FB8() and func_801614E0(); add &animSceneEntry on fadeOutDialogScene, 0 on func_8016274C, and (0, &sp10, &sp14) on func_8015CC30. (2) Move D_8016DC38 = 1 after fadeOutDialogScene(&animSceneEntry) (without: 60). (3) Drop unused pad[2] (with: 6). (4) Collapse temp_v0_5 = D_8016DC40 - 1; if (((D_8016DC40 == 0) || (D_8016DC40 = temp_v0_5, (temp_v0_5 == 0))) && ...) to --D_8016DC40 (without: 15). (5) Inline m2c cross-jump gotos block_64 (4590->4030), block_67 (4030->540), block_49 (540->50), and early guard var_v0/block_48 (50->0).",
+  "by": "manual-6762b4f49eb548cc",
+  "created_at": 1798615835.454703,
+  "score_before": 3185,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a9ee09efe0dd1cdb351050a09c999657ff5a71a45cd2f5f6cead5c89f1c93b27"
+ },
+ {
+  "function": "func_801E5F6C",
+  "text": "Matched score 0 (141 insns). Adapted typed Actor/Comp from twin func_801E5750, dropped spurious 3rd arg on isInFrontArc, removed goto block_12 so GCC cross-jumps setSequenceIndex (3403->1861), hoisted distSq = dx*dx+dz*dz before isInFrontArc (1861->40), and shared non-call-crossing s32 tmp between case 0 (arcTan2(dx,dz)&0xFFF)+0x800 and case 1 pos[2]-playerNode->z so local-alloc skips combining pos[2] with dz1 and global.c assigns $v0 instead of $s1 (40->10->0).",
+  "by": "manual-daeb3a04f7a14875",
+  "created_at": 1798616593.469839,
+  "score_before": 3403,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:201e684b40b742539c9b8faa8e01cbdcecffeca947c982761969645d48e08b2b"
+ },
+ {
+  "function": "updateBouncingProjectile",
+  "text": "Matched 3765 -> 0 (195/195 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, case_id=296352745224). Steps: (1) 3765->880: dropped 2 extra m2c args on isTouchingPlayer(obj), typed ProjActor/TargetObj/BounceComp, converted Rand_Range(4) if-ladders into switch inside switch(arg0->type), used obj->pos.y -= / += comp->m20 and comp->m20 > comp->m2C. (2) 880->360: reordered comp->m20 >>= 1; comp->m0D = 0xFF; tmp = comp->m24; comp->m24 = 0; comp->m28 = tmp; and rewrote speed = -speed as speed = ~speed + 1 (emits beqz; nor; addiu 1 instead of bnel; negu). (3) 360->0: note on scaffolding \u2014 relies on do{}while(0) loop-depth wrappers (1x around case 2 inner switch, 2x around obj->pos.x/z/mA0 update) to match KMC global.c priorities (obj 44/174=1.264, type 8/19=1.263, comp 31/138=0.899, 2=4/30=0.267, 3=7/100=0.140, arg0=8/177=0.136). Clean version without do{}while(0) is 360 (195/195 identical opcodes).",
+  "by": "manual-e8b0df071442464c",
+  "created_at": 1798617933.792329,
+  "score_before": 3765,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:c86620121387c0ea3933256580bea19f32b3e8da3bd0c15a4e75e896c8bdbbb8"
+ },
+ {
+  "function": "func_8016499C_code_8016499C",
+  "text": "Matched 3985->0 (118 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Replaced corrupted m2c best.c with clean typed rewrite. Key steps: (1) item->unkA4 += (idx-8)*8 between item->unk30 = item->unk154 and item->unk30-- (5743->815, fixes loop.c giv base $s0 to item+0x30 and forces sw/lw reload); (2) TrigEntry *t = angleCosTable in header (641->305, dead combine use keeps 0x38 frame and puts tbl in $s5); (3) scale = state->speed; i = 0; tbl = t; scale >>= 3; (305->90); (4) s = state->speed; state->speed = s + ... (90->30); (5) v = item->unk154; v -= 0x40 + idx*4; item->unk154 = v; if (v <= 0) (30->0). Rule PR: RetroReversing/decomp-repair#8546 (compound_sub_guard_stage_local).",
+  "by": "manual-8cd20d4eb78045bc",
+  "created_at": 1798618777.274964,
+  "score_before": 3985,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:c012f72fe46038b5694d3bdeea077acc2c1ffabc585053d5c22e61bede03b365"
+ },
+ {
+  "function": "func_801E8F38",
+  "text": "Matched at score 0 (171/171 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key fixes: (1) inverted m2c while(cam==NULL) loop -> while(cam!=NULL); (2) swapped playerAnchorNode+8 / body+0x14 in flags&8 test; (3) s16 angle/sinVal -> s32; (4) block-local sinVal (405->375); (5) hoist oldSign before negate (2295->1975); (6) neg=~diff; diff=neg+1; (u32)(neg-0x100)<0x25F (1685->695); (7) reuse angle for 9/0xFF (520->360); (8) reuse diff for (radius*sinVal)>>12 (375->260); (9) split newSign=~angle; newSign=(u32)newSign>>31 (260->215, PR RetroReversing/decomp-repair#8548); (10) t=(oldSign!=0) before newSign in if-arm and after newSign in else-arm with if (t & newSign) (215->0).",
+  "by": "manual-0aa77a0fdc0b4f2f",
+  "created_at": 1798619119.901079,
+  "score_before": 4010,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d3dfda5981f4fa22cbb93be9269c183526986c7b9f4f8ef0d99274b34deec91c"
+ },
+ {
+  "function": "func_802330AC_code_80232008",
+  "text": "Matched 5546 -> 0 (124 insns byte-identical, first compile) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Start-boundary warning (+4 at 0x802330B0) is a false positive: 0x802330AC is lui $v0, %hi(D_801921A0). Saved best had autopilot corruption (prevPlayerMode = temp_v0_3 in button branch, missing in hurt branch), bogus indirect-call args on D_80235F2C/D_80235F34/D_80235F54, advanceAnimScript() outside empty else of D_80235FA4, and expanded M2C_FIELD triple word copy (0x14/0x18/0x1C). Used matched neighbor inline pattern (setMode3/4/8/8Arg, checkBtnMode, checkHurtOrGround) and 12-byte Pos3 struct assignment. Extended decomp-repair rule m2c_field_word_triple_copy to allow unconditional j delay slot between 2nd and 3rd sw (PR #8556, merged).",
+  "by": "manual-7b46d57de9dc46cf",
+  "created_at": 1798621442.478459,
+  "score_before": 5546,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d66b7dc933a3220d55fda47aab04b00ef34973e072bd105af388a505e252846f"
+ },
+ {
+  "function": "func_801D2044",
+  "text": "Improved 4223 -> 170 (99.1%, 201 target insns vs 202 candidate insns; revision 9cf313df69643f5f7031). Every instruction, stack frame (0x40, $s0..$s7, $ra), loop, and register matches EXCEPT one 4-row compiler wall at target lines 66-73 (0x802424BC):\n  TARGET: lui $v1, %hi(playerMode); lhu $v1, %lo(playerMode)($v1); lui $a1, %hi(D_8023C8B8); lw $a1, %lo(D_8023C8B8)($a1); addiu $a0, $zero, 0x30; lui $at, %hi(playerMode); sh $a0, %lo(playerMode)($at); lui $at, %hi(prevPlayerMode); sh $v1, %lo(prevPlayerMode)($at); jalr $a1; move $s0, $v0\n  CANDIDATE: move $s0, $v0; ... addiu $v0, $zero, 0x30; lui $at, %hi(playerMode); sh $v0, %lo(playerMode)($at); ... jalr $a1; addiu $a0, $zero, 0x30\nRoot cause verified in gcc-2.7.2-kmc-source/cse.c:1019-1021: HImode store (playerMode = 0x30) and SImode call argument (D_8023C8B8(0x30)) do not share (const_int 48) equivalence across modes. Tested 7 toolchains (gcc-2.7.2-kmc, sn-n64-272-0001/-0001-as0004/-0004/-0006/-970404, gcc-2.8.1-pm, gcc-2.95.1-n64), 13+ flag sets, and 50+ C idioms (structs, bitfields, unions, volatiles, K&R/inline/macros, f_arg, mode tables, do-while fences); all emit two addiu ..., $zero, 0x30 for a compile-time constant. Sibling updateBodySwing (0x802413D4) calls D_8023C8B8() with 0 args (void fn ptr), and search_rom confirms func_801D2044 is the ONLY function in all 2832 functions of tarzan with `addiu $a0, $zero, 0xK; lui $at; sh $a0`. Merged reusable JSON rule PR https://github.com/RetroReversing/decomp-repair/pull/8558 (pointer_sub_offset_to_subtrahend, 1900 -> 1695). Key wins: dropped bogus 2nd arg to D_8023C8B8, switched /28 div to Entry1C pointer subtraction (4223->2568), typed structs (2213), probe=&playerProbePos local (1900), pointer_sub_offset_to_subtrahend (1695), var_s0=4 after f4A if (1335), unified var_s0=Rand_Range(4U) (1315), idx/f90/f74 before if (idx<3) (450), guarded do-while with probe after i=0; if (i<count) (190), split p=comp->f1C+i*0x1C before +0x34 (185), staged u32 r=Rand_Range(4U) (170).",
+  "by": "manual-e7821763a0f24dd4",
+  "created_at": 1798621698.093772,
+  "score_before": 4223,
+  "score_after": 170,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:55094fcd6188e7dd3c7c72f640a650850a7f6ea6e694fdb7409fedb8ae96f5f4"
+ },
+ {
+  "function": "func_801D2044",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-e7821763a0f24dd4",
+  "created_at": 1798621724.285941,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:55094fcd6188e7dd3c7c72f640a650850a7f6ea6e694fdb7409fedb8ae96f5f4"
  }
 ]

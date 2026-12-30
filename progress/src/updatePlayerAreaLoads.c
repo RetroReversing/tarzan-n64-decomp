@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 void actorUpdateTransform(void *); /* matched callee */
-M2C_UNK func_8016C8F4_code_8015C000(M2C_UNK);       /* extern */
-M2C_UNK func_8016C934_code_8015C000(M2C_UNK);       /* extern */
-M2C_UNK func_8016DB90_code_8015C000(M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK queueFileLoadIfIdle(M2C_UNK);       /* extern */
+M2C_UNK attachFileLoadForSlot(M2C_UNK);       /* extern */
+M2C_UNK recordHitScore(M2C_UNK, M2C_UNK); /* extern */
 extern s16 D_80192278;
 extern s32 wobbleOffset;
 extern M2C_UNK angleCosTable;
@@ -32,112 +31,113 @@ extern s32 wobblePhase;
 
 typedef struct {
     char pad0[0x8];
-    s32 m8;
-    s32 mC;
-    s32 m10;
-} Rec_func_80208FD0_playerAnchorNode;
+    s32 height;
+    s32 lateral;
+    s32 progress;
+} AnchorNode;
 typedef struct {
     char pad0[0x75];
-    u8 m75;
+    u8 facing;
     char pad76[0x92];
-    s32 m108;
-    s32 m10C;
-    s32 m110;
-} Rec_func_80208FD0_playerNode;
+    s32 state;
+    s32 unk10C;
+    s32 unk110;
+} PlayerNode;
 
+/* Updates the player's wobble offset, applies a max-hit and respawn check, then queues or attaches the area's file loads for each slot from the anchor's position. */
 void updatePlayerAreaLoads(void) {
     int pad[2];
     s32 a = (wobblePhase * 16) & 0xFFF;
     s32 b = (wobblePhase * 8) & 0xFFF;
     wobbleOffset = (((*(s16 *)((u8 *)&angleSinTable + a * 4)) + (*(s16 *)((u8 *)&angleCosTable + b * 4))) * 0x71) >> 12;
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->mC) >= 0x201) {
-        func_8016DB90_code_8015C000(0, 0x200);
+    if ((((AnchorNode *) playerAnchorNode)->lateral) >= 0x201) {
+        recordHitScore(0, 0x200);
         D_80192278 = 0;
     }
-    if (((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) < -0x953) && ((((Rec_func_80208FD0_playerNode *) playerNode)->m108) != 1)) {
-        (((Rec_func_80208FD0_playerNode *) playerNode)->m75) = 0xFF;
+    if (((((AnchorNode *) playerAnchorNode)->progress) < -0x953) && ((((PlayerNode *) playerNode)->state) != 1)) {
+        (((PlayerNode *) playerNode)->facing) = 0xFF;
         targetMode = 2;
-        (((Rec_func_80208FD0_playerNode *) playerNode)->m10C) = 0x80;
-        (((Rec_func_80208FD0_playerNode *) playerNode)->m110) = 7;
-        (((Rec_func_80208FD0_playerNode *) playerNode)->m108) = 1;
+        (((PlayerNode *) playerNode)->unk10C) = 0x80;
+        (((PlayerNode *) playerNode)->unk110) = 7;
+        (((PlayerNode *) playerNode)->state) = 1;
         actorUpdateTransform(playerNode);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->mC) < -0xA00) {
-        if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) >= 0xA01) {
-            func_8016C8F4_code_8015C000(0xA);
+    if ((((AnchorNode *) playerAnchorNode)->lateral) < -0xA00) {
+        if ((((AnchorNode *) playerAnchorNode)->progress) >= 0xA01) {
+            queueFileLoadIfIdle(0xA);
         }
  else {
-            func_8016C934_code_8015C000(0xA);
+            attachFileLoadForSlot(0xA);
         }
-        if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) < 0x2000) {
-            func_8016C8F4_code_8015C000(3);
-            func_8016C8F4_code_8015C000(7);
-            func_8016C8F4_code_8015C000(2);
+        if ((((AnchorNode *) playerAnchorNode)->progress) < 0x2000) {
+            queueFileLoadIfIdle(3);
+            queueFileLoadIfIdle(7);
+            queueFileLoadIfIdle(2);
         }
  else {
-            func_8016C934_code_8015C000(3);
-            func_8016C934_code_8015C000(7);
-            func_8016C934_code_8015C000(2);
+            attachFileLoadForSlot(3);
+            attachFileLoadForSlot(7);
+            attachFileLoadForSlot(2);
         }
-        func_8016C934_code_8015C000(6);
-        func_8016C934_code_8015C000(1);
+        attachFileLoadForSlot(6);
+        attachFileLoadForSlot(1);
         goto block_38;
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m8) < -0x300) {
-        func_8016C8F4_code_8015C000(6);
+    if ((((AnchorNode *) playerAnchorNode)->height) < -0x300) {
+        queueFileLoadIfIdle(6);
     }
  else {
-        func_8016C934_code_8015C000(6);
+        attachFileLoadForSlot(6);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) < -0x500) {
-        func_8016C8F4_code_8015C000(1);
-    }
- else {
-        func_8016C934_code_8015C000(1);
-    }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) >= 0xA01) {
-        func_8016C8F4_code_8015C000(0xA);
+    if ((((AnchorNode *) playerAnchorNode)->progress) < -0x500) {
+        queueFileLoadIfIdle(1);
     }
  else {
-        func_8016C934_code_8015C000(0xA);
+        attachFileLoadForSlot(1);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m8) < 0) {
-        func_8016C8F4_code_8015C000(5);
-        func_8016C8F4_code_8015C000(7);
-    }
- else {
-        func_8016C934_code_8015C000(5);
-        func_8016C934_code_8015C000(7);
-    }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) < 0x2200) {
-        func_8016C8F4_code_8015C000(3);
+    if ((((AnchorNode *) playerAnchorNode)->progress) >= 0xA01) {
+        queueFileLoadIfIdle(0xA);
     }
  else {
-        func_8016C934_code_8015C000(3);
+        attachFileLoadForSlot(0xA);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) < 0x3000) {
-        func_8016C8F4_code_8015C000(4);
-    }
- else {
-        func_8016C934_code_8015C000(4);
-    }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) >= 0x3801) {
-        func_8016C8F4_code_8015C000(8);
+    if ((((AnchorNode *) playerAnchorNode)->height) < 0) {
+        queueFileLoadIfIdle(5);
+        queueFileLoadIfIdle(7);
     }
  else {
-        func_8016C934_code_8015C000(8);
+        attachFileLoadForSlot(5);
+        attachFileLoadForSlot(7);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) >= 0x4001) {
-        func_8016C8F4_code_8015C000(2);
-        func_8016C8F4_code_8015C000(9);
+    if ((((AnchorNode *) playerAnchorNode)->progress) < 0x2200) {
+        queueFileLoadIfIdle(3);
     }
  else {
-        func_8016C934_code_8015C000(2);
-        func_8016C934_code_8015C000(9);
+        attachFileLoadForSlot(3);
     }
-    if ((((Rec_func_80208FD0_playerAnchorNode *) playerAnchorNode)->m10) >= 0x4A01) {
+    if ((((AnchorNode *) playerAnchorNode)->progress) < 0x3000) {
+        queueFileLoadIfIdle(4);
+    }
+ else {
+        attachFileLoadForSlot(4);
+    }
+    if ((((AnchorNode *) playerAnchorNode)->progress) >= 0x3801) {
+        queueFileLoadIfIdle(8);
+    }
+ else {
+        attachFileLoadForSlot(8);
+    }
+    if ((((AnchorNode *) playerAnchorNode)->progress) >= 0x4001) {
+        queueFileLoadIfIdle(2);
+        queueFileLoadIfIdle(9);
+    }
+ else {
+        attachFileLoadForSlot(2);
+        attachFileLoadForSlot(9);
+    }
+    if ((((AnchorNode *) playerAnchorNode)->progress) >= 0x4A01) {
 block_38:
-        func_8016C934_code_8015C000(5);
-        func_8016C934_code_8015C000(7);
+        attachFileLoadForSlot(5);
+        attachFileLoadForSlot(7);
     }
 }

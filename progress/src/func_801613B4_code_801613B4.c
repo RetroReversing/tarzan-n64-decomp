@@ -1,0 +1,27 @@
+typedef struct {
+    s32 w[5];
+} Blk20;
+
+typedef struct {
+    s32 w[18];
+} Blk72;
+
+typedef struct {
+    s32 id;
+    Blk20 a;
+    Blk72 b;
+} Target;
+
+extern Blk72 D_800DD23C;
+extern s8 D_800DD253;
+
+void func_801613B4_code_801613B4(Target *arg0) {
+    s8 *p;
+
+    D_800DD23C = arg0->b;
+    p = &D_800DD253;
+    if (*p & 1) {
+        (*p)++;
+    }
+    *(Blk20 *)&D_800DD23C = arg0->a;
+}

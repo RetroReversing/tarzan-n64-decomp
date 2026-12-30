@@ -22,7 +22,7 @@ u32 Rand_Range(u32 range);
 void addToListHead(void **listHead, void *node);
 void attachToOwner(void *node);
 void * initTaggedComponent(s32 owner, void *desc);
-extern s32 func_801D7244;
+extern s32 updatePatrolEnemyAlt3;
 
 typedef struct {
     char pad0[0x28];
@@ -63,7 +63,7 @@ void setupTrackedActor(void *arg0) {
         (((Rec_setupTrackedActor_temp_s1 *) temp_s1)->m140) = 0;
         (((Rec_setupTrackedActor_temp_s1 *) temp_s1)->m10) = (s32) (assetBlockBase + 0x654);
         attachToOwner(temp_s1);
-        initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D7244) + 0x128);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&updatePatrolEnemyAlt3) + 0x128);
         temp_v0 = (((Rec_setupTrackedActor_arg0 *) arg0)->m34);
         (((Rec_setupTrackedActor_arg0 *) arg0)->m48) = 0;
         (((Rec_setupTrackedActor_arg0 *) arg0)->m4A) = 0;
