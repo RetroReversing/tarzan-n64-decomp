@@ -4,7 +4,7 @@ void *spawnComponent(void *, s32, s32);
 void attachToOwner(void *);
 void *initTaggedComponent(void *, void *);
 extern s32 assetBlockBase;
-extern u8 func_80247084_code_80240000_112060[];
+extern u8 updateDiveAttackActor[];
 
 /* Sets up an emitter actor's child component and spawns its effect block; frees the actor if that fails. */ void func_80243C1C_code_80240000_D9890(void *owner) {
     u8 *child;
@@ -17,7 +17,7 @@ extern u8 func_80247084_code_80240000_112060[];
         *(s16 *)(child + 0xA6) = 1;
         *(s16 *)(child + 0x140) = 0;
         attachToOwner(child);
-        initTaggedComponent(owner, func_80247084_code_80240000_112060 + 0x40);
+        initTaggedComponent(owner, updateDiveAttackActor + 0x40);
         block = spawnComponent(owner, 0x20, 0x10000000);
         if (block != NULL) {
             *(s32 *)(block + 0xC) = 0;

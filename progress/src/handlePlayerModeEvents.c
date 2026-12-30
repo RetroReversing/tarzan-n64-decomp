@@ -12,7 +12,7 @@ void startPlayerAnim(s32);
 
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 D_80086670[];
+extern s32 cameraAngles[];
 extern s32 buttonLatchFlags;
 extern u8 *D_800E451C;
 extern s32 playerMeterTimer;
@@ -28,7 +28,7 @@ extern s32 playerMeterState;
 extern s32 playerEventFlags;
 extern s32 meterStep;
 extern u16 prevPlayerMode;
-extern void (*D_8023C8C0)(void);
+extern void (*playerEnterAnchorHook)(void);
 extern void (*D_8023C8E8)(void);
 extern void (*D_8023C9D8)(void);
 extern void (*D_8023C9E0)(void);
@@ -50,8 +50,8 @@ extern void (*D_8023C9E0)(void);
     D_800E451C = NULL;
 
     if (playerAnimId == 0x14) {
-        D_80086670[0x28 / 4] = 0x28;
-        D_80086670[0x2C / 4] = 8;
+        cameraAngles[0x28 / 4] = 0x28;
+        cameraAngles[0x2C / 4] = 8;
         startPadRumble(0, 2, 0xF);
     }
 
@@ -88,7 +88,7 @@ extern void (*D_8023C9E0)(void);
     } else if (playerInputFlags & 0x100) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
-        D_8023C8C0();
+        playerEnterAnchorHook();
         handled = 1;
     } else {
         handled = 0;

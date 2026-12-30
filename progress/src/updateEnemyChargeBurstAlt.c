@@ -167,7 +167,7 @@ typedef struct {
     u8 pad0[0xE];
     u16 unkE;
 } Rec_temp_v1_5;
-extern Rec_D_80086670 D_80086670;
+extern Rec_D_80086670 cameraAngles;
 extern u8 angleCosTable[][4];
 extern Rec_D_8024594C *D_8024594C;
 extern Rec_cameraActor *cameraActor;
@@ -220,8 +220,8 @@ extern s32 playerNode;
                 ((Rec_temp_v1_4 *) arg0->unk38)->unkE = (u16) (((Rec_temp_v1_4 *) arg0->unk38)->unkE & 0x7FFF);
 block_15:
                 ((Rec_temp_v1_5 *) arg0->unk38)->unkE = (u16) (((Rec_temp_v1_5 *) arg0->unk38)->unkE & 0x7FFF);
-                D_80086670.unk28 = 0x20;
-                D_80086670.unk2C = 0x10;
+                cameraAngles.unk28 = 0x20;
+                cameraAngles.unk2C = 0x10;
                 startPadRumble(0, 2, 0xF);
                 startPadRumble(0, 8, 8);
                 for (var_s5 = 0; var_s5 < 0xC; var_s5++) {

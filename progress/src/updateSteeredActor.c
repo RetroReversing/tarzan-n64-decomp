@@ -23,7 +23,7 @@ void * getNodeWorldPos(void *, u16, void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-M2C_UNK func_8016DB90_code_8015C000(s8 *, M2C_UNK); /* extern */
+M2C_UNK recordHitScore(s8 *, M2C_UNK); /* extern */
 s32 func_80172110_code_8015C000(void *);            /* extern */
 extern void *contactActor;
 
@@ -43,7 +43,7 @@ void updateSteeredActor(s8 *arg0) {
                 M2C_FIELD(temp_s1, u8 *, 0x74) = (u8) (temp_v0 - 1);
             }
             if (func_80172110_code_8015C000(temp_s1) != 0) {
-                func_8016DB90_code_8015C000(arg0, 7);
+                recordHitScore(arg0, 7);
                 contactActor = temp_s1;
                 if (M2C_FIELD(temp_s1, u8 *, 0x74) == 0) {
                     M2C_FIELD(temp_s1, u8 *, 0x74) = 0xAU;

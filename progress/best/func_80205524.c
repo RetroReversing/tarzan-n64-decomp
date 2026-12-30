@@ -27,7 +27,7 @@ s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 void startPadRumble(s32, s32, s8); /* matched callee */
 s32 func_8016806C_code_8015C000(void *, void *);    /* extern */
 M2C_UNK func_80169DEC_code_8015C000(s32, void *, M2C_UNK); /* extern */
-extern M2C_UNK D_80086670;
+extern M2C_UNK cameraAngles;
 extern M2C_UNK angleCosTable;
 extern void *cameraActor;
 extern s32 cameraState;
@@ -103,8 +103,8 @@ void func_80205524(void *arg0) {
                                 temp_v1_2 = M2C_FIELD(temp_s0, s32 *, 0x20);
                                 M2C_FIELD(temp_s0, s32 *, 0x20) = (s32) (temp_v1_2 + 1);
                                 if (temp_v1_2 < 2) {
-                                    M2C_FIELD(&D_80086670, s32 *, 0x28) = 8;
-                                    M2C_FIELD(&D_80086670, s32 *, 0x2C) = 0x10;
+                                    M2C_FIELD(&cameraAngles, s32 *, 0x28) = 8;
+                                    M2C_FIELD(&cameraAngles, s32 *, 0x2C) = 0x10;
                                     startPadRumble(0, 2, 0xF);
                                     temp_v0_2 = M2C_FIELD(temp_s0, M2C_UNK **, 0x90);
                                     temp_v0_3 = spawnActor(M2C_FIELD(temp_v0_2, s32 *, 0x14), M2C_FIELD(temp_v0_2, s32 *, 0x18) - 0x80, M2C_FIELD(temp_v0_2, s32 *, 0x1C), 0x15DU, 0x11U);
@@ -198,8 +198,8 @@ if (var_s3 < 4) goto __repair_rows;
             M2C_FIELD(temp_a0_5, u16 *, 0xA4) = (u16) (M2C_FIELD(temp_a0_5, u16 *, 0xA4) - M2C_FIELD(temp_v0, s32 *, 0x1C));
             if ((s16) M2C_FIELD(M2C_FIELD(arg0, s32 *, 0x38), u16 *, 0xA4) >= 0x401) {
                 M2C_FIELD(temp_v0, s32 *, 0xC) = 2;
-                M2C_FIELD(&D_80086670, s32 *, 0x28) = 8;
-                M2C_FIELD(&D_80086670, s32 *, 0x2C) = 0x40;
+                M2C_FIELD(&cameraAngles, s32 *, 0x28) = 8;
+                M2C_FIELD(&cameraAngles, s32 *, 0x2C) = 0x40;
                 startPadRumble(0, 2, 0xF);
                 var_s1 = 0;
                 temp_v1_5 = M2C_FIELD(arg0, s32 *, 0x38);

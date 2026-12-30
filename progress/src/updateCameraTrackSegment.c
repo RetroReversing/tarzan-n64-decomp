@@ -31,7 +31,7 @@ void func_8024A120_code_80240000_1285A0(void);
 void func_8024A17C_code_80240000_1285A0(void);
 
 extern CamOut camTargetPosX;
-extern CamAngles D_80086670;
+extern CamAngles cameraAngles;
 extern s32 cameraState[2];
 extern u8 *trackPathTable;
 extern void *cameraActor;
@@ -158,9 +158,9 @@ void updateCameraTrackSegment(void) {
             horizDist = intSqrt(dx * dx + dz * dz) >> 6;
             camYaw = -((arcTan2(dx, dz) + 0x800) & 0xFFF);
             camPitch = -(arcTan2(dy, horizDist) & 0xFFF);
-            D_80086670.pitch += angleDelta(D_80086670.pitch, camPitch) >> 3;
+            cameraAngles.pitch += angleDelta(cameraAngles.pitch, camPitch) >> 3;
             if (D_8024EB8C == 0) {
-                D_80086670.yaw += angleDelta(D_80086670.yaw, camYaw) >> 1;
+                cameraAngles.yaw += angleDelta(cameraAngles.yaw, camYaw) >> 1;
             }
             camOutput->m14 = 0;
             camOutput->m10 = 0;

@@ -1,6 +1,6 @@
 void initFontSystem(s32);
 void setEntryListMode(s32);
-s32 func_801629B0_code_801629B0(s32);
+s32 showHighScoreResult(s32);
 void noopActorCallbackA(void *);
 extern s32 D_80166EE0;
 extern s32 D_8016DC38;
@@ -17,6 +17,6 @@ void func_801627D8_code_801627D8(void) {
     noopActorCallbackA(followPathAt + 0x1CC);
     textFontId = 1;
     setEntryListMode(2);
-    func_801629B0_code_801629B0(1);
+    showHighScoreResult(1);
     *(s32 *)((u8 *)&camTargetPosZ + 0xC) = 0x280;
 }

@@ -24,7 +24,7 @@ s32 isActorOutOfBounds(void *);
 void * playSfxAt(s32, void **, void *);
 s32 * spawnActor(s32, s32, s32, u16, u16);
 s32 func_80168A88_code_8015C000(s32, void *);
-M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK);
+M2C_UNK recordHitScore(void *, M2C_UNK);
 extern void (*D_802473D4)(void);
 extern void (*D_802473DC)(void);
 extern s32 cameraActor;
@@ -54,7 +54,7 @@ void updateTrackHazardActor(void *hazard) {
                 playerNode->x += push.x;
                 playerNode->z += push.z;
                 if ((playerMode != 8) && (((playerMode != 5) || (playerMode != 6)) != 0) && (playerInvulnTimer == 0)) {
-                    func_8016DB90_code_8015C000(hazard, 0x2004);
+                    recordHitScore(hazard, 0x2004);
                     if (func_80168A88_code_8015C000(cameraActor, hazard) != 0) {
                         prevPlayerMode = playerMode;
                         playerMode = 5;

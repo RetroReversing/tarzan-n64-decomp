@@ -41,7 +41,7 @@ s32 isActorOutOfBounds(void *);
 s32 isTouchingPlayer(void *);
 void setSequenceIndex(void *, s32);
 
-extern s32 func_8024842C_code_80240000_F2B90;
+extern s32 childSpawnCounter;
 extern s32 *trackPathTable;
 extern s32 assetBlockBase;
 extern u8 initChildActorState[];
@@ -86,7 +86,7 @@ extern u8 initChildActorState[];
             actor->unk50 = 0;
         } else if (actor->unk50 == 0) {
             actor->unk50 = 1;
-            switchCount = ++func_8024842C_code_80240000_F2B90;
+            switchCount = ++childSpawnCounter;
             if (actor->unk4A & 1) {
                 switch (switchCount % 3) {
                 case 0:

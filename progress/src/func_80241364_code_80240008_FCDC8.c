@@ -20,7 +20,7 @@ s32 checkSegmentPairCollision(s32, s32, s32, s32, s32, s32); /* matched callee *
 s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 s32 func_80168A88_code_8015C000(void *, s32);       /* extern */
-M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK); /* extern */
+M2C_UNK recordHitScore(void *, M2C_UNK); /* extern */
 extern s32 func_80235F94_code_80232010;
 extern s32 cameraActor;
 extern s32 playerHurtActive;
@@ -32,7 +32,7 @@ void func_80241364_code_80240008_FCDC8(void *arg0) {
     M2C_UNK sp28;
 
     if (checkSegmentPairCollision(playerNode, 0x200, M2C_FIELD(arg0, s32 *, 0x38), 0x200, (s32) &sp28, (s32) &sp18.unk0) != 0) {
-        func_8016DB90_code_8015C000(arg0, 7);
+        recordHitScore(arg0, 7);
         if (func_80168A88_code_8015C000(arg0, cameraActor) != 0) {
             playerHurtActive = 1;
             func_80235F94_code_80232010 = 0;

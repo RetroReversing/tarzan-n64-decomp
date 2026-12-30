@@ -26,7 +26,7 @@ void setSequenceIndex(void *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 s32 func_8016806C_code_8015C000(void *, void *);    /* extern */
 M2C_UNK func_8016AAB0_code_8015C000(void *, M2C_UNK); /* extern */
-M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK, void *); /* extern */
+M2C_UNK recordHitScore(void *, M2C_UNK, void *); /* extern */
 extern s32 D_80236744;
 extern M2C_UNK angleCosTable;
 extern void *playerNode;
@@ -129,7 +129,7 @@ void updateOverlayChaseEnemy(void *actor) {
                 }
             }
             if (temp_a0_2 <= 0x3D08FU) {
-                func_8016DB90_code_8015C000(actor, 4, temp_a1);
+                recordHitScore(actor, 4, temp_a1);
                 { s32 d = Rand_Range(0x200U) + 0x3C8; temp_s3_3 = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s16 *, 0xA2) + d; }
                 { s32 d = Rand_Range(0x200U) + 0x3C8; var_s0 = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s16 *, 0xA2); var_s0 -= d; }
                 if (Rand_Range(2U) != 0) {

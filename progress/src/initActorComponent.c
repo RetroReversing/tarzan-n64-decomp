@@ -24,79 +24,79 @@ extern s32 assetBlockBase;
 extern M2C_UNK initChildActorState;
 extern s8 probeMode;
 
-void initActorComponent(void *arg0) {
-    s32 temp_v1_2;
-    void *temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v0_4;
-    void *temp_v0_5;
-    void *temp_v0_6;
-    void *temp_v1;
+/* Sets up the actor's main component and the child component variant that matches its parent's kind (0-3), then clears the shared state fields. */ void initActorComponent(void *owner) {
+    s32 parentKind;
+    void *parentData;
+    void *comp;
+    void *parentLink;
+    void *childComp;
+    void *childCompB;
+    void *childCompC;
+    void *childCompD;
+    void *ownerData;
 
-    temp_v0 = spawnComponent(arg0, 0x34, 0x10000000);
-    if (temp_v0 != NULL) {
+    comp = spawnComponent(owner, 0x34, 0x10000000);
+    if (comp != NULL) {
         if (probeMode == 4) {
-            temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-            M2C_FIELD(temp_v1, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1, u16 *, 0xE) | 0x800);
+            ownerData = M2C_FIELD(owner, M2C_UNK **, 0x38);
+            M2C_FIELD(ownerData, u16 *, 0xE) = (u16) (M2C_FIELD(ownerData, u16 *, 0xE) | 0x800);
         }
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 1;
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x34);
-        if (temp_v0_2 != NULL) {
-            temp_s2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x10);
-            if (M2C_FIELD(temp_s2, s32 *, 4) == 0) {
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
-                attachToOwner(M2C_FIELD(arg0, M2C_UNK **, 0x38));
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 2;
-                temp_v0_3 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x24);
-                M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_3;
-                if (temp_v0_3 != NULL) {
-                    setSequenceIndex(temp_v0_3, 0);
+        M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s16 *, 0xA6) = 1;
+        M2C_FIELD(comp, s32 *, 0xC) = 0;
+        parentLink = M2C_FIELD(owner, M2C_UNK **, 0x34);
+        if (parentLink != NULL) {
+            parentData = M2C_FIELD(parentLink, M2C_UNK **, 0x10);
+            if (M2C_FIELD(parentData, s32 *, 4) == 0) {
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
+                attachToOwner(M2C_FIELD(owner, M2C_UNK **, 0x38));
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s16 *, 0xC) = 2;
+                childComp = initTaggedComponent((s32) owner, (unsigned char *)(&initChildActorState) + 0x24);
+                M2C_FIELD(comp, M2C_UNK **, 0x18) = childComp;
+                if (childComp != NULL) {
+                    setSequenceIndex(childComp, 0);
                 }
             }
-            temp_v1_2 = M2C_FIELD(temp_s2, s32 *, 4);
-            if (temp_v1_2 == 1) {
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB4) = temp_v1_2;
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x800;
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) = 0x800;
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x800;
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
-                attachToOwner(M2C_FIELD(arg0, M2C_UNK **, 0x38));
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 2;
-                temp_v0_4 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x24);
-                M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_4;
-                if (temp_v0_4 != NULL) {
-                    setSequenceIndex(temp_v0_4, 0);
+            parentKind = M2C_FIELD(parentData, s32 *, 4);
+            if (parentKind == 1) {
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0xB4) = parentKind;
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x800;
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0xAC) = 0x800;
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x800;
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
+                attachToOwner(M2C_FIELD(owner, M2C_UNK **, 0x38));
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s16 *, 0xC) = 2;
+                childCompB = initTaggedComponent((s32) owner, (unsigned char *)(&initChildActorState) + 0x24);
+                M2C_FIELD(comp, M2C_UNK **, 0x18) = childCompB;
+                if (childCompB != NULL) {
+                    setSequenceIndex(childCompB, 0);
                 }
             }
-            if (M2C_FIELD(temp_s2, s32 *, 4) == 2) {
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x3594);
-                temp_v0_5 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x24);
-                M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_5;
-                if (temp_v0_5 != NULL) {
-                    setSequenceIndex(temp_v0_5, 2);
+            if (M2C_FIELD(parentData, s32 *, 4) == 2) {
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x3594);
+                childCompC = initTaggedComponent((s32) owner, (unsigned char *)(&initChildActorState) + 0x24);
+                M2C_FIELD(comp, M2C_UNK **, 0x18) = childCompC;
+                if (childCompC != NULL) {
+                    setSequenceIndex(childCompC, 2);
                 }
-                M2C_FIELD(temp_v0, s32 *, 0x30) = 0;
+                M2C_FIELD(comp, s32 *, 0x30) = 0;
             }
-            if (M2C_FIELD(temp_s2, s32 *, 4) == 3) {
-                M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0xF30);
-                attachToOwner(M2C_FIELD(arg0, M2C_UNK **, 0x38));
-                temp_v0_6 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x24);
-                M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_6;
-                if (temp_v0_6 != NULL) {
-                    setSequenceIndex(temp_v0_6, 3);
-                    M2C_FIELD(temp_v0, s32 *, 0xC) = 4;
-                    M2C_FIELD(temp_v0, s32 *, 0x30) = 1;
+            if (M2C_FIELD(parentData, s32 *, 4) == 3) {
+                M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0xF30);
+                attachToOwner(M2C_FIELD(owner, M2C_UNK **, 0x38));
+                childCompD = initTaggedComponent((s32) owner, (unsigned char *)(&initChildActorState) + 0x24);
+                M2C_FIELD(comp, M2C_UNK **, 0x18) = childCompD;
+                if (childCompD != NULL) {
+                    setSequenceIndex(childCompD, 3);
+                    M2C_FIELD(comp, s32 *, 0xC) = 4;
+                    M2C_FIELD(comp, s32 *, 0x30) = 1;
                 }
             }
         }
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s8 *, 0x75) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x28) = 0xA;
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 0x14;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 2;
-        M2C_FIELD(temp_v0, s32 *, 0x24) = 2;
+        M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x38), s8 *, 0x75) = 0;
+        M2C_FIELD(comp, s32 *, 0x28) = 0xA;
+        M2C_FIELD(comp, s32 *, 0x1C) = 0x14;
+        M2C_FIELD(comp, s32 *, 0x10) = 0;
+        M2C_FIELD(comp, s32 *, 0x20) = 2;
+        M2C_FIELD(comp, s32 *, 0x24) = 2;
     }
 }

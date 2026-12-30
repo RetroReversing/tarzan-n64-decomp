@@ -20,7 +20,7 @@ s32 freeActor(void *);
 void attachToOwner(void *);
 void * initTaggedComponent(s32, void *);
 extern s32 assetBlockBase;
-extern M2C_UNK func_80247084_code_80240000_112060;
+extern M2C_UNK updateDiveAttackActor;
 
 typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[146]; short field_A6; unsigned char pad_A8[152]; short field_140; } __repair_record_temp_a0;
 
@@ -34,7 +34,7 @@ void func_802439A0_code_80240000_D9890(void *actor) {
         ((__repair_record_temp_a0*)component)->field_140 = 0;
         ((__repair_record_temp_a0*)component)->field_10 = (s32) (assetBlockBase + 0xAF8);
         attachToOwner(component);
-        initTaggedComponent((s32) actor, (unsigned char *)(&func_80247084_code_80240000_112060) + 0x40);
+        initTaggedComponent((s32) actor, (unsigned char *)(&updateDiveAttackActor) + 0x40);
         M2C_FIELD(actor, s16 *, 0x4A) = 1;
         M2C_FIELD(actor, s32 *, 0x4C) = 0;
         M2C_FIELD(actor, s16 *, 0x48) = 4;

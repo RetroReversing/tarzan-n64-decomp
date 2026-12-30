@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8015FC1C_code_8015FC1C(void *, s32); /* matched callee */
-extern s32 D_80171E80;
+extern s32 menuIdleFrames;
 extern M2C_UNK D_80174750;
 extern M2C_UNK spawnFollowActor;
 
 void func_8016365C_code_8016365C(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) ((M2C_FIELD(arg0, s32 *, 0x18) != 0x82B3) ? 0x82B3 : 0x82B2);
     func_8015FC1C_code_8015FC1C(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x118));
-    D_80171E80 = 0;
+    menuIdleFrames = 0;
 }

@@ -27,7 +27,7 @@ s32 func_80163F64_code_8015C000(void *);
 s32 func_8016644C_code_8015C000(void *, void *, s16);
 void func_80166568_code_8015C000(void *, void *, s32, s32);
 s32 func_80167498_code_8015C000(void *, s32);
-void func_8016DB90_code_8015C000(void *, s32);
+void recordHitScore(void *, s32);
 s32 func_80172110_code_8015C000(void *, s32);
 extern s32 cameraActor;
 extern void *contactActor;
@@ -67,7 +67,7 @@ void updateTrackEnemyAlt3(void *enemy) {
             pathProgress = M2C_FIELD(track, s32 *, 0x10C);
             pathTarget = M2C_FIELD(((unsigned char *)(pathEntry) + pathLen), s32 *, 8);
             if (func_80172110_code_8015C000(track, pathLen) != 0) {
-                func_8016DB90_code_8015C000(enemy, 6);
+                recordHitScore(enemy, 6);
                 contactActor = track;
             }
 

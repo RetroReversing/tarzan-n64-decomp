@@ -33,7 +33,7 @@ extern s32 D_80235FA4;
 extern M2C_UNK angleCosTable;
 extern M2C_UNK angleSinTable;
 extern M2C_UNK arcTanTable;
-extern M2C_UNK func_802445F0_code_80240000_101A70;
+extern M2C_UNK initCyclingChildActorAlt;
 extern s32 lastHitSource;
 extern void *playerAnchorNode;
 extern s32 playerHurtActive;
@@ -164,7 +164,7 @@ extern void *trackFollowerData;
                 pm->f14 = 0;
                 pm->f20 = 0;
                 pm->f2C = 0; }
-                { s16 _t = func_8016F0C8_code_8015C000(playerNode, (unsigned char *)(&func_802445F0_code_80240000_101A70) + 0x20);
+                { s16 _t = func_8016F0C8_code_8015C000(playerNode, (unsigned char *)(&initCyclingChildActorAlt) + 0x20);
                 playerTargetHeading = M2C_FIELD(playerNode, u16 *, 0xA2) + 0x800;
                 targetMode = _t; }
                 { s32 ty = M2C_FIELD(playerAnchorNode, s32 *, 0xC);

@@ -8,7 +8,7 @@ s32 isActorOutOfBounds(void *);
 void *playSfxAt(s32, void **, void *);
 s32 *spawnActor(s32, s32, s32, u16, u16);
 void startPadRumble(s32, s32, s8);
-s32 func_8016DB90_code_8015C000(void *, s32);
+s32 recordHitScore(void *, s32);
 
 typedef struct TrigEntry {
     s16 cos;
@@ -87,7 +87,7 @@ typedef struct Actor {
         comp->unk0C = 1;
         playerHurtActive = 1;
         func_80235F94_code_80232010 = 3;
-        func_8016DB90_code_8015C000(hazard, 7);
+        recordHitScore(hazard, 7);
         playSfxAt(0x44, NULL, NULL);
         startPadRumble(0, 8, 8);
         spark = (Actor *)spawnActor(hazard->data->x + comp->unk14, hazard->data->y, hazard->data->z, 0x15, 0x11);

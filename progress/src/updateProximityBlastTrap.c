@@ -68,7 +68,7 @@ void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 s32 * spawnActor(s32 arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4);
 void startPadRumble(s32 padIndex, s32 duration, s8 strength);
 s32 func_80242CC8_code_80240000_11C3C0();
-extern char D_80086670[];
+extern char cameraAngles[];
 extern void *cameraActor;
 
 typedef struct {

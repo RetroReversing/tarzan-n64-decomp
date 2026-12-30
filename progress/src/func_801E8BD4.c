@@ -21,7 +21,7 @@ s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-M2C_UNK func_8016DB90_code_8015C000(s8 *, M2C_UNK); /* extern */
+M2C_UNK recordHitScore(s8 *, M2C_UNK); /* extern */
 s32 func_80172110_code_8015C000(void *);            /* extern */
 s32 func_80172564_code_8015C000(void *);            /* extern */
 extern void *contactActor;
@@ -40,7 +40,7 @@ void func_801E8BD4(s8 *arg0) {
             steerActorMotion(arg0, (s32) temp_a1);
         }
         if (func_80172110_code_8015C000(temp_s1) != 0) {
-            func_8016DB90_code_8015C000(arg0, 0x1006);
+            recordHitScore(arg0, 0x1006);
             contactActor = temp_s1;
             var_v0 = func_80172564_code_8015C000((unsigned char *)(temp_s1) + 0x14);
             temp_v1 = M2C_FIELD(temp_s1, u8 *, 0x75);

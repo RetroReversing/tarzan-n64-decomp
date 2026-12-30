@@ -23,7 +23,7 @@ void startScreenFade(u16, s16); /* matched callee */
 M2C_UNK func_8015CBE0();                            /* extern */
 extern s32 D_8009E7F0;
 extern void *D_8016DC44;
-extern s32 D_80171E80;
+extern s32 menuIdleFrames;
 extern void *D_80171E88;
 extern s16 screenFadeTimer;
 extern s32 wobblePhase;
@@ -56,7 +56,7 @@ s32 func_80163938_code_80163938(void) {
                     temp_v0(D_8016DC44);
                 }
                 startScreenFade(1U, 0x400);
-                D_80171E80 = 0;
+                menuIdleFrames = 0;
             }
             if (D_8016DC44 == D_80171E88) {
                 goto block_14;

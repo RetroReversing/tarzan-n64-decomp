@@ -7,11 +7,11 @@ typedef struct {
 extern struct {
     u8 pad[0x34];
     s16 unk34;
-} D_80086670;
-extern Vec3i D_80244CB8;
-extern void *D_80244CC4;
+} cameraAngles;
+extern Vec3i trackCamPos;
+extern void *trackZMaxWaypoint;
 extern void *D_80244CC8;
-extern void *D_80244CCC;
+extern void *trackZMinWaypoint;
 extern Vec3i camTargetPosX;
 extern s32 camTargetPosZ[];
 extern s32 cameraFollowList[];
@@ -48,9 +48,9 @@ void func_8024067C_code_80240008_FCDC8(void) {
     if (node == NULL) {
         node = playerNode;
     }
-    D_80244CB8 = node->pos;
-    camTargetPosX = D_80244CB8;
-    D_80086670.unk34 = 0;
+    trackCamPos = node->pos;
+    camTargetPosX = trackCamPos;
+    cameraAngles.unk34 = 0;
     off = node->unk110;
     base = (u8 *)&((s32 *)trackPathTable[0])[off + 1] + ((s32 *)trackPathTable[0])[off + 1];
     rel = *(s32 *)(base + 0x2C);
@@ -58,8 +58,8 @@ void func_8024067C_code_80240008_FCDC8(void) {
         base = base + (rel + 0x2C);
         cur = ((Sub *)base)->data;
         D_80244CC8 = cur;
-        D_80244CC4 = cur;
-        D_80244CCC = cur + (((Sub *)base)->count - 1) * 0x1C;
+        trackZMaxWaypoint = cur;
+        trackZMinWaypoint = cur + (((Sub *)base)->count - 1) * 0x1C;
         *(s32 *)((u8 *)&camTargetPosZ + 0xC) = *(u8 *)((u8 *)&camTargetPosZ + 0xF);
     }
 }

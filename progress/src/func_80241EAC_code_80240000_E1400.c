@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8016DF24_code_8015C000(s32);           /* extern */
-extern s32 D_80246FA0;
+extern s32 cameraTrackCooldown;
 extern s32 D_80246FB4;
 extern s32 D_80246FB8;
 extern s32 D_80246FBC;
@@ -34,7 +34,7 @@ void func_80241EAC_code_80240000_E1400(void) {
     M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
     M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
     func_8016DF24_code_8015C000(D_80247408);
-    D_80246FA0 = 0x40;
+    cameraTrackCooldown = 0x40;
     D_80246FB4 = 0x294;
     D_80246FBC = 0x294;
     D_80246FB8 = -0x1000;

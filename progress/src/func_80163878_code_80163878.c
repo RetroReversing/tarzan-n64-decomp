@@ -20,13 +20,13 @@ void clearQueuedSfx(void); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
 extern void *D_8016DC44;
-extern s32 D_80171E80;
+extern s32 menuIdleFrames;
 extern s32 D_80171E88;
 
 void func_80163878_code_80163878(s32 arg0) {
     s32 temp_a0;
 
-    D_80171E80 = 0;
+    menuIdleFrames = 0;
     if (arg0 != D_80171E88) {
         temp_a0 = M2C_FIELD(D_8016DC44, s32 *, 0x1C);
         if (temp_a0 != -1) {

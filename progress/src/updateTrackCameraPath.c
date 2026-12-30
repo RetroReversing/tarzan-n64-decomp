@@ -69,7 +69,7 @@ typedef struct {
     s16 yaw;
 } CamRot;
 
-extern s32 D_80246F94;
+extern s32 cameraTrackReset;
 extern s32 D_80246FA4;
 extern s32 D_80246FA8;
 extern s32 D_80246FAC;
@@ -91,7 +91,7 @@ extern u16 playerStatusFlags;
 extern u16 prevPlayerMode;
 extern TrackTable *trackPathTable;
 extern u8 *cellEntryOffsets[];
-extern CamRot D_80086670;
+extern CamRot cameraAngles;
 
 /* Moves the track camera along its path, triggers path flags and sounds, and eases the camera yaw and pitch toward the player anchor. */ void updateTrackCameraPath(void) {
     Vec3 sp10;
@@ -159,9 +159,9 @@ extern CamRot D_80086670;
                     D_80246FD8 = 2;
                 }
                 if (entries[comp->index].flags == 1) {
-                    D_80246F94 = 1;
+                    cameraTrackReset = 1;
                 } else {
-                    D_80246F94 = 0;
+                    cameraTrackReset = 0;
                 }
 if ((groundHitFlag != 0) && !(playerStatusFlags & 0xF000) && (playerMode != 4)) {
                     u16 prevMode = playerMode;
@@ -194,8 +194,8 @@ if ((groundHitFlag != 0) && !(playerStatusFlags & 0xF000) && (playerMode != 4)) 
                 hdist = intSqrt(dx * dx + dz * dz) >> 6;
                 yaw = -((arcTan2(dx, dz) + 0x800) & 0xFFF);
                 pitch = -(arcTan2(dy, hdist) & 0xFFF);
-                D_80086670.yaw += angleDelta(D_80086670.yaw, yaw) >> 3;
-                D_80086670.pitch += angleDelta(D_80086670.pitch, pitch) >> 3;
+                cameraAngles.yaw += angleDelta(cameraAngles.yaw, yaw) >> 3;
+                cameraAngles.pitch += angleDelta(cameraAngles.pitch, pitch) >> 3;
                 ct->m14 = 0;
             }
         }

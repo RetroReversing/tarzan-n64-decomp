@@ -42,10 +42,10 @@ s32 isActorOutOfBounds(void *);
 s32 isTouchingPlayer(void *);
 void setSequenceIndex(void *, s32);
 
-extern s32 func_802481E4;
+extern s32 childSpawnCounterAlt;
 extern s32 *trackPathTable;
 extern s32 assetBlockBase;
-extern u8 D_80247A94[];
+extern u8 initChildActorStateAlt[];
 
 /* Overlay copy of updateTrackPatrolActor: moves the actor along its track, bounces on player contact, swaps its model and sequence on each turn, and frees it when it leaves bounds. */ void updateTrackPatrolActorOverlay(Actor *actor) {
     SubObj *subObj;
@@ -87,23 +87,23 @@ extern u8 D_80247A94[];
             actor->unk50 = 0;
         } else if (actor->unk50 == 0) {
             actor->unk50 = 1;
-            switchCount = ++func_802481E4;
+            switchCount = ++childSpawnCounterAlt;
             if (actor->unk4A & 1) {
                 switch (switchCount % 3) {
                 case 0:
                     subObj->model = assetBlockBase + 0x8DC;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x7C), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x7C), 0);
                     subObj->flags &= ~0x200;
                     break;
                 case 1:
                     subObj->model = assetBlockBase + 0x8DC;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x7C), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x7C), 0);
                     subObj->dir = 2;
                     subObj->flags |= 0x200;
                     break;
                 default:
                     subObj->model = assetBlockBase + 0x8DC;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x7C), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x7C), 0);
                     subObj->dir = 3;
                     subObj->flags |= 0x200;
                     break;
@@ -112,23 +112,23 @@ extern u8 D_80247A94[];
                 switch (switchCount % 4) {
                 case 0:
                     subObj->model = assetBlockBase + 0x948;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x70), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x70), 0);
                     subObj->flags &= ~0x200;
                     break;
                 case 1:
                     subObj->model = assetBlockBase + 0x948;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x70), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x70), 0);
                     subObj->dir = 2;
                     subObj->flags |= 0x200;
                     break;
                 case 2:
                     subObj->model = assetBlockBase + 0x870;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x64), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x64), 0);
                     subObj->flags &= ~0x200;
                     break;
                 default:
                     subObj->model = assetBlockBase + 0x870;
-                    setSequenceIndex(initTaggedComponent(actor, D_80247A94 + 0x64), 0);
+                    setSequenceIndex(initTaggedComponent(actor, initChildActorStateAlt + 0x64), 0);
                     subObj->dir = 2;
                     subObj->flags |= 0x200;
                     break;

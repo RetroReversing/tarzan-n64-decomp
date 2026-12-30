@@ -4,7 +4,7 @@ s32 isActorOutOfBounds(void *);
 void *playSfxAt(s32, void **, void *);
 void steerActorMotion(char *, s32);
 s16 stepActorTrack(void *);
-s32 func_8016DB90_code_8015C000(void *, s32);
+s32 recordHitScore(void *, s32);
 s32 func_80172110_code_8015C000(void *);
 extern void *contactActor;
 
@@ -41,7 +41,7 @@ void func_801E9AC8(s8 *arg0) {
         stepActorTrack(arg0);
         steerActorMotion(arg0, 0x40);
         if (func_80172110_code_8015C000(body) != 0) {
-            func_8016DB90_code_8015C000(arg0, 7);
+            recordHitScore(arg0, 7);
             contactActor = body;
         }
         if (*(s32 *)(body + 0x13C) & 2) {

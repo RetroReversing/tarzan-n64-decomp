@@ -13,9 +13,9 @@ s32 findPathSegmentForPoint(void *, void *);
 void findNearestPathSegment(void *, void *);
 void updateCameraOnTrack(void);
 
-extern s32 D_80246F90;
-extern s32 D_80246F94;
-extern s32 D_80246FA0;
+extern s32 cameraTrackActive;
+extern s32 cameraTrackReset;
+extern s32 cameraTrackCooldown;
 extern s32 D_80246FB4;
 extern s32 D_80246FB8;
 extern s32 D_80246FBC;
@@ -24,7 +24,7 @@ extern s32 D_80246FC8;
 extern s32 D_80246FD0;
 extern s32 D_80246FD4;
 extern s32 D_80246FD8;
-extern s32 D_802473B0;
+extern s32 playerModeHandlers;
 extern s32 (*D_802473B4)(void);
 extern s32 D_80247430;
 extern s32 D_80247DB0;
@@ -67,10 +67,10 @@ extern u8 *cellEntryOffsets[];
     playerMode = defaultMode;
     prevPlayerMode = prevMode;
     D_802473B4();
-    (*(void (**)(void))((u8 *)&D_802473B0 + (playerMode * 8)))();
+    (*(void (**)(void))((u8 *)&playerModeHandlers + (playerMode * 8)))();
     playSfxAt(0x172, NULL, NULL);
-    D_80246F90 = defaultMode;
-    D_80246F94 = 0;
+    cameraTrackActive = defaultMode;
+    cameraTrackReset = 0;
     D_80246FD0 = 0;
     D_80246FD4 = 0;
     if (findComponentByTag(cameraActor, 0x40000000) == NULL) {
@@ -125,7 +125,7 @@ extern u8 *cellEntryOffsets[];
         pathCompB->m64 = 0;
         findNearestPathSegment(pathCompB, (u8 *)playerNode + 0x14);
     }
-    D_80246FA0 = 0;
+    cameraTrackCooldown = 0;
     updateCameraOnTrack();
     launchObject->mE &= 0x7FFF;
 }

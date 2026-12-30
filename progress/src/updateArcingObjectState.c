@@ -23,8 +23,8 @@ void freeActorWithLinkedFlag(void *); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 void startPadRumble(s32, s32, s8); /* matched callee */
-M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK, void *); /* extern */
-extern M2C_UNK D_80086670;
+M2C_UNK recordHitScore(void *, M2C_UNK, void *); /* extern */
+extern M2C_UNK cameraAngles;
 extern M2C_UNK arcHeightTable;
 extern s32 assetBlockBase;
 extern void *cameraActor;
@@ -72,8 +72,8 @@ extern void *cameraActor;
         case 12:
             temp_v1_4 = M2C_FIELD(owner, M2C_UNK **, 0x38);
             M2C_FIELD(temp_v1_4, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1_4, u16 *, 0xE) & 0x7FFF);
-            M2C_FIELD(&D_80086670, s32 *, 0x28) = 0x20;
-            M2C_FIELD(&D_80086670, s32 *, 0x2C) = 0x10;
+            M2C_FIELD(&cameraAngles, s32 *, 0x28) = 0x20;
+            M2C_FIELD(&cameraAngles, s32 *, 0x2C) = 0x10;
             startPadRumble(0, 2, 0xF);
             sfxIndex = Rand_Range(0xAU);
             if (sfxIndex == 0) {
@@ -132,7 +132,7 @@ M2C_FIELD(burstChild, s32 *, 0x524) = 0x100;
             dy = M2C_FIELD(camState, s32 *, 0x18) - M2C_FIELD(selfState, s32 *, 0x18);
             dz = M2C_FIELD(camState, s32 *, 0x1C) - M2C_FIELD(selfState, s32 *, 0x1C);
             if (((dx * dx) + (dy * dy) + (dz * dz)) <= 0x1DE83) {
-                func_8016DB90_code_8015C000(owner, 4, selfState);
+                recordHitScore(owner, 4, selfState);
             }
             M2C_FIELD(comp, s32 *, 0xC) = 0xA;
             return;

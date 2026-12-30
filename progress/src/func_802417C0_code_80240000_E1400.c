@@ -29,12 +29,12 @@ typedef struct {
 s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
 void *playSfxAt(s32, void **, void *);
-s32 func_8016DB90_code_8015C000(s32, s32, s32, s32 *);
+s32 recordHitScore(s32, s32, s32, s32 *);
 s32 func_8016DF24_code_8015C000(s32);
 
 extern s32 D_800DD21C;
 extern s16 D_80192278;
-extern s32 D_80246F90;
+extern s32 cameraTrackActive;
 extern State6FC4 D_80246FC4;
 extern s32 D_8024740C;
 extern s32 D_80247DA0;
@@ -66,7 +66,7 @@ void func_802417C0_code_80240000_E1400(void) {
     dx = playerNode->x - D_80247DA0;
     dz = playerNode->z - D_80247DA8;
     dy = playerNode->y - D_80247DA4;
-    D_80246F90 = 0;
+    cameraTrackActive = 0;
 
     D_80247DB0 = arcTan2(dy, intSqrt(dx * dx + dz * dz) >> 6) & 0xFFF;
     D_80247DB4 = arcTan2(dx, dz) & 0xFFF;
@@ -78,7 +78,7 @@ void func_802417C0_code_80240000_E1400(void) {
     D_80247DD0 = 0;
     flags = &D_800DD21C;
     *flags &= ~4;
-    func_8016DB90_code_8015C000(0, 0x200, D_80247DE4, flags);
+    recordHitScore(0, 0x200, D_80247DE4, flags);
     D_80192278 = 0x14;
     D_80246FC4.unk0 = 1;
     playSfxAt(0x237, NULL, NULL);

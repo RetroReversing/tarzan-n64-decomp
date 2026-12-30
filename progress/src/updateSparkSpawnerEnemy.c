@@ -26,7 +26,7 @@ s32 intSqrt(s32); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 void resolveCmdOperand(void *, s32); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
-M2C_UNK func_8016DB90_code_8015C000(M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK recordHitScore(M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_802459EC;
 typedef struct { s16 sin; s16 cos; } TrigEntry;
 extern TrigEntry angleCosTable[];
@@ -154,7 +154,7 @@ extern void *playerNode;
                     s32 score = M2C_FIELD(playerNode, s32 *, 0x18);
                     D_802459EC = 1;
                     if (score >= 0xFA1) {
-                    func_8016DB90_code_8015C000(0, 0x200);
+                    recordHitScore(0, 0x200);
                     bcdRaceTimer = 0;
                     freeActorWithLinkedFlag(arg0);
                     return;

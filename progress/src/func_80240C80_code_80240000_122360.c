@@ -21,8 +21,8 @@ void appendActorChild(void *, void *); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 s32 func_80240C20_code_80240000_122360(void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
-extern M2C_UNK D_8024508C;
-extern s32 D_80246250;
+extern M2C_UNK sidestepVariantTable;
+extern s32 sidestepRow;
 extern s32 D_8024625C;
 extern s32 D_80246268;
 extern void *playerAnchorNode;
@@ -46,8 +46,8 @@ void func_80240C80_code_80240000_122360(void *arg0) {
             }
         }
     } else if ((M2C_FIELD(playerAnchorNode, s32 *, 0xC) >= -0x500) && (temp_v0 = func_80240C20_code_80240000_122360(arg0), D_80246268 = temp_v0, (temp_v0 == 0))) {
-        if (M2C_FIELD(((unsigned char *)(&D_8024508C) + (D_80246250 * 0x10)), s16 *, 0) < 0) {
-            D_80246250 = 6;
+        if (M2C_FIELD(((unsigned char *)(&sidestepVariantTable) + (sidestepRow * 0x10)), s16 *, 0) < 0) {
+            sidestepRow = 6;
             return;
         }
         if (D_8024625C != 0) {
@@ -66,7 +66,7 @@ void func_80240C80_code_80240000_122360(void *arg0) {
             var_s0 = spawnActor(var_a0_2, var_a1, var_a2, 0x14FU, 0x11U);
             if (var_s0 != NULL) {
                 appendActorChild(arg0, var_s0);
-                D_80246250++;
+                sidestepRow++;
                 D_8024625C = Rand_Range(0x3CU) + 0x3C;
             }
         }

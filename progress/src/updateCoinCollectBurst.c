@@ -21,7 +21,7 @@ typedef struct {
     s32 m28;
     s32 m2C;
 } Rec_D_80086670;
-extern Rec_D_80086670 D_80086670;
+extern Rec_D_80086670 cameraAngles;
 
 typedef struct {
     char pad0[0xC];
@@ -98,8 +98,8 @@ void updateCoinCollectBurst(Actor *actor) {
             break;
         case 1:
             actor->m38->mE &= 0x7FFF;
-            D_80086670.m28 = 0x10;
-            D_80086670.m2C = 0x14;
+            cameraAngles.m28 = 0x10;
+            cameraAngles.m2C = 0x14;
             startPadRumble(0, 2, 0xF);
             D_80190838 += 1;
             if (comp->m10 == 0) {

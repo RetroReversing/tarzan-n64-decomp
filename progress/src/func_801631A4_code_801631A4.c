@@ -21,7 +21,7 @@ void func_8015FC14_code_8015FC14(void *, s32); /* matched callee */
 M2C_UNK func_8015FACC_code_8015FACC(M2C_UNK *, M2C_UNK *); /* extern */
 extern M2C_UNK D_80168190;
 extern s32 D_8016B730;
-extern s32 D_80171E80;
+extern s32 menuIdleFrames;
 extern s32 D_801720F0;
 extern M2C_UNK D_80174750;
 extern s32 D_80174754;
@@ -37,10 +37,10 @@ void func_801631A4_code_801631A4(void) {
         D_8016B730 = 7;
     }
     func_8015FACC_code_8015FACC(&D_80174750, &D_801748A8);
-    if ((D_80171E80 >= 0x12D) && (D_80174754 == 0) && (Rand_Range(0xDCU) == 0x64)) {
+    if ((menuIdleFrames >= 0x12D) && (D_80174754 == 0) && (Rand_Range(0xDCU) == 0x64)) {
         func_8015FC14_code_8015FC14(&D_80174750, M2C_FIELD(((unsigned char *)(&D_80168190) + (Rand_Range(5U) * 4)), s32 *, 0));
     }
-    if (D_80171E80 < 0x50) {
+    if (menuIdleFrames < 0x50) {
         D_801720F0 = 0;
     } else {
         var_a0 = 0x14;
@@ -51,7 +51,7 @@ void func_801631A4_code_801631A4(void) {
             D_801720F0 = D_801720F0 == 0;
         }
     }
-    if (D_80171E80 == 0x19) {
+    if (menuIdleFrames == 0x19) {
         func_8015FC14_code_8015FC14(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x90));
     }
 }

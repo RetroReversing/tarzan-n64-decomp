@@ -8,7 +8,7 @@ void func_80232F64_code_80232008(void);          /* extern */
 void func_80232FC0_code_80232008(void);          /* extern */
 void func_80233B8C_code_80232008(void);          /* extern */
 void func_80233C10_code_80232008(void);          /* extern */
-extern u32 func_80235F94;
+extern u32 playerHoldMode;
 extern void (*D_80235F1C)(void);
 extern void (*D_80235F2C)(void);
 extern s32 buttonsPressed;
@@ -30,13 +30,13 @@ void func_80233EA0_code_80232008(void) {
     temp_v0 = findComponentByTag(cameraActor, 0x40000000);
     if (temp_v0 != NULL) {
         d = angleDelta((s32)*(s16 *)((s8 *)playerNode + 0xA2), (-*(s32 *)((s8 *)temp_v0 + 0x1C) + 0x800) & 0xFFF);
-        cond = func_80235F94;
+        cond = playerHoldMode;
         *(s16 *)((s8 *)playerNode + 0xA2) += d >> 3;
         if (cond < 2U) {
             func_80233B8C_code_80232008();
             func_80233C10_code_80232008();
         }
-        if (func_80235F94 == 2) {
+        if (playerHoldMode == 2) {
             if (buttonsPressed & 0x200000) {
                 temp_v0_2 = playerMode;
                 playerMode = 3;
@@ -53,10 +53,10 @@ void func_80233EA0_code_80232008(void) {
             }
         } else {
 block_9:
-            if (func_80235F94 == 3) {
+            if (playerHoldMode == 3) {
                 if (buttonsPressed & 0x200000) {
                     temp_v0_3 = playerMode;
-                    playerMode = (u16)func_80235F94;
+                    playerMode = (u16)playerHoldMode;
                     prevPlayerMode = temp_v0_3;
                     D_80235F2C();
                     var_v0_2 = 1;

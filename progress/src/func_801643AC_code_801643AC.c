@@ -2,7 +2,7 @@ extern s32 D_800DD1F0;
 extern s32 hudRowState;
 extern s8 D_800DD253;
 extern s32 animSceneEntry;
-extern s32 D_80171E80;
+extern s32 menuIdleFrames;
 extern s32 D_80172140;
 void fadeOutDialogScene(s32 *);
 void func_80163904_code_80163904(void *);
@@ -20,8 +20,8 @@ typedef struct {
 extern ButtonsPressed buttonsPressed;
 
 void func_801643AC_code_801643AC(void *arg0) {
-    if (D_80171E80 >= 0x3E9) {
-        D_80171E80 = 0;
+    if (menuIdleFrames >= 0x3E9) {
+        menuIdleFrames = 0;
         D_80168820 = 0;
         buttonsPressed.m4++;
         if (buttonsPressed.m4 >= 3) {

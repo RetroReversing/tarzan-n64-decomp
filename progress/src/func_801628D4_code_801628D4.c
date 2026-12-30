@@ -2,7 +2,7 @@ void drawActorTree(void *);
 void func_80161D0C_code_80161D0C(void);
 void releaseStaleEntries(u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
-s32 func_801629B0_code_801629B0(s32);
+s32 showHighScoreResult(s32);
 
 extern void *activeViewDesc;
 extern u16 screenFadeFlags;
@@ -17,7 +17,7 @@ void func_801628D4_code_801628D4(void) {
     setupEntryViewport(D_80167714, (s32) sp18, 0xB, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
     func_80161D0C_code_80161D0C();
     if (!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0) || !(screenFadeFlags & 1)) {
-        func_801629B0_code_801629B0(0);
+        showHighScoreResult(0);
     }
     setupEntryViewport(D_801676F0, (s32) sp18, 0, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
     drawActorTree(D_8016B770);

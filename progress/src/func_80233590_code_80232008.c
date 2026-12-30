@@ -1,6 +1,6 @@
 void startPadRumble(s32, s32, s8);
 void func_80169EA8_code_8015C000(s32);
-void func_8016DB90_code_8015C000(s32, s32);
+void recordHitScore(s32, s32);
 void func_8016DF24_code_8015C000(void);
 void func_8016F3C8_code_8015C000(s32 *, s32);
 void func_80171034_code_8015C000(s32);
@@ -9,7 +9,7 @@ void func_80232E48_code_80232008(void);
 void func_80232F64_code_80232008(void);
 void func_80232FC0_code_80232008(void);
 
-extern s32 func_80235F94;
+extern s32 playerHoldMode;
 extern s32 D_8019218C;
 extern void (*D_80235F34)(void);
 extern void (*D_80235F54)(void);
@@ -52,11 +52,11 @@ static inline s32 checkHurtOrGround(void) {
             return 1;
         }
         if (groundHitFlag != 0) {
-            func_80235F94 = 2;
+            playerHoldMode = 2;
             if (playerMode != 8) {
                 setMode8Arg(8);
                 startPadRumble(0, 8, 8);
-                func_8016DB90_code_8015C000(0, 7);
+                recordHitScore(0, 7);
             }
             return 1;
         }

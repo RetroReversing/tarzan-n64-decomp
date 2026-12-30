@@ -1,6 +1,6 @@
 void startPadRumble(s32, s32, s8); /* matched callee */
-void func_8016DB90_code_8015C000(s32, s32); /* extern */
-extern s32 func_80235F94;
+void recordHitScore(s32, s32); /* extern */
+extern s32 playerHoldMode;
 extern void (*D_80235F54)(void);
 extern s32 groundHitFlag;
 extern s32 playerHurtActive;
@@ -21,11 +21,11 @@ s32 func_80232D74_code_80232008(void) {
             return 1;
         }
         if (groundHitFlag != 0) {
-            func_80235F94 = 2;
+            playerHoldMode = 2;
             if (playerMode != 8) {
                 setPlayerMode(8);
                 startPadRumble(0, 8, 8);
-                func_8016DB90_code_8015C000(0, 7);
+                recordHitScore(0, 7);
             }
             return 1;
         }

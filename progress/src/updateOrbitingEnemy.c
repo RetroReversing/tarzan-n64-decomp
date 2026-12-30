@@ -8,7 +8,7 @@ void * playSfxAt(s32, void **, void *);
 void setSequenceIndex(void *, s32);
 s32 * spawnActor(s32, s32, s32, u16, u16);
 s16 stepActorTrack(void *);
-s32 func_8016DB90_code_8015C000(void *, s32);
+s32 recordHitScore(void *, s32);
 u32 randomU32Next(void);
 extern s32 angleCosTable;
 extern s32 angleSinTable;
@@ -68,7 +68,7 @@ void updateOrbitingEnemy(OrbitOwner *owner) {
             *(s32 *)((u8 *)playerNode + 0x14) += sp18.pushX;
             *(s32 *)((u8 *)playerNode + 0x1C) += sp18.pushZ;
             if (temp_v0->hitState == 0) {
-                func_8016DB90_code_8015C000(owner, 0x1008);
+                recordHitScore(owner, 0x1008);
                 setSequenceIndex(temp_v0->seqNode, 3);
                 temp_v0->hitState = 1;
             }

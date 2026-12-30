@@ -18,7 +18,7 @@ typedef struct {
 typedef struct { char pad0[0x10]; s32 m10; s32 pad14; s32 m18; char pad1C[0x24]; s32 m40; s32 m44; char pad48[0xC]; s16 m54; s16 m56; } BurstFx;
 
 /* Sets up the owner's state and attaches a work component that gets the effect elements. Then spawns four burst actors in a ring around the owner, each with a random speed, lifetime and angle taken from the sin/cos table. */
-void startBurstEmitter(OwnerActor *owner) {
+/* Sets up the owner's burst state and work component, then spawns four burst actors in a ring, each with random speed, lifetime and angle. */ void startBurstEmitter(OwnerActor *owner) {
     OwnerState *state;
     WorkComponent *work;
     EffectElement *elements;

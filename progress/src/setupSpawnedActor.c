@@ -28,7 +28,7 @@ void addToListHead(void **listHead, void *node);
 s32 freeActor(Obj *arg0);
 void * initTaggedComponent(s32 owner, void *desc);
 extern s32 func_801D4214;
-extern s32 updateEnemyCountGateProbe;
+extern s32 trackWaypointCursor;
 
 typedef struct {
     char pad0[0xC];
@@ -54,7 +54,7 @@ void setupSpawnedActor(Obj *arg0) {
         temp_a2->prev = assetBlockBase + 0xA8C;
         initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D4214) + 0x14);
     }
-    addToListHead((unsigned char *)(&updateEnemyCountGateProbe) + 8, arg0);
+    addToListHead((unsigned char *)(&trackWaypointCursor) + 8, arg0);
     if ((((Rec_setupSpawnedActor_arg0 *) arg0)->m44) != 0) {
         freeActor(arg0);
     }

@@ -17,16 +17,16 @@ M2C_UNK loadAssetObjectFromRecord();                            /* extern */
 M2C_UNK func_8016303C_code_8016303C();                            /* extern */
 M2C_UNK func_80163780_code_80163780();                            /* extern */
 M2C_UNK func_8016303C_code_8016303C();                            /* extern */
-extern s8 D_8016873C;
-extern s32 D_80172148;
+extern s8 slotMenuConfirmed;
+extern s32 selectedSlot;
 extern s32 D_8019081C;
 
 extern char D_80168588[];
 extern char D_801685AC[];
 extern char D_80167710[];
 void func_80163D14_code_80163D14(void) {
-    D_80172148 = 0;
-    D_8016873C = 0;
+    selectedSlot = 0;
+    slotMenuConfirmed = 0;
     loadAssetObjectFromRecord(&D_80168588);
     loadAssetObjectFromRecord(&D_801685AC);
     func_80163780_code_80163780();

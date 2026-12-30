@@ -2,12 +2,12 @@ extern s32 playerSpeedScale;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
 extern void (*D_802365B4)(void);
-extern void func_8016DB90_code_8015C000(s32, s32);
+extern void recordHitScore(s32, s32);
 
 s32 func_8023506C_code_80232008(s32 moveKind) {
     switch (moveKind) {
     case 1:
-        func_8016DB90_code_8015C000(0, 4);
+        recordHitScore(0, 4);
         {
             u16 oldMode = playerMode;
             playerMode = 7;
@@ -21,7 +21,7 @@ s32 func_8023506C_code_80232008(s32 moveKind) {
             playerMode = 7;
             prevPlayerMode = oldMode;
             D_802365B4();
-            func_8016DB90_code_8015C000(0, 4);
+            recordHitScore(0, 4);
         }
         return 1;
     case 3:
@@ -30,7 +30,7 @@ s32 func_8023506C_code_80232008(s32 moveKind) {
             playerMode = 7;
             prevPlayerMode = oldMode;
             D_802365B4();
-            func_8016DB90_code_8015C000(0, 4);
+            recordHitScore(0, 4);
         }
         return 1;
     case 4:
@@ -39,7 +39,7 @@ s32 func_8023506C_code_80232008(s32 moveKind) {
             playerMode = 7;
             prevPlayerMode = oldMode;
             D_802365B4();
-            func_8016DB90_code_8015C000(0, 4);
+            recordHitScore(0, 4);
         }
         return 1;
     default:

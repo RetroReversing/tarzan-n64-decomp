@@ -21,8 +21,8 @@ s32 freeActor(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
-extern s32 D_802481EC;
-extern s32 D_802481F0;
+extern s32 linkedChildA;
+extern s32 linkedChildB;
 extern s32 assetBlockBase;
 extern M2C_UNK updateEnemyBehaviorState;
 
@@ -41,8 +41,8 @@ void setupDebrisChild(void *arg0) {
             setSequenceIndex(temp_v0, 0xB);
         }
         playSfxAt(8, (unsigned char *)(temp_s0) + 0x104, (unsigned char *)(temp_s0) + 0x14);
-        D_802481F0 = 0;
-        D_802481EC = 0;
+        linkedChildB = 0;
+        linkedChildA = 0;
     }
     if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
         freeActor(arg0);

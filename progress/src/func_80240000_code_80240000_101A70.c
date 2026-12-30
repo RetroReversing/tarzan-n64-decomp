@@ -21,8 +21,8 @@ M2C_UNK func_80166104_code_8015C000();              /* extern */
 extern s32 D_8006011C;
 extern s32 D_8006032C;
 extern s32 D_802481E4;
-extern s32 D_802481EC;
-extern s32 D_802481F0;
+extern s32 linkedChildA;
+extern s32 linkedChildB;
 extern s32 startupConfigVariant;
 extern s32 wobblePhase;
 
@@ -37,7 +37,7 @@ void func_80240000_code_80240000_101A70(void) {
     M2C_FIELD(var_v0, s32 *, 0x14) = 0;
     playSfxAt(0x95, NULL, NULL);
     func_80166104_code_8015C000();
-    D_802481F0 = 0;
-    D_802481EC = 0;
+    linkedChildB = 0;
+    linkedChildA = 0;
     D_802481E4 = wobblePhase;
 }
