@@ -3,7 +3,7 @@ u32 Rand_Range(u32);
 void *findComponentByTag(void *owner, s32 tag);
 void setSequenceIndex(void *, s32);
 void updateMirroredComponent(void *, s32);
-void func_802446C0_code_80240000_11C3C0(void *);
+void initSpawnedItemActorCopy10(void *);
 void func_802452D8_code_80240000_11C3C0(void *, void *);
 
 /* Starts an enemy alert on the actor: sets the alert trigger's bounce callback and timers, picks the enemy state from the trigger's type, and starts the sequence component if present. */
@@ -12,7 +12,7 @@ void func_802451D0_code_80240000_11C3C0(void *actor) {
     void *alertTrigger;
     void *seqComponent;
 
-    func_802446C0_code_80240000_11C3C0(actor);
+    initSpawnedItemActorCopy10(actor);
     updateMirroredComponent(actor, 0);
     enemyState = *(void **)((char *)actor + 0x38);
     if (enemyState == NULL) {

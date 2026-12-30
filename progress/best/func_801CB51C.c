@@ -1,3 +1,5 @@
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,6 +37,7 @@ extern s32 playerNode;
 extern void *trackedActor;
 
 void func_801CB51C(void *arg0) {
+    int pad[6];
     s32 sp18;
     s32 sp1C;
     s32 sp20;
@@ -152,7 +155,8 @@ void func_801CB51C(void *arg0) {
                         M2C_FIELD(temp_v1_8, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1_8, u16 *, 0xE) | 0x800);
                         goto block_24;
                     }
-                } else {
+                }
+ else {
 block_24:
                     if (var_s0 != NULL) {
                         if (var_s2 == 0) {
@@ -162,11 +166,12 @@ block_24:
                             if (temp_v0_5 != NULL) {
                                 M2C_FIELD(temp_v0_5, s32 *, 0x40) = (s32) ((s32) -(M2C_FIELD(temp_s5, s16 *, 2) * 0x82) >> 0xC);
                                 M2C_FIELD(temp_v0_5, s16 *, 0x54) = -0x6A;
-                                M2C_FIELD(temp_v0_5, s16 *, 0x56) = -0x8A;
+
                                 M2C_FIELD(temp_v0_5, s32 *, 0x44) = (s32) ((s32) -(M2C_FIELD(temp_s5, s16 *, 0) * 0x82) >> 0xC);
                                 M2C_FIELD(temp_v0_5, s32 *, 0x2C) = 1;
                                 M2C_FIELD(temp_v0_5, s32 *, 0x18) = 0x1A;
                                 M2C_FIELD(temp_v0_5, s32 *, 0x10) = 0;
+*(s16 *) ((u8 *) temp_v0_5 + 0x56) = -138;
                                 M2C_FIELD(temp_v0_5, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x18);
                             }
                         }
@@ -239,7 +244,8 @@ block_24:
                                     M2C_FIELD(temp_v1_10, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1_10, u16 *, 0xE) | 0x800);
                                     goto block_45;
                                 }
-                            } else {
+                            }
+ else {
 block_45:
                                 if (var_s0_2 != NULL) {
                                     if (var_s1 == 0) {

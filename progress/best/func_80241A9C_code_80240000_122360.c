@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -90,7 +91,8 @@ void func_80241A9C_code_80240000_122360(void *arg0) {
     if (D_80246270 != 0) {
         if ((temp_v1 >= 0x2001) || (temp_v1 < 0x500)) {
             D_80246254 = 0x1800;
-        } else {
+        }
+ else {
             D_80246270 = 0;
         }
     }
@@ -185,7 +187,8 @@ block_15:
                         goto block_45;
                     }
                 }
-            } else {
+            }
+ else {
                 var_a1 = 0;
                 var_v0 = 0xB;
 block_45:
@@ -246,7 +249,8 @@ block_46:
                     M2C_FIELD(arg0, u16 *, 0x4A) = 0U;
                     setSequenceIndex(temp_s7, 1);
                     M2C_FIELD(temp_v0, s32 *, 0xC) = 0xA;
-                } else {
+                }
+ else {
                     setSequenceIndex(temp_s7, M2C_FIELD(((unsigned char *)(&D_80245ADC) + (Rand_Range(3U) * 4)), s32 *, 0));
                 }
             }
@@ -279,7 +283,8 @@ block_86:
                     if (temp_a0_4 > 0x49DA4) {
                         goto block_78;
                     }
-                } else {
+                }
+ else {
                     if (temp_a0_4 <= 0x27100) {
                         var_a1_2 = 4;
                         M2C_FIELD(arg0, u16 *, 0x4A) = 0U;
@@ -287,6 +292,7 @@ block_86:
                         goto block_85;
                     }
 block_78:
+*(s16 *) ((u8 *) arg0 + 0x4a) = 0;
                     setSequenceIndex(temp_s7, 1);
                     M2C_FIELD(temp_v0, s32 *, 0xC) = 0xA;
                 }

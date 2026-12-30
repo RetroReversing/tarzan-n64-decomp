@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,6 +37,7 @@ extern void *playerMeter;
 extern void *playerNode;
 
 void func_80204964(void *arg0) {
+    int pad[6];
     void *sp18;
     void *sp1C;
     M2C_UNK sp20;
@@ -95,7 +97,7 @@ void func_80204964(void *arg0) {
                 if (D_8024594C != NULL) {
                     temp_a0 = M2C_FIELD(D_8024594C, M2C_UNK **, 0x38);
                     temp_v0_4 = M2C_FIELD(temp_a0, s32 *, 0x14) - M2C_FIELD(temp_v0, s32 *, 0x14);
-                    temp_v1_2 = M2C_FIELD(temp_a0, s32 *, 0x1C) - M2C_FIELD(temp_v0, s32 *, 0x1C);
+                    temp_v1_2 = M2C_FIELD(temp_a0, s32 *, 0x1C) - M2C_FIELD(sp44, s32 *, 0x1C);
                     if (((temp_v0_4 * temp_v0_4) + (temp_v1_2 * temp_v1_2)) <= 0x5B70F) {
                         M2C_FIELD(temp_v0, s32 *, 0xC) = 3;
                     }
@@ -103,7 +105,9 @@ void func_80204964(void *arg0) {
                 if (getEntryListSlice((s32) M2C_FIELD(sp44, M2C_UNK **, 0x18), &sp18) != 0) {
                     temp_v1_3 = M2C_FIELD(sp18, s32 *, 0xC);
                     if (!(temp_v1_3 & 0xC0000000) && (temp_v1_3 & 0x200)) {
-                        temp_v0_5 = getSegmentEntries((s32) playerNode, &sp1C);
+if ((temp_v1_3 & 0x200) != 0) {
+temp_v0_5 = getSegmentEntries((s32) playerNode, &sp1C);
+}
                         sp4C = temp_v0_5;
                         if (temp_v0_5 != 0) {
                             var_s4 = 0;
@@ -131,7 +135,7 @@ void func_80204964(void *arg0) {
                                         startPadRumble(0, 2, 0xF);
                                         startPadRumble(0, 8, 8);
                                         M2C_FIELD(temp_v0, s32 *, 0xC) = 1;
-                                        temp_v0_7 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - 0x100, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
+                                        temp_v0_7 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - 0x100, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
                                         if (temp_v0_7 != NULL) {
                                             M2C_FIELD(M2C_FIELD(temp_v0_7, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
                                             M2C_FIELD(M2C_FIELD(temp_v0_7, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x4A38;
@@ -139,7 +143,7 @@ void func_80204964(void *arg0) {
                                             M2C_FIELD(M2C_FIELD(temp_v0_7, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x4A38;
                                             M2C_FIELD(M2C_FIELD(temp_v0_7, M2C_UNK **, 0x38), s32 *, 0x6C) = -0x80;
                                         }
-                                        temp_v0_8 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - 0x320, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
+                                        temp_v0_8 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - 0x320, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
                                         var_s4 = 0;
                                         if (temp_v0_8 != NULL) {
                                             M2C_FIELD(M2C_FIELD(temp_v0_8, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
@@ -151,10 +155,11 @@ void func_80204964(void *arg0) {
                                         var_s5 = 0;
                                         do {
                                             if (var_s4 < 3) {
-                                                var_v0 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - (var_s4 << 9), M2C_FIELD(temp_v0, s32 *, 0x1C), 0x15FU, 0x11U);
-                                            } else {
+                                                var_v0 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - (var_s4 << 9), M2C_FIELD(temp_a0, s32 *, 0x1C), 0x15FU, 0x11U);
+                                            }
+ else {
                                                 temp_s0 = Rand_Range(0x400U);
-                                                var_v0 = spawnActor((M2C_FIELD(temp_v0, s32 *, 0x14) - temp_s0) + Rand_Range(0x400U), M2C_FIELD(temp_v0, s32 *, 0x18) - var_s5, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x100, 0x15FU, 0x11U);
+                                                var_v0 = spawnActor((M2C_FIELD(temp_a0, s32 *, 0x14) - temp_s0) + Rand_Range(0x400U), M2C_FIELD(temp_a0, s32 *, 0x18) - var_s5, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x100, 0x15FU, 0x11U);
                                             }
                                             if (var_v0 != NULL) {
                                                 temp_v0_9 = findComponentByTag(var_v0, 0x20000000);
@@ -169,7 +174,8 @@ void func_80204964(void *arg0) {
                                                         M2C_FIELD(M2C_FIELD(var_v0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) cameraState;
                                                         M2C_FIELD(temp_v0_9, s16 *, 0x56) = temp_v1_4;
                                                         var_v0_2 = 0x50;
-                                                    } else {
+                                                    }
+ else {
                                                         M2C_FIELD(temp_v0_9, s32 *, 0x40) = (s32) ((s32) -(M2C_FIELD(((unsigned char *)(&angleCosTable) + (((Rand_Range(1U) + 0x180) & 0xFFF) * 4)), s16 *, 2) * 0x8C) >> 0xC);
                                                         M2C_FIELD(temp_v0_9, s32 *, 0x44) = (s32) ((s32) -(M2C_FIELD(((unsigned char *)(&angleCosTable) + (((Rand_Range(1U) + 0x180) & 0xFFF) * 4)), s16 *, 0) * 0x8C) >> 0xC);
                                                         M2C_FIELD(M2C_FIELD(var_v0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x2004;
@@ -188,7 +194,7 @@ void func_80204964(void *arg0) {
                                             var_s4 += 1;
                                             var_s5 += 0x60;
                                         } while (var_s4 < 8);
-                                        temp_v0_10 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x1C), 0x177U, 0x11U);
+                                        temp_v0_10 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18), M2C_FIELD(temp_a0, s32 *, 0x1C), 0x177U, 0x11U);
                                         if ((temp_v0_10 != NULL) && (M2C_FIELD(temp_v0_10, s32 *, 0) != 0)) {
                                             M2C_FIELD(M2C_FIELD(temp_v0_10, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2D90);
                                             M2C_FIELD(M2C_FIELD(temp_v0_10, M2C_UNK **, 0x38), s16 *, 0xC) = 0x2035;
@@ -220,7 +226,7 @@ void func_80204964(void *arg0) {
                 playSfxAt(0x22C, NULL, NULL);
                 M2C_FIELD(playerMeter, s32 *, 0x1C) = -0x1E00;
                 M2C_FIELD(temp_v0, s32 *, 0xC) = 1;
-                temp_v0_12 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - 0x100, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
+                temp_v0_12 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - 0x100, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
                 if (temp_v0_12 != NULL) {
                     M2C_FIELD(M2C_FIELD(temp_v0_12, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
                     M2C_FIELD(M2C_FIELD(temp_v0_12, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x4A38;
@@ -228,7 +234,7 @@ void func_80204964(void *arg0) {
                     M2C_FIELD(M2C_FIELD(temp_v0_12, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x4A38;
                     M2C_FIELD(M2C_FIELD(temp_v0_12, M2C_UNK **, 0x38), s32 *, 0x6C) = -0x80;
                 }
-                temp_v0_13 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - 0x320, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
+                temp_v0_13 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - 0x320, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x80, 0x15DU, 0x11U);
                 if (temp_v0_13 != NULL) {
                     M2C_FIELD(M2C_FIELD(temp_v0_13, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
                     M2C_FIELD(M2C_FIELD(temp_v0_13, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x4A38;
@@ -240,10 +246,11 @@ void func_80204964(void *arg0) {
                 var_s5_2 = 0;
                 do {
                     if (var_s4_2 < 3) {
-                        var_v0_3 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18) - (var_s4_2 << 9), M2C_FIELD(temp_v0, s32 *, 0x1C), 0x15FU, 0x11U);
-                    } else {
+                        var_v0_3 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18) - (var_s4_2 << 9), M2C_FIELD(temp_a0, s32 *, 0x1C), 0x15FU, 0x11U);
+                    }
+ else {
                         temp_s0_2 = Rand_Range(0x400U);
-                        var_v0_3 = spawnActor((M2C_FIELD(temp_v0, s32 *, 0x14) - temp_s0_2) + Rand_Range(0x400U), M2C_FIELD(temp_v0, s32 *, 0x18) - var_s5_2, M2C_FIELD(temp_v0, s32 *, 0x1C) - 0x100, 0x15FU, 0x11U);
+                        var_v0_3 = spawnActor((M2C_FIELD(temp_a0, s32 *, 0x14) - temp_s0_2) + Rand_Range(0x400U), M2C_FIELD(temp_a0, s32 *, 0x18) - var_s5_2, M2C_FIELD(temp_a0, s32 *, 0x1C) - 0x100, 0x15FU, 0x11U);
                     }
                     if (var_v0_3 != NULL) {
                         temp_v0_14 = findComponentByTag(var_v0_3, 0x20000000);
@@ -258,7 +265,8 @@ void func_80204964(void *arg0) {
                                 M2C_FIELD(M2C_FIELD(var_v0_3, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) cameraState;
                                 M2C_FIELD(temp_v0_14, s16 *, 0x56) = temp_v1_6;
                                 var_v0_4 = 0x50;
-                            } else {
+                            }
+ else {
                                 M2C_FIELD(temp_v0_14, s32 *, 0x40) = (s32) ((s32) -(M2C_FIELD(((unsigned char *)(&angleCosTable) + (((Rand_Range(1U) + 0x180) & 0xFFF) * 4)), s16 *, 2) * 0x8C) >> 0xC);
                                 M2C_FIELD(temp_v0_14, s32 *, 0x44) = (s32) ((s32) -(M2C_FIELD(((unsigned char *)(&angleCosTable) + (((Rand_Range(1U) + 0x180) & 0xFFF) * 4)), s16 *, 0) * 0x8C) >> 0xC);
                                 M2C_FIELD(M2C_FIELD(var_v0_3, M2C_UNK **, 0x38), s16 *, 0xC) = 0x2004;
@@ -277,7 +285,7 @@ void func_80204964(void *arg0) {
                     var_s4_2 += 1;
                     var_s5_2 += 0x60;
                 } while (var_s4_2 < 8);
-                temp_v0_15 = spawnActor(M2C_FIELD(temp_v0, s32 *, 0x14), M2C_FIELD(temp_v0, s32 *, 0x18), M2C_FIELD(temp_v0, s32 *, 0x1C), 0x177U, 0x11U);
+                temp_v0_15 = spawnActor(M2C_FIELD(temp_a0, s32 *, 0x14), M2C_FIELD(temp_a0, s32 *, 0x18), M2C_FIELD(temp_a0, s32 *, 0x1C), 0x177U, 0x11U);
                 if ((temp_v0_15 != NULL) && (M2C_FIELD(temp_v0_15, s32 *, 0) != 0)) {
                     M2C_FIELD(M2C_FIELD(temp_v0_15, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2D90);
                     M2C_FIELD(M2C_FIELD(temp_v0_15, M2C_UNK **, 0x38), s16 *, 0xC) = 0x2035;

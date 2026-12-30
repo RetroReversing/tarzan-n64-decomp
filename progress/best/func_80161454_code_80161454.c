@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,13 +21,15 @@ extern f32 m2c_fbits;
 extern M2C_UNK D_800DD23C;
 
 void func_80161454_code_80161454(void *arg0) {
+    void *twin_held;
     M2C_UNK *var_a2;
     void *var_a3;
 
-    var_a3 = (unsigned char *)(arg0) + 0x18;
+    twin_held = arg0;
+    var_a3 = (unsigned char *)(twin_held) + 0x18;
     var_a2 = &D_800DD23C;
     __repair_rows: {
-        M2C_FIELD(var_a3, s32 *, 0) = (s32) M2C_FIELD(var_a2, s32 *, 12);
+        M2C_FIELD(twin_held, s32 *, 0) = (s32) M2C_FIELD(var_a2, s32 *, 12);
         M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2, s32 *, 4);
         M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2, s32 *, 8);
         M2C_FIELD(var_a3, s32 *, 0xC) = (s32) M2C_FIELD(var_a2, s32 *, 0xC);

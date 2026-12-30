@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void addToListHead(void **, void *); /* matched callee */
 void * spawnComponent(void *, s32, s32); /* matched callee */
 extern s32 cameraState;
-extern M2C_UNK func_8024592C_code_80240000_101A70;
+extern M2C_UNK runEnemyShooterAi3;
 
 void attachActorTracker(void *arg0) {
     void *temp_v0;
@@ -29,6 +29,6 @@ void attachActorTracker(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) cameraState;
         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200C;
         M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        addToListHead((unsigned char *)(&func_8024592C_code_80240000_101A70) + 0x24, arg0);
+        addToListHead((unsigned char *)(&runEnemyShooterAi3) + 0x24, arg0);
     }
 }

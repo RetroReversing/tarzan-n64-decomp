@@ -1,4 +1,4 @@
-/* fitted from the matched look-alike func_802438AC_code_80240000_1285A0 (93% similar) by autopilot */
+/* fitted from the matched look-alike findSteerPosAroundActors (93% similar) by autopilot */
 typedef struct {
     s32 x;
     s32 y;

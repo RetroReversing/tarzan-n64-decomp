@@ -1,0 +1,28 @@
+void drawActorTree(void *);
+void func_80161D0C_code_80161D0C(void);
+void releaseStaleEntries(u8 *, s32);
+void setupEntryViewport(void *, s32, s32, void *, s32);
+s32 func_80161D9C_code_80161D9C(s32);
+
+extern s8 D_800DD253;
+extern void *activeViewDesc;
+extern u8 D_801676F0[];
+extern u8 D_80167714[];
+extern u8 D_8016B770[];
+extern u8 D_80168A94[];
+
+void func_80162600_code_80162600(void) {
+    s32 sp18[2];
+
+    sp18[0] = 0;
+    sp18[1] = 0;
+    func_80161D0C_code_80161D0C();
+    func_80161D9C_code_80161D9C(0);
+    setupEntryViewport(D_801676F0, (s32) sp18, 0, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
+    drawActorTree(D_8016B770);
+    releaseStaleEntries(D_80167714, 2);
+    releaseStaleEntries(D_801676F0, 2);
+    if (D_800DD253 >= 0) {
+        releaseStaleEntries(D_80168A94, 2);
+    }
+}

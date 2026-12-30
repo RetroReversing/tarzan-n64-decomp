@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -103,9 +104,9 @@ void func_80240C10_code_80240000_E1400(void) {
         M2C_FIELD(temp_v0_2, s32 *, 0x30) = 0;
         M2C_FIELD(temp_v0_2, s32 *, 0x34) = 0;
         M2C_FIELD(temp_v0_2, M2C_UNK **, 0x14) = (void *) ((unsigned char *)(M2C_FIELD(temp_v0_2, M2C_UNK **, 0x10)) + ((temp_v0_3 * 0x1C) + 0x30));
-*(int *) ((char *) temp_v0_2 + 0x18) = temp_a1;
 
         func_80168750_code_8015C000(cameraActor, temp_a1);
+*(int *) ((char *) temp_v0_2 + 0x18) = temp_a1;
     }
     temp_v0_4 = findComponentByTag(cameraActor, 0x10000018);
     if (temp_v0_4 != NULL) {

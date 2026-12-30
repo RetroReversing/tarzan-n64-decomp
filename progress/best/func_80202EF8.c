@@ -1,431 +1,395 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* fitted from the matched look-alike sphereVsRotatedBox (72% similar) by autopilot */
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3;
 
-s32 intSqrt(s32); /* matched callee */
-void mtxMulVec3(void *, void *, void *); /* matched callee */
-void rotateVectorByMatrix(s16 *, s16 *, s16 *); /* matched callee */
-s32 func_80202EF8(void *arg0, void *arg1, void *arg2, void *arg3, u32 *arg4, void *arg5) {
-    s32 sp10[3];
-    s32 sp20[3];
-    s32 sp30[3];
-    s32 sp40[3];
-    s16 sp50[3];
-    s16 *temp_s3;
-    s16 temp_v0;
-    s16 temp_v1_27;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a3;
-    s32 temp_a3_10;
-    s32 temp_a3_11;
-    s32 temp_a3_12;
-    s32 temp_a3_13;
-    s32 temp_a3_14;
-    s32 temp_a3_15;
-    s32 temp_a3_16;
-    s32 temp_a3_17;
-    s32 temp_a3_18;
-    s32 temp_a3_19;
-    s32 temp_a3_20;
-    s32 temp_a3_2;
-    s32 temp_a3_3;
-    s32 temp_a3_4;
-    s32 temp_a3_5;
-    s32 temp_a3_6;
-    s32 temp_a3_7;
-    s32 temp_a3_8;
-    s32 temp_a3_9;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_t0;
-    s32 temp_t0_2;
-    s32 temp_t0_3;
-    s32 temp_t0_4;
-    s32 temp_t0_5;
-    s32 temp_t0_6;
-    s32 temp_t0_7;
-    s32 temp_t0_8;
-    s32 temp_v1;
-    s32 temp_v1_10;
-    s32 temp_v1_11;
-    s32 temp_v1_12;
-    s32 temp_v1_13;
-    s32 temp_v1_14;
-    s32 temp_v1_15;
-    s32 temp_v1_16;
-    s32 temp_v1_17;
-    s32 temp_v1_18;
-    s32 temp_v1_19;
-    s32 temp_v1_20;
-    s32 temp_v1_21;
-    s32 temp_v1_22;
-    s32 temp_v1_23;
-    s32 temp_v1_24;
-    s32 temp_v1_25;
-    s32 temp_v1_26;
-    s32 temp_v1_28;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 temp_v1_5;
-    s32 temp_v1_6;
-    s32 temp_v1_7;
-    s32 temp_v1_8;
-    s32 temp_v1_9;
-    s32 var_a3;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
-    s32 var_s0_5;
-    s32 var_s0_6;
-    s32 var_t0;
-    s32 var_v1;
-    s32 var_v1_3;
-    u32 var_v1_2;
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+} Vec3s;
 
-    M2C_FIELD(arg5, s32 *, 8) = 0;
-    M2C_FIELD(arg5, s32 *, 0) = 0;
-    sp40[0] = (s32) M2C_FIELD(arg1, s16 *, 0);
-    sp40[1] = (s32) M2C_FIELD(arg1, s16 *, 2);
-    sp40[2] = (s32) M2C_FIELD(arg1, s16 *, 4);
-    mtxMulVec3((unsigned char *)(arg0) + 0xB8, sp40, sp40);
-    temp_a1 = sp40[0] + M2C_FIELD(arg0, s32 *, 0x14);
-    sp40[0] = temp_a1;
-    temp_a0 = sp40[1] + M2C_FIELD(arg0, s32 *, 0x18);
-    sp40[1] = temp_a0;
-    temp_v1 = sp40[2] + M2C_FIELD(arg0, s32 *, 0x1C);
-    sp40[2] = temp_v1;
-    sp40[0] = temp_a1 - M2C_FIELD(arg2, s32 *, 0x20);
-    sp40[1] = temp_a0 - M2C_FIELD(arg2, s32 *, 0x24);
-    sp40[2] = temp_v1 - M2C_FIELD(arg2, s32 *, 0x28);
-    sp10[0] = (s32) M2C_FIELD(arg3, s16 *, 0);
-    sp10[1] = (s32) M2C_FIELD(arg3, s16 *, 2);
-    sp10[2] = (s32) M2C_FIELD(arg3, s16 *, 4);
-    sp20[0] = (s32) M2C_FIELD(arg3, s16 *, 6);
-    var_s0 = 0x07FFFFFF;
-    sp20[1] = (s32) M2C_FIELD(arg3, s16 *, 8);
-    sp20[2] = (s32) M2C_FIELD(arg3, s16 *, 0xA);
-    mtxMulVec3((unsigned char *)(arg2) + 0x4C, sp40, sp30);
-    temp_s3 = (unsigned char *)(arg2) + 0x2C;
-    var_v1_2 = sp30[0] < sp10[0];
-    if (sp30[1] < sp20[1]) {
-        var_v1_2 |= 0x10;
+typedef struct {
+    s16 m[3][3];
+} Rot3;
+
+typedef struct {
+    s16 x;
+    s16 y;
+    s16 z;
+    s16 r;
+} Sphere;
+
+typedef struct {
+    s16 min[3];
+    s16 max[3];
+} Box;
+
+typedef struct {
+    u8 pad00[0x14];
+    Vec3 pos;
+    u8 pad20[0x80];
+    s16 rot[3];
+    s16 type;
+    u8 padA8[0x10];
+    s16 mat[4][4];
+} Obj;
+
+void mtxMulVec3(void *, void *, void *);
+s32 intSqrt(s32);
+void angleToRotMatrix(s16 *, s16 *);
+void rotateVectorByMatrix(s16 *, s16 *, s16 *);
+
+int abs(int);
+
+s32 func_80202EF8(Obj *sphereOwner, Sphere *sphere, Obj *boxOwner, Box *box, u32 *outcodeOut, Vec3 *pushOut) {
+    s32 min[3];
+    s32 max[3];
+    s16 mat[4][4];
+    s32 local[3];
+    s16 ang[3];
+    s32 pos[3];
+    s16 norm[3];
+    s32 distSq;
+    s32 hasRot;
+    u32 outcode;
+    s32 penetration;
+    s16 *boxMat;
+
+    pushOut->z = 0;
+    pushOut->x = 0;
+
+    pos[0] = sphere->x;
+    outcode = 0;
+    pos[1] = sphere->y;
+    distSq = 0x07FFFFFF;
+    hasRot = 0;
+    pos[2] = sphere->z;
+
+    boxMat = &boxOwner->mat[0][0];
+    if (sphereOwner->type != 3) {
+        mtxMulVec3(sphereOwner->mat, pos, pos);
     }
-    if (sp30[2] < sp10[2]) {
-        var_v1_2 |= 4;
+
+    pos[0] += sphereOwner->pos.x;
+    pos[1] += sphereOwner->pos.y;
+    pos[2] += sphereOwner->pos.z;
+
+    pos[0] -= boxOwner->pos.x;
+    pos[1] -= boxOwner->pos.y;
+    pos[2] -= boxOwner->pos.z;
+
+    if (boxOwner->type != 3) {
+        hasRot = 1;
     }
-    if (sp20[0] < sp30[0]) {
-        var_v1_2 |= 2;
+
+    min[0] = box->min[0];
+    min[1] = box->min[1];
+    min[2] = box->min[2];
+    max[0] = box->max[0];
+    max[1] = box->max[1];
+    max[2] = box->max[2];
+
+    ang[0] = -boxOwner->rot[0];
+    ang[1] = -boxOwner->rot[1];
+    ang[2] = -boxOwner->rot[2];
+
+    angleToRotMatrix(ang, &mat[0][0]);
+    mtxMulVec3(&mat[0][0], pos, local);
+
+    if (local[0] < min[0]) {
+        outcode = 1;
     }
-    if (sp10[1] < sp30[1]) {
-        var_v1_2 |= 0x20;
+    if (local[1] < max[1]) {
+        outcode |= 0x10;
     }
-    if (sp20[2] < sp30[2]) {
-        var_v1_2 |= 8;
+    if (local[2] < min[2]) {
+        outcode |= 4;
     }
-    *arg4 = var_v1_2;
-    switch (var_v1_2) {
+    if (local[0] > max[0]) {
+        outcode |= 2;
+    }
+    if (local[1] > min[1]) {
+        outcode |= 0x20;
+    }
+    if (local[2] > max[2]) {
+        outcode |= 8;
+    }
+
+    *outcodeOut = outcode;
+
+    switch (outcode) {
     case 21:
-        temp_v1_2 = sp30[0] - sp10[0];
-        temp_t0 = sp30[1] - sp20[1];
-        temp_a3 = sp30[2] - sp10[2];
-        sp50[0] = -0x400;
-        sp50[2] = -0x400;
-        sp50[1] = 0x400;
-        var_s0 = (temp_v1_2 * temp_v1_2) + (temp_t0 * temp_t0) + (temp_a3 * temp_a3);
-        rotateVectorByMatrix(temp_s3, sp50, sp50);
+                norm[0] = -0x400;
+        norm[1] = 0x400;
+        norm[2] = -0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
         break;
     case 5:
-        temp_a3_2 = sp30[0] - sp10[0];
-        var_a3 = temp_a3_2 * temp_a3_2;
-        temp_v1_3 = sp30[2] - sp10[2];
-        var_v1 = temp_v1_3 * temp_v1_3;
-        sp50[1] = 0;
-        sp50[0] = -0x400;
-        sp50[2] = -0x400;
-block_50:
-        var_s0 = var_v1 + var_a3;
-block_51:
-        rotateVectorByMatrix(temp_s3, sp50, sp50);
+                norm[0] = -0x400;
+        norm[1] = 0;
+        norm[2] = -0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
         break;
     case 37:
-        temp_v1_4 = sp30[0] - sp10[0];
-        var_v1_3 = temp_v1_4 * temp_v1_4;
-        temp_t0_2 = sp30[1] - sp10[1];
-        var_t0 = temp_t0_2 * temp_t0_2;
-        temp_a3_3 = sp30[2] - sp10[2];
-        var_a3 = temp_a3_3 * temp_a3_3;
-        sp50[0] = -0x400;
-        sp50[1] = -0x400;
-        sp50[2] = -0x400;
-block_49:
-        var_v1 = var_v1_3 + var_t0;
-        goto block_50;
+                norm[0] = -0x400;
+        norm[1] = -0x400;
+        norm[2] = -0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 20:
-        temp_a3_4 = sp30[1] - sp20[1];
-        var_a3 = temp_a3_4 * temp_a3_4;
-        temp_v1_5 = sp30[2] - sp10[2];
-        var_v1 = temp_v1_5 * temp_v1_5;
-        sp50[0] = 0;
-        sp50[1] = 0x400;
-        sp50[2] = -0x400;
-        goto block_50;
+                norm[0] = 0;
+        norm[1] = 0x400;
+        norm[2] = -0x400;
+        distSq = (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 4:
-        sp50[0] = 0;
-        sp50[1] = 0;
-        temp_v1_6 = sp30[2] - sp10[2];
-        var_s0_2 = temp_v1_6;
-        if (temp_v1_6 < 0) {
-            var_s0_2 = -var_s0_2;
+        norm[0] = 0;
+        norm[1] = 0;
+        distSq = abs(local[2] - min[2]);
+        distSq = distSq * distSq;
+        norm[2] = -0x400;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
-        var_s0 = var_s0_2 * var_s0_2;
-        sp50[2] = -0x400;
-        goto block_51;
+        break;
     case 36:
-        temp_a3_5 = sp30[1] - sp10[1];
-        var_a3 = temp_a3_5 * temp_a3_5;
-        temp_v1_7 = sp30[2] - sp10[2];
-        var_v1 = temp_v1_7 * temp_v1_7;
-        sp50[0] = 0;
-        sp50[1] = -0x400;
-        sp50[2] = -0x400;
-        goto block_50;
-    case 22:
-        temp_v1_8 = sp30[0] - sp20[0];
-        var_v1_3 = temp_v1_8 * temp_v1_8;
-        temp_t0_3 = sp30[1] - sp20[1];
-        var_t0 = temp_t0_3 * temp_t0_3;
-        temp_a3_6 = sp30[2] - sp10[2];
-        var_a3 = temp_a3_6 * temp_a3_6;
-        sp50[0] = 0x400;
-        sp50[1] = 0x400;
-        sp50[2] = -0x400;
-        goto block_49;
-    case 6:
-        temp_a3_7 = sp30[0] - sp20[0];
-        var_a3 = temp_a3_7 * temp_a3_7;
-        temp_v1_9 = sp30[2] - sp10[2];
-        var_v1 = temp_v1_9 * temp_v1_9;
-        sp50[1] = 0;
-        sp50[0] = 0x400;
-        sp50[2] = -0x400;
-        goto block_50;
-    case 38:
-        temp_v1_10 = sp30[0] - sp20[0];
-        var_v1_3 = temp_v1_10 * temp_v1_10;
-        temp_t0_4 = sp30[1] - sp10[1];
-        var_t0 = temp_t0_4 * temp_t0_4;
-        temp_a3_8 = sp30[2] - sp10[2];
-        var_a3 = temp_a3_8 * temp_a3_8;
-        sp50[0] = 0x400;
-        sp50[1] = -0x400;
-        sp50[2] = -0x400;
-        goto block_49;
-    case 17:
-        temp_a3_9 = sp30[0] - sp10[0];
-        var_a3 = temp_a3_9 * temp_a3_9;
-        temp_v1_11 = sp20[1] - sp30[1];
-        var_v1 = temp_v1_11 * temp_v1_11;
-        sp50[2] = 0;
-        sp50[0] = -0x400;
-        sp50[1] = 0x400;
-        goto block_50;
-    case 1:
-        sp50[0] = -0x400;
-        sp50[1] = 0;
-        temp_s0 = sp30[0] - sp10[0];
-        var_s0 = temp_s0 * temp_s0;
-        sp50[2] = 0;
-        goto block_51;
-    case 33:
-        temp_a3_10 = sp30[0] - sp10[0];
-        var_a3 = temp_a3_10 * temp_a3_10;
-        temp_v1_12 = sp30[1] - sp10[1];
-        var_v1 = temp_v1_12 * temp_v1_12;
-        sp50[2] = 0;
-        sp50[0] = -0x400;
-        sp50[1] = -0x400;
-        goto block_50;
-    case 16:
-        sp50[0] = 0;
-        sp50[1] = 0x400;
-        temp_v1_13 = sp30[1] - sp20[1];
-        var_s0_3 = temp_v1_13;
-        if (temp_v1_13 < 0) {
-            var_s0_3 = -var_s0_3;
+                norm[0] = 0;
+        norm[1] = -0x400;
+        norm[2] = -0x400;
+        distSq = (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
-        var_s0 = var_s0_3 * var_s0_3;
-        sp50[2] = 0;
-        goto block_51;
+        break;
+    case 22:
+                norm[0] = 0x400;
+        norm[1] = 0x400;
+        norm[2] = -0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 6:
+                norm[0] = 0x400;
+        norm[1] = 0;
+        norm[2] = -0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 38:
+                norm[0] = 0x400;
+        norm[1] = -0x400;
+        norm[2] = -0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - min[2]) * (local[2] - min[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 17:
+                norm[0] = -0x400;
+        norm[1] = 0x400;
+        norm[2] = 0;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (max[1] - local[1]) * (max[1] - local[1]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 1:
+        norm[0] = -0x400;
+        norm[1] = 0;
+        distSq = local[0] - min[0];
+        distSq = distSq * distSq;
+        norm[2] = 0;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 33:
+                norm[0] = -0x400;
+        norm[1] = -0x400;
+        norm[2] = 0;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[1] - min[1]) * (local[1] - min[1]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 16:
+        norm[0] = 0;
+        norm[1] = 0x400;
+        distSq = abs(local[1] - max[1]);
+        distSq = distSq * distSq;
+        norm[2] = 0;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 0:
-        var_s0 = 0x7FFFFF;
-        sp50[0] = 0;
-        sp50[1] = 0;
-        sp50[2] = 0;
+        distSq = -1;
+        norm[0] = 0;
+        norm[1] = 0;
+        norm[2] = 0;
         break;
     case 32:
-        sp50[0] = 0;
-        sp50[1] = -0x400;
-        temp_v1_14 = sp30[1] - sp10[1];
-        var_s0_4 = temp_v1_14;
-        if (temp_v1_14 < 0) {
-            var_s0_4 = -var_s0_4;
+        norm[0] = 0;
+        norm[1] = -0x400;
+        distSq = local[1] - min[1];
+        distSq = distSq * distSq;
+        norm[2] = 0;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
-        var_s0 = var_s0_4 * var_s0_4;
-        sp50[2] = 0;
-        goto block_51;
+        break;
     case 18:
-        temp_a3_11 = sp30[0] - sp20[0];
-        var_a3 = temp_a3_11 * temp_a3_11;
-        temp_v1_15 = sp30[1] - sp20[1];
-        var_v1 = temp_v1_15 * temp_v1_15;
-        sp50[2] = 0;
-        sp50[0] = 0x400;
-        sp50[1] = 0x400;
-        goto block_50;
+                norm[0] = 0x400;
+        norm[1] = 0x400;
+        norm[2] = 0;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - max[1]) * (local[1] - max[1]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 2:
-        sp50[0] = 0x400;
-        sp50[1] = 0;
-        temp_v1_16 = sp30[0] - sp20[0];
-        var_s0_5 = temp_v1_16;
-        if (temp_v1_16 < 0) {
-            var_s0_5 = -var_s0_5;
+        norm[0] = 0x400;
+        norm[1] = 0;
+        distSq = abs(local[0] - max[0]);
+        distSq = distSq * distSq;
+        norm[2] = 0;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
-        var_s0 = var_s0_5 * var_s0_5;
-        sp50[2] = 0;
-        goto block_51;
+        break;
     case 34:
-        temp_a3_12 = sp30[0] - sp20[0];
-        var_a3 = temp_a3_12 * temp_a3_12;
-        temp_v1_17 = sp30[1] - sp10[1];
-        var_v1 = temp_v1_17 * temp_v1_17;
-        sp50[2] = 0;
-        sp50[0] = 0x400;
-        sp50[1] = -0x400;
-        goto block_50;
+                norm[0] = 0x400;
+        norm[1] = -0x400;
+        norm[2] = 0;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - min[1]) * (local[1] - min[1]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 25:
-        temp_v1_18 = sp30[0] - sp10[0];
-        var_v1_3 = temp_v1_18 * temp_v1_18;
-        temp_t0_5 = sp30[1] - sp20[1];
-        var_t0 = temp_t0_5 * temp_t0_5;
-        temp_a3_13 = sp30[2] - sp20[2];
-        var_a3 = temp_a3_13 * temp_a3_13;
-        sp50[0] = -0x400;
-        sp50[1] = 0x400;
-        sp50[2] = 0x400;
-        goto block_49;
+                norm[0] = -0x400;
+        norm[1] = 0x400;
+        norm[2] = 0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 9:
-        temp_a3_14 = sp30[0] - sp10[0];
-        var_a3 = temp_a3_14 * temp_a3_14;
-        temp_v1_19 = sp30[2] - sp20[2];
-        var_v1 = temp_v1_19 * temp_v1_19;
-        sp50[1] = 0;
-        sp50[0] = -0x400;
-        sp50[2] = 0x400;
-        goto block_50;
+                norm[0] = -0x400;
+        norm[1] = 0;
+        norm[2] = 0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 41:
-        temp_v1_20 = sp30[0] - sp10[0];
-        var_v1_3 = temp_v1_20 * temp_v1_20;
-        temp_t0_6 = sp30[1] - sp10[1];
-        var_t0 = temp_t0_6 * temp_t0_6;
-        temp_a3_15 = sp30[2] - sp20[2];
-        var_a3 = temp_a3_15 * temp_a3_15;
-        sp50[0] = -0x400;
-        sp50[1] = -0x400;
-        sp50[2] = 0x400;
-        goto block_49;
+                norm[0] = -0x400;
+        norm[1] = -0x400;
+        norm[2] = 0x400;
+        distSq = (local[0] - min[0]) * (local[0] - min[0]) + (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 24:
-        temp_a3_16 = sp30[1] - sp20[1];
-        var_a3 = temp_a3_16 * temp_a3_16;
-        temp_v1_21 = sp30[2] - sp20[2];
-        var_v1 = temp_v1_21 * temp_v1_21;
-        sp50[0] = 0;
-        sp50[1] = 0x400;
-        sp50[2] = 0x400;
-        goto block_50;
+                norm[0] = 0;
+        norm[1] = 0;
+        norm[2] = 0x400;
+        distSq = (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     case 8:
-        sp50[0] = 0;
-        sp50[1] = 0;
-        temp_v1_22 = sp30[2] - sp20[2];
-        var_s0_6 = temp_v1_22;
-        if (temp_v1_22 < 0) {
-            var_s0_6 = -var_s0_6;
+        norm[0] = 0;
+        norm[1] = 0;
+        distSq = abs(local[2] - max[2]);
+        distSq = distSq * distSq;
+        norm[2] = 0x400;
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
-        var_s0 = var_s0_6 * var_s0_6;
-        sp50[2] = 0x400;
-        goto block_51;
+        break;
     case 40:
-        temp_a3_17 = sp30[1] - sp10[1];
-        var_a3 = temp_a3_17 * temp_a3_17;
-        temp_v1_23 = sp30[2] - sp20[2];
-        var_v1 = temp_v1_23 * temp_v1_23;
-        sp50[0] = 0;
-        sp50[1] = -0x400;
-        sp50[2] = 0x400;
-        goto block_50;
-    case 26:
-        temp_v1_24 = sp30[0] - sp20[0];
-        var_v1_3 = temp_v1_24 * temp_v1_24;
-        temp_t0_7 = sp30[1] - sp20[1];
-        var_t0 = temp_t0_7 * temp_t0_7;
-        temp_a3_18 = sp30[2] - sp20[2];
-        var_a3 = temp_a3_18 * temp_a3_18;
-        sp50[0] = 0x400;
-        sp50[1] = 0x400;
-        sp50[2] = 0x400;
-        goto block_49;
-    case 10:
-        temp_a3_19 = sp30[0] - sp20[0];
-        var_a3 = temp_a3_19 * temp_a3_19;
-        temp_v1_25 = sp30[2] - sp20[2];
-        var_v1 = temp_v1_25 * temp_v1_25;
-        sp50[1] = 0;
-        sp50[0] = 0x400;
-        sp50[2] = 0x400;
-        goto block_50;
-    case 42:
-        temp_v1_26 = sp30[0] - sp20[0];
-        var_v1_3 = temp_v1_26 * temp_v1_26;
-        temp_t0_8 = sp30[1] - sp10[1];
-        var_t0 = temp_t0_8 * temp_t0_8;
-        temp_a3_20 = sp30[2] - sp20[2];
-        var_a3 = temp_a3_20 * temp_a3_20;
-        sp50[0] = 0x400;
-        sp50[2] = 0x400;
-        sp50[1] = -0x400;
-        goto block_49;
-    }
-    temp_v0 = M2C_FIELD(arg1, s16 *, 6);
-    if ((temp_v0 * temp_v0) < var_s0) {
-        return 0;
-    }
-    if (var_s0 <= 0) {
-        M2C_FIELD(arg5, s32 *, 8) = 0;
-        M2C_FIELD(arg5, s32 *, 0) = 0;
-    } else {
-        temp_v1_27 = M2C_FIELD(arg1, s16 *, 6);
-        temp_s0_2 = intSqrt(var_s0) >> 6;
-        temp_v1_28 = temp_v1_27 - temp_s0_2;
-        if (temp_s0_2 < temp_v1_27) {
-            M2C_FIELD(arg5, s32 *, 0) = (s32) ((s32) (temp_v1_28 * sp50[0]) >> 0xA);
-            M2C_FIELD(arg5, s32 *, 8) = (s32) ((s32) (temp_v1_28 * sp50[2]) >> 0xA);
+                norm[0] = 0;
+        norm[1] = -0x400;
+        norm[2] = 0x400;
+        distSq = (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
         }
+        break;
+    case 26:
+                norm[0] = 0x400;
+        norm[1] = 0x400;
+        norm[2] = 0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - max[1]) * (local[1] - max[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 10:
+                norm[0] = 0x400;
+        norm[1] = 0;
+        norm[2] = 0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
+    case 42:
+                norm[0] = 0x400;
+        norm[1] = -0x400;
+        norm[2] = 0x400;
+        distSq = (local[0] - max[0]) * (local[0] - max[0]) + (local[1] - min[1]) * (local[1] - min[1]) + (local[2] - max[2]) * (local[2] - max[2]);
+        if (hasRot) {
+            rotateVectorByMatrix(boxMat, norm, norm);
+        }
+        break;
     }
-    return 1;
+
+    if (sphere->r * sphere->r >= distSq) {
+        if (distSq == -1) {
+            pushOut->x = 0;
+            pushOut->z = 0;
+            pushOut->y = 0;
+            return 1;
+        }
+        if (distSq <= 0) {
+            pushOut->y = 0;
+            pushOut->z = 0;
+            pushOut->x = 0;
+            return 0;
+        }
+        distSq = intSqrt(distSq) >> 6;
+        if (distSq < sphere->r) {
+            penetration = sphere->r - distSq;
+            pushOut->x = (penetration * norm[0]) >> 10;
+            pushOut->y = (penetration * norm[1]) >> 10;
+            pushOut->z = (penetration * norm[2]) >> 10;
+        }
+        return 1;
+    }
+    return 0;
 }

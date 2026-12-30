@@ -18,13 +18,13 @@ extern f32 m2c_fbits;
 
 u32 Rand_Range(u32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
-M2C_UNK func_80241F38_code_80240000_D9890();                            /* extern */
+M2C_UNK initSpawnedItemActorCopy4();                            /* extern */
 
 /* Resizes the enemy's hitbox component, starts a 100-349 frame timer and adjusts the box for the enemy's flags and parent type. */ void armActorWithTimer(void *enemy) {
     void *parent;
     void *hitbox;
 
-    func_80241F38_code_80240000_D9890();
+    initSpawnedItemActorCopy4();
     hitbox = findComponentByTag(enemy, 0x10000000);
     if (hitbox != NULL) {
         M2C_FIELD(hitbox, s16 *, 0x10) = 0x28;

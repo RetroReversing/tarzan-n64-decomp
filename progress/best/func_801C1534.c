@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,11 +23,11 @@ s32 freeActor(void *); /* matched callee */
 void * getNodeWorldPos(void *, u16, void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
-void randomU32Next(void); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK); /* extern */
+s32 randomU32Next();                                /* extern */
 extern M2C_UNK angleCosTable;
 extern M2C_UNK angleSinTable;
 extern void *playerAnchorNode;
@@ -37,7 +36,6 @@ extern s32 playerNode;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; } Sp18Record;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; } Sp40Record;
 void func_801C1534(void *arg0) {
-    s32 unset_v0;
     Sp18Record sp18;
     M2C_UNK sp38;
     Sp40Record sp40;
@@ -91,10 +89,8 @@ void func_801C1534(void *arg0) {
                 M2C_FIELD(temp_v0, s32 *, 0x30) = 1;
             }
         }
-        randomU32Next();
-        if (!(unset_v0 & 0x1F)) {
-            randomU32Next();
-            temp_v1 = unset_v0 & 3;
+        if (!(randomU32Next() & 0x1F)) {
+            temp_v1 = randomU32Next() & 3;
             if (temp_v1 != 2) {
                 if (temp_v1 < 3U) {
                     if (temp_v1 != 1) {
@@ -111,11 +107,11 @@ void func_801C1534(void *arg0) {
                         goto block_24;
                     }
                 } else {
-                    var_a0 = 0x76;
+                    var_a0 = 0x78;
                     goto block_24;
                 }
             } else {
-                var_a0 = 0x78;
+                var_a0 = 0x77;
 block_24:
                 playSfxAt(var_a0, NULL, (unsigned char *)(M2C_FIELD(arg0, M2C_UNK **, 0x38)) + 0x14);
             }

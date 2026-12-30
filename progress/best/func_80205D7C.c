@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -240,7 +241,7 @@ void func_80205D7C(Obj *arg0) {
                     temp_s0 = Rand_Range(0x100U);
                     temp_s2 = (M2C_FIELD(arg0->childList, s32 *, 0x14) - temp_s0) + Rand_Range(0x100U);
                     temp_s0_2 = Rand_Range(0x200U);
-                    temp_s1_2 = (M2C_FIELD(arg0->childList, s32 *, 0x18) - (temp_s0_2 - 0x100)) + Rand_Range(0x200U);
+                    temp_s1_2 = (M2C_FIELD(arg0->childList, s32 *, 0x18) - (temp_s0_2 + 0x100)) + Rand_Range(0x200U);
                     temp_s0_3 = Rand_Range(0x100U);
                     temp_v0_4 = spawnActor(temp_s2, temp_s1_2, (M2C_FIELD(arg0->childList, s32 *, 0x1C) - temp_s0_3) + Rand_Range(0x100U), 0x15FU, 0x11U);
                     if (temp_v0_4 != NULL) {

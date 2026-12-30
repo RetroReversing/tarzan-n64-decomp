@@ -2,7 +2,7 @@
 /* identical to enterTurretAttackMode (matched), with its names changed by decompdecomp */
 extern void *findComponentByTag(void *, s32);
 extern void freeActorWithLinkedFlag(s32);
-extern void func_80241F38_code_80240000_D9890(void *);
+extern void initSpawnedItemActorCopy4(void *);
 extern s32 Rand_Range(s32);
 extern void func_80242D74_code_80240000_D9890(void);
 
@@ -18,7 +18,7 @@ extern void func_80242D74_code_80240000_D9890(void);
             }
         }
     } else {
-        func_80241F38_code_80240000_D9890(actor);
+        initSpawnedItemActorCopy4(actor);
         swingComp = findComponentByTag(actor, 0x10000000);
         if (swingComp != NULL) {
             *(void **)(swingComp + 0xC) = func_80242D74_code_80240000_D9890;

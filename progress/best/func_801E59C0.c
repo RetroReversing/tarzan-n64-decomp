@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -167,8 +168,8 @@ void func_801E59C0(void *arg0) {
                 playerTargetHeading = M2C_FIELD(playerAnchorNode, u16 *, 0xA2) + 0x800;
                 temp_a2_5 = M2C_FIELD(playerAnchorNode, s32 *, 0xC);
                 M2C_FIELD(playerNode, s32 *, 0x48) = (s32) M2C_FIELD(playerAnchorNode, s32 *, 8);
-                M2C_FIELD(playerNode, s32 *, 0x4C) = (s32) M2C_FIELD(playerAnchorNode, s32 *, 0x10);
-                M2C_FIELD(playerNode, s32 *, 0x50) = temp_a2_5;
+                M2C_FIELD(playerNode, s32 *, 0x50) = (s32) M2C_FIELD(playerAnchorNode, s32 *, 0x10);
+                M2C_FIELD(playerNode, s32 *, 0x4C) = temp_a2_5;
                 func_80234050_code_80232008(playerNode, playerAnchorNode, temp_a2_5);
                 func_8016B3A0_code_8015C000(1);
                 M2C_FIELD(temp_v0, s32 *, 0xC) = 2;

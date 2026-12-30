@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -185,7 +186,7 @@ block_95:
                     goto block_92;
                 }
                 if (M2C_FIELD(temp_s1, s32 *, 0x13C) & 2) {
-                    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+
 block_92:
                     M2C_FIELD(arg0, u16 *, 0x48) = 0U;
                     var_v0_4 = Rand_Range(0x14U);
@@ -215,6 +216,7 @@ block_94:
                     M2C_FIELD(arg0, s32 *, 0x50) = 0;
                     goto block_92;
                 }
+*(s32 *) ((u8 *) arg0 + 0x50) = 0;
                 if (M2C_FIELD(temp_s6, s32 *, 0x14) & 1) {
                     D_802499F0 = 1;
                 }

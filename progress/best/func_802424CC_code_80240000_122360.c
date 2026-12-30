@@ -1,3 +1,5 @@
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -87,7 +89,7 @@ void func_802424CC_code_80240000_122360(s8 *arg0) {
     temp_s2 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
     if (temp_s2 != NULL) {
         if (M2C_FIELD(arg0, u16 *, 0x4A) != 0) {
-            sp14 = 1;
+
             var_s6 = M2C_FIELD(temp_s2, s32 *, 0x10C);
             var_fp = 0xDAC;
             if (M2C_FIELD(playerNode, s32 *, 0x108) == 1) {
@@ -119,7 +121,8 @@ void func_802424CC_code_80240000_122360(s8 *arg0) {
             }
             if (var_s5 < 0) {
                 M2C_FIELD(temp_s2, u8 *, 0x75) = 0U;
-            } else {
+            }
+ else {
                 M2C_FIELD(temp_s2, u8 *, 0x75) = 0xFFU;
             }
             var_v1 = activeSpriteList;
@@ -139,7 +142,8 @@ loop_20:
                             var_s4 = ~var_s4 + 1;
                         }
                     }
-                } else {
+                }
+ else {
                     var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x20);
                     if (var_v1 != NULL) {
                         goto loop_20;
@@ -220,8 +224,9 @@ block_38:
                         var_s5 = var_s6 - var_fp;
                         if (var_s5 < 0) {
                             M2C_FIELD(temp_s2, u8 *, 0x75) = 0U;
-                        } else {
-                            M2C_FIELD(temp_s2, u8 *, 0x75) = 0xFFU;
+                        }
+ else {
+
                         }
                         if (temp_v0_4 == 7) {
                             var_v0 = M2C_FIELD(playerAnchorNode, s32 *, 0xC) - M2C_FIELD(temp_s2, s32 *, 0x18);
@@ -256,10 +261,12 @@ block_38:
                                 var_a1 = M2C_FIELD(((unsigned char *)(&D_80245ADC) + (Rand_Range(3U) * 4)), s32 *, 0);
 block_129:
                                 setSequenceIndex(temp_s7, var_a1);
-                            } else {
+                            }
+ else {
                                 goto block_110;
                             }
-                        } else {
+                        }
+ else {
 block_110:
                             setSequenceIndex(temp_s7, 0);
                             M2C_FIELD(temp_v0, s32 *, 0xC) = temp_v0_4;
@@ -288,12 +295,14 @@ block_130:
                         temp_s5 = var_s6 - var_fp;
                         if (temp_v0_5 != 0) {
                             M2C_FIELD(temp_s2, u8 *, 0x74) = (u8) (temp_v0_5 - 1);
-                        } else if (temp_s5 < 0) {
+                        }
+ else if (temp_s5 < 0) {
                             if (M2C_FIELD(temp_s2, u8 *, 0x75) != 0) {
                                 M2C_FIELD(temp_s2, u8 *, 0x74) = 0xAU;
                                 M2C_FIELD(temp_s2, u8 *, 0x75) = 0U;
                             }
-                        } else if (M2C_FIELD(temp_s2, u8 *, 0x75) == 0) {
+                        }
+ else if (M2C_FIELD(temp_s2, u8 *, 0x75) == 0) {
                             M2C_FIELD(temp_s2, u8 *, 0x74) = 0xAU;
                             M2C_FIELD(temp_s2, u8 *, 0x75) = 0xFFU;
                         }
@@ -333,6 +342,7 @@ block_130:
                     goto block_137;
                 case 11:                            /* switch 3 */
                     M2C_FIELD(arg0, u16 *, 0x48) = 0U;
+*(s8 *) ((u8 *) temp_s2 + 0x75) = 0;
                     if ((temp_v0_4 == temp_v1_2) && ((u32) (var_s4 + 0x1C1) >= 0x1C1U)) {
                         var_v0_8 = var_s5;
                         if (var_s5 < 0) {
@@ -346,7 +356,8 @@ block_130:
                             if (var_v0_9 >= 0x101) {
                                 goto block_120;
                             }
-                        } else {
+                        }
+ else {
 block_120:
                             setSequenceIndex(temp_s7, 1);
                             M2C_FIELD(temp_v0, s32 *, 0xC) = 0xA;
@@ -374,10 +385,12 @@ block_120:
                     }
                     goto block_130;
                 }
-            } else {
+            }
+ else {
                 goto block_136;
             }
-        } else {
+        }
+ else {
             if ((M2C_FIELD(M2C_FIELD(temp_s2, M2C_UNK **, 0x10), s32 *, 0xC) != 0) && (M2C_FIELD(playerNode, s32 *, 0x108) == 1)) {
                 temp_s1_2 = M2C_FIELD(temp_s2, s32 *, 0x14) - M2C_FIELD(playerAnchorNode, s32 *, 8);
                 temp_v1_5 = M2C_FIELD(temp_s2, s32 *, 0x18) - M2C_FIELD(playerAnchorNode, s32 *, 0xC);

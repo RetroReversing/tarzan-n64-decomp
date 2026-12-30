@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void attachToOwner(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 extern s32 assetBlockBase;
-extern M2C_UNK func_8021584C;
+extern M2C_UNK updateCoinCollectBurst;
 
 void setupEnemyComponentState(void *arg0) {
     void *temp_s0;
@@ -31,6 +31,6 @@ void setupEnemyComponentState(void *arg0) {
         M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
         M2C_FIELD(temp_s0, u16 *, 0xA2) = (u16) (M2C_FIELD(temp_s0, u16 *, 0xA2) + 0x400);
         M2C_FIELD(arg0, s16 *, 0x48) = 0;
-        initTaggedComponent((s32) arg0, (unsigned char *)(&func_8021584C) + 0x4C);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&updateCoinCollectBurst) + 0x4C);
     }
 }

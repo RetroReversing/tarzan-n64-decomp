@@ -25,7 +25,7 @@ void *func_80246344_code_80240000_101A70(void *);   /* extern */
 extern void *activeActorList;
 extern s32 assetBlockBase;
 extern M2C_UNK D_80248CCC;
-extern M2C_UNK func_802459D0_code_80240000_E91A0;
+extern M2C_UNK updateEnemyAimedShotAi;
 
 typedef struct {
     char pad0[0x28];
@@ -69,7 +69,7 @@ void func_80245904_code_80240000_E91A0(void *actor) {
             initTaggedComponent((s32) actor, (unsigned char *)(&D_80248CCC) + 0x830);
             linked = func_80246344_code_80240000_101A70(actor);
             if (linked != NULL) {
-                (((TaggedLinkedChild *) linked)->m10) = &func_802459D0_code_80240000_E91A0;
+                (((TaggedLinkedChild *) linked)->m10) = &updateEnemyAimedShotAi;
             }
         }
         addToListHead(&activeActorList, actor);

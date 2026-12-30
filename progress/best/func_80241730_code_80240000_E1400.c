@@ -21,7 +21,7 @@ s32 func_8016DF24_code_8015C000();                  /* extern */
 M2C_UNK func_80171034_code_8015C000(M2C_UNK);       /* extern */
 s32 func_80171BAC_code_8015C000();                  /* extern */
 M2C_UNK func_802411C0_code_80240000_E1400();        /* extern */
-M2C_UNK func_8024121C_code_80240000_E1400();        /* extern */
+M2C_UNK advanceCameraAnchorByHeading();        /* extern */
 extern M2C_UNK (*D_802473B4)(M2C_UNK);
 extern M2C_UNK (*D_802473C4)(M2C_UNK);
 extern u16 playerMode;
@@ -40,7 +40,7 @@ void func_80241730_code_80240000_E1400(void) {
         goto block_4;
     }
     func_802411C0_code_80240000_E1400();
-    func_8024121C_code_80240000_E1400();
+    advanceCameraAnchorByHeading();
     var_v1 = 3;
     if (func_8016DF24_code_8015C000() != 0) {
         var_a0 = D_802473C4;

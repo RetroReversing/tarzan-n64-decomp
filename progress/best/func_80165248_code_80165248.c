@@ -1,3 +1,5 @@
+/* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -114,14 +116,15 @@ void func_80165248_code_80165248(void) {
             D_8016DB44 = (D_80168D7C << 8) + temp_a1;
         }
         switch (D_801720F4) {
-        case 1:
+        case 8:
             if (D_8016DC4C == 0x3F) {
                 if ((M2C_FIELD(&hudRowState, u8 *, 5) & 0x3F) == D_8016DC4C) {
                     D_80171EE0 = 0x1E;
                     var_v0 = 2;
 block_60:
                     D_801720F4 = var_v0;
-                } else {
+                }
+ else {
 block_22:
                     D_801720F4 = 0;
                     return;
@@ -139,7 +142,8 @@ block_22:
             }
             if (D_8017213C != 0) {
                 D_80171EE0 = 0;
-            } else {
+            }
+ else {
                 D_80171EE0 -= 1;
             }
             if (D_80171EE0 == 0) {
@@ -150,7 +154,8 @@ block_22:
             temp_a2 = D_80172144 / 10;
             if (D_8017213C != 0) {
                 var_v0_2 = D_80172144 + 0x32;
-            } else {
+            }
+ else {
                 var_v0_2 = D_80172144 + 2;
             }
             D_80172144 = var_v0_2;
@@ -164,7 +169,8 @@ block_22:
             if (D_80172144 == ((D_8016B740 / 100) * 0x64)) {
                 if (D_80171EDC != 0) {
                     var_v0 = 4;
-                } else {
+                }
+ else {
                     D_80171EE0 = 0x50;
                     var_v0 = 3;
                 }
@@ -179,7 +185,8 @@ block_22:
             if ((((temp_hi >> 3) - (temp_a0 >> 0x1F)) * 0x14) == temp_a0) {
                 if (((s32) M2C_FIELD(&hudRowState, u8 *, 4) >> temp_s0_3) & 1) {
                     var_a0 = M2C_FIELD(((unsigned char *)(&D_80169048) + (temp_s0_3 * 4)), s32 *, 0);
-                } else {
+                }
+ else {
                     var_a0 = 0x13;
                 }
                 playSfxAt(var_a0, NULL, NULL);
@@ -197,7 +204,8 @@ block_22:
                     playSfxAt(0x102, NULL, NULL);
                     func_80164820_code_80164820((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(&updatePlayerFrame) + 0x1DC);
                     var_v0 = 4;
-                } else {
+                }
+ else {
                     playSfxAt(0x10, NULL, NULL);
                     var_v0 = 4;
                 }
@@ -214,6 +222,9 @@ block_22:
                         startScreenFade(2U, 0x200);
                         return;
                     }
+ else {
+func_80165DDC_code_80165DDC(0);
+}
                     func_80165DDC_code_80165DDC(0);
                     var_v0 = 5;
                     goto block_60;
@@ -223,7 +234,8 @@ block_22:
                     func_80165D94_code_80165D94();
                     return;
                 }
-            } else if (inputSlotRaw & inputSlotMask & 0x8000) {
+            }
+ else if (inputSlotRaw & inputSlotMask & 0x8000) {
                 playSfxAt(0xA1, NULL, NULL);
                 func_80165DDC_code_80165DDC(0);
                 var_v0 = 5;
@@ -234,8 +246,8 @@ block_22:
             if ((screenFadeTimer == 0) && (D_8009E7F0 >= 4)) {
                 startScreenFade(1U, 0x200);
                 D_801720F4 = 6;
-                releaseStaleEntries((unsigned char *)(&isBearingInBackHalf) + 0xC, -1);
                 D_80171EE0 = 0x96;
+                releaseStaleEntries((unsigned char *)(&isBearingInBackHalf) + 0xC, -1);
                 return;
             }
             break;

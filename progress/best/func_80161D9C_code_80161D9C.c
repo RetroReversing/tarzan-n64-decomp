@@ -1,3 +1,4 @@
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -104,13 +105,15 @@ void func_80161D9C_code_80161D9C(s32 arg0) {
                     var_a2 = 9;
                     goto block_71;
                 }
-            } else {
+            }
+ else {
                 var_a0 = (unsigned char *)(&spawnTrailEffectAtComponent) + 0x30;
                 var_a3 = M2C_FIELD(activeViewDesc, s32 *, 0x1C);
                 var_a2 = 8;
                 goto block_71;
             }
-        } else {
+        }
+ else {
             temp_v0 = drawHighScoreTable();
             if (temp_v0 & 1) {
                 setupEntryViewport((unsigned char *)(&spawnTrailEffectAtComponent) + 0x30, (s32) sp18, 0x17, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
@@ -120,7 +123,8 @@ void func_80161D9C_code_80161D9C(s32 arg0) {
             }
             if (D_80171ED8 == 0) {
                 var_a0_2 = 0;
-            } else {
+            }
+ else {
                 var_a0_2 = 1;
                 if (D_801677A4 != 0) {
                     var_a0_2 = 2;
@@ -133,7 +137,8 @@ void func_80161D9C_code_80161D9C(s32 arg0) {
                 if (D_801677A4 != 0) {
                     D_801677A4 = 0;
                     var_v0 = temp_v0_2 < 0xF;
-                } else {
+                }
+ else {
 block_32:
                     D_801677A0 = var_v0_2;
                     func_8016274C_code_8016274C();
@@ -171,7 +176,7 @@ block_32:
                 var_a0_4 = temp_s0;
                 if (D_80171ED8 != 0) {
                     var_a3_2 = M2C_FIELD(activeViewDesc, s32 *, 0x1C);
-                    var_a2_2 = 0x1E;
+
 block_53:
                     setupEntryViewport(var_a0_4, (s32) sp18, var_a2_2, var_a3_2 + 0x40, 0);
                 }
@@ -294,17 +299,21 @@ block_54:
                     if (temp_v0_2 < 5) {
                         goto block_64;
                     }
-                } else {
+                }
+ else {
                     goto block_65;
                 }
-            } else if (temp_v0_2 != 0x5B) {
+            }
+ else if (temp_v0_2 != 0x5B) {
                 if (temp_v0_2 < 0x5C) {
                     if (temp_v0_2 != 0x14) {
 
-                    } else {
+                    }
+ else {
                         goto block_65;
                     }
-                } else {
+                }
+ else {
                     var_v0_3 = temp_v0_2 < 0x62;
                     if (temp_v0_2 < 0x64) {
 block_64:
@@ -313,7 +322,8 @@ block_64:
                         }
                     }
                 }
-            } else {
+            }
+ else {
 block_65:
                 setupEntryViewport((unsigned char *)(&spawnTrailEffectAtComponent) + 0x30, (s32) sp18, 7, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
             }

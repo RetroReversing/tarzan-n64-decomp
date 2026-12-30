@@ -1,4 +1,5 @@
 /* its saved C fitted to the target by autopilot */
+/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -58,8 +59,8 @@ void func_8016499C_code_8016499C(void *arg0) {
                     M2C_FIELD(var_s0, u16 *, -0x22) = (u16) (M2C_FIELD(var_s0, u16 *, -0x22) & 0x7FFF);
                 }
                 M2C_FIELD(var_s0, s32 *, 0x118) = (s32) (M2C_FIELD(var_s0, s32 *, 0x118) + 9);
-                M2C_FIELD(var_s0, s32 *, -0x18) = ((*(int *) ((char *) var_s0 + 0x118)) * ((*(int *) ((char *) arg0 + 0x12C)) >> 12)) >> 12;
 *(int *) ((char *) var_s0 + 0x0) = *(int *) ((char *) var_s0 + 0x128);
+                M2C_FIELD(arg0, s32 *, -0x18) = ((*(int *) ((char *) arg0 + 0x12C)) * ((*(int *) ((char *) arg0 + 0x118)) >> 12)) >> 12;
                 M2C_FIELD(var_s0, s32 *, -0x14) = (s32) ((s32) (M2C_FIELD(var_s0, s32 *, 0x12C) * ((s32) (M2C_FIELD(((unsigned char *)(&angleCosTable) + (((M2C_FIELD(var_s0, s32 *, 0x128) + temp_s4) & 0xFFF) * 4)), s16 *, 2) * temp_s2) >> 0xC)) >> 0xC);
                 M2C_FIELD(var_s0, s32 *, 0) = (s32) M2C_FIELD(var_s0, s32 *, 0x124);
                 M2C_FIELD(var_s0, s32 *, 0) = (s32) (M2C_FIELD(var_s0, s32 *, 0) - 1);
