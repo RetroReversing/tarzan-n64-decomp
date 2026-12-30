@@ -132,14 +132,14 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_80164E54` | `0x0006ED24` | `0x80164E54` | 476 bytes | `runtime_overlap_00065EC4` | 1: `func_80164E54_code_80164E54` | 0 |
 | `code_80165030` | `0x0006EF00` | `0x80165030` | 72 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165030\_code\_80165030](../progress/src/func_80165030_code_80165030.c "[[func_80165030_code_80165030]]") | 0 |
 | `code_80165078` | `0x0006EF48` | `0x80165078` | 36 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165078\_code\_80165078](../progress/src/func_80165078_code_80165078.c "[[func_80165078_code_80165078]]") | 0 |
-| `code_8016509C` | `0x0006EF6C` | `0x8016509C` | 336 bytes | `runtime_overlap_00065EC4` | 1: `func_8016509C_code_8016509C` | 0 |
+| `code_8016509C` | `0x0006EF6C` | `0x8016509C` | 336 bytes | `runtime_overlap_00065EC4` | 1: [func\_8016509C\_code\_8016509C](../progress/src/func_8016509C_code_8016509C.c "[[func_8016509C_code_8016509C]]") | 0 |
 | `code_801651EC` | `0x0006F0BC` | `0x801651EC` | 92 bytes | `runtime_overlap_00065EC4` | 1: [func\_801651EC\_code\_801651EC](../progress/src/func_801651EC_code_801651EC.c "[[func_801651EC_code_801651EC]]") | 0 |
 | `code_80165248` | `0x0006F118` | `0x80165248` | 2,020 bytes | `runtime_overlap_00065EC4` | 1: `func_80165248_code_80165248` | 0 |
 | `code_80165A2C` | `0x0006F8FC` | `0x80165A2C` | 44 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165A2C\_code\_80165A2C](../progress/src/func_80165A2C_code_80165A2C.c "[[func_80165A2C_code_80165A2C]]") | 0 |
 | `code_80165A58` | `0x0006F928` | `0x80165A58` | 44 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165A58\_code\_80165A58](../progress/src/func_80165A58_code_80165A58.c "[[func_80165A58_code_80165A58]]") | 0 |
 | `code_80165A90` | `0x0006F960` | `0x80165A90` | 84 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165A90\_code\_80165A90](../progress/src/func_80165A90_code_80165A90.c "[[func_80165A90_code_80165A90]]") | 0 |
 | `code_80165AE4` | `0x0006F9B4` | `0x80165AE4` | 144 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165AE4\_code\_80165AE4](../progress/src/func_80165AE4_code_80165AE4.c "[[func_80165AE4_code_80165AE4]]") | 0 |
-| `code_80165B74` | `0x0006FA44` | `0x80165B74` | 124 bytes | `runtime_overlap_00065EC4` | 1: `func_80165B74_code_80165B74` | 0 |
+| `code_80165B74` | `0x0006FA44` | `0x80165B74` | 124 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165B74\_code\_80165B74](../progress/src/func_80165B74_code_80165B74.c "[[func_80165B74_code_80165B74]]") | 0 |
 | `code_80165BF0` | `0x0006FAC0` | `0x80165BF0` | 420 bytes | `runtime_overlap_00065EC4` | 1: `func_80165BF0_code_80165BF0` | 0 |
 | `code_80165D94` | `0x0006FC64` | `0x80165D94` | 72 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165D94\_code\_80165D94](../progress/src/func_80165D94_code_80165D94.c "[[func_80165D94_code_80165D94]]") | 1 |
 | `code_80165DDC` | `0x0006FCAC` | `0x80165DDC` | 172 bytes | `runtime_overlap_00065EC4` | 1: [func\_80165DDC\_code\_80165DDC](../progress/src/func_80165DDC_code_80165DDC.c "[[func_80165DDC_code_80165DDC]]") | 0 |

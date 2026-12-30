@@ -116,7 +116,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_initSpawnedItemActorAlt_arg0` | 8 | 84 bytes | 0 | 4: [initSpawnedItemActorAlt](../src/actor/initSpawnedItemActorAlt.c "[[initSpawnedItemActorAlt]]"), [initEnemyHitboxAndTimerAlt](../src/enemy/ai/initEnemyHitboxAndTimerAlt.c "[[initEnemyHitboxAndTimerAlt]]"), [startEnemyAlertOverlay](../src/enemy/ai/startEnemyAlertOverlay.c "[[startEnemyAlertOverlay]]"), [initLobEnemyActorAlt](../src/enemy/ai/initLobEnemyActorAlt.c "[[initLobEnemyActorAlt]]") |
 | `S_objectSlotTable` | 7 | 108 bytes | 0 | 4: [updateObjectLoad](../src/memory/updateObjectLoad.c "[[updateObjectLoad]]"), [queueIdleEntryLoad](../src/memory/queueIdleEntryLoad.c "[[queueIdleEntryLoad]]"), [attachToOwner](../src/actor/attachToOwner.c "[[attachToOwner]]"), [syncObjectSlots](../src/actor/syncObjectSlots.c "[[syncObjectSlots]]") |
 | `S_loadAssetObject_arg1` | 7 | 32 bytes | 0 | 4: [initSpriteTileUVs](../src/render/initSpriteTileUVs.c "[[initSpriteTileUVs]]"), [setupTiledLayers](../src/render/setupTiledLayers.c "[[setupTiledLayers]]"), [initPoolEntryBatch](../src/memory/initPoolEntryBatch.c "[[initPoolEntryBatch]]"), [initSpriteBatch](../src/render/initSpriteBatch.c "[[initSpriteBatch]]") |
-| `S_D_800DD23C` | 7 | 30 bytes | 0 | 4: [resetSceneState](../src/scene/resetSceneState.c "[[resetSceneState]]"), `func_801613B4_code_801613B4`, `func_80161454_code_80161454`, `func_80165B74_code_80165B74` |
+| `S_D_800DD23C` | 7 | 30 bytes | 0 | 4: [resetSceneState](../src/scene/resetSceneState.c "[[resetSceneState]]"), `func_801613B4_code_801613B4`, `func_80161454_code_80161454`, [func\_80165B74\_code\_80165B74](../progress/src/func_80165B74_code_80165B74.c "[[func_80165B74_code_80165B74]]") |
 | `S_tryRegisterCameraFollowType8_arg0` | 7 | 164 bytes | 0 | 4: [tryRegisterCameraFollowType8](../src/actor/camera/tryRegisterCameraFollowType8.c "[[tryRegisterCameraFollowType8]]"), [updateTrackOffsetByKind](../src/actor/path/updateTrackOffsetByKind.c "[[updateTrackOffsetByKind]]"), [updateRacerTrackEvents](../src/enemy/ai/updateRacerTrackEvents.c "[[updateRacerTrackEvents]]"), [updateActorStateMachine](../src/enemy/ai/updateActorStateMachine.c "[[updateActorStateMachine]]") |
 | `S_D_800DB628` | 6 | 24 bytes | 0 | 4: [resetPendingSfxState](../src/audio/resetPendingSfxState.c "[[resetPendingSfxState]]"), [updateFileLoadQueue](../src/actor/updateFileLoadQueue.c "[[updateFileLoadQueue]]"), [getQueueBacklog](../src/memory/getQueueBacklog.c "[[getQueueBacklog]]"), [setPendingSfxVolume](../src/audio/setPendingSfxVolume.c "[[setPendingSfxVolume]]") |
 | `S_boundsMinX` | 6 | 24 bytes | 0 | 4: [setCamTargetBounds](../src/actor/camera/setCamTargetBounds.c "[[setCamTargetBounds]]"), [isActorOutOfBounds](../src/actor/isActorOutOfBounds.c "[[isActorOutOfBounds]]"), [isComponentOutsideBounds](../src/actor/collision/isComponentOutsideBounds.c "[[isComponentOutsideBounds]]"), [isOutsideTrackBounds](../src/actor/collision/isOutsideTrackBounds.c "[[isOutsideTrackBounds]]") |
@@ -307,8 +307,8 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type7297` | 11 | 108 bytes | 0 | 1: `func_801C7F30` |
 | `S_type7298` | 11 | 108 bytes | 0 | 1: `func_801C7F30` |
 | `S_type7684` | 11 | 44 bytes | 0 | 1: `func_802408D0_code_80240000_CA5E0` |
-| `S_type7837` | 11 | 108 bytes | 0 | 1: `func_80240C10_code_80240000_E1400` |
-| `S_type7838` | 11 | 108 bytes | 0 | 1: `func_80240C10_code_80240000_E1400` |
+| `S_type7837` | 11 | 108 bytes | 0 | 1: [func\_80240C10\_code\_80240000\_E1400](../progress/src/func_80240C10_code_80240000_E1400.c "[[func_80240C10_code_80240000_E1400]]") |
+| `S_type7838` | 11 | 108 bytes | 0 | 1: [func\_80240C10\_code\_80240000\_E1400](../progress/src/func_80240C10_code_80240000_E1400.c "[[func_80240C10_code_80240000_E1400]]") |
 | `S_type8042` | 11 | 108 bytes | 0 | 1: [initPlayerNodes](../src/actor/player/initPlayerNodes.c "[[initPlayerNodes]]") |
 | `S_type8043` | 11 | 108 bytes | 0 | 1: [initPlayerNodes](../src/actor/player/initPlayerNodes.c "[[initPlayerNodes]]") |
 | `S_type8228` | 11 | 76 bytes | 0 | 1: [spawnPuffEffect](../src/actor/effects/spawnPuffEffect.c "[[spawnPuffEffect]]") |
@@ -364,7 +364,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type8632` | 9 | 48 bytes | 0 | 1: [func\_801EA250](../progress/src/func_801EA250.c "[[func_801EA250]]") |
 | `S_type9783` | 9 | 128 bytes | 0 | 1: [spawnOwnerFollowEffect](../src/actor/effects/spawnOwnerFollowEffect.c "[[spawnOwnerFollowEffect]]") |
 | `S_type10691` | 9 | 184 bytes | 0 | 1: [spawnIconGroup](../src/actor/spawnIconGroup.c "[[spawnIconGroup]]") |
-| `S_type10819` | 9 | 372 bytes | 0 | 1: `func_801CC990` |
+| `S_type10819` | 9 | 372 bytes | 0 | 1: [func\_801CC990](../progress/src/func_801CC990.c "[[func_801CC990]]") |
 | `S_type11580` | 9 | 48 bytes | 0 | 1: [func\_8024665C\_code\_80240000\_112060](../progress/src/func_8024665C_code_80240000_112060.c "[[func_8024665C_code_80240000_112060]]") |
 | `S_type12177` | 9 | 104 bytes | 0 | 1: [resetPlayerOnTrack](../src/actor/player/resetPlayerOnTrack.c "[[resetPlayerOnTrack]]") |
 | `S_type12178` | 9 | 104 bytes | 0 | 1: [resetPlayerOnTrack](../src/actor/player/resetPlayerOnTrack.c "[[resetPlayerOnTrack]]") |
