@@ -266,7 +266,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_setTransformFromViewMatrix_arg0` | 24 | 64 bytes | 0 | 1: [setTransformFromViewMatrix](../src/render/setTransformFromViewMatrix.c "[[setTransformFromViewMatrix]]") |
 | `S_type6255` | 22 | 1,328 bytes | 0 | 1: [updateParticleEmitter](../src/actor/updateParticleEmitter.c "[[updateParticleEmitter]]") |
 | `S_type9388` | 22 | 1,328 bytes | 0 | 1: [updateSprayEmitterActor](../src/actor/effects/updateSprayEmitterActor.c "[[updateSprayEmitterActor]]") |
-| `S_type10067` | 22 | 1,328 bytes | 0 | 1: [func\_8020C83C](../progress/src/func_8020C83C.c "[[func_8020C83C]]") |
+| `S_type10067` | 22 | 1,328 bytes | 0 | 1: `func_8020C83C` |
 | `S_type8997` | 21 | 232 bytes | 0 | 1: [spawnPartBurst](../src/actor/spawnPartBurst.c "[[spawnPartBurst]]") |
 | `S_initActorDefaults_arg0` | 18 | 324 bytes | 0 | 1: [initActorDefaults](../src/actor/initActorDefaults.c "[[initActorDefaults]]") |
 | `S_type10690` | 18 | 372 bytes | 0 | 1: [spawnIconGroup](../src/actor/spawnIconGroup.c "[[spawnIconGroup]]") |
@@ -364,7 +364,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type8632` | 9 | 48 bytes | 0 | 1: [func\_801EA250](../progress/src/func_801EA250.c "[[func_801EA250]]") |
 | `S_type9783` | 9 | 128 bytes | 0 | 1: [spawnOwnerFollowEffect](../src/actor/effects/spawnOwnerFollowEffect.c "[[spawnOwnerFollowEffect]]") |
 | `S_type10691` | 9 | 184 bytes | 0 | 1: [spawnIconGroup](../src/actor/spawnIconGroup.c "[[spawnIconGroup]]") |
-| `S_type10819` | 9 | 372 bytes | 0 | 1: [func\_801CC990](../progress/src/func_801CC990.c "[[func_801CC990]]") |
+| `S_type10819` | 9 | 372 bytes | 0 | 1: `func_801CC990` |
 | `S_type11580` | 9 | 48 bytes | 0 | 1: [func\_8024665C\_code\_80240000\_112060](../progress/src/func_8024665C_code_80240000_112060.c "[[func_8024665C_code_80240000_112060]]") |
 | `S_type12177` | 9 | 104 bytes | 0 | 1: [resetPlayerOnTrack](../src/actor/player/resetPlayerOnTrack.c "[[resetPlayerOnTrack]]") |
 | `S_type12178` | 9 | 104 bytes | 0 | 1: [resetPlayerOnTrack](../src/actor/player/resetPlayerOnTrack.c "[[resetPlayerOnTrack]]") |
