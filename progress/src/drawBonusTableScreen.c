@@ -20,7 +20,7 @@ void func_80165F1C_code_80165F1C(s32, s8 *);
 
 extern BonusEntry bonusItems[];
 extern u8 *followPathAt[];
-extern LevelEntry D_80049A74[];
+extern LevelEntry dialogStepTable[];
 extern ViewDesc *activeViewDesc;
 extern s32 D_800DD23C;
 extern s8 D_8016B74B[];
@@ -42,7 +42,7 @@ void drawBonusTableScreen(void) {
 
     textFontId = 1;
     for (i = 0; i < 13; i++) {
-        id = D_80049A74[i].id;
+        id = dialogStepTable[i].id;
         colour = 0x82181818;
         if ((bonusItems[id].flags >> 7) != 0) {
             colour = 0x7F7F;

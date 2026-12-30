@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 u32 Rand_Range(u32); /* matched callee */
 void func_8015FC14_code_8015FC14(void *, s32); /* matched callee */
-M2C_UNK func_8015FACC_code_8015FACC(M2C_UNK *, void *); /* extern */
+M2C_UNK stepTimedScript(M2C_UNK *, void *); /* extern */
 extern M2C_UNK D_801676C0;
 extern M2C_UNK D_8017489C;
 extern s32 D_801748A0;
@@ -28,7 +28,7 @@ extern M2C_UNK updateFollowCamera;
 
 void func_80161D0C_code_80161D0C(void) {
     M2C_FIELD(&camTargetPosZ, s32 *, 0xC) = 0x280;
-    func_8015FACC_code_8015FACC(&D_8017489C, (unsigned char *)(&updateFollowCamera) + 0x11C);
+    stepTimedScript(&D_8017489C, (unsigned char *)(&updateFollowCamera) + 0x11C);
     if (Rand_Range(0x15EU) == 0) {
         func_8015FC14_code_8015FC14(&D_8017489C, M2C_FIELD(((unsigned char *)(&D_801676C0) + (Rand_Range(8U) * 4)), s32 *, 0));
     }

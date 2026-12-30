@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="540" viewBox="0 0 840 540" role="img" aria-labelledby="title desc">
-<title id="title">2,728 / 2,742 functions matched (99.5%)</title>
+<title id="title">2,731 / 2,742 functions matched (99.6%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; grey: open; red: set aside.</desc>
 <rect width="840" height="540" rx="12" fill="#0f172a"/>
 <g font-family="sans-serif" fill="#f1f5f9">
 <text x="20" y="32" font-size="20">Decompilation progress</text>
 <text x="820" y="32" text-anchor="end" font-size="16">n64</text>
-<text x="20" y="59" font-size="16">2,728 / 2,742 functions matched (99.5%)</text>
+<text x="20" y="59" font-size="16">2,731 / 2,742 functions matched (99.6%)</text>
 <rect x="20" y="74" width="800" height="18" rx="4" fill="#334155"/>
-<rect x="20" y="74" width="795.915" height="18" rx="4" fill="#238636"/>
+<rect x="20" y="74" width="796.791" height="18" rx="4" fill="#238636"/>
 <rect x="20" y="108" width="10" height="10" fill="#238636"/>
-<text x="36" y="118" font-size="13">Matched: 2,728</text>
+<text x="36" y="118" font-size="13">Matched: 2,731</text>
 <rect x="220" y="108" width="10" height="10" fill="#bf8700"/>
-<text x="236" y="118" font-size="13">Attempt: 14</text>
+<text x="236" y="118" font-size="13">Attempt: 11</text>
 <rect x="420" y="108" width="10" height="10" fill="#64748b"/>
 <text x="436" y="118" font-size="13">Open: 0</text>
 <rect x="620" y="108" width="10" height="10" fill="#b54747"/>
@@ -983,8 +983,8 @@
 <g><title>func_80015314: {&#x27;attempt&#x27;: 1}</title>
 <rect x="30.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80015CC0: {&#x27;attempt&#x27;: 1}</title>
-<rect x="40.000" y="200" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80015CC0: {&#x27;matched&#x27;: 1}</title>
+<rect x="40.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>projectToScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="200" width="8.000" height="8" fill="#238636"/>
@@ -1208,7 +1208,7 @@
 <g><title>noopSceneEndHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001CF2C: {&#x27;matched&#x27;: 1}</title>
+<g><title>projectTargetToScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>noopPoolCallback: {&#x27;matched&#x27;: 1}</title>
@@ -3305,7 +3305,7 @@
 <g><title>func_8015EAD4_code_8015EAD4: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015EB28_code_8015EB28: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupDialogScene: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetHudLayoutDefaults: {&#x27;matched&#x27;: 1}</title>
@@ -3344,7 +3344,7 @@
 <g><title>updateDialogState: {&#x27;matched&#x27;: 1}</title>
 <rect x="700.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015FACC_code_8015FACC: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepTimedScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8015FC14_code_8015FC14: {&#x27;matched&#x27;: 1}</title>
@@ -3410,7 +3410,7 @@
 <g><title>spawnRandomizedSpray: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80160E08_code_80160E08: {&#x27;matched&#x27;: 1}</title>
+<g><title>initSceneState: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCarriedActor: {&#x27;matched&#x27;: 1}</title>
@@ -3572,7 +3572,7 @@
 <g><title>func_80163198_code_80163198: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801631A4_code_801631A4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTitleIdleActions: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_801632DC_code_801632DC: {&#x27;matched&#x27;: 1}</title>
@@ -3734,7 +3734,7 @@
 <g><title>func_80164720_code_80164720: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80164820_code_80164820: {&#x27;matched&#x27;: 1}</title>
+<g><title>initParticleBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateOrbitEffectRing: {&#x27;matched&#x27;: 1}</title>
@@ -3764,7 +3764,7 @@
 <g><title>func_80165078_code_80165078: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8016509C_code_8016509C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateHudRow: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeFlaggedActor: {&#x27;matched&#x27;: 1}</title>
@@ -3887,7 +3887,7 @@
 <g><title>updateAmbientSound: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801661B8_code_801661B8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateDialogChoiceInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="320" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>advanceMovingChild: {&#x27;matched&#x27;: 1}</title>
@@ -4646,7 +4646,7 @@
 <g><title>tryEnterMode30OnPress: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8019BDBC: {&#x27;matched&#x27;: 1}</title>
+<g><title>handlePlayerEventInput: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tryEnterMode23: {&#x27;matched&#x27;: 1}</title>
@@ -4694,7 +4694,7 @@
 <g><title>tryStartHurtReaction: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8023337C_code_80232008: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerHitCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyPlayerHurtInvuln: {&#x27;matched&#x27;: 1}</title>
@@ -4847,7 +4847,7 @@
 <g><title>updatePlayerModeTransitions: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80234050_code_80232008: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetPlayerToHurtMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="120.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8019CE44: {&#x27;matched&#x27;: 1}</title>
@@ -4859,7 +4859,7 @@
 <g><title>enterPlayerIdleFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802341AC_code_80232018_B42F8: {&#x27;matched&#x27;: 1}</title>
+<g><title>exitTaggedActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802341DC_code_80232008: {&#x27;matched&#x27;: 1}</title>
@@ -4934,7 +4934,7 @@
 <g><title>func_80234700_code_80232008: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80234724_code_80232008: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerAnchorControlAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePlayerAnimIfIdle: {&#x27;matched&#x27;: 1}</title>
@@ -5042,7 +5042,7 @@
 <g><title>startRestOrHoldAnim: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8023506C_code_80232008: {&#x27;matched&#x27;: 1}</title>
+<g><title>tryEnterMode7Move: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="360" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_8019DE60: {&#x27;matched&#x27;: 1}</title>
@@ -5072,7 +5072,7 @@
 <g><title>runPlayerFeedbackStepAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A9528: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetPlayerAfterMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="370" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startPlayerFacingAnim: {&#x27;matched&#x27;: 1}</title>
@@ -5402,7 +5402,7 @@
 <g><title>tryPlayerMoveAction: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8019FBD4: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePlayerAnimFrameAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="380" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>clearPlayerTagAndAnchor: {&#x27;matched&#x27;: 1}</title>
@@ -5573,7 +5573,7 @@
 <g><title>updatePlayerNormalState: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801A197C: {&#x27;matched&#x27;: 1}</title>
+<g><title>endPlayerTagHit: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePlayerTagState: {&#x27;matched&#x27;: 1}</title>
@@ -5798,7 +5798,7 @@
 <g><title>updateSeekerLinkState: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240134_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyProjectileSpawner: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickBurstTrigger: {&#x27;matched&#x27;: 1}</title>
@@ -5837,7 +5837,7 @@
 <g><title>initSpawnedEnemyActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="210.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802402A0_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyTriggerActiveAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupActorWithComponent: {&#x27;matched&#x27;: 1}</title>
@@ -5888,7 +5888,7 @@
 <g><title>spawnTrackPathActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024043C_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyChaseAiAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePlayerFallState: {&#x27;matched&#x27;: 1}</title>
@@ -5987,7 +5987,7 @@
 <g><title>updateSteeredActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240828_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTriggerSpawnedEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>beginRaceCountdown: {&#x27;matched&#x27;: 1}</title>
@@ -6035,7 +6035,7 @@
 <g><title>updateThrownWeaponActorAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240A24_code_80240000_109C50: {&#x27;matched&#x27;: 1}</title>
+<g><title>initActorVariantComponent: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tryRegisterCameraFollowType2: {&#x27;matched&#x27;: 1}</title>
@@ -6116,8 +6116,8 @@
 <g><title>resetTrackCameraSetup: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240C18_code_80240008_FCDC8: {&#x27;attempt&#x27;: 1}</title>
-<rect x="350.000" y="410" width="8.000" height="8" fill="#bf8700"/>
+<g><title>func_80240C18_code_80240008_FCDC8: {&#x27;matched&#x27;: 1}</title>
+<rect x="350.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80240C20_code_80240000_122360: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="410" width="8.000" height="8" fill="#238636"/>
@@ -6131,7 +6131,7 @@
 <g><title>func_80240C78_code_80240000_122360: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240C80_code_80240000_122360: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSidestepSpawner: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>linkChildAndQueueActor: {&#x27;matched&#x27;: 1}</title>
@@ -6401,7 +6401,7 @@
 <g><title>pushOutOfCellWall: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802414E8_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnOwnedChildActor: {&#x27;matched&#x27;: 1}</title>
@@ -6422,7 +6422,7 @@
 <g><title>updateActorPlayerCollision: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801E9AC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSteeredActorSfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTaggedActorSpawn: {&#x27;matched&#x27;: 1}</title>
@@ -6548,7 +6548,7 @@
 <g><title>updateRaceCheckpoint: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80241994_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTurretArcFlight: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>startPlayerHurtTimer: {&#x27;matched&#x27;: 1}</title>
@@ -6578,7 +6578,7 @@
 <g><title>updateWobblingActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801C1DE8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateLinkedGrowShrinkActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAmbientCameraFollow: {&#x27;matched&#x27;: 1}</title>
@@ -6635,8 +6635,8 @@
 <g><title>updateTrackPathActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80241C90_code_80240000_E1400: {&#x27;attempt&#x27;: 1}</title>
-<rect x="480.000" y="430" width="8.000" height="8" fill="#bf8700"/>
+<g><title>updatePlayerCameraSteer: {&#x27;matched&#x27;: 1}</title>
+<rect x="480.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateContactSprayEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="430" width="8.000" height="8" fill="#238636"/>
@@ -6656,7 +6656,7 @@
 <g><title>setupLobbingEnemyActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801C2120: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackPatrolActorAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnSequencedComponent: {&#x27;matched&#x27;: 1}</title>
@@ -6728,7 +6728,7 @@
 <g><title>destroyActorWithSfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="780.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B30D0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawnOrHurtState: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>followCameraYawStep: {&#x27;matched&#x27;: 1}</title>
@@ -7013,10 +7013,10 @@
 <g><title>enemyStartAttack: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801EB074: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawningSpawnerB: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80242B50_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEnemyDelaysOverlay: {&#x27;matched&#x27;: 1}</title>
@@ -7031,7 +7031,7 @@
 <g><title>func_80242BB4_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B3CD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawningSpawnerD: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSpawnLinkComponent: {&#x27;matched&#x27;: 1}</title>
@@ -7061,7 +7061,7 @@
 <g><title>func_80242CA4_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80242CC8_code_80240000_11C3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepTrackRider: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackHazardActor: {&#x27;matched&#x27;: 1}</title>
@@ -7163,7 +7163,7 @@
 <g><title>updateTrackEnemyPatrol: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801B427C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawningSpawner: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSpawnedItemActorCopy9: {&#x27;matched&#x27;: 1}</title>
@@ -7190,7 +7190,7 @@
 <g><title>updateTrackPatrolActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801C3664: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawnOrHurtStateAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initActorWithComponent: {&#x27;matched&#x27;: 1}</title>
@@ -7214,7 +7214,7 @@
 <g><title>updateEnemyPatrolWalkAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802062A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackActorReveal: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_802433FC_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
@@ -7325,7 +7325,7 @@
 <g><title>spawnBurstRing: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801F3EF8: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDebrisBurstAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackPatrol: {&#x27;matched&#x27;: 1}</title>
@@ -7340,7 +7340,7 @@
 <g><title>startEnemyThrowAttack: {&#x27;matched&#x27;: 1}</title>
 <rect x="420.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801D350C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawningSpawnerE: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEnemyRandomTimer: {&#x27;matched&#x27;: 1}</title>
@@ -7436,7 +7436,7 @@
 <g><title>updateTrackEnemyAlt5: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80206BA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateProximityTrigger: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyCountGate: {&#x27;matched&#x27;: 1}</title>
@@ -7457,7 +7457,7 @@
 <g><title>initSubObjectAttachment: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243DD8_code_80240008_FCDC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt5: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>freeActorIfOutOfBounds: {&#x27;matched&#x27;: 1}</title>
@@ -7466,7 +7466,7 @@
 <g><title>initKind2SpriteEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801D3AB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateRespawningSpawnerC: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSpawnedItemActorCopy3: {&#x27;matched&#x27;: 1}</title>
@@ -7535,10 +7535,10 @@
 <g><title>initSpawnedEnemyTimers: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244000_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTimedSpawnerAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244040_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt8: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyPatrolWalk: {&#x27;matched&#x27;: 1}</title>
@@ -7559,7 +7559,7 @@
 <g><title>initTimedEnemyActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024416C_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyTriggerActiveAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>func_80244194_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
@@ -7598,7 +7598,7 @@
 <g><title>updateTrackChaserAi: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802443EC_code_80240000_109C50: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateShooterEnemyAi: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateLobShooterEnemy: {&#x27;matched&#x27;: 1}</title>
@@ -7613,7 +7613,7 @@
 <g><title>initActorIdleTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802073E8: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateCollectibleActorPickup: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyBehaviourStateAlt2: {&#x27;matched&#x27;: 1}</title>
@@ -7640,7 +7640,7 @@
 <g><title>initSpawnedItemActorCopy10: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802446FC_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>activateSpawnedEnemyAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>tickEnemyPatrol: {&#x27;matched&#x27;: 1}</title>
@@ -7694,10 +7694,10 @@
 <g><title>updateEnemyTrackPursuit: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802449E8_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyProjectileSpawnerAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="810.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244A48_code_80240000_122360: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt9: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateProjectileEnemyAi: {&#x27;matched&#x27;: 1}</title>
@@ -7715,7 +7715,7 @@
 <g><title>func_80244B34_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244B54_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyTriggerActiveAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyPatrolCycle: {&#x27;matched&#x27;: 1}</title>
@@ -7742,10 +7742,10 @@
 <g><title>updateTrackChaserAi2: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801ED258: {&#x27;matched&#x27;: 1}</title>
+<g><title>spawnDebrisBurst: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244D64_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTriggerSpawnedEnemyAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEnemyActor: {&#x27;matched&#x27;: 1}</title>
@@ -7766,13 +7766,13 @@
 <g><title>initPlayerSpawnChild: {&#x27;matched&#x27;: 1}</title>
 <rect x="240.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244E8C_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>updatePendulumChildAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="250.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244EA4_code_80240000_CA5E0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTurretAttackAltB: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244EB8_code_80240000_112060: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateShooterEnemyAiAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTurnTowardPlayerActor: {&#x27;matched&#x27;: 1}</title>
@@ -7796,10 +7796,10 @@
 <g><title>func_80244FC4_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802450E4_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>activateSpawnedEnemyAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802450F8_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyProjectileSpawnerAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackChaserAi6: {&#x27;matched&#x27;: 1}</title>
@@ -7838,19 +7838,19 @@
 <g><title>func_801D4EDC: {&#x27;matched&#x27;: 1}</title>
 <rect x="480.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80245264_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateEnemyTriggerActiveAlt4: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackEnemyOverlay: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802452D8_code_80240000_11C3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt7: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemyBehaviourState: {&#x27;matched&#x27;: 1}</title>
 <rect x="520.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80245354_code_80240000_E91A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt4: {&#x27;matched&#x27;: 1}</title>
 <rect x="530.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackEnemyAlt: {&#x27;matched&#x27;: 1}</title>
@@ -7913,13 +7913,13 @@
 <g><title>updateEnemyLungeAiOverlay: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024574C_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTriggerSpawnedEnemyAlt2: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802457F4_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>activateSpawnedEnemyAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024588C_code_80240000_D9890: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTurretAttackAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initEnemyCountGateAlt: {&#x27;matched&#x27;: 1}</title>
@@ -8015,7 +8015,7 @@
 <g><title>startActorBounceEffect: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80245E5C_code_80240000_101A70: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTriggerSpawnedEnemyAlt3: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>noopOverlayHandler: {&#x27;matched&#x27;: 1}</title>
@@ -8186,7 +8186,7 @@
 <g><title>updateHitActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802469D8_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>alertEnemyOnTriggerAlt6: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initAndActivateActorCopy: {&#x27;matched&#x27;: 1}</title>
@@ -8252,7 +8252,7 @@
 <g><title>setupEffectActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801D6E5C: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSprayTargetAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initLinkedActorState: {&#x27;matched&#x27;: 1}</title>

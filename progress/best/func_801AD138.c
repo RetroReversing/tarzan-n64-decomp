@@ -113,23 +113,26 @@ void func_801AD138(void) {
     u8 *s1;
     u16 t;
     s32 r;
+    RecC8 *kn;
 
-    *(s32 *)((u8 *)D_801921C8 + 0x70) = 0;
-    *(u16 *)((u8 *)D_801921C8 + 0xE) |= 0x200;
+    kn = D_801921C8;
+    *(s32 *)((u8 *)kn + 0x70) = 0;
+    *(u16 *)((u8 *)kn + 0xE) |= 0x200;
     D_8005B0E0 = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x24) = 0;
     playerStatusFlags &= 0xDFFF;
     playerHurtType = 4;
     cameraState->m2C->flags &= ~2;
-    D_801921C8->m6C = -0x40;
-    D_801921C8->m142 = 0x200;
+    kn->m6C = -0x40;
+    kn->m142 = 0x200;
     if (func_8000B9E8(cameraActor, 0x40000000) == 0) {
         spawnComponent(cameraActor, 0x38, 0x40000000);
     }
     a = func_8000B9E8(cameraActor, 0x40000000);
     if (a != 0) {
         a->mC = cellEntryOffsets[1] + (((Head *)trackPathTable)->m64 + 0x64);
-        r = findPathSegmentForPoint(a->mC, D_801921C8);
+        kn = D_801921C8;
+        r = findPathSegmentForPoint(a->mC, kn);
         a->m10 = r;
         a->m30 = 0;
         a->m34 = 0;
@@ -198,3 +201,4 @@ D_80235FC4 = 0;
     launchObject->mE &= 0x7FFF;
     playerMeter->m10 = 0x40;
 }
+

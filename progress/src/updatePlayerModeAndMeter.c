@@ -51,7 +51,7 @@ void releaseSoundEmitterSlot(s32 *emitterSlot);
 s32 func_8016DF24_code_8015C000(void);
 void func_801701DC_code_8015C000(s32);
 s32 func_80171928_code_8015C000(void);
-s32 func_8023506C_code_80232008(s32);
+s32 tryEnterMode7Move(s32);
 s32 func_802351E0_code_80232008(s32);
 s32 func_802352F8_code_80232008(s32);
 
@@ -105,7 +105,7 @@ static inline s32 tryMode4(void) {
 
     switch (playerMode) {
     case 2:
-        if (!func_8023506C_code_80232008(moveKind) &&
+        if (!tryEnterMode7Move(moveKind) &&
             !func_802351E0_code_80232008(moveKind) &&
             !func_802352F8_code_80232008(moveKind) &&
             !tryHurt() &&
@@ -192,7 +192,7 @@ static inline s32 tryMode4(void) {
         }
         break;
     case 3:
-        if (func_8023506C_code_80232008(moveKind) ||
+        if (tryEnterMode7Move(moveKind) ||
             func_802351E0_code_80232008(moveKind) ||
             tryHurt() ||
             tryMode4()) {

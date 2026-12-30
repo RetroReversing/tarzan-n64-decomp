@@ -11,11 +11,11 @@ typedef struct {
     u8 pad[8];
 } Entry;
 
-extern Entry D_80171E90[];
+extern Entry hudRowEntries[];
 extern u8 syncObjectSlots[];
 
 void func_80165030_code_80165030(s32 arg0) {
-    Entry *e = &D_80171E90[arg0];
+    Entry *e = &hudRowEntries[arg0];
     Slot *s = &((Slot *)(syncObjectSlots + 0x3EC))[arg0];
 
     e->p = s;

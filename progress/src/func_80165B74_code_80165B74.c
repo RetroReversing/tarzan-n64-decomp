@@ -3,7 +3,7 @@ typedef struct {
     u8 pad[0x74];
 } UnkItem;
 
-extern UnkItem D_80049A74[];
+extern UnkItem dialogStepTable[];
 
 s32 func_80165B74_code_80165B74(s32 arg0) {
     s32 i;
@@ -11,7 +11,7 @@ s32 func_80165B74_code_80165B74(s32 arg0) {
     s32 res;
 
     for (i = 0; i < 13; i++) {
-        u8 *p = (u8 *)(arg0 + D_80049A74[i].id * 2);
+        u8 *p = (u8 *)(arg0 + dialogStepTable[i].id * 2);
         if ((p[0x1D] >> 7) == 0) {
             break;
         }

@@ -21,8 +21,8 @@ void releaseStaleEntries(u8 *, s32);
 void startScreenFade(u16, s16);
 M2C_UNK func_801646E0_code_801646E0(void *, M2C_UNK, M2C_UNK);
 M2C_UNK func_80164720_code_80164720(void *, s32, s32);
-M2C_UNK func_80164820_code_80164820(void *, void *);
-M2C_UNK func_8016509C_code_8016509C(s32);
+M2C_UNK initParticleBurst(void *, void *);
+M2C_UNK updateHudRow(s32);
 M2C_UNK func_801651EC_code_801651EC(s32);
 s32 func_80165A84(void);
 s32 computeBonusItemValue(void);
@@ -44,11 +44,11 @@ extern s32 D_8016D778;
 extern s32 D_8016D8BC;
 extern s32 D_8016DA00;
 extern s32 D_8016DB44;
-extern s32 D_8016DC4C;
+extern s32 hudRowsDoneMask;
 extern s32 D_80171EDC;
 extern s32 D_80171EE0;
 extern u32 D_801720F4;
-extern s32 D_8017213C;
+extern s32 hudCompleteAllRows;
 extern s32 D_80172144;
 extern M2C_UNK angleCosTable;
 extern s32 frameCounter;
@@ -94,12 +94,12 @@ void func_80165248_code_80165248(void) {
     }
     if (!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) {
         if (inputSlotMask & 0xC000) {
-            D_8017213C += 1;
+            hudCompleteAllRows += 1;
         }
         if (D_80171EDC == 0) {
             var_s0 = 0;
             do {
-                func_8016509C_code_8016509C(var_s0);
+                updateHudRow(var_s0);
                 var_s0 += 1;
             } while (var_s0 < 6);
             func_801646E0_code_801646E0((unsigned char *)(&updatePlayerFrame) + 0x188, 4, 0x600);
@@ -111,8 +111,8 @@ void func_80165248_code_80165248(void) {
         }
         switch (D_801720F4) {
         case 8:
-            if (D_8016DC4C == 0x3F) {
-                if ((M2C_FIELD(&hudRowState, u8 *, 5) & 0x3F) == D_8016DC4C) {
+            if (hudRowsDoneMask == 0x3F) {
+                if ((M2C_FIELD(&hudRowState, u8 *, 5) & 0x3F) == hudRowsDoneMask) {
                     D_80171EE0 = 0x1E;
                     D_801720F4 = 2;
                 } else {
@@ -124,12 +124,12 @@ void func_80165248_code_80165248(void) {
             temp_v1 = D_80171EE0 / 5;
             if ((temp_v1 * 5) == D_80171EE0) {
                 temp_s0_2 = 6 - temp_v1;
-                func_80164820_code_80164820((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(((unsigned char *)(&startPlayerDialogScene) + 0x18)) + (temp_s0_2 * 0x144));
+                initParticleBurst((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(((unsigned char *)(&startPlayerDialogScene) + 0x18)) + (temp_s0_2 * 0x144));
                 if (temp_s0_2 == 0) {
                     playSfxAt(M2C_FIELD(((unsigned char *)(&D_8016903C) + (((s8) M2C_FIELD(&hudRowState, u8 *, 6) % 3) * 4)), s32 *, 0), NULL, NULL);
                 }
             }
-            if (D_8017213C != 0) {
+            if (hudCompleteAllRows != 0) {
                 D_80171EE0 = 0;
             } else {
                 D_80171EE0 -= 1;
@@ -140,7 +140,7 @@ void func_80165248_code_80165248(void) {
             break;
         case 0:
             temp_a2 = D_80172144 / 10;
-            if (D_8017213C != 0) { D_80172144 += 0x32; } else { D_80172144 += 2; }
+            if (hudCompleteAllRows != 0) { D_80172144 += 0x32; } else { D_80172144 += 2; }
             temp_v0 = (D_8016B740 / 100) * 0x64;
             if (temp_v0 < D_80172144) {
                 D_80172144 = temp_v0;
@@ -170,7 +170,7 @@ void func_80165248_code_80165248(void) {
                 playSfxAt(var_a0, NULL, NULL);
             }
             func_801651EC_code_801651EC(temp_s0_3);
-            if (D_8017213C != 0) {
+            if (hudCompleteAllRows != 0) {
                 func_801651EC_code_801651EC(0);
                 func_801651EC_code_801651EC(1);
                 func_801651EC_code_801651EC(2);
@@ -180,7 +180,7 @@ void func_80165248_code_80165248(void) {
             if (D_80171EE0 == 0) {
                 if ((M2C_FIELD(&hudRowState, u8 *, 4) & 0xF) == 0xF) {
                     playSfxAt(0x102, NULL, NULL);
-                    func_80164820_code_80164820((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(&updatePlayerFrame) + 0x1DC);
+                    initParticleBurst((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(&updatePlayerFrame) + 0x1DC);
                 } else {
                     playSfxAt(0x10, NULL, NULL);
                 }

@@ -1,8 +1,9 @@
 
 
 <!-- decompdecomp:progress:start -->
-- **Progress:** 2728 matching function(s), 45 best attempt(s)
-- **Completion:** 2,728 / 2,742 functions (99.5%). 90 set aside, excluded from completion.
+- **Completion:** 2,731 / 2,742 functions (99.6%) match byte for byte.
+- **Left:** 11 functions, 11 with an attempt saved.
+- **Set aside:** 90 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->

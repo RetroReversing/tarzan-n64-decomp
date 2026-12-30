@@ -28,7 +28,7 @@ void setAnimTable(s32); /* matched callee */
 M2C_UNK func_8016B3A0_code_8015C000(M2C_UNK);       /* extern */
 M2C_UNK func_8016C82C_code_8015C000(M2C_UNK);       /* extern */
 s16 func_8016F0C8_code_8015C000(void *, void *);    /* extern */
-M2C_UNK func_80234050_code_80232008(void *, void *, s32); /* extern */
+M2C_UNK resetPlayerToHurtMode(void *, void *, s32); /* extern */
 extern s32 D_80235FA4;
 extern M2C_UNK angleCosTable;
 extern M2C_UNK angleSinTable;
@@ -173,7 +173,7 @@ extern void *trackFollowerData;
                 M2C_FIELD(playerNode, s32 *, 0x48) = tx;
                 M2C_FIELD(playerNode, s32 *, 0x4C) = ty;
                 M2C_FIELD(playerNode, s32 *, 0x50) = tz;
-                func_80234050_code_80232008(playerNode, playerAnchorNode, tz); }
+                resetPlayerToHurtMode(playerNode, playerAnchorNode, tz); }
                 func_8016B3A0_code_8015C000(1);
                 ((struct { u8 p[0xC]; s32 s; } *)temp_v0)->s = 2;
                 playerNode->flags = (u16) (playerNode->flags | 0x8000);
