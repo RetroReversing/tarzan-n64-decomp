@@ -4,6 +4,7 @@ Written in decompdecomp from the decompiled code. Written pages can be edited he
 
 ## From the project's records
 
+- [How the code works](code.md)
 - [Audio](audio.md)
 - [Graphics](graphics.md)
 - [Collision](collision.md)
