@@ -1,5 +1,5 @@
-#include "common_local_source_296352743792.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef union {
     struct {
         unsigned int w0;
@@ -138,3 +138,4 @@ void flushDrawEntries(void) {
         }
     } while (best >= 0);
 }
+

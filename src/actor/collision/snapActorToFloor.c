@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 getFloorDistance(void *actor);
 
 /* Snaps the actor down onto the floor if the floor is within a small range below it. Returns 1 if it snapped. */

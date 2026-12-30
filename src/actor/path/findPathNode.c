@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void *findPathSegmentAtTime(void *, s32);
 extern s32 * volatile trackPathTable;
 
@@ -7,3 +7,4 @@ extern s32 * volatile trackPathTable;
     s32 segmentOffset = trackPathTable[pathIndex + 1];
     return findPathSegmentAtTime((s8 *)&trackPathTable[pathIndex + 1] + segmentOffset, time);
 }
+

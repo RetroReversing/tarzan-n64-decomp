@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern s32 cameraYawRateAccel;
 extern s32 cameraYawRateTarget;
 extern s32 cameraYawRateDecel;
@@ -27,3 +27,4 @@ extern void *playerNode;
     }
     *(s32 *)((char *)playerNode + 0x14) += cameraYawRate >> 8;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to audioInitVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 a; u8 pad[0x5F]; u8 b60; u8 b61; u8 pad2[6]; } Voice;
 extern u32 (*audioAllocFn)(s32, s32);
@@ -47,3 +47,4 @@ void audioInitVoices(u16 voiceCount, u32 sampleRate) {
     bzero(block, 0x298);
     osWritebackDCache(audioStateBlockPtr, 0x298);
 }
+

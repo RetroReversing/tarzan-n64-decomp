@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void *allocTemplateOwnedBlock();
 void *findComponentByTag();
 s32 advanceSequence();
@@ -19,3 +19,4 @@ s32 advanceSequence();
     }
     return NULL;
 }
+

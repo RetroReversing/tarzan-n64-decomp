@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 void playSfxAt(s32, s32, s32);
 void spawnActor(s32, s32, s32, s32, s32);
 void freeActor(void *);
@@ -78,3 +78,4 @@ void updateSprayActor(Obj *self) {
         freeActor(self);
     }
 }
+

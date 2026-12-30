@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void syncGfxTask(s32);
 extern void initScreenMode(void);
 extern s32 frameCounter;
@@ -27,3 +27,4 @@ extern s32 screenWidth;
     }
     activeViewDesc = view;
 }
+

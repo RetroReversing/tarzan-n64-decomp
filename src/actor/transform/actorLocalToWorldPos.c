@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void angleToRotMatrixOrder0(void *, void *);
 void angleToRotMatrixOrder1(void *, void *);
 void angleToRotMatrix(void *, void *);
@@ -42,3 +42,4 @@ static __inline__ void mat_mul(s16 *m, s16 *v, s16 *o) {
     outPos[1] = *(s32 *)((char *)actor + 0x18) + rotatedVec[1];
     outPos[2] = *(s32 *)((char *)actor + 0x1C) + rotatedVec[2];
 }
+

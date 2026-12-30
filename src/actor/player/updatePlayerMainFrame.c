@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 buttonsPressed;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
@@ -36,3 +36,4 @@ static __inline__ s32 tryEnterMode35(void) {
         advanceAnimScript();
     }
 }
+

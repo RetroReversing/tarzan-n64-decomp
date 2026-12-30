@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void *attachActorDataBlock(s32, s32);
 extern s16 encodeObjectRef(s32);
 extern s32 cameraState;
@@ -32,3 +32,4 @@ extern s32 cameraState;
   }
   return block;
 }
+

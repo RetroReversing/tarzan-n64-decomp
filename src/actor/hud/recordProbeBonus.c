@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 val;
     u8 unk7 : 1;
@@ -30,7 +30,7 @@ s32 areAllBonusItemsMaxed(void);
 s32 computeBonusItemValue(void);
 extern u8 bonusTickCounter;
 extern BonusItem bonusItems[];
-extern HudRow hudRowState;
+extern HudRow hudRowFlags;
 extern s8 probeMode;
 extern s32 timeBonusTier;
 extern u32 score[];
@@ -44,11 +44,12 @@ extern u32 score[];
     if (areAllBonusItemsMaxed() != 0) {
         ((BonusTableView *)bonusItems)->flags.bits |= 1 << (timeBonusTier + 3);
     }
-    if (hudRowState.lo6 == 0x3F) {
+    if (hudRowFlags.lo6 == 0x3F) {
         bonusItems[probeMode].bits |= 1 << timeBonusTier;
     }
     bonusTickCounter++;
-    if ((bonusTickCounter & 1) && (hudRowState.lo4 != 0xF)) {
+    if ((bonusTickCounter & 1) && (hudRowFlags.lo4 != 0xF)) {
         bonusTickCounter++;
     }
 }
+

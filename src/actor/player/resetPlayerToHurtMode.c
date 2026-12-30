@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void *playSfxAt(s32, void **, void *);
 void releaseBankSlot(void *, s32);
 void func_8016C75C_code_8015C000(s32);
@@ -41,8 +41,8 @@ extern s32 startupDataBlockA;
 extern s32 gAltStateBlockPtr;
 extern ModeEntry D_80236580[];
 extern s32 D_80236734;
-extern s32 chargeActive;
-extern s32 chargeFrames;
+extern s32 playerChargeActive;
+extern s32 playerChargeFrames;
 extern s32 D_80236744;
 extern s32 D_80236754;
 extern s32 assetBlockBase;
@@ -79,7 +79,7 @@ void resetPlayerToHurtMode(void) {
     playerAnchorNode->unk4 = assetBlockBase + 0x2F4;
     playerAnchorNode->unk0 = 0xA;
     playerNode->unk70 = 0;
-    chargeFrames = 0;
+    playerChargeFrames = 0;
     D_80236744 = 0;
     playerHurtType = 5;
     playerMode = 2;
@@ -93,7 +93,7 @@ void resetPlayerToHurtMode(void) {
     camFlags->unk50 = 0;
     *(s32 *)((u8 *)playerNode + 0x6C) = -0x40;
     toggleButtonMask = 0;
-    chargeActive = 0;
+    playerChargeActive = 0;
     releaseBankSlot((void *)cameraState[0], 2);
     func_8016C82C_code_8015C000(2);
     func_8016C82C_code_8015C000(6);
@@ -101,3 +101,4 @@ void resetPlayerToHurtMode(void) {
     playerHurtReactionPending = 0;
     playSfxAt(0x1B0, &playerHitSoundHandle, playerNode->pos);
 }
+

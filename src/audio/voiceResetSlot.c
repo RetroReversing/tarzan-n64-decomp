@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to voiceResetSlot in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 *audioVoiceBase;
 #define FIELD(p, T, off) (*(T *)((u8 *)(p) + (off)))

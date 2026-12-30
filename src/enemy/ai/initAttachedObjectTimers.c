@@ -1,5 +1,5 @@
-#include "common_code_80240000_D1E20.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0xE]; u16 flags; s32 stamp; } AttachedObj;
 typedef struct { u8 pad0[0xC]; s32 timeA; s32 timeB; } TimingTemplate;
 typedef struct { u8 pad0[0x10]; TimingTemplate *timing; } TimingLink;

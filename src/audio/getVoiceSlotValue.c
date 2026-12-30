@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_802358B8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to getLockedSlotValue in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES

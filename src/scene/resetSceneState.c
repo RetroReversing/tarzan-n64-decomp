@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern M2C_UNK boneTransformState;
 extern s32 displayConfigVariant;
 extern M2C_UNK dialogVoiceSuppressed;
 extern s32 selectedBonusEntry;
-extern s32 D_800DD240;
+extern s32 requestedCameraViewMode;
 extern s32 currentAnimIndex;
 extern s32 animSceneEntry;
 
@@ -29,8 +29,9 @@ extern s32 animSceneEntry;
     memsetBytes(&boneTransformState, 0, 0x11C);
     currentAnimIndex = 2;
     selectedBonusEntry = 1;
-    D_800DD240 = 0;
+    requestedCameraViewMode = 0;
     animSceneEntry = -1;
     initAnimSceneEntry();
     displayConfigVariant = 0;
 }
+

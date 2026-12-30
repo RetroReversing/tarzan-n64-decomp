@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 s32 isTouchingPlayer(void *);
@@ -78,3 +78,4 @@ typedef struct {
         }
     }
 }
+

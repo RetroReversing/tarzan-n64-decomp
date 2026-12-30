@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DB590.h"
-
+#include "decompdecomp_sync_4a3d6ac1d79c5723394d.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -70,3 +70,4 @@ typedef struct {
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_103DB0.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,14 +22,15 @@ s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 extern s32 wobblePhase;
 
-void updateActorWobbleAndCull(void *arg0) {
-    void *temp_v1;
+/* Updates the actor's wobble phase (shared wobblePhase, halved and masked to 4 bits) in its component, then frees the actor once it is out of bounds. */ void updateActorWobbleAndCull(void *actor) {
+    void *component;
 
-    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, s16 *, 0xC) = (s16) (((s32) wobblePhase >> 1) & 0xF);
+    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s16 *, 0xC) = (s16) (((s32) wobblePhase >> 1) & 0xF);
     }
-    if (isActorOutOfBounds(arg0) != 0) {
-        freeActor(arg0);
+    if (isActorOutOfBounds(actor) != 0) {
+        freeActor(actor);
     }
 }
+

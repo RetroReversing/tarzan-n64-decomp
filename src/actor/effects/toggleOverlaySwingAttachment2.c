@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to startSwingAttachment (matched), with its names changed by decompdecomp */
 /* identical to enterTurretAttackMode (matched), with its names changed by decompdecomp */
 extern void *findComponentByTag(void *, s32);
@@ -33,3 +33,4 @@ extern void updateSwingAttachmentOverlay2(void);
         }
     }
 }
+

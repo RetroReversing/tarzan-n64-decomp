@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 requestDialogClose();
 s32 getContButtonsForSlot();
@@ -7,7 +7,7 @@ s32 advanceInputSequence();
 s32 orValuesByMask();
 s32 noopInputFlush();
 extern char controlSchemeButtonMasks[];
-extern s32 D_80086610;
+extern s32 contSlot1State;
 extern s32 inputSlotMask;
 extern s32 buttonLatchFlags;
 extern s32 inputSlotRaw;
@@ -38,7 +38,7 @@ extern s32 controlSchemeIndex;
     if ((contSlot0State >= 6) && (dialogVoiceSuppressed == 0)) {
         dialHoldFlags |= 1;
     }
-    padBits = getContButtonsForSlot(&D_80086610);
+    padBits = getContButtonsForSlot(&contSlot1State);
     prevLatch = buttonLatchFlags;
     prevPadBits = prevPadButtons;
     inputSlotMask = inputBits;
@@ -48,3 +48,4 @@ extern s32 controlSchemeIndex;
     inputSlotRaw = prevLatch ^ inputBits;
     contRawButtonsChanged = prevPadBits ^ padBits;
 }
+

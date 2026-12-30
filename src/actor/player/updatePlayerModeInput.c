@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     void (*fn)(void);
     s32 unk4;
@@ -96,3 +96,4 @@ void updatePlayerModeInput(void) {
     playerModeTable[playerMode].fn();
     easeCameraAngles();
 }
+

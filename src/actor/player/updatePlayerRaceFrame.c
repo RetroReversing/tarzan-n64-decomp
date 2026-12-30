@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802416B8_code_80240000_11C3C0(void); /* matched callee */
+void stepPlayerMeterToTarget(void); /* matched callee */
 M2C_UNK func_80167E88_code_8015C000();              /* extern */
 M2C_UNK func_80169EA8_code_8015C000(void *);        /* extern */
 M2C_UNK advanceAnimScript();              /* extern */
@@ -45,7 +45,8 @@ extern u16 prevPlayerMode;
         bcdRaceTimer = 0;
         return;
     }
-    func_802416B8_code_80240000_11C3C0();
+    stepPlayerMeterToTarget();
     func_80241714_code_80240000_11C3C0();
     advanceAnimScript();
 }
+

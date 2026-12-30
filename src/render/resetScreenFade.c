@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 cameraFadeBlendLevel;
 extern s32 D_80086704;
@@ -22,3 +22,4 @@ extern s32 D_800FE62C;
     cameraFadeBlendLevel = 0x1000;
     cameraFadeBlendLevelMirror = 0x1000;
 }
+

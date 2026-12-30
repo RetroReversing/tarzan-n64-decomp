@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Walks the sound slot list, unlinking each slot and saving its volume-like field. Slots with a voice handle also get that voice flagged. Only runs once the scene's sound groups are ready. */
 typedef struct SoundSlot {
     struct SoundSlot *next;

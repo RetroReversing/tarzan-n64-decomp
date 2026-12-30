@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[4];
 } Sub16;
@@ -47,7 +47,7 @@ typedef struct {
     s16 b;
 } Pair16;
 
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s8 coinCount;
 extern s32 assetBlockBase;
 extern Pair16 D_80173624[];
@@ -91,7 +91,7 @@ extern MenuList D_801920A0;
     D_80191A64[0].unkC = 0x202A;
     D_80190748 = &D_80191A64[1];
     D_80191A64[0].unkA6 = 1;
-    *((s8 *)&hudRowState + 6) = 0;
+    *((s8 *)&hudRowFlags + 6) = 0;
     D_80191A64[0].unk6C = -0x3C;
     D_80191A64[1].unkA6 = 1;
     D_80191A64[1].unk54 = 0x3200;
@@ -105,3 +105,4 @@ extern MenuList D_801920A0;
     D_80191A64[0].unk10 = assetBlockBase + 0x57C;
     D_80191A64[1].unk10 = assetBlockBase + 0x6C;
 }
+

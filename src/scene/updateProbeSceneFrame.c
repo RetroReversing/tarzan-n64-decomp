@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK updateSceneFrame();                            /* extern */
 /* Runs one scene frame update; updateDialogFrame calls it instead of updateSceneFrame when probeMode is 0xB. */ void updateProbeSceneFrame(void) {
     updateSceneFrame();
 }
+

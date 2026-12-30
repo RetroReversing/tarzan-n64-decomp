@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void stopSoundEntityLocked(s32);
 void popAndUnloadSceneGroup(void);
 void heapFree(void *);
@@ -17,3 +17,4 @@ extern s32 animSceneEntry;
         *entryPtr = -1;
     }
 }
+

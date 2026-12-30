@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern s32 playerSpeedAccel;
 extern s32 playerSpeedTarget;
 extern s32 playerSpeedDecel;
@@ -22,3 +22,4 @@ extern void *playerNode;
     }
     *(s32 *)((s8 *)playerNode + 0x14) += playerSpeedCurrent;
 }
+

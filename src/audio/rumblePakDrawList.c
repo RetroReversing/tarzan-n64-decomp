@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void resetRumbleCursor(void);
 void setRumblePakScrollArrows(s32, s32);
 void appendDrawListText(void *, u8, u32);
@@ -7,7 +7,7 @@ void setRumbleCursorRow(s32);
 void setRumbleFreeBlocks(s32, s32, s32);
 extern s32 rumblePakListTopIndex;
 extern char sEmptyPakEntryName[];
-extern char D_80069A50[];
+extern char pakNoteTable[];
 extern u8 pakEntries[];
 extern char D_80069C51[];
 extern char D_80069C62[];
@@ -38,7 +38,7 @@ extern s32 pakFileIndex;
         slot = row + rumblePakListTopIndex;
         entryOffset = slot * 0x17;
         if (*(pakEntries + entryOffset) != 0) {
-            appendDrawListText(D_80069C51 + entryOffset, *(D_80069C62 + entryOffset), *(u32 *)(D_80069A50 + (slot << 5)) >> 8);
+            appendDrawListText(D_80069C51 + entryOffset, *(D_80069C62 + entryOffset), *(u32 *)(pakNoteTable + (slot << 5)) >> 8);
         } else {
             appendDrawListText(sEmptyPakEntryName, 0, 0);
         }
@@ -52,7 +52,7 @@ extern s32 pakFileIndex;
     nameOffset = 0;
     do {
         if (*(pakEntries + nameOffset) != 0) {
-            freeBlocks -= *(u32 *)(D_80069A50 + sizeOffset) >> 8;
+            freeBlocks -= *(u32 *)(pakNoteTable + sizeOffset) >> 8;
         }
         sizeOffset += 0x20;
         entryIndex += 1;
@@ -60,3 +60,4 @@ extern s32 pakFileIndex;
     } while (entryIndex < 0x10);
     setRumbleFreeBlocks(freeBlocks, nameOffset, sizeOffset);
 }
+

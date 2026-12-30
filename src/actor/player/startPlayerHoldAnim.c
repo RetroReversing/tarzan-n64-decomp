@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -96,3 +96,4 @@ void startPlayerHoldAnim(void) {
     M2C_FIELD(playerMeter, s32 *, 0x24) = 4;
     M2C_FIELD(playerMeter, s8 *, 0xD) = 0;
 }
+

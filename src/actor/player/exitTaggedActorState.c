@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct Node {
     char pad0[0x60];
     struct Node *unk60;
@@ -91,3 +91,4 @@ void exitTaggedActorState(void) {
     }
     playerTaggedActor = 0;
 }
+

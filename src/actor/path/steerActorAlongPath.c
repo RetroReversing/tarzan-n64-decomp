@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct PathNode { s32 x; s32 y; s32 z; s32 f0C; s32 f10; s32 f14; s32 f18; } PathNode;
 typedef struct Actor { u8 pad0[0x75]; u8 pathReverse; u8 pad1[0x2A]; s16 pitchAngle; s16 yawAngle; u8 pad2[0x68]; s32 pathNodeIndex; s32 pathId; } Actor;
 

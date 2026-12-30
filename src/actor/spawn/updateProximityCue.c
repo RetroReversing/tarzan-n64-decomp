@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -100,3 +100,4 @@ void updateProximityCue(ProximityActor *zone) {
         func_802427E8_code_80240000_142EF0(&zone->sub->pos, &zoneComp->angleX, &zoneComp->unk14);
     }
 }
+

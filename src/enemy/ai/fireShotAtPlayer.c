@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E4340.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char p[0xC]; s16 objType; char p1[2]; s32 dataPtr; Vec3 pos; char p2[0x86]; s16 mA6; } ShotObject;
 typedef struct { char p[0x38]; ShotObject *object; } Shooter;
@@ -53,3 +53,4 @@ void *spawnComponent(void *, s32, s32);
         projectile->pos = shooter->object->pos;
     }
 }
+

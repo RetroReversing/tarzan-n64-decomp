@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 extern s32 hudHealth;
 extern s32 hudHealthMax;
 extern s32 D_80192090;
@@ -56,3 +56,4 @@ void resetHealthBarHud(void) {
     D_80190872 = 0x3F;
     D_80190873 = 0xF;
 }
+

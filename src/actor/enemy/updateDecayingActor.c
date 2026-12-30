@@ -1,5 +1,5 @@
-#include "common_local_source_296352745459.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 /* identical to updateDecayingActorAlt (matched), with its names changed by decompdecomp */
 /* identical to updateDecayingActor (matched), with its names changed by decompdecomp */
 typedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;
@@ -23,3 +23,4 @@ void freeActorWithLinkedFlag(void *);
         }
     }
 }
+

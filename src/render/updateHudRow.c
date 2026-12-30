@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void func_80165078_code_80165078(void *, s32); /* extern */
 extern s32 hudRowsDoneMask;
 extern void *hudRowEntries[];
 extern s32 hudCompleteAllRows;
 extern s32 angleCosTable[];
-extern u8 hudRowState[];
+extern u8 hudRowFlags[];
 extern s32 wobblePhase;
 
 /* Updates one HUD row: advances its progress counter (at +0x58, 8.8 fixed point) and marks the
@@ -27,7 +27,7 @@ void updateHudRow(s32 rowIndex) {
     if (((newProgress >> 8) >= 0x4E) || (hudCompleteAllRows != 0)) {
         hudRowsDoneMask |= 1 << rowIndex;
         if (!wasDone) {
-            if ((hudRowState[5] >> rowIndex) & 1) {
+            if ((hudRowFlags[5] >> rowIndex) & 1) {
                 playSfxAt(0xE6, NULL, NULL);
             } else {
                 playSfxAt(0xE7, NULL, NULL);
@@ -36,7 +36,7 @@ void updateHudRow(s32 rowIndex) {
         *(s32 *)(row + 0x58) = *(u8 *)(row + 0x5B) | 0x4E00;
     }
     func_80165078_code_80165078(row, 0x3C);
-    if ((hudRowState[5] >> rowIndex) & 1) {
+    if ((hudRowFlags[5] >> rowIndex) & 1) {
         *(u16 *)(row + 0xE) &= 0xFBDE;
         return;
     }

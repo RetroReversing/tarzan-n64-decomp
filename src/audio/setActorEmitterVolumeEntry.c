@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ M2C_UNK setSoundEmitterVolume(s32);                         /* extern */
 /* Table entry: passes the actor's sound emitter (actor+0x24) to setSoundEmitterVolume; the volume is passed through from the caller. */ void setActorEmitterVolumeEntry(s32 actor) {
     setSoundEmitterVolume(actor + 0x24);
 }
+

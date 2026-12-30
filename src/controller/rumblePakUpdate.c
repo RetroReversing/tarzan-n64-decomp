@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u8 rumblePakStateBytes[];
 extern u8 rumblePakTimer;
 extern char D_80069858[];
@@ -303,3 +303,4 @@ s32 rumblePakUpdate(void) {
 L_ret:
     return ret;
 }
+

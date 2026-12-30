@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void startPadRumble(s32, s32, s8);
 void func_80169EA8_code_8015C000(s32);
 void recordHitScore(s32, s32);
@@ -95,3 +95,4 @@ static inline s32 checkHurtOrGround(void) {
     }
     advanceAnimScript();
 }
+

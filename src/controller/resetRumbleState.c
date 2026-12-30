@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u8 rumbleFramesLeft[];
 extern u8 rumbleElapsed[];
 extern u8 rumblePakRetryCooldown[];
@@ -18,3 +18,4 @@ extern u8 rumbleFlags[];
         }
     }
 }
+

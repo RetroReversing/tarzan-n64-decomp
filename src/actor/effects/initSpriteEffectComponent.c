@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 *assetBlockBase;
 void *spawnComponent(void *, s32, s32);
 s32 Rand_Range(s32);
@@ -29,3 +29,4 @@ void initSpriteEffectComponent(void *owner) {
         *(s32 *)(*(u8 **)((u8 *)owner + 0x38) + 0x18) -= 0x20;
     }
 }
+

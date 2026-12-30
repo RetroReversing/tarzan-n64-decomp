@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801612E8_code_801612E8(void); /* matched callee */
+void loadFollowCameraAssets(void); /* matched callee */
 void setupFollowCamera(void); /* matched callee */
 void func_80163754_code_80163754(void); /* matched callee */
 void initCameraState(u8 *, s32); /* matched callee */
@@ -47,7 +47,7 @@ extern M2C_UNK D_80168824;
     if (gCheatFlags < 0) {
         func_801644C8_code_801644C8();
     }
-    func_801612E8_code_801612E8();
+    loadFollowCameraAssets();
     func_80163754_code_80163754();
     loadSlotScreenAssets();
 
@@ -61,3 +61,4 @@ D_80171ED8 = 0;
     resetTextRenderState();
     startScreenFade(1U, 0x100);
 }
+

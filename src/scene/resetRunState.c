@@ -1,9 +1,9 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u16 gStartingCoins;
 extern s32 displayConfigVariant;
 extern s32 gCheatFlags;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s8 timerFrameRate;
 extern s32 hudAllRowsFlag;
 extern s16 dialogInputFlags;
@@ -26,7 +26,7 @@ void resetRunState(void) {
     startCoins = gStartingCoins;
     modeFlag = displayConfigVariant;
     gCheatFlags = 0;
-    hudRowState = 0;
+    hudRowFlags = 0;
     timeBonusTier = probeMode = 1;
     bonusTickCounter = -1;
     hudAllRowsFlag = 0;
@@ -41,3 +41,4 @@ void resetRunState(void) {
     }
     timerFrameRate = timerStart;
 }
+

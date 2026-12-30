@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to voiceStoreParam in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u8 midiControllerBanks[][16][0x86];
 extern u8 midiGlobalControllers[][0x86];
@@ -11,3 +11,4 @@ extern u8 midiGlobalControllers[][0x86];
         midiGlobalControllers[channel][param] = value & 0x7F;
     }
 }
+

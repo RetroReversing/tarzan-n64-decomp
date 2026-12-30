@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void resetTimedSequence(s32); /* extern */
 s32 voiceStoreParam(s32, u8, u8, u8);       /* extern */
 extern u8 sndVoiceMode;

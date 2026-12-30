@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to func_80157C58_code_80132000 in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -30,3 +30,4 @@ void func_801612E8_code_801612E8(void) {
     loadAssetObjectFromRecord(&D_80167710);
     initFollowCameraState();
 }
+

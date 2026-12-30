@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11DDB0.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,14 +20,15 @@ extern f32 m2c_fbits;
 
 void * findComponentByTag(void *, s32); /* matched callee */
 s32 freeActor(void *); /* matched callee */
-s32 func_80168D00_code_8015C000(M2C_UNK *, s32);    /* extern */
+s32 isPosInProbeZone(M2C_UNK *, s32);    /* extern */
 extern M2C_UNK camTargetPosX;
 
-void freeActorOutsideProbeZone(void *arg0) {
-    void *temp_v0;
+/* Frees the actor when it has a 0x200 component and the probe-zone check on the camera target position with that component's offset fails. */ void freeActorOutsideProbeZone(void *actor) {
+    void *component;
 
-    temp_v0 = findComponentByTag(arg0, 0x200);
-    if ((temp_v0 != NULL) && (func_80168D00_code_8015C000(&camTargetPosX, M2C_FIELD(temp_v0, s32 *, 0x18) + 0x20) == 0)) {
-        freeActor(arg0);
+    component = findComponentByTag(actor, 0x200);
+    if ((component != NULL) && (isPosInProbeZone(&camTargetPosX, M2C_FIELD(component, s32 *, 0x18) + 0x20) == 0)) {
+        freeActor(actor);
     }
 }
+

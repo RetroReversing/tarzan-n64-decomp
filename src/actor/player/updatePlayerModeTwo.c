@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 s32 func_80169EA8_code_8015C000(s32);           /* extern */
 s32 advanceAnimScript(void);          /* extern */
 s32 func_80171034_code_8015C000(s32);           /* extern */
 s32 func_80171BAC_code_8015C000(void);          /* extern */
-void func_802411C0_code_80240000_E1400(void);   /* extern */
+void stepPlayerMeterForCamera(void);   /* extern */
 void advanceCameraAnchorByHeading(void);        /* extern */
 extern void (*D_802473B4)(void);
 extern void (*D_802473C4)(void);
@@ -21,7 +21,7 @@ void updatePlayerModeTwo(void) {
         playerMode = 1;
         D_802473B4();
     } else {
-        func_802411C0_code_80240000_E1400();
+        stepPlayerMeterForCamera();
         advanceCameraAnchorByHeading();
         if (advanceAnimScript() != 0) {
             prevPlayerMode = playerMode;

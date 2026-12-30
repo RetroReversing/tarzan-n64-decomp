@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to insertOrCountEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 workerLockAcquire();
 s32 workerLockRelease();
@@ -73,3 +73,4 @@ block_15:
     workerLockRelease();
     return 1;
 }
+

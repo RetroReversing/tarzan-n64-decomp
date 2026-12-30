@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 extern void *playerMeter;
 
 /* Eases the player meter's value one step toward its target: down by fallStep when above, up by riseStep when below. */
@@ -25,3 +25,4 @@ void updatePlayerMeterValue(void) {
         }
     }
 }
+

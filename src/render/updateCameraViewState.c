@@ -1,5 +1,5 @@
-#include "common_local_source_296352743897.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[5];
 } Copy20;
@@ -16,7 +16,7 @@ extern s32 lastCameraViewMode;
 extern u8 camTargetPosX[];
 extern Copy20 cameraRotSnapshot;
 extern Copy12 cameraLastActorPos;
-extern s32 D_800DD240;
+extern s32 requestedCameraViewMode;
 extern Copy12 lastActorPos;
 extern Copy20 *lastViewMatrix;
 
@@ -26,7 +26,7 @@ extern Copy20 *lastViewMatrix;
     s32 step;
     s32 level;
 
-    modePtr = &D_800DD240;
+    modePtr = &requestedCameraViewMode;
     if (*modePtr != lastCameraViewMode) {
         setCameraViewMode(*modePtr & 0xFF);
         lastCameraViewMode = *modePtr;
@@ -51,3 +51,4 @@ extern Copy20 *lastViewMatrix;
         }
     }
 }
+

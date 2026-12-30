@@ -1,12 +1,12 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8008F2D4 in TWINE (matched), with its names changed by decompdecomp */
 void initSoundHandlePool(void);
 void initVoiceAllocator(void);
 void clearVoiceTables(void);
 extern s32 audioPoolSize;
 extern s8 cameraViewMode;
-extern u8 D_8009E7F4[];
+extern u8 sndVoiceRampStart[];
 extern u8 sndVoiceTargetVolume[];
 extern u8 seqPlayerDataPtrs[];
 extern u8 seqPlayerStates[];
@@ -102,7 +102,7 @@ extern s16 D_800E18C6;
     defaultVolume = 0x7F0000;
     offset = 0;
     do {
-        *(s32 *)(D_8009E7F4 + offset) = 0;
+        *(s32 *)(sndVoiceRampStart + offset) = 0;
         *(s32 *)(sndVoiceTargetVolume + offset) = 0;
         *(s32 *)(seqPlayerDataPtrs + offset) = 0;
         *(seqPlayerStates + offset) = defaultMode;
@@ -131,3 +131,5 @@ extern s16 D_800E18C6;
     } while (i >= 0);
     clearVoiceTables();
 }
+
+

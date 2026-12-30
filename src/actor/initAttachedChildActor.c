@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_104C70.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x38];
     SpawnComponent *child;
@@ -33,3 +33,4 @@ void initAttachedChildActor(void *actor) {
         self->bobIndex = 0;
     }
 }
+

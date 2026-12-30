@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* adapted from similar verified C in updatePlayerAnchorControl (matched), with its names changed by decompdecomp */
 void updatePlayerAnchorFollow(s32, s32);
 extern s32 buttonsHeld;
@@ -59,3 +59,4 @@ void updatePlayerAnchorControlAlt(void) {
     }
     updatePlayerAnchorFollow(moveSpeed, liftStep);
 }
+

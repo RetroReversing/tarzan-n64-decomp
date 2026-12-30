@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void loadAssetObjectFromRecord(void *record);
 void initSlotHandles(void *handles);
 void queueIdleLoadAndDrain(void *handles);
@@ -22,3 +22,4 @@ void loadSlotScreenAssets(void) {
     initSlotHandles(&D_801681A4);
     queueIdleLoadAndDrain(&D_801681A4);
 }
+

@@ -1,15 +1,15 @@
-#include "common_local_source_296352746144.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 dialogVoiceSuppressed;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s8 bonusTickCounter;
 extern s32 animSceneEntry;
 extern s32 menuIdleFrames;
 extern s32 D_80172140;
 void fadeOutDialogScene(s32 *);
-void func_80163904_code_80163904(void *);
+void updateMenuChildObject(void *);
 void startScreenFade(u16 fadeFlags, s16 fadeRate);
-s32 func_8015EAD4_code_8015EAD4(s32, s32);
+s32 findDialogStepIndex(s32, s32);
 extern char D_8005A16C[];
 extern char D_8005A170[];
 extern char gIdleModeTable[];
@@ -30,12 +30,12 @@ void updateIdleModeCycle(void *arg0) {
         if (buttonsPressed.modeIndex >= 3) {
             buttonsPressed.modeIndex = 0;
         }
-        bonusTickCounter = func_8015EAD4_code_8015EAD4(*(s32 *)(D_8005A16C + buttonsPressed.modeIndex * 0xC), 0);
-        hudRowState = *(s32 *)(D_8005A170 + buttonsPressed.modeIndex * 0xC);
+        bonusTickCounter = findDialogStepIndex(*(s32 *)(D_8005A16C + buttonsPressed.modeIndex * 0xC), 0);
+        hudRowFlags = *(s32 *)(D_8005A170 + buttonsPressed.modeIndex * 0xC);
         dialogVoiceSuppressed = *(s32 *)(gIdleModeTable + buttonsPressed.modeIndex * 0xC);
         fadeOutDialogScene(&animSceneEntry);
         startScreenFade(2U, 0x100);
         D_80172140 = 0x12;
     }
-    func_80163904_code_80163904(arg0);
+    updateMenuChildObject(arg0);
 }

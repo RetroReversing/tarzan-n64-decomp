@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80044A0C in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseResourceById in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseResourceById in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -134,3 +134,6 @@ typedef struct
 
   return result;
 }
+
+
+

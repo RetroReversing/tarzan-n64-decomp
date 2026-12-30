@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8008EF6C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void clipIndexToFixed(u32 *);
 extern u8 seqPlayerStates;
@@ -129,3 +129,4 @@ block_18: {
     }
     }
 }
+

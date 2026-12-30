@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800663A0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007FBE0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000FB90 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@
 /* Returns the RSP status register (SP_STATUS_REG at 0xA4040010), read through a volatile pointer. */ s32 getRspStatus(void) {
     return *(volatile s32 *)0xA4040010;
 }
+

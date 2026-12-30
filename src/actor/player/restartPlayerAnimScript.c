@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0C6DF8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,7 +24,7 @@ extern M2C_UNK tickPlayerAnimState;
 
 /* Restarts the player's animation script: plays animation 1 from the script's command table, sets
  * the timer and command index to -1, then advances the script once. */
-void restartPlayerAnimScript(void) {
+/* Restarts the player's animation script: plays animation 1 from the script's command table, sets the timer and command index to -1, then advances the script once. */ void restartPlayerAnimScript(void) {
     playerAnimId = 1;
     M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) M2C_FIELD(&tickPlayerAnimState, s32 *, 0x30);
     M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;

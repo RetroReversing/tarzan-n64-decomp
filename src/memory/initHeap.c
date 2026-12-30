@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void *allocQuadBlock(s32, char *);
 extern char quadBlockHeap[];
 extern s32 freeListHead;
@@ -54,3 +54,4 @@ void initHeap(s32 heapBytes) {
         size--;
     } while (size != 0);
 }
+

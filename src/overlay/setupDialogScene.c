@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,7 +37,7 @@ extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
 extern u8 dmaReplyQueue[];
 extern u8 followPathAt[];
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s8 probeMode;
 extern s32 displayConfigVariant;
 
@@ -55,9 +55,9 @@ void setupDialogScene(void) {
         probeMode = (s8) M2C_FIELD(step, s32 *, 0);
         rowState = M2C_FIELD(step, s32 *, 4);
         if (rowState != -1) {
-            hudRowState = rowState;
+            hudRowFlags = rowState;
         } else {
-            hudRowState = 0;
+            hudRowFlags = 0;
         }
     }
     dialogInputFlags = 0;

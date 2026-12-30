@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80091654 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void setSoundVoiceVolume(u8, u16, u8, u8, s32);
 extern unsigned char sSoundEntities[];
@@ -103,3 +103,4 @@ void updateSoundSlot(s32 value, s32 param, s32 key, s32 mode)
   }
 
 }
+

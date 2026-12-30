@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to osEepromLongRead in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromLongRead in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -42,3 +42,4 @@ loop_1:
     }
     return result;
 }
+

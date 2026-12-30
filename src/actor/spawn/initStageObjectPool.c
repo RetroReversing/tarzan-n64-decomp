@@ -1,5 +1,5 @@
-#include "common_local_source_296352743643.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
@@ -31,7 +31,7 @@ extern s32 D_800DD1F4;
 extern Obj *gStageObjectDef;
 extern void *itemCallbacks;
 extern TableRow * volatile stageObjectRowTable;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern u16 activeObjectSlotSel;
 extern s8 probeMode;
 extern u16 actorPoolStart;
@@ -84,10 +84,11 @@ done:
     row = stageObjectRowTable;
     activeObjectSlotSel = hudDefault;
     e = gStageObjectDef->unk8;
-    idx = hudRowState;
+    idx = hudRowFlags;
     D_800DD1F4 = e;
     rowValue = row[idx].unk0;
     if (rowValue != -1) {
         activeObjectSlotSel = rowValue;
     }
 }
+

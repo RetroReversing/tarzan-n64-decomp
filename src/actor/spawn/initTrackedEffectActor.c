@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E37AC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct G_ G_;
 struct G_ { char p[0xC]; u16 mC; u16 mE; s32 m10; G_ *m14; s32 m18; s32 m1C; char p2[0x86]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; };
 typedef struct { char p[0x38]; G_ *m38; } O_;
@@ -13,7 +13,7 @@ typedef struct { s32 p[5]; s32 m14; s32 m18; R_ *m1C; s32 m20[8]; s32 m40[4]; } 
 typedef struct { s32 v[4]; } V4_;
 typedef struct { s32 m0; s32 m4; s32 m8; } V3_;
 extern u8 * volatile D_8008A7A8;
-extern s32 hudRowState[];
+extern s32 hudRowFlags[];
 typedef struct { s32 x; s32 y; s32 z; s32 pad[6]; } T_;
 extern T_ D_8024701C[];
 extern s32 assetBlockBase;
@@ -40,13 +40,13 @@ typedef struct { char c[28]; } E28_;
     s32 *pathComp;
     s32 phase;
     volatile D_ *d = (volatile D_ *)D_8008A7A8;
-    s32 rowIndex = hudRowState[0];
+    s32 rowIndex = hudRowFlags[0];
     u8 *dataBase = D_8008A7A8;
     { s32 srcOff1 = d->m8; s32 srcOff2; do { srcOff2 = d->mC; } while (0);
     { s32 z = D_8024701C[rowIndex].z; actor->m38->m1C = z + 0xBB8; }
     a = (s32)(dataBase + (srcOff1 + 8)); b = (s32)(dataBase + (srcOff2 + 0xC)); }
-    actor->m38->m14 = (G_ *) D_8024701C[hudRowState[0]].x;
-    actor->m38->m18 = D_8024701C[hudRowState[0]].y;
+    actor->m38->m14 = (G_ *) D_8024701C[hudRowFlags[0]].x;
+    actor->m38->m18 = D_8024701C[hudRowFlags[0]].y;
     actor->m38->mE |= 0x1800;
     actor->m38->mE &= 0x7FFF;
     actor->m38->mA6 = 3;
@@ -109,3 +109,4 @@ typedef struct { char c[28]; } E28_;
         pathComp[0xD] = 0;
     }
 }
+

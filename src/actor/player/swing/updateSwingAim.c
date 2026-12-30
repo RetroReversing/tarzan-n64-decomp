@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x1C]; s32 unk1C; } TrackComp;
 typedef struct { u8 pad0[0x20]; s32 unk20; s32 unk24; } Meter;
 typedef struct { u8 pad0[0xA2]; s16 heading; u16 swingRate; } Node;
@@ -17,7 +17,7 @@ extern Node *playerNode;
 extern u16 prevPlayerMode;
 s32 angleDelta(s16, s32);
 TrackComp *findComponentByTag(void *, u32);
-void func_80242870_code_80240000_13E820(void);
+void approachPlayerMeterTarget(void);
 void advanceSwingAnchor(void);
 void playSfxAt(s32, void *, void *);
 void advanceAnimScript(void);
@@ -68,8 +68,9 @@ void updateSwingAim(void) {
         }
         return;
     }
-    func_80242870_code_80240000_13E820();
+    approachPlayerMeterTarget();
     func_802427B4_code_80240000_13E820();
     advanceSwingAnchor();
     advanceAnimScript();
 }
+

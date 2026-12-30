@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 freeActor(void *);
 void attachToOwner(void *);
 void * initTaggedComponent(s32, void *);
@@ -26,3 +26,4 @@ extern s32 updateEnemyBehaviorState;
         freeActor(enemy);
     }
 }
+

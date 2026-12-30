@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 queueFileLoadForEntry(s32, void *, void *);
 s32 queueIdleEntryLoad(void *);
 s32 findFreeBlock(s32, s32);
@@ -30,3 +30,4 @@ extern void attachObjectLoadRequest(void);
         *(s32 *)((u8 *)obj + 8) = queueFileLoadForEntry(*(s32 *)obj, &attachObjectLoadRequest, obj);
     }
 }
+

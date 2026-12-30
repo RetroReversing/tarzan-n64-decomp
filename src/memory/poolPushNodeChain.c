@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK heapFreeBlock(s32, M2C_UNK *);              /* extern */
 extern M2C_UNK quadBlockHeap;
-extern M2C_UNK *poolFreeHead;
+extern M2C_UNK *quadPoolFreeHead;
 
 /* Frees every block in a linked chain back to the quad heap, then pushes the chain onto the front of the pool free list. */ void poolPushNodeChain(M2C_UNK *chainHead) {
     M2C_UNK *oldHead;
@@ -32,7 +32,8 @@ extern M2C_UNK *poolFreeHead;
             node = M2C_FIELD(lastNode, M2C_UNK **, 0);
         } while (node != NULL);
     }
-    oldHead = poolFreeHead;
-    poolFreeHead = chainHead;
+    oldHead = quadPoolFreeHead;
+    quadPoolFreeHead = chainHead;
     *lastNode = oldHead;
 }
+

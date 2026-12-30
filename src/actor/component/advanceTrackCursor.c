@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 trackSlack;
 extern s32 *trackPathTable[];
 
@@ -106,3 +106,4 @@ block_19:
     }
     return 0;
 }
+

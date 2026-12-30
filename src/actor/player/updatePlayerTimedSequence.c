@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 s32 playSfxAt(s32, s32, s32);
 s32 advanceAnimScript(void);
 extern u16 dialogInputFlags;
@@ -41,3 +41,4 @@ extern u16 passedCheckpoints;
         }
     }
 }
+

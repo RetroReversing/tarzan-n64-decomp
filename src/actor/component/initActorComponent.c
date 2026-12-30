@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E6AF0.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -102,3 +102,4 @@ extern s8 probeMode;
         M2C_FIELD(comp, s32 *, 0x24) = 2;
     }
 }
+

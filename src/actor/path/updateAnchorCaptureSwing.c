@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s16 c;
     s16 s;
@@ -164,3 +164,4 @@ void updateAnchorCaptureSwing(ParentObj *arg0) {
         func_8000AD60(arg0);
     }
 }
+

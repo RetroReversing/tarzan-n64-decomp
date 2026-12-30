@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_1066CC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to updateLinkedActorsAndCull (matched), with its names changed by decompdecomp */
 s32 func_8000AD60(void *);
 s32 func_8000E880(void *);
@@ -32,3 +32,4 @@ extern char angleSinTable[];
         func_8000AD60(actor);
     }
 }
+

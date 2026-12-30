@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void *poolFreeListHead;
 
 /* Pops the first node off freeListHead and returns it, or NULL when the list is empty. The next pointer is at offset 8. */ void *popFreeListNode(void) {
@@ -11,3 +11,4 @@ extern void *poolFreeListHead;
     }
     return node;
 }
+

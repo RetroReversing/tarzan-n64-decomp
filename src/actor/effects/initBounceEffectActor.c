@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 extern unsigned short bonusCount;
 void *spawnComponent(void *, s32, s32);
 void *func_8000E9FC(void *, void *, void *);
@@ -51,3 +51,4 @@ extern s32 D_80190608;
         bonusCount++;
     }
 }
+

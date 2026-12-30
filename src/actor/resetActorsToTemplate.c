@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 actorPool;
 extern u16 actorPoolCount;
 extern s32 defaultActorTemplate;
@@ -28,3 +28,4 @@ void resetActorsToTemplate(void) {
             *(s32 *)dst = *(s32 *)src;
 }
 }
+

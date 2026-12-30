@@ -1,6 +1,5 @@
-#include "common_code_801C0380_0F0024.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct Obj {
     s32 flags;
     u8 pad04[8];
@@ -25,29 +24,33 @@ typedef struct Node {
     s32 pendingA;
     s32 pendingB;
 } Node;
-extern s32 D_8008A780;
+extern s32 cameraState;
 extern s32 activeActorList;
 void addToListHead(void **listHead, void *node);
-s32 freeActor(Obj *arg0);
+s32 freeActor(Obj *actor);
+
 typedef struct {
     char pad0[0xC];
-    s16 mC;
-} Rec_addActiveActorWithCameraState_temp_a0;
+    s16 activeFlag;
+} ActorComponentView;
+
 typedef struct {
     char pad0[0x44];
-    u16 m44;
-} Rec_addActiveActorWithCameraState_arg0;
+    u16 freeFlag;
+} ActorFreeView;
 
-void addActiveActorWithCameraState(Obj *arg0) {
-    Obj *temp_a0;
+/* Adds the actor to the active list. If it has a component, sets the component's active flag and stores the camera state token in it. Frees the actor when its free flag is set. */
+void addActiveActorWithCameraState(Obj *actor) {
+    Obj *component;
 
-    temp_a0 = arg0->childList;
-    if (temp_a0 != NULL) {
-        (((Rec_addActiveActorWithCameraState_temp_a0 *) temp_a0)->mC) = 1;
-        temp_a0->prev = D_8008A780;
+    component = actor->childList;
+    if (component != NULL) {
+        ((ActorComponentView *) component)->activeFlag = 1;
+        component->prev = cameraState;
     }
-    addToListHead((void **) &activeActorList, arg0);
-    if ((((Rec_addActiveActorWithCameraState_arg0 *) arg0)->m44) != 0) {
-        freeActor(arg0);
+    addToListHead((void **) &activeActorList, actor);
+    if (((ActorFreeView *) actor)->freeFlag != 0) {
+        freeActor(actor);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void clearInputSlots(void);
 void func_8015CB90_code_8015CB90(void);
 void initSlotHandles(void *);

@@ -1,5 +1,5 @@
-#include "common_code_80240008.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to activateActorWithChildAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -67,3 +67,4 @@ typedef struct {
     }
     func_8000B3E8(&D_8019212C, arg0);
 }
+

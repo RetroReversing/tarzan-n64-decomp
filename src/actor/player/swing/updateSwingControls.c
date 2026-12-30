@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x1C];
     s32 angle;
@@ -23,7 +23,7 @@ void *findComponentByTag(void *, s32);
 void *playSfxAt(s32, void **, void *);
 s32 angleDelta(s32, s32);
 void drainSwingMeter(void);
-void func_80242870_code_80240000_13E820(void);
+void approachPlayerMeterTarget(void);
 void clampSwingState(void);
 void dampSwingState(void);
 void advanceSwingAnchor(void);
@@ -91,9 +91,10 @@ extern s32 D_80244504;
 
     playerNode->unkA2 += angleDelta(playerNode->unkA2, targetYaw) >> 4;
     drainSwingMeter();
-    func_80242870_code_80240000_13E820();
+    approachPlayerMeterTarget();
     clampSwingState();
     dampSwingState();
     advanceSwingAnchor();
     advanceAnimScript();
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to osInitialize in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 words[4]; } ExceptionPreamble;
 #define MMIO32(address) (*(volatile u32 *)(address))
@@ -23,7 +23,7 @@ extern s32 osTvType, D_8000030C;
 extern u8 D_8000031C[];
 extern u64 osClockRate;
 extern s32 osViClock, D_800E20D0;
-extern u8 cartBusTimingBackupMarker, cartDom2Latency, sCartDom2PageSize, cartDom2Release, D_80086730;
+extern u8 cartBusTimingBackupMarker, cartDom2Latency, sCartDom2PageSize, cartDom2Release, cartDom2PulseSaved;
 extern u8 sCartBusTimingValid, sCartDom1LatencyBackup, cartDom1PageTiming, sCartDom1ReleaseBackup, cartDom1PulseTiming;
 
 /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ void osInitialize(void)
@@ -62,7 +62,7 @@ extern u8 sCartBusTimingValid, sCartDom1LatencyBackup, cartDom1PageTiming, sCart
     cartDom1PageTiming = dom1Page;
     sCartDom1ReleaseBackup = dom1Release;
     cartDom2Latency = dom2Latency;
-    D_80086730 = dom2Pulse;
+    cartDom2PulseSaved = dom2Pulse;
     sCartDom2PageSize = dom2Page;
     cartDom2Release = dom2Release;
     func_80045340();
@@ -86,3 +86,4 @@ extern u8 sCartBusTimingValid, sCartDom1LatencyBackup, cartDom1PageTiming, sCart
     MMIO32(0xA4500010) = 0x3FFF;
     MMIO32(0xA4500014) = 0xF;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s32 start;
     s32 end;
@@ -102,3 +102,4 @@ extern char D_801CE000[];
     osWritebackDCacheAll();
     return 0;
 }
+

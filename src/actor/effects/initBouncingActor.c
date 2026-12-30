@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     s16 unkC;
@@ -40,7 +40,7 @@ typedef struct {
 
 Comp *spawnComponent(Obj *, s32, s32);
 s32 updateBounceComponent(Obj *);
-extern u8 hudRowState[8];
+extern u8 hudRowFlags[8];
 extern s32 assetBlockBase;
 extern s32 hudScrollSteps;
 
@@ -70,5 +70,6 @@ extern s32 hudScrollSteps;
     actor->unk4C = 0;
     actor->unk50 = 0;
     hudScrollSteps = 0x5A;
-    hudRowState[5] |= 1;
+    hudRowFlags[5] |= 1;
 }
+

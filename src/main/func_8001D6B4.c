@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -95,7 +95,7 @@ extern s32 rdpStateHiResDL;
 extern s32 bandRdpStateDL;
 extern s32 frameCounter;
 extern s16 colorBandTop;
-extern s32 D_800894EC;
+extern s32 drawEntryIndex;
 extern s32 screenHeight;
 typedef struct { s16 w; } VpW;
 extern VpW viewportWidth;
@@ -199,8 +199,8 @@ void func_8001D6B4(Layer *layer, Vec2i *offset) {
     }
 
     gfx = gfxWritePtr;
-    appendDrawEntry(gfx, 0, -1, D_800894EC + 0xF0000000, 0, 0, 0);
-    D_800894EC++;
+    appendDrawEntry(gfx, 0, -1, drawEntryIndex + 0xF0000000, 0, 0, 0);
+    drawEntryIndex++;
     c16 = 16;
     isHiRes = 0;
     if (layer->flags & 2) {
@@ -399,3 +399,4 @@ void func_8001D6B4(Layer *layer, Vec2i *offset) {
     PKT(gfx, 0xDE010000, &bandRdpStateDL);
     gfxWritePtr = gfx;
 }
+

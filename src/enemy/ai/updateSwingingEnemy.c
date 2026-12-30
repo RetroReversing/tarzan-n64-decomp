@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s16 a;
     signed int b : 16;
@@ -42,7 +42,7 @@ typedef struct {
 } Arg0;
 
 struct S { s16 w; }; extern struct S viewportW;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern u16 D_801737A4[];
 extern u16 playerHurtType;
 extern SinCos angleCosTable[];
@@ -129,7 +129,7 @@ void updateSwingingEnemy(Arg0 *actor) {
                     anim->mA4 = 0;
                     anim->m84 = 0;
                     anim->m7A = 0;
-                    hudRowState = actor->m4C;
+                    hudRowFlags = actor->m4C;
                 }
                 break;
             case 2:
@@ -147,7 +147,7 @@ void updateSwingingEnemy(Arg0 *actor) {
                         anim->m0C = D_801737A4[0];
                     }
                 }
-                if (hudRowState == actor->m4C) {
+                if (hudRowFlags == actor->m4C) {
                     speed = comp->m16;
                     angle = speed + 0x44;
                     comp->m16 = angle;

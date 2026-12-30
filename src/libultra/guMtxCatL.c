@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to guMtxCatL in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
 /* identical to guMtxCatL in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ M2C_UNK guMtxL2F(M2C_UNK *, s32);              /* extern */
     guMtxCatF(mtxAFloat, mtxBFloat, mtxResultFloat);
     guMtxF2L(mtxResultFloat, arg2);
 }
+

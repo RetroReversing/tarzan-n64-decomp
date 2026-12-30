@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern f32 viewportParams[];
 extern f32 D_800DC0CC[];
 extern f32 projCenterX;
@@ -33,3 +33,4 @@ s32 projectToScreen(s16 *pos) {
     b = projectScreenOriginY - b * D_800DC0CC[0];
     return ((s32)a << 16) | ((s32)b & 0xFFFF);
 }
+

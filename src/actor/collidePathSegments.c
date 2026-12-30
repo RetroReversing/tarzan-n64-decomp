@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s16 c;
     s16 s;
@@ -172,3 +172,4 @@ Seg *collidePathSegments(Obj *obj, Vec3 *pos, s32 radius, Vec3 *out) {
     }
     return NULL;
 }
+

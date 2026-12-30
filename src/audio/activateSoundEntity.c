@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80091254 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 id;
@@ -36,3 +36,4 @@ static inline s32 find_91254(s32 id) {
         }
     }
 }
+

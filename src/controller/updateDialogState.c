@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 extern unsigned char D_800DD224;
 s32 startScreenFade();
 s32 fadeOutDialogScene();
@@ -9,7 +9,7 @@ extern s32 screenFadeStageCount;
 extern u16 screenFadeFlags;
 extern s16 screenFadeTimer;
 extern s32 gCheatFlags;
-extern char hudRowState[];
+extern char hudRowFlags[];
 extern u16 dialogInputFlags;
 extern u16 dialHoldFlags;
 extern u8 coinCount;
@@ -88,3 +88,4 @@ set_1e:
         break;
     }
 }
+

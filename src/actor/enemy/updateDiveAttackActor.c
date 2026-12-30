@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     u8 unk0C[0x2];
@@ -110,3 +110,4 @@ void updateDiveAttackActor(Actor *actor) {
         freeActor(actor);
     }
 }
+

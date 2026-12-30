@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to voiceSetParam40ForHandle in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void workerLockAcquire(void);
 extern void workerLockRelease(void);

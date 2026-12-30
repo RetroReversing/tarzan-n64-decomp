@@ -1,12 +1,12 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 u32 Rand_Range(u32);
 void *spawnComponent(s32, s32, s32);
 s32 updateMovingObject(s32, s32, void *);
 s32 freeActor(void *);
 extern char angleCosTable[];
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s32 assetBlockBase;
 extern u16 D_801737A4;
 
@@ -41,7 +41,7 @@ extern u16 D_801737A4;
                 *(s32 *)((u8 *)actor + 0x50) = 0;
             }
             *(s32 *)((u8 *)actorData + 0x10) = assetBlockBase + 0x57C;
-            if (hudRowState == *(s32 *)((u8 *)actor + 0x4C)) {
+            if (hudRowFlags == *(s32 *)((u8 *)actor + 0x4C)) {
               s32 idx_1;
                 *(s16 *)((u8 *)child + 0xC) = 0;
                 *(s16 *)((u8 *)child + 0xE) = 0;
@@ -80,3 +80,4 @@ extern u16 D_801737A4;
         freeActor(actor);
     }
 }
+

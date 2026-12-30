@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     s32 f0C;
@@ -29,3 +29,4 @@ typedef struct {
     }
     return track->f10 + delta / span;
 }
+

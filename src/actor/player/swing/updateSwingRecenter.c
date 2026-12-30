@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x10]; s32 cur; s32 inc; s32 dec; s32 target; s32 unk20; s32 unk24; } Meter;
 extern Meter *playerMeter;
 extern u32 buttonsHeld;
@@ -30,3 +30,4 @@ void updateSwingRecenter(void) {
         }
     } while (0);
 }
+

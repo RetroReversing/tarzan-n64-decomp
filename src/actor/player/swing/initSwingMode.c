@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     void *path;
@@ -57,7 +57,7 @@ void func_80167CC0_code_8015C000(void);
 void initSwingPlayerState(void);
 DataBlock *attachActorDataBlock(void *, s32);
 
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s32 displayConfigVariant;
 extern u8 *startupDataBlockA;
 extern u8 *gAltStateBlockPtr;
@@ -81,7 +81,7 @@ void initSwingMode(void) {
     StateSub *stateBlock;
     CamPathComp *cameraComp;
 
-    D_80243E10 = hudRowState;
+    D_80243E10 = hudRowFlags;
     if (displayConfigVariant == 0) {
         stateBlock = (StateSub *)(startupDataBlockA + 0x40);
     } else {
@@ -145,3 +145,4 @@ void initSwingMode(void) {
         cameraTargetDataBlock->unk10 = assetBlockBase + 0x57C;
     }
 }
+

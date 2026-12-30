@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80049310 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80246D50 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -107,3 +107,6 @@ bankShifted = bank << 0x10;
   }
   return -1;
 }
+
+
+

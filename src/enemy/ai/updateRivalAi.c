@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     s32 f14;
@@ -121,3 +121,4 @@ fallback:
     }
     func_8000EC54((void *)arg0);
 }
+

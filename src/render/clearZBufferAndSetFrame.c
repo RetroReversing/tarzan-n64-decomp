@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 frameIndex;
 extern s32 screenWidth;
@@ -57,3 +57,4 @@ extern Gfx *gfxWritePtr;
     gSPSetOtherMode(gfxWritePtr++, 0xe3, 20, 2, 0);
     gDPSetColorImage(gfxWritePtr++, 0, 2, lastX + 1, (void *) ((frameIndex * 0x32000) + (s8 *)&D_19C000));
 }
+

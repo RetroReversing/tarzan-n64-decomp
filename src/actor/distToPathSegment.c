@@ -1,4 +1,5 @@
-#include "common_code_8015C000.h"
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 
 void normalizeVectorFixed(s32 *, s32 *);
 extern s32 angleSinTable;
@@ -44,3 +45,4 @@ static inline s32 dot3(s32 a, s32 b, s32 c, s32 x, s32 y, s32 z) { return a*x + 
     d.z = d.z - ((t * dir.z) >> 8);
     return ((d.x >> 2) * (d.x >> 2)) + ((d.z >> 2) * (d.z >> 2));
 }
+

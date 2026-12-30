@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern void freeActor(void *);
 extern void initTaggedComponent(void *, void *);
 extern s32 assetBlockBase;
@@ -25,3 +25,4 @@ extern u8 D_802491F4[];
         freeActor(actor);
     }
 }
+

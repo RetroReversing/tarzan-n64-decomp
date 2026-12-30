@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -179,3 +179,4 @@ extern s32 *D_8008A7A8;
         cam->unk14 = 0;
     } while (0);
 }
+

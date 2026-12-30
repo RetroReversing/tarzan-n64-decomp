@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     char pad_0[0x20];
     s32 m20;
@@ -57,3 +57,4 @@ s32 advanceAnimScript(AnimScript_ *);
     playerMeter->m20 = 0;
     playerMeter->m24 = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
 
@@ -29,3 +29,4 @@ void checkCollisionCellVisible(void *cell) {
     box[5] = z + collisionCellSizeZ;
     isBoundingBoxVisible(box, x + collisionCellSizeX, collisionCellSizeZ, collisionCellSizeY);
 }
+

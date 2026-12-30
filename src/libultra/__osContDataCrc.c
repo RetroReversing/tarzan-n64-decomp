@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800774FC in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047C1C in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80078BBC in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@
 
     return crc;
 }
+

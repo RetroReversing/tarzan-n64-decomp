@@ -1,8 +1,5 @@
-#include "common_code_801C0380_0DA2EC.h"
-
-/* adapted from similar verified C in registerCameraFollowActor in TARZAN (matched), with its names changed by decompdecomp */
-/* identical to tryRegisterCameraFollowByRef (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,13 +18,27 @@ void *findComponentByTag();
 s32 encodeObjectRef();
 extern char cameraFollowList[];
 
-/* If the actor has a tag 0x200 component whose object reference encodes to 0x507E, marks the actor and adds it to the camera follow list. */ void tryRegisterCameraFollowType2(void *actor) {
-    void *component;
+typedef struct {
+    char pad0[0x18];
+    s32 objectRef;
+} TaggedComponent;
+
+typedef struct {
+    char pad0[0x3D];
+    s8 followType;
+    char pad3E[0xE];
+    s32 unk4C;
+} CameraFollowActor;
+
+/* If the actor has a tag 0x200 component whose object reference encodes to 0x507E, marks the actor as camera follow type 2 and adds it to the camera follow list. */
+void tryRegisterCameraFollowType2(void *actor) {
+    TaggedComponent *component;
 
     component = findComponentByTag(actor, 0x200);
-    if ((component != NULL) && (encodeObjectRef(M2C_FIELD(component, s32 *, 0x18)) == 0x507E)) {
-        M2C_FIELD(actor, s8 *, 0x3D) = 2;
-        M2C_FIELD(actor, s32 *, 0x4C) = 4;
+    if ((component != NULL) && (encodeObjectRef(component->objectRef) == 0x507E)) {
+        ((CameraFollowActor *) actor)->followType = 2;
+        ((CameraFollowActor *) actor)->unk4C = 4;
         addToListHead(cameraFollowList, actor);
     }
 }
+

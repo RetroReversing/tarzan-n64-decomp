@@ -1,6 +1,6 @@
-#include "common_code_8015C000.h"
-
-extern char hudRowState[];
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
+extern char hudRowFlags[];
 extern u16 dialHoldFlags;
 extern char *hudActiveMenuInfo;
 extern s32 hudScrollSteps;
@@ -18,7 +18,7 @@ typedef struct {
 
 /* Scrolls the HUD menu: the offset at +0x1C moves toward 0 while dialHoldFlags bit 0 is held,
  * otherwise it moves toward its end and hides the rows when it goes past -0x7FF. Each row's
- * highlight bit in hudRowState toggles its colour, and scrollPos is derived from the offset. */
+ * highlight bit in hudRowFlags toggles its colour, and scrollPos is derived from the offset. */
 void updateHudMenuScroll(void) {
     s32 scroll;
     s32 scrollNow;
@@ -28,7 +28,7 @@ void updateHudMenuScroll(void) {
     s32 bits;
 
     if (hudActiveMenuInfo != NULL) {
-        bits = *(u8 *)(hudRowState + 5);
+        bits = *(u8 *)(hudRowFlags + 5);
         row = hudRowColors;
         do {
             if (bits & 1) {

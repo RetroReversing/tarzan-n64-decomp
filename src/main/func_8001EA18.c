@@ -1,10 +1,10 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike decompressHuffmanLz in TWINE (92% similar) by autopilot */
 extern u8 gLzLengthBase[];
-extern u8 D_8005B7BF[];
+extern u8 gDeflateLengthExtraBits[];
 extern u16 lzDistBaseTable[];
 extern s8 gDeflateDistExtraBits[];
 extern u32 inflateSymbolScratch[];
@@ -347,7 +347,7 @@ c = tb;
         if (c == 0x100) {
           break;
         }
-eb = D_8005B7BF[c];
+eb = gDeflateLengthExtraBits[c];
         a = 0;
         if (eb != 0) {
           RD(a, eb, (1 << eb) - 1);
@@ -397,3 +397,9 @@ src = out - y_n29 - 1;
 RD(a, 1, 1);
   } while (a == 0);
 }
+
+
+
+
+
+

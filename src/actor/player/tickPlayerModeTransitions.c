@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript();                                /* extern */
 s32 tryPlayerTargetAction();                            /* extern */
 s32 tryPlayerHurtFlash();                               /* extern */
@@ -43,3 +43,4 @@ void tickPlayerModeTransitions(void) {
         updatePlayerAnchorMode();
     }
 }
+

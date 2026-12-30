@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct { void *ptr; Vec3i pos; s32 unk10; } CellEntry;
 typedef struct { u8 pad0[0x40]; s32 count; CellEntry entries[1]; } EntryList;
@@ -50,3 +50,4 @@ void gatherEntriesAround(EntryList *list, s32 centerPos) {
         } while (z < dims->z);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -8,7 +8,7 @@ void func_80163780_code_80163780(void);
 void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
 void releaseSlotObject(s32);
-void func_8015FC30_code_8015FC30(void);
+void loadSceneSlotsAndFont(void);
 void releaseSceneObjectSlots(void);
 void noopPoolCallbackC(void);
 
@@ -51,7 +51,7 @@ void initSceneState(void) {
     releaseSceneObjectSlots();
     releaseSlotObject((s32) ((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C));
     noopPoolCallbackC();
-    func_8015FC30_code_8015FC30();
+    loadSceneSlotsAndFont();
     D_8016B768 = 0;
     slotSelectIndex = 0;
     initActorDefaults(&D_80174758);

@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -152,3 +152,4 @@ s32 findSteerPosAroundActors(ActorListNode *self, Vec3 *outPos) {
     }
     return 0;
 }
+

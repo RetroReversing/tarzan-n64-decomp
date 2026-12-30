@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void setupEntryViewport(void *, s32, s32, void *, s32);
 void waitForViewGfxIfActive(void);
 
@@ -21,3 +21,4 @@ extern u8 D_801685B0[];
         setupEntryViewport(D_8016858C, (s32) viewState, 0, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
     }
 }
+

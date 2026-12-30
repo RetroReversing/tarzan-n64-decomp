@@ -1,6 +1,6 @@
-#include "common_code_8015C000.h"
-
-extern unsigned char hudRowState[];
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
+extern unsigned char hudRowFlags[];
 s32 playSfxAt();
 s32 spawnActor();
 s32 freeActor();
@@ -42,11 +42,11 @@ void updateTrackedActor(char *actor) {
         if (isActorNearTarget(track, targetPos, *(s16 *)(player + 0x142), 0) != 0
             && canPlayerCollect(actor) != 0) {
             bit = *(s32 *)(actor + 0x4C);
-            hudRowState[4] |= (1 << bit);
+            hudRowFlags[4] |= (1 << bit);
             slotOffset = *(s32 *)(actor + 0x4C) * 0x28;
             *(u16 *)(D_8019069A + slotOffset) = *(u16 *)(D_8019069A + slotOffset) & 0xFBDE;
             sfxId = 0x101;
-            if (hudRowState[4] == 0xF) {
+            if (hudRowFlags[4] == 0xF) {
                 sfxId = 0x102;
             }
             playSfxAt(sfxId, 0, 0);

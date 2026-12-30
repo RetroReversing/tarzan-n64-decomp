@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8008C7C0 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* identical to func_8003CEB0 in Waialae Country Club (matched), with its names changed by decompdecomp */
 /* identical to func_8007A420 in TRIPLE PLAY 2000 (matched), with its names changed by decompdecomp */
@@ -26,3 +26,4 @@
     }
     return dstStart;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s16 fontGlyphIndex[4][256];
 extern u8 fontCharAdvance[4][256];
 
@@ -416,3 +416,4 @@ void initFontSystem(void) {
     fontCharAdvance[3]['"'] = 0x4;
     fontCharAdvance[3]['!'] = 0x3;
 }
+

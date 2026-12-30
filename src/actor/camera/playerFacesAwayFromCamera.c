@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 u32 angleDelta(s32, s32);
 extern u8 cameraAngles[];
 extern u8 cameraFollowList[];
@@ -13,3 +13,4 @@ extern u8 cameraFollowList[];
     }
     return 0U;
 }
+

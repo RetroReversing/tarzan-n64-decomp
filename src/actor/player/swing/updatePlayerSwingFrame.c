@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u32 D_80244504;
 extern s32 D_8024469C;
 extern u16 playerMode;
@@ -9,7 +9,7 @@ extern void (*D_802444C0)(void);
 extern void (*D_802444B8)(void);
 s32 advanceAnimScript(void);
 void func_802428DC_code_80240000_13E820(void);
-void func_80242870_code_80240000_13E820(void);
+void approachPlayerMeterTarget(void);
 void func_802427B4_code_80240000_13E820(void);
 void advanceSwingAnchor(void);
 
@@ -44,7 +44,7 @@ void updatePlayerSwingFrame(void) {
             }
         }
         func_802428DC_code_80240000_13E820();
-        func_80242870_code_80240000_13E820();
+        approachPlayerMeterTarget();
         func_802427B4_code_80240000_13E820();
         advanceSwingAnchor();
     } else {
@@ -54,3 +54,4 @@ void updatePlayerSwingFrame(void) {
         func_802428DC_code_80240000_13E820();
     }
 }
+

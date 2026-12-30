@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ void updateActorGroundProbe(void *);
 M2C_UNK advanceAnimScript();
 void updatePlayerMeter(s32);
 s32 snapPlayerToFloor(void);
-M2C_UNK func_802411C0_code_80240000_E1400(void);
+M2C_UNK stepPlayerMeterForCamera(void);
 M2C_UNK advanceCameraAnchorByHeading();
 extern M2C_UNK (*D_802473B4)();
 extern s32 buttonsHeld;
@@ -60,8 +60,9 @@ void updatePlayerCameraFollowDamage(void) {
             heading = ((-*(s32 *)((s8 *)trackComp + 0x1C) + 0x800) & 0xFFF) + 0x1C2;
         }
         *(s16 *)((s8 *)playerNode + 0xA2) = (s16) ((u16) *(s16 *)((s8 *)playerNode + 0xA2) + (angleDelta((s32) *(s16 *)((s8 *)playerNode + 0xA2), heading) >> 3));
-        func_802411C0_code_80240000_E1400();
+        stepPlayerMeterForCamera();
         advanceCameraAnchorByHeading();
         advanceAnimScript();
     }
 }
+

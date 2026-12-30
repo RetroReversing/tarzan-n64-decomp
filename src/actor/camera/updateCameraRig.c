@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0C6A1C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void stepPathFollower(void *);
 void *findComponentByTag(void *, s32);
 void updatePathFollow(void *, s32);

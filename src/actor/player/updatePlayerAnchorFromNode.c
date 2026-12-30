@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct NodeData {
     u8 pad0[0x14];
     s32 x;
@@ -63,3 +63,4 @@ extern u16 playerStatusFlags;
     }
     advanceAnimScript();
 }
+

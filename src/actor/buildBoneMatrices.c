@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s16 m[3][3];
 } Rot3;
@@ -144,3 +144,4 @@ Mat *buildBoneMatrices(u8 *actor, s32 lastBone) {
 
     return boneTransformState.top;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { u8 pad[0xA0]; s16 swingOffset; s16 heading; s16 swingRate; } Node;
 extern Node *playerNode;
 extern s32 D_802446A0;
@@ -42,3 +42,4 @@ void dampSwingState(void) {
         D_802446A4 = 0;
     }
 }
+

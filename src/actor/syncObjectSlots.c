@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x8];
     s32 unk8;
@@ -55,7 +55,7 @@ extern s32 D_8005B110;
 extern ObjA780 *cameraState;
 extern Obj1F8 *gStageObjectDef;
 extern Elem24 *stageObjectRowTable;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern u16 activeObjectSlotSel;
 extern u8 *assetBlockBase;
 extern Entry40C0 objectSlotTable[];
@@ -111,7 +111,7 @@ extern Entry7798 resourceEntryTable[];
                     }
                 }
             }
-            listPtr = stageObjectRowTable[hudRowState].list;
+            listPtr = stageObjectRowTable[hudRowFlags].list;
             {
                 listId = *listPtr;
                 if ((s16)listId >= 0) {
@@ -143,7 +143,7 @@ extern Entry7798 resourceEntryTable[];
                 }
                 listPtr++;
             }
-            listPtr = stageObjectRowTable[hudRowState].list;
+            listPtr = stageObjectRowTable[hudRowFlags].list;
             while ((listId = *listPtr, (s16)listId >= 0)) {
                 if (!(listId & 0x5000) && entry == &objectSlotTable[(s16)listId]) {
                     found = 1;
@@ -164,7 +164,7 @@ extern Entry7798 resourceEntryTable[];
             loadObjectSlot((u16)*listPtr++);
         }
     }
-    listPtr = stageObjectRowTable[hudRowState].list;
+    listPtr = stageObjectRowTable[hudRowFlags].list;
     while (*listPtr >= 0) {
         if ((*listPtr & 0x4000) != 0) {
             unloadObjectSlot((u16)*listPtr++);
@@ -174,3 +174,4 @@ extern Entry7798 resourceEntryTable[];
     }
     applyPendingAnimTable();
 }
+

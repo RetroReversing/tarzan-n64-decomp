@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u8 pakManagerState;
 s32 isRumbleSlotReady();
 s8 getRumbleSlotPakState();
@@ -16,7 +16,7 @@ extern s32 pakScratchIndex;
 extern char pakSlotInfo[];
 extern s8 pakSlot;
 extern s32 pakSaveSize;
-extern s32 D_80069A40;
+extern s32 pakMaxNoteCount;
 extern s32 D_80069A44;
 extern s32 pakFreeBytes;
 extern u8 startButtonHeld;
@@ -124,7 +124,7 @@ s32 updatePakManager(void) {
         break;
     case 9:
         count = 0;
-        if ((D_80069A44 >= D_80069A40) || (pakFreeBytes < pakSaveSize)) {
+        if ((D_80069A44 >= pakMaxNoteCount) || (pakFreeBytes < pakSaveSize)) {
             for (i = 0; i < 16; i++) {
                 count += isPakEntryValid(i) != 0;
             }
@@ -207,3 +207,4 @@ s32 updatePakManager(void) {
     pakTimeout--;
     return ret;
 }
+

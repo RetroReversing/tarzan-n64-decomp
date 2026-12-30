@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800982B4 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u16 a; u16 b; } Pair982B4;
 extern Pair982B4 sortedBuckets[];
@@ -32,3 +32,4 @@ void compareEntryIds(void);
     }
     return 0;
 }
+

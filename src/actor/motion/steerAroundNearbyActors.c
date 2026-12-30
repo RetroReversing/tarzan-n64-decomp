@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -26,7 +26,7 @@ typedef struct ActorListNode {
 s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
 ActorPos *findActorNearSegment(Vec3 *, ActorPos *, s32 *, Vec3 *, Vec3 *, s32 *);
-extern ActorListNode *D_80246244;
+extern ActorListNode *arcProjectileList;
 extern ActorPos *playerNode;
 extern s32 D_80246254;
 extern AnglePair angleCosTable[];
@@ -53,7 +53,7 @@ extern AnglePair angleCosTable[];
     startPos.y -= 0x80;
     bestActor = NULL;
 
-    for (node = D_80246244; node != NULL; node = node->next) {
+    for (node = arcProjectileList; node != NULL; node = node->next) {
         other = node->posNode;
         distSq = 0x7FFFFFFF;
         if (other != selfPos) {
@@ -111,7 +111,7 @@ extern AnglePair angleCosTable[];
         rightPos.y = playerNode->pos.y;
 
         blockedLeft = 0;
-        for (node = D_80246244; node != NULL; node = node->next) {
+        for (node = arcProjectileList; node != NULL; node = node->next) {
             distSq = 0x7FFFFFFF;
             if (other != selfPos) {
                 other = node->posNode;
@@ -122,7 +122,7 @@ extern AnglePair angleCosTable[];
         }
 
         blockedRight = 0;
-        for (node = D_80246244; node != NULL; node = node->next) {
+        for (node = arcProjectileList; node != NULL; node = node->next) {
             other = node->posNode;
             distSq = 0x7FFFFFFF;
             if (other != selfPos) {
@@ -166,3 +166,4 @@ extern AnglePair angleCosTable[];
     }
     return 0;
 }
+

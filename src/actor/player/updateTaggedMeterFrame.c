@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void); /* matched callee */
 void startPlayerAnim(s32); /* matched callee */
 u8 updateTaggedActorAnim(void *); /* matched callee */
@@ -79,3 +79,4 @@ void updateTaggedMeterFrame(void) {
         }
     }
 }
+

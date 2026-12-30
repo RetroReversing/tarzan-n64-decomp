@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void *allocOwnedBlock();
 
 /* Allocates a typed node with a payload on the owner's list when typeFlags has bit 0x10000, and returns the payload pointer or 0. */ s32 allocTypedOwnedPayload(s32 owner, s32 typeFlags, s32 payloadSize) {
@@ -16,3 +16,4 @@ void *allocOwnedBlock();
     }
     return 0;
 }
+

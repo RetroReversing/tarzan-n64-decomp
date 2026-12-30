@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 s32 freeActor(void *); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 s32 setActorTrack(s32, s32); /* matched callee */
@@ -34,3 +34,4 @@ u32 randomU32Next(void); /* matched callee */
         freeActor(actor);
     }
 }
+

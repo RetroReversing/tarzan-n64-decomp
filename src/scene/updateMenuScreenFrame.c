@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8016464C_code_8016464C(void); /* matched callee */
+void advanceFourButtonSequences(void); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void releaseStaleEntries(u8 *, s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
@@ -38,7 +38,7 @@ extern s32 wobblePhase;
 
     wobblePhase += 1;
     func_8015CBE0();
-    func_8016464C_code_8016464C();
+    advanceFourButtonSequences();
     if ((currentMenuScreen != NULL) || (pendingMenuScreen != NULL)) {
         if (currentMenuScreen != pendingMenuScreen) {
             if ((screenFadeTimer == 0) && (screenFadeStageCount >= 4)) {
@@ -73,3 +73,4 @@ block_14:
     }
     return 1;
 }
+

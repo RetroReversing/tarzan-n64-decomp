@@ -1,11 +1,11 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x14]; s32 x; char pad18[0x4]; s32 z; char pad20[0x82]; s16 angle; } PlayerNode;
 typedef struct { char pad0[0x1C]; s32 target; } PlayerMeter;
 s32 angleDelta(s32, s32); /* matched callee */
 s32 arcTan2(s32, s32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
-void func_802411C0_code_80240000_E1400(void); /* matched callee */
+void stepPlayerMeterForCamera(void); /* matched callee */
 void func_80169EA8_code_8015C000(void *);        /* extern */
 void advanceAnimScript(void);          /* extern */
 s32 func_80171928_code_8015C000(void);           /* extern */
@@ -63,7 +63,7 @@ void updatePlayerCameraSteer(void) {
             playerNode->angle = (s16)((u16)playerNode->angle + (angleDelta((s32)playerNode->angle, (arcTan2(0x505B - playerNode->x, 0xFFFDB5F4 - playerNode->z) + 0x800) & 0xFFF) >> 3));
             playerMeter->target = -0x4600;
         }
-        func_802411C0_code_80240000_E1400();
+        stepPlayerMeterForCamera();
         advanceCameraAnchorByHeading();
     }
     advanceAnimScript();

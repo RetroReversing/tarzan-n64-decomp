@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_122C40.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,7 +78,7 @@ s32 updateMovingObject(s32 speed, s32 heading, Obj *obj);
 
 
 extern M2C_UNK D_80245078;
-extern void *D_80246244;
+extern void *arcProjectileList;
 
 /* Links an actor to the object at +0x38: flips the two flag bits at +0x28, copies the camera state and
    the sequence table entry into the object, moves it when the player is in state 1, spawns a tag-0x10000004
@@ -117,6 +117,7 @@ void updateLinkedActorObject(void *arg0) {
             }
         }
         addToListHead((void **) &activeActorList, arg0);
-        appendActorChild(D_80246244, arg0);
+        appendActorChild(arcProjectileList, arg0);
     }
 }
+

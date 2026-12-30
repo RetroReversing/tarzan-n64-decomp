@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 *blendSourcePtr;
 extern s32 blendWeight;
 extern s8 blendFlags;
@@ -48,3 +48,4 @@ extern s32 blendScaledZ;
     blendWeight = 0;
     blendSourcePtr = NULL;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80096D1C in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 evalMidiParamMix(s32 arg0, s32);
 /* Evaluates the MIDI parameter list stored at offset 0xD6 of a voice and returns its 16-bit mix. */ s32 evalVoiceParamMix(s32 arg0) {

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern void *drawEntryWritePtr;
 extern s32 projectionScale;
@@ -44,3 +44,4 @@ typedef struct {
     drawEntryWritePtr = entry + 0x18;
     (((Rec_func_8001A880_temp_v1 *) entry)->m10) = (s16) projectionScale;
 }
+

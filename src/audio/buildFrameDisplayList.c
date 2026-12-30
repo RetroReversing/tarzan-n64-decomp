@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 typedef struct {
     u32 w0;
@@ -31,7 +31,7 @@ extern char frameCloseDl[];
 extern s32 overlayInitPending;
 extern f64 f64U32Bias;
 extern s32 *drawEntryWritePtr;
-extern s32 D_800894EC;
+extern s32 drawEntryIndex;
 extern char drawEntries[];
 extern char D_800A65B8[];
 extern Gfx *sFrameEndGfx;
@@ -39,7 +39,7 @@ extern u8 *frameState;
 extern char frameBufferPool[];
 extern s32 texQuadSortCounter;
 extern s32 drawStateKey;
-extern s32 D_800E1854;
+extern s32 drawCachedTexStateKey;
 extern char frameDisplayLists[];
 
 typedef struct {
@@ -134,12 +134,14 @@ typedef struct {
     appendPerspectiveViewGfx(50.0f, (f32) cameraHeightF);
     cmdEnd = gfxWritePtr;
     quadBlockCursor = 0;
-    D_800894EC = 0;
+    drawEntryIndex = 0;
     texQuadSortCounter = 0;
     drawStateKey = -1;
-    D_800E1854 = -1;
+    drawCachedTexStateKey = -1;
     gfxWritePtr = cmdEnd + 1;
     cmdEnd->words.w0 = 0xDE010000;
     sFrameEndGfx = cmdEnd;
     cmdEnd->words.w1 = (u32) &frameTailDisplayList;
 }
+
+

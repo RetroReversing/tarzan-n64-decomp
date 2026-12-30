@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern s32 D_80246950;
 extern s32 D_8024693C;
 extern s32 D_80246948;
@@ -15,3 +15,4 @@ void clearTrackOverlayState(void) {
     *(s16 *)(D_80086670 + 0x34) = 0;
     D_80246944 = 0;
 }
+

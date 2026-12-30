@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 buttonsPressed;
 extern u16 toggleButtonMask;
 extern u16 playerStatusFlags;
@@ -20,3 +20,4 @@ extern s32 updatePlayerTagStateOverlay[];
     }
     return 0;
 }
+

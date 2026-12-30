@@ -1,5 +1,5 @@
-#include "common_code_80240008.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to startTurretAttackCycle (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -45,3 +45,4 @@ M2C_UNK initSpawnedItemActorCopy2();                            /* extern */
         }
     }
 }
+

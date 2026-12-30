@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80096970 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800968E8 (matched), with its names changed by decompdecomp */
 extern u8 slotLookupGlobal[];
@@ -15,3 +15,4 @@ u8 getVoiceGroupEntry(u8 voice, u8 group) {
     }
     return value;
 }
+

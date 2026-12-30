@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u16 hi : 8;
     u16 lo : 8;
@@ -78,3 +78,4 @@ extern char tmemLoadTable[];
         sprite->f22 = entry->f2;
     }
 }
+

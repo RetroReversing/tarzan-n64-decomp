@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CC3FC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char enemyTagTemplate[];
 extern void attachToOwner();
 extern void initTaggedComponent();
@@ -24,3 +24,5 @@ extern char enemyList[];
     }
     addToListHead(enemyList, enemy);
 }
+
+

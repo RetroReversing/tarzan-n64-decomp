@@ -1,12 +1,12 @@
-#include "common.h"
-
-void func_801612E8_code_801612E8(void);
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
+void loadFollowCameraAssets(void);
 void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
 void loadAssetObjectFromRecord(void *);
 void waitForViewGfxIfActive(void);
-s32 func_801646E0_code_801646E0(void *, s32, s32);
-s32 func_80165030_code_80165030(s32);
+s32 fillSyncSlots(void *, s32, s32);
+s32 initHudRowSlot(s32);
 s32 recordProbeBonus(s32);
 
 typedef struct {
@@ -66,7 +66,7 @@ extern ViewDesc *activeViewDesc;
 extern u8 camTargetPosX;
 extern s32 camTargetSlots[];
 extern s8 coinCount;
-extern HudState hudRowState;
+extern HudState hudRowFlags;
 extern u8 isBearingInBackHalf[];
 extern InitEntry isPosInProbeZone[];
 extern InitEntry isPosInProbeZoneStrict[];
@@ -82,10 +82,10 @@ extern u8 updateProbeActor[];
     s32 tmp;
 
     if (gCheatFlags & 1) {
-        hudRowState.b5 = 0x3F;
+        hudRowFlags.b5 = 0x3F;
     }
     loadAssetObjectFromRecord(isBearingInBackHalf + 8);
-    func_801612E8_code_801612E8();
+    loadFollowCameraAssets();
     tmp = activeViewDesc->f1C + 0x20;
     currentMenuScreen = 0;
     D_80171ED8 = 1;
@@ -122,19 +122,19 @@ extern u8 updateProbeActor[];
         actor->fB4 = 1;
     }
     for (i = 0; i < 6; i++) {
-        func_80165030_code_80165030(i);
+        initHudRowSlot(i);
     }
     {
         s32 *p = &hudAllRowsFlag;
-        if (*p == 0 && (hudRowState.b4 & 0xF) == 0xF) {
+        if (*p == 0 && (hudRowFlags.b4 & 0xF) == 0xF) {
             *p = 1;
         } else {
             *p = 0;
         }
     }
-    func_801646E0_code_801646E0(updatePlayerFrame + 0x188, 4, 0x600);
-    func_801646E0_code_801646E0(updatePlayerFrame + 0x188 - 0x11B8, 4, 0x380);
-    func_801646E0_code_801646E0(updatePlayerFrame + 0x188 - 0xCA8, 4, 0x380);
+    fillSyncSlots(updatePlayerFrame + 0x188, 4, 0x600);
+    fillSyncSlots(updatePlayerFrame + 0x188 - 0x11B8, 4, 0x380);
+    fillSyncSlots(updatePlayerFrame + 0x188 - 0xCA8, 4, 0x380);
     if (D_80171EDC != 0) {
         D_801720F4 = 0;
     } else {
@@ -151,3 +151,4 @@ extern u8 updateProbeActor[];
     recordProbeBonus(score);
     waitForViewGfxIfActive();
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x54];
 } Elem54;
@@ -41,7 +41,7 @@ extern char pakDetected[];
 extern s32 D_800DD1F4;
 extern Obj1F8 *gStageObjectDef;
 extern Elem24 *stageObjectRowTable;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s16 dialogInputFlags;
 extern u16 activeObjectSlotSel;
 extern s16 dialHoldFlags;
@@ -89,7 +89,7 @@ extern s32 D_80190654;
             loadObjectSlot((u16)*p++);
         }
     }
-    p = stageObjectRowTable[hudRowState].list;
+    p = stageObjectRowTable[hudRowFlags].list;
     while (*p >= 0) {
         if ((*p & 0x4000) != 0) {
             unloadObjectSlot((u16)*p++);
@@ -98,3 +98,4 @@ extern s32 D_80190654;
         }
     }
 }
+

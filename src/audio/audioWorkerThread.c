@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to audioSilenceThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void bzero(void *, s32);
 extern s32 osAiSetNextBuffer(s32, s32);
@@ -58,3 +58,4 @@ extern u8 audioUseAltRate;
         }
     } while (!shutdown);
 }
+

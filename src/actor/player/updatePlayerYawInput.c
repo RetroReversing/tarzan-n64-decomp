@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void applyCameraBlockAnchorOffset(void);
 typedef struct {
     u8 pad0[0x1C];
@@ -95,3 +95,4 @@ void updatePlayerYawInput(void) {
         updateAnchorSideEffects();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8008E71C in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -37,3 +37,4 @@ extern M2C_UNK inputSlotRaw;
         byteOffset += 0xC;
     } while (slotIdx < 2);
 }
+

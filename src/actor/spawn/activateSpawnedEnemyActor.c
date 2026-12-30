@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CC750.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern char activeActorList[];
 extern char D_802469A8[];
 extern int assetBlockBase;

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void *findComponentByTag();
 extern s32 cullBoundsMinX;
 extern s32 boundsMinZ;
@@ -28,3 +28,4 @@ extern s32 boundsMaxZ;
     }
     return 0;
 }
+

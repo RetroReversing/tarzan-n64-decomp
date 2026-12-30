@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1223B8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *playSfxAt(s32, void **, void *); /* matched callee */
 s32 trackFindIndex(s32); /* matched callee */
 extern s32 D_8005B110;
@@ -17,7 +17,7 @@ extern s32 sidestepLastResult;
 extern s16 D_8024626C;
 extern s32 D_80246270;
 extern s16 D_80246274;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s32 nearTargetTriggered;
 extern s32 displayConfigVariant;
 extern s32 trackPathTable;
@@ -49,7 +49,7 @@ void resetSidestepState(void) {
     (((TrackRecord *) recordBase)->m14) = 0;
     wobbleOffset = 0;
     playSfxAt(0, NULL, NULL);
-    if (hudRowState != 0) {
+    if (hudRowFlags != 0) {
         nearTargetTriggered = 1;
     }
     D_8005B110 = 1;
@@ -66,3 +66,4 @@ void resetSidestepState(void) {
     D_80246264 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
     D_80246274 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
 }
+

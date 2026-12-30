@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u16 dialHoldFlags;
 
 /* Sets or clears the 0x800 hold bit in dialHoldFlags, leaving the other bits alone. */ void setDialHoldFlag(s32 enable) {
@@ -13,3 +13,4 @@ extern u16 dialHoldFlags;
     }
     *flagsPtr = flags;
 }
+

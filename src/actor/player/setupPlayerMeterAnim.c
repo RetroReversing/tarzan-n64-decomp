@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,9 +32,9 @@ extern s16 playerAnimId;
 extern s32 playerNode;
 extern s32 D_8019223C;
 extern B_ *playerAnimScript;
-extern s32 chargeActive;
+extern s32 playerChargeActive;
 extern s32 D_8023673C;
-extern s32 chargeFrames;
+extern s32 playerChargeFrames;
 void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 M2C_UNK advanceAnimScript(s32);           /* extern */
 extern s32 D_802365D8;
@@ -53,11 +53,12 @@ extern s32 D_802365D8;
     playerMeter->m1C = D_8019223C;
     playerMeterTimer = M2C_FIELD(playerMeter, s32 *, 0x10);
     if (!(playerStatusFlags & 0x2000)) {
-        if (chargeActive != 0) {
+        if (playerChargeActive != 0) {
             playSfxAt(0xC5, playerNode + 0x104, playerNode + 0x14);
         }
-        chargeFrames = 0;
-        chargeActive = 0;
+        playerChargeFrames = 0;
+        playerChargeActive = 0;
     }
     D_8023673C = 0;
 }
+

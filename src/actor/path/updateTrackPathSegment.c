@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 unk0[0x14];
     s32 param;
@@ -69,3 +69,4 @@ s32 updateTrackPathSegment(void) {
     }
     return 0;
 }
+

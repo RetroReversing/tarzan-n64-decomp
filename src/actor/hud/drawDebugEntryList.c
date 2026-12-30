@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 drawTextStringFont2();
 extern s32 entryListCount;
 extern s32 entryListMode;
@@ -43,3 +43,4 @@ extern char entryListKinds[];
     }
     return entryListCount;
 }
+

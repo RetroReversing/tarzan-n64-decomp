@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 cellBspHeader;
 extern s32 cellEntryOffsets;
 s32 bspFindLeaf(s32, s32);
@@ -15,3 +15,4 @@ s32 bspFindLeaf(s32, s32);
     entryPtr = (s32 *)cellEntryOffsets + leafIndex;
     return (char *)entryPtr + *entryPtr;
 }
+

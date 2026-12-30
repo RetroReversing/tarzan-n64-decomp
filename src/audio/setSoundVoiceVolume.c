@@ -1,9 +1,9 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void clipIndexToFixed(u32 *);
 extern u8 seqPlayerStates, D_8009E809;
 extern s32 D_8009E804;
-extern s32 D_8009E7F4;
+extern s32 sndVoiceRampStart;
 extern s32 sndVoiceTargetVolume;
 extern s32 seqPlayerFlags;
 extern s32 seqPlayerDataPtrs;
@@ -53,7 +53,7 @@ void setSoundVoiceVolume(u8 volume, u16 durationFrames, u8 voiceSel, u8 mode, s3
                 *slot = value;
                 *((s32 *)((u8 *)&seqPlayerDataPtrs + offset)) = tick;
                 current = *slot;
-                previous = *((s32 *)((u8 *)&D_8009E7F4 + offset));
+                previous = *((s32 *)((u8 *)&sndVoiceRampStart + offset));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_8009E804 + offset)) = sentinel;
                 *((s32 *)((u8 *)&seqPlayerFlags + offset)) = quotient;
@@ -79,7 +79,7 @@ void setSoundVoiceVolume(u8 volume, u16 durationFrames, u8 voiceSel, u8 mode, s3
                 *slot2 = value;
                 *((s32 *)((u8 *)&seqPlayerDataPtrs + offset2)) = tick;
                 current = *slot2;
-                previous = *((s32 *)((u8 *)&D_8009E7F4 + offset2));
+                previous = *((s32 *)((u8 *)&sndVoiceRampStart + offset2));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_8009E804 + offset2)) = sentinel;
                 *((s32 *)((u8 *)&seqPlayerFlags + offset2)) = quotient;
@@ -117,7 +117,7 @@ block_18: {
                 *slot3 = value;
                 *((s32 *)((u8 *)&seqPlayerDataPtrs + offset3)) = tick;
                 current = *slot3;
-                previous = *((s32 *)((u8 *)&D_8009E7F4 + offset3));
+                previous = *((s32 *)((u8 *)&sndVoiceRampStart + offset3));
                 quotient = (current - previous) / divisor;
                 *((s32 *)((u8 *)&D_8009E804 + offset3)) = sentinel;
                 *((s32 *)((u8 *)&seqPlayerFlags + offset3)) = quotient;
@@ -134,7 +134,7 @@ block_18: {
         temp_v1 = temp_a2 * 0x28;
         *((volatile s32 *)((u8 *)&sndVoiceTargetVolume + temp_v1)) = (volume & 0xFF) << 0x10;
         current = *((volatile s32 *)((u8 *)&sndVoiceTargetVolume + temp_v1));
-        previous = *((s32 *)((u8 *)&D_8009E7F4 + temp_v1));
+        previous = *((s32 *)((u8 *)&sndVoiceRampStart + temp_v1));
         quotient = (current - previous) / temp_s0;
         tick = durationTicks;
         *(&D_8009E809 + temp_v1) = mode;
@@ -145,3 +145,4 @@ block_18: {
     }
     }
 }
+

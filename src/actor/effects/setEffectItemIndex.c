@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Stores the item index and looks up its entry from the effect's table, if the table is set. Then clears the effect's counter and sets its slot to -1. */ void setEffectItemIndex(u8 *effect, s32 index) {
     if (*(s32 *)(effect + 0x24) != 0) {
         *(s16 *)(effect + 0x2C) = index;
@@ -8,3 +8,4 @@
     *(s16 *)(effect + 0x2A) = 0;
     *(s16 *)(effect + 0x28) = -1;
 }
+

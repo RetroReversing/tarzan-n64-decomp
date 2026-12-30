@@ -1,5 +1,5 @@
-#include "common_code_80240000_D1E20.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to enterTurretAttackMode (matched), with its names changed by decompdecomp */
 extern void *findComponentByTag(void *, s32);
 extern void freeActorWithLinkedFlag(s32);
@@ -32,3 +32,4 @@ extern void updateSwingAttachment(void);
         }
     }
 }
+

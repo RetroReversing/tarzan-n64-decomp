@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to voiceRelease in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -71,3 +71,4 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
         *(voiceInUseFlags + (voiceIndex * 0x1A0)) = 0;
     }
 }
+

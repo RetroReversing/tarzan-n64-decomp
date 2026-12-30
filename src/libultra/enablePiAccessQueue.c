@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80011720 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075150 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043290 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern M2C_UNK __osPiAccessQueue;
     osCreateMesgQueue(&__osPiAccessQueue, &piAccessMsgBuf, 1);
     osSendMesg(&__osPiAccessQueue, 0, 0);
 }
+

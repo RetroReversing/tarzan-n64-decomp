@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u8 type;
     u8 pad[3];
@@ -26,7 +26,7 @@ extern s32 rspPendingTaskId;
 extern s32 rspPreemptTask;
 extern s32 rspCurrentTask;
 extern u8 rspYieldRequested;
-extern char rspYieldQueueBuf[];
+extern char rspYieldMesgBuf[];
 extern char rspEventQueue[];
 extern char rspTaskDoneQueue[];
 extern char rspTaskDoneQueueBuf[];
@@ -48,7 +48,7 @@ void rspTaskThread(void) {
     osCreateMesgQueue(rspEventQueue, rspEventQueueBuf, 8);
     osSetEventMesg(4, rspEventQueue, eventMsgPtr);
     osCreateMesgQueue(rspTaskDoneQueue, rspTaskDoneQueueBuf, 1);
-    osCreateMesgQueue(rspYieldQueue, rspYieldQueueBuf, 1);
+    osCreateMesgQueue(rspYieldQueue, rspYieldMesgBuf, 1);
     rspPendingTaskId = 0;
     rspTaskDoneNotifyFlag = 0U;
     rspPreemptTask = 0;
@@ -139,3 +139,4 @@ void rspTaskThread(void) {
         break;
     }
 }
+

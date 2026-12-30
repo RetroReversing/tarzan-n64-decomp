@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 typedef struct {
     s32 words[8];
 } Unk20;
@@ -113,3 +113,4 @@ void updateTrackCamera(void) {
         D_8024EB28();
     }
 }
+

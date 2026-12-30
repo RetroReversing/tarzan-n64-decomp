@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[8]; s32 f8; s32 fc; } S_E0;
 typedef struct { u8 pad0[0x48]; s32 f48; u8 pad4c[0xbc]; s32 f108; } S_C8;
 typedef struct { u8 pad0[0x14]; s32 f14; } S_EC;
@@ -48,3 +48,4 @@ s32 tryPlayerSnap(void) {
     }
     return 1;
 }
+

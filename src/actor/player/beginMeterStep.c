@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 func_80233528(s32);
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;

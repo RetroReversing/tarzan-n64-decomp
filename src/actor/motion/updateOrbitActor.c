@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s8 pad0[0x1C]; s32 unk1C; } OrbitTarget;
 typedef struct { s8 pad0[0x30]; s32 phase; s8 pad34[0x10]; s32 phaseStep; } OrbitPhase;
 typedef struct { s8 pad0[0x14]; s32 x; s32 y; s32 z; s8 pad20[0x82]; s16 yaw; } OrbitNode;
@@ -41,3 +41,4 @@ void updateOrbitActor(OrbitActor *arg0) {
         }
     }
 }
+

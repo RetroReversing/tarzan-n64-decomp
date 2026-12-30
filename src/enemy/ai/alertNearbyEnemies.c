@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_120208.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *findComponentByTag(void *, s32);
 void *playSfxAt(s32, void **, void *);
 extern void *D_80245950;

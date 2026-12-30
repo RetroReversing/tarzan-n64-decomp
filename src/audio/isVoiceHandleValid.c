@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800469E0 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80244420 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to isVoiceHandleValid in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -18,3 +18,4 @@ if (!inline_fn(storedId, handleByte)) goto __repair_compare_no;
 }
 return 1; __repair_compare_no:; } } return 0;
 }
+

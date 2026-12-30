@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 audioVoiceIsActive(s32);
 unsigned int soundBusyStub(void);
 extern u8 sceneGroupsReady;
@@ -32,3 +32,4 @@ clear:
 done:
     return (u8)anyActive == 0;
 }
+

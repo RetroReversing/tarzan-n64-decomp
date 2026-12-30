@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800473D4 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80244E14 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to computeVoicePitchKey in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -112,3 +112,4 @@ inline static u16 inline_fn2(u16 arg0)
   *((s32 *) (((char *) voice) + 0x24)) = (s32) ((*((s32 *) (((char *) voice) + 0x24))) | 0x100);
   return 0;
 }
+

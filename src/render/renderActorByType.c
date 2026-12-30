@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -29,7 +29,7 @@ s32 drawTransformedActor();
 RetStruct *transformActorToView();
 s32 renderActorIfVisible();
 s32 getOffsetRefValue();
-extern void *D_8005B4A8;
+extern void *actorDrawDataPtr;
 extern Holder *gCurrentModelHolder;
 extern s16 actorBlendAmount;
 extern void *lastViewMatrix;
@@ -60,7 +60,7 @@ void renderActorByType(Obj *actor, s32 pass) {
         tableBase = gCurrentModelHolder->base;
         nodeData = (s32 *)(tableBase + (*((s32 *)((u8 *)offsets + (actor->idx << 2))) >> 8));
         pairEntry = &((s32 *)(tableBase + (*(s32 *)(tableBase + 4) + 4)))[*nodeData];
-        D_8005B4A8 = (u8 *)pairEntry + *pairEntry;
+        actorDrawDataPtr = (u8 *)pairEntry + *pairEntry;
         actorBlendAmount = 0;
         drawTransformedActor(nodeData, nodeData, 0);
         break;

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 sLevelNameTable[];
 extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
@@ -24,3 +24,4 @@ void resetBonusRound(void) {
     startScreenFade(2U, 0x100);
     D_80172140 = 0x11;
 }
+

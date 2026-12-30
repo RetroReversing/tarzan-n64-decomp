@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to clearToggleButtonLatchAlt (matched), with its names changed by decompdecomp */
 /* identical to clearToggleButtonLatch (matched), with its names changed by decompdecomp */
 extern s32 buttonsPressed;
@@ -13,3 +13,4 @@ extern u16 toggleButtonMask;
         *latch &= ~mask;
     }
 }
+
