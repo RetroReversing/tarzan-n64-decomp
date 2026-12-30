@@ -33,7 +33,7 @@ typedef struct {
     void *m38;
     char pad3C[0xC];
     s16 m48;
-} Rec_func_801E3954_arg0;
+} TrackRiderEntry;
 typedef struct {
     char pad0[0xC];
     s16 mC;
@@ -58,7 +58,7 @@ typedef struct {
     s32 m110;
     char pad114[0x1E];
     u16 m132;
-} Rec_func_801E3954_temp_s0;
+} TrackActor;
 typedef struct {
     char pad0[0xC];
     s16 mC;
@@ -70,41 +70,43 @@ typedef struct {
     s16 mA6;
     char padA8[0xC];
     s32 mB4;
-} Rec_func_801E3954_temp_v0;
+} SparkActor;
 
-/* Sets up a track-riding actor: aligns it to its track, runs one movement step, plays a sound and spawns a companion; then disables this entry. */ void initTrackRiderActor(void *arg0) {
+/* Sets up a track-riding actor: aligns it to its track, runs one movement step, plays a sound
+ * and spawns a spark companion, then deactivates this entry. */
+void initTrackRiderActor(void *entry) {
     void *trackActor;
     void *sparkActor;
 
-    trackActor = (((Rec_func_801E3954_arg0 *) arg0)->m38);
+    trackActor = (((TrackRiderEntry *) entry)->m38);
     if (trackActor != NULL) {
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->mC) = 0;
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->m10) = (s32) (assetBlockBase + 0x3CC);
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->m110) = trackFindIndex(0x63);
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->m10C) = 0;
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->m108) = 1;
+        (((TrackActor *) trackActor)->mC) = 0;
+        (((TrackActor *) trackActor)->m10) = (s32) (assetBlockBase + 0x3CC);
+        (((TrackActor *) trackActor)->m110) = trackFindIndex(0x63);
+        (((TrackActor *) trackActor)->m10C) = 0;
+        (((TrackActor *) trackActor)->m108) = 1;
         actorUpdateTransform(trackActor);
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->mB4) = 1;
-        (((Rec_func_801E3954_temp_s0 *) trackActor)->mA6) = 1;
-        if ((((Rec_func_801E3954_temp_s0 *) trackActor)->m110) != -1) {
+        (((TrackActor *) trackActor)->mB4) = 1;
+        (((TrackActor *) trackActor)->mA6) = 1;
+        if ((((TrackActor *) trackActor)->m110) != -1) {
             updateMovingObject(0, 0, trackActor);
-            (((Rec_func_801E3954_temp_s0 *) trackActor)->m18) = (s32) ((((Rec_func_801E3954_temp_s0 *) trackActor)->m18) + (((Rec_func_801E3954_temp_s0 *) trackActor)->m58));
-            (((Rec_func_801E3954_temp_s0 *) trackActor)->m14) = (s32) ((((Rec_func_801E3954_temp_s0 *) trackActor)->m14) + (((Rec_func_801E3954_temp_s0 *) trackActor)->m54));
-            (((Rec_func_801E3954_temp_s0 *) trackActor)->m1C) = (s32) ((((Rec_func_801E3954_temp_s0 *) trackActor)->m1C) + (((Rec_func_801E3954_temp_s0 *) trackActor)->m5C));
-            (((Rec_func_801E3954_temp_s0 *) trackActor)->mA2) = (u16) (((Rec_func_801E3954_temp_s0 *) trackActor)->m132);
-            (((Rec_func_801E3954_temp_s0 *) trackActor)->m18) = (s32) ((((Rec_func_801E3954_temp_s0 *) trackActor)->m18) - 0x600);
+            (((TrackActor *) trackActor)->m18) = (s32) ((((TrackActor *) trackActor)->m18) + (((TrackActor *) trackActor)->m58));
+            (((TrackActor *) trackActor)->m14) = (s32) ((((TrackActor *) trackActor)->m14) + (((TrackActor *) trackActor)->m54));
+            (((TrackActor *) trackActor)->m1C) = (s32) ((((TrackActor *) trackActor)->m1C) + (((TrackActor *) trackActor)->m5C));
+            (((TrackActor *) trackActor)->mA2) = (u16) (((TrackActor *) trackActor)->m132);
+            (((TrackActor *) trackActor)->m18) = (s32) ((((TrackActor *) trackActor)->m18) - 0x600);
         }
-        sparkActor = attachActorDataBlock(arg0, 2);
+        sparkActor = attachActorDataBlock(entry, 2);
         if (sparkActor != NULL) {
-            (((Rec_func_801E3954_temp_v0 *) sparkActor)->mC) = 0x1ED;
-            (((Rec_func_801E3954_temp_v0 *) sparkActor)->mB4) = 1;
-            (((Rec_func_801E3954_temp_v0 *) sparkActor)->mA6) = 1;
-            (((Rec_func_801E3954_temp_v0 *) sparkActor)->m10) = (s32) (assetBlockBase + 0xD8);
-            (((Rec_func_801E3954_temp_v0 *) sparkActor)->mA2) = (u16) (((Rec_func_801E3954_temp_s0 *) trackActor)->mA2);
+            (((SparkActor *) sparkActor)->mC) = 0x1ED;
+            (((SparkActor *) sparkActor)->mB4) = 1;
+            (((SparkActor *) sparkActor)->mA6) = 1;
+            (((SparkActor *) sparkActor)->m10) = (s32) (assetBlockBase + 0xD8);
+            (((SparkActor *) sparkActor)->mA2) = (u16) (((TrackActor *) trackActor)->mA2);
         }
         playSfxAt(0x19C, trackActor + 0x104, trackActor + 0x14);
     }
-    appendActorChild(cameraActor, arg0);
+    appendActorChild(cameraActor, entry);
     deactivateEntryById(7);
-    (((Rec_func_801E3954_arg0 *) arg0)->m48) = 1;
+    (((TrackRiderEntry *) entry)->m48) = 1;
 }

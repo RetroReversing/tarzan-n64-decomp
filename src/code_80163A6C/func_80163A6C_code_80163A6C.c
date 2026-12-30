@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void resetCameraViewport(void); /* matched callee */
 M2C_UNK noopSceneEndHook();                         /* extern */
-extern void *D_8016DC44;
+extern void *currentMenuScreen;
 extern s32 blendSourcePtr;
 extern s32 blendWeight;
 extern s16 screenFadeTimer;
@@ -29,12 +29,12 @@ void func_80163A6C_code_80163A6C(void) {
     M2C_UNK (*temp_v0)(void *);
 
     resetCameraViewport();
-    if (D_8016DC44 != NULL) {
+    if (currentMenuScreen != NULL) {
         blendSourcePtr = 0;
         blendWeight = 0x1000 - screenFadeTimer;
-        temp_v0 = M2C_FIELD(D_8016DC44, M2C_UNK (**)(void *), 0xC);
+        temp_v0 = M2C_FIELD(currentMenuScreen, M2C_UNK (**)(void *), 0xC);
         if (temp_v0 != NULL) {
-            temp_v0(D_8016DC44);
+            temp_v0(currentMenuScreen);
         }
     }
     noopSceneEndHook();

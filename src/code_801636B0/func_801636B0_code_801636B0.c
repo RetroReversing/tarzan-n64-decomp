@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8016DC44;
+extern void *currentMenuScreen;
 
 void func_801636B0_code_801636B0(void *arg0_in) {
   void * arg0;
@@ -29,5 +29,5 @@ void func_801636B0_code_801636B0(void *arg0_in) {
     if (temp_v0 != NULL) {
         temp_v0();
     }
-    M2C_FIELD(D_8016DC44, M2C_UNK **, 8) = arg0;
+    M2C_FIELD(currentMenuScreen, M2C_UNK **, 8) = arg0;
 }

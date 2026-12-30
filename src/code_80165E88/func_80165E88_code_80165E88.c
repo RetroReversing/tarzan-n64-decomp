@@ -10,14 +10,14 @@ typedef struct {
     u8 unk1;
 } Item;
 
-extern Entry D_80049A74[];
+extern Entry dialogStepTable[];
 extern Item bonusItems[];
 
 s32 func_80165E88_code_80165E88(void) {
     s32 i = 0;
     do {
         s32 x = i * 2;
-        if ((bonusItems[D_80049A74[i].id].unk1 >> 7) != 0) {
+        if ((bonusItems[dialogStepTable[i].id].unk1 >> 7) != 0) {
             i++;
         } else {
             return x;

@@ -69,7 +69,7 @@ s32 isActorOutOfBounds(void *arg0);
 void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 s32 * spawnActor(s32 arg0, s32 arg1, s32 arg2, u16 arg3, u16 arg4);
 void startPadRumble(s32 padIndex, s32 duration, s8 strength);
-s32 func_80242CC8_code_80240000_11C3C0();
+s32 stepTrackRider();
 extern char cameraAngles[];
 extern void *cameraActor;
 
@@ -210,7 +210,7 @@ typedef struct {
             }
             break;
         case 1:
-            func_80242CC8_code_80240000_11C3C0(arg0, 0x30);
+            stepTrackRider(arg0, 0x30);
             (((Rec_func_80205D7C_temp_a0_2 *) arg0->childList)->m18) += getFloorDistance(arg0->childList);
             temp_v1_2 = arg0->childList;
             (((Rec_func_80205D7C_temp_v1_2 *) temp_v1_2)->m18) -= 0x24C;

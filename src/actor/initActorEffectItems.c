@@ -47,50 +47,50 @@ typedef struct { char pad0[0xE]; s16 slot; s32 assetRef; Vec3 pos; } EffectNode;
 
 /* Spawns the effect for an actor: copies its anim id, creates an effect work item with its
  * callback, then for each sprite point in the effect data creates a matching effect item. */
-void initActorEffectItems(EffectActor *arg0) {
-    EffectWork *w;
-    void *s2;
-    EffectNode *n;
-    SpriteData *d;
-    EffectItemList *q;
+void initActorEffectItems(EffectActor *actor) {
+    EffectWork *work;
+    void *effectData;
+    EffectNode *node;
+    SpriteData *entries;
+    EffectItemList *itemList;
 
-    if (arg0->info != 0) {
-        arg0->animId = arg0->info->anim->id;
+    if (actor->info != 0) {
+        actor->animId = actor->info->anim->id;
     }
-    arg0->state = 1;
-    w = func_8000B9E8(arg0, 0x200);
-    if (w != 0) {
-        w->callbackData = D_8024835C;
-        setEffectItemIndex(w, 0);
-        s2 = w->effectData;
-        if (s2 != 0) {
-            n = attachActorDataBlock(arg0, 1);
-            if (n != 0) {
-                n->pos = w->pos;
-                n->slot = 0;
-                n->assetRef = assetBlockBase + 0x57C;
-                d = resolveEntryList(s2);
-                if (d != 0) {
+    actor->state = 1;
+    work = func_8000B9E8(actor, 0x200);
+    if (work != 0) {
+        work->callbackData = D_8024835C;
+        setEffectItemIndex(work, 0);
+        effectData = work->effectData;
+        if (effectData != 0) {
+            node = attachActorDataBlock(actor, 1);
+            if (node != 0) {
+                node->pos = work->pos;
+                node->slot = 0;
+                node->assetRef = assetBlockBase + 0x57C;
+                entries = resolveEntryList(effectData);
+                if (entries != 0) {
                     s32 c;
-                    c = d->count;
+                    c = entries->count;
 
                     if (c > 0) {
-                        q = allocEffectElements(arg0, 1, c);
-                        if (q != 0) {
+                        itemList = allocEffectElements(actor, 1, c);
+                        if (itemList != 0) {
                             {
-                                EffectItem *it;
-                                it = q->items;
+                                EffectItem *item;
+                                item = itemList->items;
                                 c = 0;
-                                while (c < d->count) {
-                                    SpriteVec *sv;
-                                    sv = &d->points[c];
-                                    it->assetRef = assetBlockBase + 0x57C;
-                                    it->h = D_80248220[c];
-                                    it->flags |= 0x8000;
-                                    it->x = sv->x;
-                                    it->y = sv->y;
-                                    it->z = sv->z;
-                                    it++;
+                                while (c < entries->count) {
+                                    SpriteVec *point;
+                                    point = &entries->points[c];
+                                    item->assetRef = assetBlockBase + 0x57C;
+                                    item->h = D_80248220[c];
+                                    item->flags |= 0x8000;
+                                    item->x = point->x;
+                                    item->y = point->y;
+                                    item->z = point->z;
+                                    item++;
                                     c++;
                                 }
                             }
@@ -98,8 +98,8 @@ void initActorEffectItems(EffectActor *arg0) {
                     }
                 }
             }
-            arg0->lifeTimer = 0x50;
-            func_8000B3E8(cameraFollowList, arg0);
+            actor->lifeTimer = 0x50;
+            func_8000B3E8(cameraFollowList, actor);
         }
     }
 }

@@ -15,14 +15,14 @@ typedef struct Actor {
     Node *node;
 } Actor;
 
-extern Actor *D_80248424;
+extern Actor *pendingActorList;
 
 void func_801F10C0(Node *node, s32 *outFront, s32 *outBack) {
     Actor *actor;
     Node *other;
     s32 dx;
 
-    for (actor = D_80248424; actor != NULL; actor = actor->next) {
+    for (actor = pendingActorList; actor != NULL; actor = actor->next) {
         other = actor->node;
         if (other != NULL) {
             if (node != other && node->y == other->y) {

@@ -6,15 +6,16 @@ typedef struct { char pad0[0xC]; char *mC; s32 m10; s32 m14; Vec4 m18; char pad2
 s32 distToPathSegment(Node *, void *, Vec4 *);
 s32 arcTan2(s32, s32);
 
-/* Finds the path segment nearest to a position within a few nodes of the follower's current index, then stores the nearest index, point, distance and the path heading there. */ s32 findNearestPathSegmentPoint(Obj *follower, void *pos) {
+/* Finds the path segment nearest to a point within a few nodes of the follower's current index, then stores the nearest index, point, distance and the path heading there. */
+s32 findNearestPathSegmentPoint(Obj *follower, void *point) {
     Vec4 hitPoint;
     Vec4 bestPoint;
     Node *pathNodes;
     Node *node;
-    s32 i;
+    s32 nodeIndex;
     s32 bestIndex;
     s32 bestDist;
-    s32 dist;
+    s32 segmentDist;
     s32 startIndex;
     s32 endIndex;
 
@@ -27,14 +28,14 @@ s32 arcTan2(s32, s32);
     }
     endIndex = follower->m14 + 3;
     node = pathNodes + startIndex;
-    for (i = startIndex; i <= endIndex; i++, node++) {
-        dist = distToPathSegment(node, pos, &hitPoint);
-        if (dist < 0) {
-            dist = 0x7FFFFFFF;
+    for (nodeIndex = startIndex; nodeIndex <= endIndex; nodeIndex++, node++) {
+        segmentDist = distToPathSegment(node, point, &hitPoint);
+        if (segmentDist < 0) {
+            segmentDist = 0x7FFFFFFF;
         }
-        if (dist < bestDist) {
-            bestDist = dist;
-            bestIndex = i;
+        if (segmentDist < bestDist) {
+            bestDist = segmentDist;
+            bestIndex = nodeIndex;
             bestPoint = hitPoint;
         }
     }

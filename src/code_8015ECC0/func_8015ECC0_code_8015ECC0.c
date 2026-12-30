@@ -10,14 +10,14 @@ void func_80163754_code_80163754(void);
 void func_80163780_code_80163780(void);
 void func_80163878_code_80163878(s32);
 void func_801638F0_code_801638F0(s32);
-s32 func_80163938_code_80163938(void);
+s32 updateMenuScreenFrame(void);
 void initFontSystem(s32);
 void loadAssetObjectFromRecord(void *);
 void func_8001E930(s32);
 void func_8015CBB4_code_8015CBB4(void);
 s32 func_8015CC50_code_8015CC50(s32);
 void func_8015E3DC_code_8015E3DC(void);
-void func_8015EB28_code_8015EB28(void);
+void setupDialogScene(void);
 s32 areAllBonusItemsMaxed(void);
 void showHighScoreResult(s32);
 void func_80162FC0_code_80162FC0(void);
@@ -40,8 +40,8 @@ void startScreenFade(s32, s32);
 s32 updatePakManager(void);
 
 extern s32 D_8005B970;
-extern s32 D_80060208;
-extern s32 D_8006028C;
+extern s32 viewportDefault;
+extern s32 viewportAlt;
 extern s32 D_8009E7F0;
 extern s8 bonusTickCounter;
 typedef struct { u32 pad0:25; u32 bits:6; u32 pad1:1; } S270;
@@ -293,7 +293,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         break;
     case 15:
     case 16:
-        func_80163938_code_80163938();
+        updateMenuScreenFrame();
         if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
             startScreenFade(1, 0x200);
         }
@@ -349,7 +349,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         break;
     case 23:
         if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
-            func_8015EB28_code_8015EB28();
+            setupDialogScene();
         }
         break;
     case 37:
@@ -358,9 +358,9 @@ s32 func_8015ECC0_code_8015ECC0(void) {
             func_80163780_code_80163780();
             func_8016131C_code_8016131C();
             returnZeroDialogCallback(0x8010, 0);
-            { void *vp = &D_80060208;
+            { void *vp = &viewportDefault;
             if (startupConfigVariant == 1) {
-                vp = &D_8006028C;
+                vp = &viewportAlt;
             }
             setActiveViewport(vp); }
             func_801612E8_code_801612E8();
@@ -377,9 +377,9 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         resetRenderBuffers(&D_80166948, &D_800E21F0);
         resetViewGlobals();
         noopViewHook();
-        { void *vp = &D_80060208;
+        { void *vp = &viewportDefault;
         if (startupConfigVariant == 1) {
-            vp = &D_8006028C;
+            vp = &viewportAlt;
         }
         setActiveViewport(vp); }
         clearQueuedSfx();

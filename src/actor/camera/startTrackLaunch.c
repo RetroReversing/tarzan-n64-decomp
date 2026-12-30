@@ -43,7 +43,7 @@ extern s32 D_80247DA0;
 extern s32 D_80247DA4;
 extern s32 D_80247DA8;
 extern s32 D_80247DB0;
-extern s32 D_80247DB4;
+extern s32 turretYawTarget;
 extern s32 D_80247DCC;
 extern s32 D_80247DD0;
 extern s32 D_80247DE4;
@@ -71,7 +71,7 @@ extern Node *playerNode;
     cameraTrackActive = 0;
 
     D_80247DB0 = arcTan2(dy, intSqrt(dx * dx + dz * dz) >> 6) & 0xFFF;
-    D_80247DB4 = arcTan2(dx, dz) & 0xFFF;
+    turretYawTarget = arcTan2(dx, dz) & 0xFFF;
     dist = (intSqrt(dx * dx + dy * dy + dz * dz) >> 6) / 48;
     D_80246FC4.unk4 = dist;
     D_80247E10 = dist;

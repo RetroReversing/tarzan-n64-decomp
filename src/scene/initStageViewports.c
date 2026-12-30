@@ -17,15 +17,15 @@ void func_801637AC_code_801637AC(void);
 void initStageState(void);
 void noopDialogHook(void);
 
-extern s32 D_80049A74;
+extern s32 dialogStepTable;
 extern u8 D_8005A15C;
-extern s32 D_80060208;
-extern s32 D_8006028C;
+extern s32 viewportDefault;
+extern s32 viewportAlt;
 extern s32 D_800DD1F0;
 extern u16 D_800DD22C;
 extern s8 bonusTickCounter;
-extern s32 D_8016DC44;
-extern void *D_80171E88;
+extern s32 currentMenuScreen;
+extern void *pendingMenuScreen;
 extern s32 D_80171EDC;
 extern s32 D_80172140;
 extern s32 dmaReplyQueue;
@@ -55,15 +55,15 @@ void initStageViewports(void) {
     resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
     func_8015CB90_code_8015CB90();
     initSoundEmitterPool();
-    if ((bonusTickCounter >= 0) && (((LevelEntry *)&D_80049A74)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
+    if ((bonusTickCounter >= 0) && (((LevelEntry *)&dialogStepTable)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
         selectAnimTableForId(0x14);
     } else {
         selectAnimTableForId(0x15);
     }
-    viewport = &D_80060208;
+    viewport = &viewportDefault;
     D_800DD1F0 = 0;
     if (startupConfigVariant == 1) {
-        viewport = &D_8006028C;
+        viewport = &viewportAlt;
     }
     setActiveViewport(viewport);
     initSlotHandles((u8 *)&updatePathSegmentProgress + 0xA8);
@@ -79,7 +79,7 @@ void initStageViewports(void) {
     loadAssetObjectFromRecord(&D_80166730);
     func_8015CC40_code_8015CC40();
     clearInputSlots();
-    D_8016DC44 = 0;
+    currentMenuScreen = 0;
     if (D_8005A15C == 0) {
         D_80172140 = 0;
         D_8005A15C = 1;
@@ -97,15 +97,15 @@ void initStageViewports(void) {
             } else {
                 D_80171EDC = 0;
             }
-            D_8016DC44 = 0;
-            D_80171E88 = (u8 *)&updateProbeActor + 0xA8;
+            currentMenuScreen = 0;
+            pendingMenuScreen = (u8 *)&updateProbeActor + 0xA8;
             setScreenBlack(0);
             initStageState();
             return;
         }
     }
     probeMode = 0x15;
-    D_80171E88 = (u8 *)&stepPathFollower + 0xD4;
+    pendingMenuScreen = (u8 *)&stepPathFollower + 0xD4;
     func_801637AC_code_801637AC();
     noopDialogHook();
     setScreenBlack(0);

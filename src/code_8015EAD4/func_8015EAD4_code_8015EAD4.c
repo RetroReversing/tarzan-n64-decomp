@@ -6,11 +6,11 @@ typedef struct {
     u8 pad[0x34];
 } Entry;
 
-extern Entry D_80049A74[];
+extern Entry dialogStepTable[];
 
 s32 func_8015EAD4_code_8015EAD4(s32 arg0, s32 arg1) {
     s32 i = 0;
-    Entry *p = D_80049A74;
+    Entry *p = dialogStepTable;
     while (p->unk0 != -1) {
         if (p->unk0 == arg0 && p->unk4 == arg1) {
             return i;

@@ -27,8 +27,8 @@ M2C_UNK setActiveViewport(M2C_UNK *);                   /* extern */
 M2C_UNK resetViewGlobals();                            /* extern */
 M2C_UNK noopViewHook();                            /* extern */
 extern M2C_UNK D_8005A154;
-extern M2C_UNK D_80060208;
-extern M2C_UNK D_8006028C;
+extern M2C_UNK viewportDefault;
+extern M2C_UNK viewportAlt;
 extern M2C_UNK quadBlockHeap;
 extern M2C_UNK D_800A6B88;
 extern s32 startupConfigVariant;
@@ -48,9 +48,9 @@ extern s32 startupConfigVariant;
     playDialogClip(0x8000, 0x3C, 0, 0xFFFF);
     playDialogClip(0x8001, 0x3C, 0, 0xFFFF);
     playDialogClip(0x8010, 0x3C, 0, 0xFFFF);
-    startupConfig = &D_80060208;
+    startupConfig = &viewportDefault;
     if (startupConfigVariant == 1) {
-        startupConfig = &D_8006028C;
+        startupConfig = &viewportAlt;
     }
     setActiveViewport(startupConfig);
     func_8001E930(0);

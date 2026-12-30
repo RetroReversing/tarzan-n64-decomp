@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001CF2C(s32 *, M2C_UNK *, M2C_UNK);   /* extern */
+M2C_UNK projectTargetToScreen(s32 *, M2C_UNK *, M2C_UNK);   /* extern */
 extern M2C_UNK camTargetPosX;
 
-/* Packs x, y, z into a local vector and passes it to func_8001CF2C together with the camera target position. */ void setCamTargetPos(s32 posX, s32 posY, s32 posZ, M2C_UNK extra) {
+/* Packs x, y, z into a local vector and passes it to projectTargetToScreen together with the camera target position. */ void setCamTargetPos(s32 posX, s32 posY, s32 posZ, M2C_UNK extra) {
     s32 posVec[3];
 
     posVec[0] = posX;
     posVec[1] = posY;
     posVec[2] = posZ;
-    func_8001CF2C(posVec, &camTargetPosX, extra);
+    projectTargetToScreen(posVec, &camTargetPosX, extra);
 }

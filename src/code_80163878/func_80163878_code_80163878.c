@@ -21,22 +21,22 @@ extern f32 m2c_fbits;
 void clearQueuedSfx(void); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-extern void *D_8016DC44;
+extern void *currentMenuScreen;
 extern s32 menuIdleFrames;
-extern s32 D_80171E88;
+extern s32 pendingMenuScreen;
 
 void func_80163878_code_80163878(s32 arg0) {
     s32 temp_a0;
 
     menuIdleFrames = 0;
-    if (arg0 != D_80171E88) {
-        temp_a0 = M2C_FIELD(D_8016DC44, s32 *, 0x1C);
+    if (arg0 != pendingMenuScreen) {
+        temp_a0 = M2C_FIELD(currentMenuScreen, s32 *, 0x1C);
         if (temp_a0 != -1) {
             playSfxAt(temp_a0, NULL, NULL);
         } else {
             clearQueuedSfx();
         }
-        D_80171E88 = arg0;
+        pendingMenuScreen = arg0;
         startScreenFade(2U, 0x400);
     }
 }

@@ -11,9 +11,9 @@ extern s16 D_80246248;
 extern s32 effectVariantCounter;
 extern s32 sidestepRow;
 extern s32 wobbleOffset;
-extern s32 D_8024625C;
+extern s32 sidestepCooldown;
 extern s16 D_80246264;
-extern s32 D_80246268;
+extern s32 sidestepLastResult;
 extern s16 D_8024626C;
 extern s32 D_80246270;
 extern s16 D_80246274;
@@ -52,9 +52,9 @@ void func_80208EA8(void) {
     }
     D_8005B110 = 1;
     D_80246270 = 0;
-    D_80246268 = 0;
+    sidestepLastResult = 0;
     sidestepRow = 0;
-    D_8024625C = 0;
+    sidestepCooldown = 0;
     effectVariantCounter = 1;
     D_80246240 = trackFindIndex(0x46);
     D_8024626C = trackFindIndex(0x47);

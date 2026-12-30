@@ -21,9 +21,9 @@ s32 startPlayerDialogScene();
 s32 resetViewState();
 extern void *activeViewDesc;
 extern s32 D_80060100;
-extern s32 D_80060184;
-extern s32 D_80060208;
-extern s32 D_8006028C;
+extern s32 viewportDialog;
+extern s32 viewportDefault;
+extern s32 viewportAlt;
 extern s32 D_80060310;
 extern s32 camTargetPosX;
 extern s32 cameraState;
@@ -56,7 +56,7 @@ extern s32 D_80173CD0;
         modeBase[1] = 3;
         *(s32 *)(modeBase + 3) = 0;
     }
-    setActiveViewport(&D_80060184);
+    setActiveViewport(&viewportDialog);
     finishFrame(2);
     camTargetAngle = *(s32 *)*(s32 *)*(s32 *)(modeTable + (*modeBase * 4));
     camSetV1 = &D_80060100;
@@ -65,9 +65,9 @@ extern s32 D_80173CD0;
     }
     M2C_FIELD(M2C_FIELD(camSetV1, void **, 0x1C), s32 *, 0xC) = camTargetAngle;
     if (*modeBase == 0x14) {
-        camSetV0 = &D_80060208;
+        camSetV0 = &viewportDefault;
         if (startupConfigVariant == 1) {
-            camSetV0 = &D_8006028C;
+            camSetV0 = &viewportAlt;
         }
         initCameraState(&camTargetPosX, M2C_FIELD(camSetV0, s32 *, 0x1C) + 0x20);
     } else {
@@ -97,9 +97,9 @@ extern s32 D_80173CD0;
     setScreenBlack(0);
     setScreenBlack(0);
     if (probeMode == 0x14) {
-        camSetNext = &D_80060208;
+        camSetNext = &viewportDefault;
         if (startupConfigVariant == 1) {
-            camSetNext = &D_8006028C;
+            camSetNext = &viewportAlt;
         }
     } else {
         camSetNext = &D_80060100;

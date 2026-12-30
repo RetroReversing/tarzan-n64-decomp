@@ -14,7 +14,7 @@ Read `MATCHING.md` before writing any C: it says how these compilers behave.
 ## One function at a time
 
 1. Pick a function in `asm/nonmatchings/`. Small ones near functions already in C teach the types soonest.
-   - 14 open function(s) have a close attempt in `nonmatching/` (`progress/best/` in a published repository). Start from it: it is usually most of the way there.
+   - 10 open function(s) have a close attempt in `nonmatching/` (`progress/best/` in a published repository). Start from it: it is usually most of the way there.
 2. Write it as `src/<segment>/<name>.c`: one function, `#include "common.h"` first.
 3. Add `{"kind": "c", "src": ..., "obj": ...}` to `objects` in `build.json` and point the function's line in
    `game.ld` at the new object (copy an existing entry).

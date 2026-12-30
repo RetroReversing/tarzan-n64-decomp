@@ -15,7 +15,7 @@ extern u16 prevPlayerMode;
 #define SET_MODE(m, f) { u16 prev = playerMode; playerMode = (m); prevPlayerMode = prev; (f)(); }
 
 /* When the animation script reaches its idle point, picks a player mode from the held or pressed buttons: the B-side hold modes (0x1D/0x1A, 0x1B/0x1C) and the 0x200000 press mode. Timers are measured against the anchor's +0xC value. */
-void updatePlayerHoldInputModes(void) {
+/* When the animation script reaches its idle point, picks a player mode from the held or pressed buttons: the B-side hold modes (0x1D/0x1A, 0x1B/0x1C) and the 0x200000 press mode. Timers are measured against the anchor's +0xC value. */ void updatePlayerHoldInputModes(void) {
     updateActorMotion(1);
     if ((advanceAnimScript() == 8) && !(playerStatusFlags & 0xF000)) {
         if (buttonsHeld & 0x800) {

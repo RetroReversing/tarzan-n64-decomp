@@ -9,27 +9,27 @@ extern Pos *playerAnchorNode;
 extern Sph anchoredSphereA;
 extern Sph anchoredSphereB;
 
-/* Rebuilds the two anchored hit spheres: each segment entry flagged 0x200 or 0x400 sets one sphere, centred on the player anchor plus the entry offset, with its squared radius. */ void cacheAnchoredHitSpheres(void) {
-    Light *entry;
-    s32 entryCount;
+/* Rebuilds the two anchored hit spheres: each segment entry flagged 0x200 or 0x400 sets one sphere, centred on the player anchor plus the entry offset, with its squared radius. */ /* Rebuilds the two anchored hit spheres: each segment entry flagged 0x200 or 0x400 sets one sphere, centred on the player anchor plus the entry offset, with its squared radius. */ void cacheAnchoredHitSpheres(void) {
+    Light *segEntry;
+    s32 segCount;
     s32 i;
 
     anchoredSphereA.r = 0;
     anchoredSphereB.r = 0;
-    entryCount = getSegmentEntries(D_801921C8, &entry);
-    if (entryCount != 0) {
-        for (i = 0; i < entryCount; i++, entry++) {
-            if (entry->flags & 0x200) {
-                anchoredSphereA.x = playerAnchorNode->x + entry->x;
-                anchoredSphereA.y = playerAnchorNode->y + entry->y;
-                anchoredSphereA.z = playerAnchorNode->z + entry->z;
-                anchoredSphereA.r = entry->r * entry->r;
+    segCount = getSegmentEntries(D_801921C8, &segEntry);
+    if (segCount != 0) {
+        for (i = 0; i < segCount; i++, segEntry++) {
+            if (segEntry->flags & 0x200) {
+                anchoredSphereA.x = playerAnchorNode->x + segEntry->x;
+                anchoredSphereA.y = playerAnchorNode->y + segEntry->y;
+                anchoredSphereA.z = playerAnchorNode->z + segEntry->z;
+                anchoredSphereA.r = segEntry->r * segEntry->r;
             }
-            if (entry->flags & 0x400) {
-                anchoredSphereB.x = playerAnchorNode->x + entry->x;
-                anchoredSphereB.y = playerAnchorNode->y + entry->y;
-                anchoredSphereB.z = playerAnchorNode->z + entry->z;
-                anchoredSphereB.r = entry->r * entry->r;
+            if (segEntry->flags & 0x400) {
+                anchoredSphereB.x = playerAnchorNode->x + segEntry->x;
+                anchoredSphereB.y = playerAnchorNode->y + segEntry->y;
+                anchoredSphereB.z = playerAnchorNode->z + segEntry->z;
+                anchoredSphereB.r = segEntry->r * segEntry->r;
             }
         }
     }

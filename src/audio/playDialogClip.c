@@ -19,9 +19,9 @@ M2C_UNK noopDialogHook();
 s32 returnZeroDialogCallback(s32, M2C_UNK);
 M2C_UNK setActiveViewport(M2C_UNK *);
 M2C_UNK waitForViewGfxIfActive();
-extern M2C_UNK D_8004A08C[];
-extern M2C_UNK D_80060208;
-extern M2C_UNK D_8006028C;
+extern M2C_UNK dialogClipTable[];
+extern M2C_UNK viewportDefault;
+extern M2C_UNK viewportAlt;
 extern s32 startupConfigVariant;
 
 /* Plays a dialog clip from the clip table. Clip codes with the 0x4000 bit open the dialog box with its config; codes with 0x8000 return the clip's result without playing. */ s32 playDialogClip(s32 clipCode, s32 slotId, M2C_UNK arg2, M2C_UNK arg3) {
@@ -40,12 +40,12 @@ extern s32 startupConfigVariant;
             goto block_9;
         }
         waitForViewGfxIfActive();
-        boxConfig = &D_80060208;
+        boxConfig = &viewportDefault;
         if (startupConfigVariant == 1) {
-            boxConfig = &D_8006028C;
+            boxConfig = &viewportAlt;
         }
         setActiveViewport(boxConfig);
-        noopDialogClipHook(D_8004A08C[clipCode & 0xFFFF3FFF]);
+        noopDialogClipHook(dialogClipTable[clipCode & 0xFFFF3FFF]);
         if (slotId == -1) {
             while (1) {}
         }
