@@ -188,7 +188,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_initTextureDesc_arg1` | 15 | 58 bytes | 0 | 2: [initTextureDesc](../src/render/initTextureDesc.c "[[initTextureDesc]]"), [initAssetTables](../src/audio/initAssetTables.c "[[initAssetTables]]") |
 | `S_renderEntryListOncePerFrame_arg1` | 12 | 136 bytes | 0 | 2: [transformActorToView](../src/render/transformActorToView.c "[[transformActorToView]]"), [renderActorIfVisible](../src/actor/renderActorIfVisible.c "[[renderActorIfVisible]]") |
 | `S_D_80191410` | 12 | 168 bytes | 0 | 2: [initCompassHud](../src/actor/initCompassHud.c "[[initCompassHud]]"), [updateCompassHud](../src/actor/updateCompassHud.c "[[updateCompassHud]]") |
-| `S_D_801748A8` | 12 | 260 bytes | 0 | 2: `func_8015FACC_code_8015FACC`, [func\_801636EC\_code\_801636EC](../src/code_801636EC/func_801636EC_code_801636EC.c "[[func_801636EC_code_801636EC]]") |
+| `S_D_801748A8` | 12 | 260 bytes | 0 | 2: `func_8015FACC_code_8015FACC`, `func_801636EC_code_801636EC` |
 | `S_followTrackPath_arg2` | 10 | 60 bytes | 0 | 2: [followTrackPath](../src/actor/followTrackPath.c "[[followTrackPath]]"), [moveAlongTrack](../src/actor/path/moveAlongTrack.c "[[moveAlongTrack]]") |
 | `S_advanceTrackFollower_arg0` | 10 | 300 bytes | 0 | 2: [advanceTrackFollower](../src/actor/path/advanceTrackFollower.c "[[advanceTrackFollower]]"), [stepActorTrackFollower](../src/actor/path/stepActorTrackFollower.c "[[stepActorTrackFollower]]") |
 | `S_attachActorExtension_ret` | 10 | 54 bytes | 0 | 2: `func_8000AAA4`, [attachActorExtension](../src/actor/component/attachActorExtension.c "[[attachActorExtension]]") |
