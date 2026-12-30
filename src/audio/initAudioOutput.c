@@ -1,17 +1,17 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008BBFC in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void initAudioMixer(s32 *, u16, u16, s32);
 void initAudioMesgQueue(void);
 s32 osAiSetFrequency(s32);
-extern s32 audioRateScale;
+extern s32 audioOutputRateScale;
 
 /* Resets the audio output, reads the sample rate back from the AI and picks the mixer rate mode from the flags before initializing the mixer. */ s32 initAudioOutput(s32 *sampleRatePtr, u16 maxVoices, u16 streamBufferMs, s32 flags) {
     s32 rateMode;
 
     initAudioMesgQueue();
     rateMode = osAiSetFrequency(*sampleRatePtr);
-    audioRateScale = rateMode;
+    audioOutputRateScale = rateMode;
     *sampleRatePtr = rateMode;
     if (flags & 0x10000) {
         rateMode = 2;
@@ -27,4 +27,3 @@ extern s32 audioRateScale;
     initAudioMixer(sampleRatePtr, maxVoices, streamBufferMs, rateMode);
     return 0;
 }
-

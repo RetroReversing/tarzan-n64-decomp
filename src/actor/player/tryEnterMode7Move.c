@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 playerSpeedScale;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -50,4 +50,3 @@ s32 tryEnterMode7Move(s32 moveKind) {
         return 0;
     }
 }
-

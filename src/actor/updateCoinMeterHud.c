@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void collectCoin(void);
 extern s16 angleSinTable;
-extern s32 coinHudX;
+extern s32 coinHudBaseX;
 extern s32 coinGoalReached;
 extern s32 coinMeterAngle;
 extern s32 coinMeterAmp;
@@ -47,7 +47,7 @@ extern s32 coinsNeeded;
         wobbleDelta = coinMeterAmp * *((s16 *)((s8 *)&angleSinTable + ((coinMeterAngle & 0xFFF) * 4)));
         newAngle = (coinMeterAngle + 0x200) & 0xFFF;
         coinMeterAngle = newAngle;
-        wobbleX = coinHudX + (wobbleDelta >> 0xC);
+        wobbleX = coinHudBaseX + (wobbleDelta >> 0xC);
         if (newAngle == 0) {
             coinMeterAmp = (s32) coinMeterAmp >> 1;
         }
@@ -83,4 +83,3 @@ extern s32 coinsNeeded;
         }
     }
 }
-

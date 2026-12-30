@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,16 +17,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK initFontSystem(M2C_UNK);                     /* extern */
 extern s16 textLineStartX;
 extern s16 textCursor;
-extern s16 D_800892E2;
+extern s16 textLineStart;
 extern s32 D_80089988;
 extern s32 textFontId;
 
 /* Resets the text cursor and line start, selects font 2, and stores the given mode for the options menu text. */ void resetTextState(s32 textMode) {
-    D_800892E2 = 0;
+    textLineStart = 0;
     textCursor = 0;
     textLineStartX = 0;
     initFontSystem(2);
     textFontId = 2;
     D_80089988 = textMode;
 }
-

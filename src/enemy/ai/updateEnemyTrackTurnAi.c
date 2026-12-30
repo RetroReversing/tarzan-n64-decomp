@@ -39,7 +39,7 @@ extern s32 contactActor;
 
 void *findComponentByTag(Actor *actor, s32 tag);
 s16 stepActorTrack(Actor *actor);
-void func_801F10C0(Node *node, s32 *outFront, s32 *outBack);
+void findNearestRowNeighbor(Node *node, s32 *outFront, s32 *outBack);
 s32 checkActorHitBoxes(Actor *actor);
 void playSfxAt(s32 sfx, s32 a1, s32 *pos);
 s32 Rand_Range(s32 max);
@@ -67,7 +67,7 @@ void updateEnemyTrackTurnAi(Actor *actor) {
             trackResult = stepActorTrack(actor);
             distFront = 0x7FFFF;
             distBack = 0x7FFFF;
-            func_801F10C0(node, &distFront, &distBack);
+            findNearestRowNeighbor(node, &distFront, &distBack);
             if (node->hitCooldown != 0) {
                 node->hitCooldown--;
             }

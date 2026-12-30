@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 s32 tryAnchorStep(void);
 s32 isPlayerFacingContact(void);
@@ -13,7 +13,7 @@ extern void *playerMeter;
 extern u16 playerStatusFlags;
 extern u16 playerAnimId;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern void *playerAnimScript;
 extern u8 updatePlayerTagStateOverlay[];
 extern u8 updatePlayerTagReturn[];
@@ -60,7 +60,7 @@ static inline s32 checkMode6Transition(void) {
         *(s16 *)((s8 *)playerAnimScript + 0x14) = -1;
         *(s16 *)((s8 *)playerAnimScript + 0x16) = -1;
         advanceAnimScript();
-    } else if (!(playerStatusFlags & 0xF000) && (targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerFlag2 == 0)) {
+    } else if (!(playerStatusFlags & 0xF000) && (targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerHurtReactionPending == 0)) {
         u16 prev = playerMode;
         playerMode = 1;
         prevPlayerMode = prev;
@@ -74,4 +74,3 @@ static inline s32 checkMode6Transition(void) {
         (*(void (**)(void))(updatePlayerTagReturn + 0x34))();
     }
 }
-

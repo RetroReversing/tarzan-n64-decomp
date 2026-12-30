@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,13 +16,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 piAccessQueueReady;
-extern M2C_UNK D_80084CA0;
+extern M2C_UNK piAccessMsgSlot;
 extern M2C_UNK piAccessQueue;
 
 /* Marks the PI access queue ready, creates its message queue with one slot
-   backed by D_80084CA0, and posts one initial message. */
+   backed by piAccessMsgSlot, and posts one initial message. */
 void initPiAccessQueue(void) {
     piAccessQueueReady = 1;
-    osCreateMesgQueue(&piAccessQueue, &D_80084CA0, 1);
+    osCreateMesgQueue(&piAccessQueue, &piAccessMsgSlot, 1);
     osSendMesg(&piAccessQueue, 0, 0);
 }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 void setPlayerMode(s32);
 extern s32 buttonsHeld;
 extern s16 D_8024A274;
@@ -12,4 +12,3 @@ extern s16 D_8024A28E;
     }
     return 0;
 }
-

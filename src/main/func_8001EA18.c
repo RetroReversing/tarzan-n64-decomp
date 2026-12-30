@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike decompressHuffmanLz in TWINE (92% similar) by autopilot */
-extern u8 D_8005B79F[];
+extern u8 gLzLengthBase[];
 extern u8 D_8005B7BF[];
-extern u16 D_8005B8E0[];
-extern s8 D_8005B91C[];
-extern u32 D_80089500[];
-extern u32 D_800A6600[];
-extern u32 D_800A6C00[];
-extern u16 D_800899A0[];
-extern u16 D_8009EF10[];
-extern u8 D_800A5550[];
+extern u16 lzDistBaseTable[];
+extern s8 gDeflateDistExtraBits[];
+extern u32 inflateSymbolScratch[];
+extern u32 inflateCodeScratch[];
+extern u32 inflateSortedSymbols[];
+extern u16 inflateLitLenTable[];
+extern u16 inflateDistTable[];
+extern u8 inflateHuffLenScratch[];
 
 
 #define RD(dst, c, mask) \
@@ -57,7 +57,7 @@ void func_8001EA18(void *arg0)
   u32 tb;
   u32 tlim;
   
-  u32 *t_D_800A6C00 = D_800A6C00;
+  u32 *t_D_800A6C00 = inflateSortedSymbols;
 
   {
     i = (u32)(*(u8 **)((char *)arg0 + 4) + 0xC);
@@ -90,10 +90,10 @@ void func_8001EA18(void *arg0)
  else {
 phase = 1;
       do {
-        tab = D_8009EF10;
+        tab = inflateDistTable;
         tb = 8;
         if (phase-- != 0) {
-          tab = D_800899A0;
+          tab = inflateLitLenTable;
           tb = 10;
         }
         RD(a, 9, 0x1FF);
@@ -103,7 +103,7 @@ phase = 1;
             H[i] = 0;
           }
           i_b1 = 0;
-          q1 = D_80089500;
+          q1 = inflateSymbolScratch;
           do {
             RD(a, 1, 1);
             if (a == 1) {
@@ -123,8 +123,8 @@ k = 0;
           for (i_b1 = 1; i_b1 < 16; i_b1++) {
             y_n29 = 0;
             if (y_n29 < n9) {
-              q1b = D_80089500;
-              r_n1 = D_800A6C00 + k;
+              q1b = inflateSymbolScratch;
+              r_n1 = inflateSortedSymbols + k;
               do {
                 if (*q1b == i_b1) {
                   *r_n1++ = y_n29;
@@ -141,7 +141,7 @@ k = 0;
             if (H[c] != 0) {
               u32 *lim;
               lim = H + c;
-              r_n1 = D_80089500 + k;
+              r_n1 = inflateSymbolScratch + k;
               do {
                 *r_n1++ = c;
                 i++;
@@ -149,31 +149,31 @@ k = 0;
               } while (*lim >= i);
             }
           }
-D_80089500[k] = 0;
-          c = D_80089500[0];
+inflateSymbolScratch[k] = 0;
+          c = inflateSymbolScratch[0];
           i = 0;
           k = 0;
           if (c != 0) {
             do {
-              while (D_80089500[k] == c) {
+              while (inflateSymbolScratch[k] == c) {
                 y_n29 = i | (1 << c);
                 i++;
-                D_800A6600[k] = 0;
+                inflateCodeScratch[k] = 0;
                 do {
-                  D_800A6600[k] = D_800A6600[k] * 2 + (y_n29 & 1);
+                  inflateCodeScratch[k] = inflateCodeScratch[k] * 2 + (y_n29 & 1);
                   y_n29 >>= 1;
                 } while (y_n29 != 1);
                 k++;
               }
               i *= 2;
               c++;
-            } while (*(u32 *)((char *)D_80089500 + (k << 2)) != 0);
+            } while (*(u32 *)((char *)inflateSymbolScratch + (k << 2)) != 0);
             i = 0;
           }
           tlim = 1 << tb;
           {
 u8 *bz;
-bz = D_800A5550;
+bz = inflateHuffLenScratch;
             g158: {
               *bz++ = 0;
               i++;
@@ -189,7 +189,7 @@ k = 0;
               i = 1; if (*q3 != 0) {
                 do {
                   u32 t5 = 1 << c;
-                  a = D_800A6600[k];
+                  a = inflateCodeScratch[k];
                   do {
                     tab[a] = (t_D_800A6C00[k] << 7) + c;
                     a += t5;
@@ -215,15 +215,15 @@ m = k;
                 {
                   u32 *pl;
                   u32 *pa;
-                  pl = D_80089500 + k;
-                  pa = D_800A6600 + k;
+                  pl = inflateSymbolScratch + k;
+                  pa = inflateCodeScratch + k;
                   do {
                     y_n29 = *pl;
                     a = *pa;
                     x_n31 = a & mk;
                     i++;
-                    if (D_800A5550[x_n31] < y_n29) {
-                      D_800A5550[x_n31] = y_n29;
+                    if (inflateHuffLenScratch[x_n31] < y_n29) {
+                      inflateHuffLenScratch[x_n31] = y_n29;
                     }
                     pl++; pa++; k++;
                   } while (*lim >= i);
@@ -242,11 +242,11 @@ m = k;
             mk2 = 1 << tb;
             do {
               u8 b;
-              b = D_800A5550[i];
+              b = inflateHuffLenScratch[i];
               if (b != 0) {
                 if ((u32)(b - tb) < 8) {
                   tab[i] = (a << 7) + ((b - tb) << 4);
-                  a += 1 << (D_800A5550[i] - tb);
+                  a += 1 << (inflateHuffLenScratch[i] - tb);
 }
  else {
                   *(s32 *)((char *)arg0 + 0x1C) = e8;
@@ -276,7 +276,7 @@ c = tb;
                   do {
                     u16 ent;
  u32 vx, vy;
-                    a = D_800A6600[k];
+                    a = inflateCodeScratch[k];
                     ent = tab[a & mask];
                     y_n29 = a >> tb;
                     {
@@ -291,9 +291,9 @@ c = tb;
                         u32 o2;
                         o2 = y_n29 * 2;
                         vx = t_D_800A6C00[k];
-                        vy = D_80089500[k];
+                        vy = inflateSymbolScratch[k];
                         *(u16 *)(o2 + (u32)tp) = (vx << 7) + vy;
-                        y_n29 += 1 << (D_80089500[k] - tb);
+                        y_n29 += 1 << (inflateSymbolScratch[k] - tb);
                       } while (y_n29 < slim);
                     }
                     i++;
@@ -313,11 +313,11 @@ c = tb;
       u16 *t2;
       u16 *t2b;
       u16 *d8e0;
-      t1 = D_800899A0;
+      t1 = inflateLitLenTable;
       t1b = t1 + 0x400;
-      t2 = D_8009EF10;
+      t2 = inflateDistTable;
       t2b = t2 + 0x100;
-      d8e0 = D_8005B8E0;
+      d8e0 = lzDistBaseTable;
       for (;;) {
         if (bits < 15) {
           x_n31 = word + (nxt << bits);
@@ -352,7 +352,7 @@ eb = D_8005B7BF[c];
         if (eb != 0) {
           RD(a, eb, (1 << eb) - 1);
         }
-        c = D_8005B79F[c] + a + 3;
+        c = gLzLengthBase[c] + a + 3;
 if (bits < 15) {
           x_n31 = word + (nxt << bits);
         }
@@ -374,7 +374,7 @@ if (bits < 15) {
           bits += 32;
         }
         y_n29 = y_n29 >> 7;
-eb = D_8005B91C[y_n29];
+eb = gDeflateDistExtraBits[y_n29];
         a = 0;
         if (eb != 0) {
           RD(a, eb, (1 << eb) - 1);
@@ -397,9 +397,3 @@ src = out - y_n29 - 1;
 RD(a, 1, 1);
   } while (a == 0);
 }
-
-
-
-
-
-

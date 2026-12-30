@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef s32 M2C_UNK;
 
 typedef struct {
@@ -15,30 +15,30 @@ M2C_UNK renderEntryListOncePerFrame(s32, M2C_UNK *);
 s32 checkCollisionCellVisible(void *);
 M2C_UNK updateViewItems(s32);
 
-extern s32 D_8005B4AC;
+extern s32 gCurrentModelHolder;
 extern void *blendSourcePtr;
 extern s32 blendWeight;
 extern u16 viewportX;
 extern u16 viewportY;
 extern u16 viewportW;
 extern u16 viewportH;
-extern s8 D_8005B4D3;
+extern s8 actorBlendModeValue;
 extern s16 depthBias;
 extern s16 depthMax;
-extern s16 D_8005B4DA;
+extern s16 actorDrawGate;
 extern void *activeViewDesc;
 extern s8 camTargetPosX[];
-extern s32 D_80086668;
-extern s32 D_8008666C;
+extern s32 cameraScreenX;
+extern s32 cameraScreenPosY;
 extern s32 cameraAngles;
-extern Vec3i D_800866CC;
-extern s32 D_80086700;
+extern Vec3i cameraLastActorPos;
+extern s32 cameraFadeBlendLevel;
 extern void *cameraViewportPtr;
 extern s8 cameraState[];
 extern s32 cameraFlags;
 extern s32 cameraEntryCount;
 typedef struct { Vec3i v; void *p; } E20Struct;
-extern E20Struct lastActorPosX;
+extern E20Struct lastActorPos;
 
 /* Per-frame camera update: when the camera is reset it reloads the viewport and screen settings and refreshes its entries, then runs the camera follow step and clears the target's flags. */ void updateCameraFrame(void) {
     s32 stateWord0;
@@ -52,22 +52,22 @@ extern E20Struct lastActorPosX;
     camData = camTargetPosX;
     stateWord0 = *(s32 *)(camState + 0);
     if (cameraFlags & 2) {
-        D_8005B4DA = -1;
+        actorDrawGate = -1;
         depthBias = 0;
         depthMax = *(s32 *)((s8 *)cameraViewportPtr + 0xC) - 1;
         viewportX = *(u16 *)((s8 *)cameraViewportPtr + 0);
         viewportY = *(u16 *)((s8 *)cameraViewportPtr + 2);
         viewportW = *(u16 *)((s8 *)cameraViewportPtr + 4);
         viewportH = *(u16 *)((s8 *)cameraViewportPtr + 6);
-        D_8005B4AC = stateWord0;
-        D_8005B4D3 = 0;
-        setScreenPos(D_80086668, D_8008666C);
+        gCurrentModelHolder = stateWord0;
+        actorBlendModeValue = 0;
+        setScreenPos(cameraScreenX, cameraScreenPosY);
         setScreenDepth(cameraAngles);
         blendSourcePtr = camData + 0xB4;
-        blendWeight = 0x1000 - D_80086700;
+        blendWeight = 0x1000 - cameraFadeBlendLevel;
         updateObjectTransform((M2C_UNK *)camData);
-        lastActorPosX.p = camData + 0x68;
-        lastActorPosX.v = D_800866CC;
+        lastActorPos.p = camData + 0x68;
+        lastActorPos.v = cameraLastActorPos;
         entryLoop = cameraEntryCount;
         if (--entryLoop != -1) {
             minusOne = -1;
@@ -94,4 +94,3 @@ extern E20Struct lastActorPosX;
         *(s8 *)(*(s8 **)((s8 *)activeViewDesc + 0x1C) + 0x5A) = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 void attachToOwner(void *);
 void initTaggedComponent(void *, void *);
 void freeActor(void *);
@@ -7,7 +7,7 @@ extern s32 assetBlockBase;
 extern u8 D_8005C352[];
 extern u8 func_80246FE0[];
 
-/* Gives the actor a child component at +0x38 (asset pointer, scaled speed values, tag descriptor), then frees the actor if its dead flag is set. */ void initComponentOwnerActor(void *actor) {
+/* Gives the actor a child component at +0x38 (asset pointer, scaled speed values, tag descriptor), then frees the actor if its dead flag is set. */ /* Gives the actor a child component at +0x38 (asset pointer, scaled speed values, tag descriptor), then frees the actor if its dead flag is set. */ void initComponentOwnerActor(void *actor) {
     void *component;
     s16 *speedPair;
 
@@ -29,4 +29,3 @@ extern u8 func_80246FE0[];
         freeActor(actor);
     }
 }
-

@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to computePitchStep in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */
 extern s32 semitoneRatioUp;
 extern s32 semitoneRatioDown;
-extern f64 D_80064E10;
-extern f64 D_80064E18;
+extern f64 pitchWrapOffset;
+extern f64 twoPow32ForUnsignedF64;
 extern s32 audioOutputRate;
 
 s32 computePitchStep(s32 targetNote, u32 pitch) {
@@ -32,7 +32,7 @@ s32 computePitchStep(s32 targetNote, u32 pitch) {
         fractionBits = pitchWord & 0xFFFFFF;
         fractionF64 = (f64) fractionBits;
         if (fractionBits < 0) {
-            fractionF64 += D_80064E10;
+            fractionF64 += pitchWrapOffset;
         }
         fractionF32 = (f32) fractionF64;
         if (pitchNote < targetNoteIndex) {
@@ -44,7 +44,7 @@ s32 computePitchStep(s32 targetNote, u32 pitch) {
         fractionBitsEq = pitchWord & 0xFFFFFF;
         fractionF64Eq = (f64) fractionBitsEq;
         if (fractionBitsEq < 0) {
-            fractionF64Eq += D_80064E18;
+            fractionF64Eq += twoPow32ForUnsignedF64;
         }
         fractionF32Scaled = (f32) fractionF64Eq;
     }
@@ -52,4 +52,3 @@ s32 computePitchStep(s32 targetNote, u32 pitch) {
     stepCount = (u32) stepF32;
     return stepCount;
 }
-

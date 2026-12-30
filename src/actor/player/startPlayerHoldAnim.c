@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 
 void * playSfxAt(s32, void **, void *); /* matched callee */
 M2C_UNK recordHitScore(M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8016DF24_code_8015C000(s32);           /* extern */
+M2C_UNK advanceAnimScript(s32);           /* extern */
 extern s32 playerHoldMode;
 extern s16 D_80192278;
 extern s32 D_80235F84;
 extern s32 D_80235F88;
 extern s32 D_80235F8C;
 extern s32 D_80235F90;
-extern s32 D_80235FB8;
-extern s32 D_80235FBC;
-extern s32 D_80235FC0;
-extern s32 D_80235FC4;
+extern s32 playerSpeedAccel;
+extern s32 playerSpeedTarget;
+extern s32 playerSpeedDecel;
+extern s32 playerSpeedCurrent;
 extern s16 playerAnimId;
 extern void *playerAnimScript;
 extern s32 playerHurtActive;
@@ -45,36 +45,36 @@ void startPlayerHoldAnim(void) {
         M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80235F88;
         M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
         M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-        func_8016DF24_code_8015C000(D_80235F88);
-        D_80235FB8 = 4;
-        D_80235FC0 = 4;
-        D_80235FC4 = 0;
-        D_80235FBC = 0x20;
+        advanceAnimScript(D_80235F88);
+        playerSpeedAccel = 4;
+        playerSpeedDecel = 4;
+        playerSpeedCurrent = 0;
+        playerSpeedTarget = 0x20;
     }
     if (playerHoldMode == 1) {
         playerAnimId = 8;
         M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80235F84;
         M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
         M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-        func_8016DF24_code_8015C000(D_80235F84);
-        D_80235FB8 = 4;
-        D_80235FC0 = 4;
-        D_80235FC4 = 0;
-        D_80235FBC = -0x20;
+        advanceAnimScript(D_80235F84);
+        playerSpeedAccel = 4;
+        playerSpeedDecel = 4;
+        playerSpeedCurrent = 0;
+        playerSpeedTarget = -0x20;
     }
     if (playerHoldMode == 2) {
         playerAnimId = 0xA;
         M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80235F8C;
         M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
         M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-        func_8016DF24_code_8015C000(D_80235F8C);
+        advanceAnimScript(D_80235F8C);
     }
     if (playerHoldMode == 3) {
         playerAnimId = 8;
         M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80235F84;
         M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
         M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-        func_8016DF24_code_8015C000(D_80235F84);
+        advanceAnimScript(D_80235F84);
     }
     if (playerHoldMode == 4) {
         playSfxAt(0xC7, playerNode + 0x104, playerNode + 0x14);
@@ -82,7 +82,7 @@ void startPlayerHoldAnim(void) {
         M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80235F90;
         M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
         M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-        func_8016DF24_code_8015C000(D_80235F90);
+        advanceAnimScript(D_80235F90);
         recordHitScore(0, 0x200);
         D_80192278 = 0;
     }
@@ -96,4 +96,3 @@ void startPlayerHoldAnim(void) {
     M2C_FIELD(playerMeter, s32 *, 0x24) = 4;
     M2C_FIELD(playerMeter, s8 *, 0xD) = 0;
 }
-

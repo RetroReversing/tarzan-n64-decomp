@@ -2,7 +2,7 @@
 
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ[];
+extern s32 camTargetSlots[];
 extern s32 timeBonusTier;
 extern s32 D_801900F4;
 extern s32 D_80190754;
@@ -13,7 +13,7 @@ extern s16 D_80249464[][3];
 extern s16 D_80249490[];
 extern s16 checkpointPosTable[];
 extern u16 D_8024A230;
-extern s16 checkpointTimer;
+extern s16 checkpointCamPhase;
 extern void *rivalActor;
 extern s32 raceCountdown;
 extern s16 D_8024A274;
@@ -63,10 +63,10 @@ void updateCameraTarget(void) {
     camX = halfDx + FIELD(focus, s32 *, 0x14);
     camY = FIELD(target, s32 *, 0x18) - 0x164;
 
-    switch (checkpointTimer) {
+    switch (checkpointCamPhase) {
     case 0:
         D_8024A230 = 0;
-        checkpointTimer = 1;
+        checkpointCamPhase = 1;
         break;
     case 1:
         focusB = FIELD(cameraActor, void **, 0x38);
@@ -83,16 +83,16 @@ void updateCameraTarget(void) {
             0, 0, camDist, 0xCC, 0, 0);
         D_8024A230++;
         if ((s16)D_8024A230 >= 0x3C) {
-            checkpointTimer = 3;
+            checkpointCamPhase = 3;
         }
         break;
     case 3:
         ((struct { __typeof__(camTargetPosX) m; } *) &camTargetPosX)->m = camX;
         ((struct { __typeof__(camTargetPosY) m; } *) &camTargetPosY)->m = camY;
-        camTargetPosZ[0] = FIELD(FIELD(cameraActor, void **, 0x38), s32 *, 0x1C);
-        camTargetPosZ[1] = 0;
-        camTargetPosZ[2] = 0;
-        camTargetPosZ[3] = camDist;
+        camTargetSlots[0] = FIELD(FIELD(cameraActor, void **, 0x38), s32 *, 0x1C);
+        camTargetSlots[1] = 0;
+        camTargetSlots[2] = 0;
+        camTargetSlots[3] = camDist;
         if (FIELD(playerNode, s32 *, 0x10C) < D_80249490[checkpointIndex]) {
             D_8024A274 = 1;
             updateTrackMotion((void *)playerNode, D_80249490[checkpointIndex] - FIELD(playerNode, s32 *, 0x10C));
@@ -124,7 +124,7 @@ void updateCameraTarget(void) {
                 FIELD(focusB, s32 *, 0x18) - 0x164,
                 FIELD(focusB, s32 *, 0x1C),
                 0, 0, 0xA40, 0xCC, 0, 0) != 0) {
-            checkpointTimer = 5;
+            checkpointCamPhase = 5;
         }
         break;
     }

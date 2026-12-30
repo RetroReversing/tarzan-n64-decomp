@@ -105,7 +105,7 @@ typedef struct SoundChannel {
 } SoundChannel; /* 0x10 bytes; a player has 10 */
 
 /* Audio player state; the channel table starts at +0xC2. */
-/* One entry in audioVoices: 0x68 bytes, indexed as index * 13 * 8. The fields at +0x20..+0x28 hold
+/* One entry in audioVoiceBase: 0x68 bytes, indexed as index * 13 * 8. The fields at +0x20..+0x28 hold
  * the parameters set by setAudioVoiceParams. */
 typedef struct AudioVoiceEntry {
     u8 pad0[0x20];

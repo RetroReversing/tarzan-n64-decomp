@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 initSlotHandles(s32);
 extern s32 D_800A5A98;
-extern s32 D_800DB5E8;
+extern s32 sObjectSlotCount;
 extern s32 assetBlockBase;
 
 /* Sets up the object slot table: records its base and count, then initialises each 0x6C-byte slot in turn. */ void initObjectSlots(s32 slotBase, s32 slotCount) {
@@ -11,7 +11,7 @@ extern s32 assetBlockBase;
 
     slot = slotBase;
     remaining = slotCount;
-    D_800DB5E8 = remaining;
+    sObjectSlotCount = remaining;
     remaining -= 1;
     assetBlockBase = slot;
     D_800A5A98 = 0;
@@ -23,4 +23,3 @@ extern s32 assetBlockBase;
         } while (remaining != -1);
     }
 }
-

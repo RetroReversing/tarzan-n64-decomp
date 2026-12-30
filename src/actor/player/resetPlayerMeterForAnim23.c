@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void); /* matched callee */
 
 typedef struct {
@@ -33,7 +33,7 @@ typedef struct {
 
 extern s32 playerMeterTimer;
 extern PlayerMeter *playerMeter;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u8 playerSideFlag;
 extern s16 playerAnimTicks;
 extern s16 playerAnimId;
@@ -54,7 +54,7 @@ extern PlayerNode *playerNode;
     playerMeter->f20 = 0;
     playerMeter->f24 = 0;
     playerMeter->f0D = 0;
-    playerAnchorNode->f0C = playerTimerStart + ((playerAnchorNode->f0C - playerTimerStart) / 160) * 160;
+    playerAnchorNode->f0C = playerGrabBaseY + ((playerAnchorNode->f0C - playerGrabBaseY) / 160) * 160;
     playerAnimId = 0x23;
     playerAnimScript->f0C = updateTaggedPlayerFrame[0x8C / 4];
     playerAnimScript->f14 = -1;
@@ -67,4 +67,3 @@ extern PlayerNode *playerNode;
     }
     D_80192310 = 0;
 }
-

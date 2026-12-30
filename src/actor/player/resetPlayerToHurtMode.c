@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *playSfxAt(s32, void **, void *);
 void releaseBankSlot(void *, s32);
 void func_8016C75C_code_8015C000(s32);
@@ -37,25 +37,25 @@ typedef struct {
     s32 unk70;
 } PlayerNode;
 
-extern s32 D_8006011C;
-extern s32 D_8006032C;
+extern s32 startupDataBlockA;
+extern s32 gAltStateBlockPtr;
 extern ModeEntry D_80236580[];
 extern s32 D_80236734;
-extern s32 D_80236738;
-extern s32 D_80236740;
+extern s32 chargeActive;
+extern s32 chargeFrames;
 extern s32 D_80236744;
 extern s32 D_80236754;
 extern s32 assetBlockBase;
 extern s32 cameraState[2];
-extern void *hitSoundEmitterSlot;
+extern void *playerHitSoundHandle;
 extern AnchorNode * playerAnchorNode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern s16 playerHurtType;
 extern u16 playerMode;
 typedef struct { u8 pad[0x14]; s32 pos[3]; u8 pad2[0x50]; s32 unk70; } PN70;
 extern PN70 *playerNode;
 extern u16 prevPlayerMode;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s16 toggleButtonMask;
 
 /**
@@ -67,10 +67,10 @@ void resetPlayerToHurtMode(void) {
     u16 prevMode;
     void *config;
 
-    if (startupConfigVariant == 0) {
-        config = (u8 *)D_8006011C + 0x40;
+    if (displayConfigVariant == 0) {
+        config = (u8 *)startupDataBlockA + 0x40;
     } else {
-        config = (u8 *)D_8006032C + 0x40;
+        config = (u8 *)gAltStateBlockPtr + 0x40;
     }
     *(s32 *)((u8 *)config + 0x14) = 1;
     (*(CamFlags **)((u8 *)cameraState[0] + 0x2C))->bits |= 2;
@@ -79,7 +79,7 @@ void resetPlayerToHurtMode(void) {
     playerAnchorNode->unk4 = assetBlockBase + 0x2F4;
     playerAnchorNode->unk0 = 0xA;
     playerNode->unk70 = 0;
-    D_80236740 = 0;
+    chargeFrames = 0;
     D_80236744 = 0;
     playerHurtType = 5;
     playerMode = 2;
@@ -93,12 +93,11 @@ void resetPlayerToHurtMode(void) {
     camFlags->unk50 = 0;
     *(s32 *)((u8 *)playerNode + 0x6C) = -0x40;
     toggleButtonMask = 0;
-    D_80236738 = 0;
+    chargeActive = 0;
     releaseBankSlot((void *)cameraState[0], 2);
     func_8016C82C_code_8015C000(2);
     func_8016C82C_code_8015C000(6);
     func_8016C75C_code_8015C000(0x42);
-    playerFlag2 = 0;
-    playSfxAt(0x1B0, &hitSoundEmitterSlot, playerNode->pos);
+    playerHurtReactionPending = 0;
+    playSfxAt(0x1B0, &playerHitSoundHandle, playerNode->pos);
 }
-

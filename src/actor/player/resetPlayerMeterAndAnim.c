@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void releaseSoundEmitterSlot(void *arg0);
 s32 setPlayerAnimState(s32);
 extern s32 buttonsPressed;
@@ -7,13 +7,13 @@ extern s32 buttonLatchFlags;
 extern s32 playerMeterTimer;
 extern u16 toggleButtonMask;
 extern void *playerMeter;
-extern char hitSoundEmitterSlot[];
+extern char playerHitSoundHandle[];
 
 /* Clears the toggle button latch, releases the meter's actor block, sets the player anim to 0xF, and resets the meter's display fields and timer. */ void resetPlayerMeterAndAnim(void) {
     if (buttonsPressed & toggleButtonMask) {
         buttonLatchFlags &= ~toggleButtonMask;
     }
-    releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+    releaseSoundEmitterSlot(&playerHitSoundHandle);
     setPlayerAnimState(0xF);
     *(u8 *)((s8 *)playerMeter + 0xD) = 0xFF;
     playerMeterTimer = 0x80;
@@ -25,4 +25,3 @@ extern char hitSoundEmitterSlot[];
     *(s32 *)((s8 *)playerMeter + 0x20) = 0xD0;
     *(s32 *)((s8 *)playerMeter + 0x10) = 0;
 }
-

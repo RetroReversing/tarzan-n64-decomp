@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern unsigned char D_80060ED0;
+#include "common_main.h"
+
+extern unsigned char pakMenuMode;
 extern unsigned char D_80060ED1;
 extern unsigned char D_80060ED2;
 void resetRumbleCursor(void);
@@ -23,23 +23,23 @@ s32 updatePakSaveState(void);
 u8 allocPakEntry();
 s32 takePakFileIndex();
 void debugPrintf();
-extern s32 D_80060DF4;
-extern s32 D_80060DF8;
-extern s32 D_80060DFC;
-extern char s_Unknown_case_d_8006496C[];
+extern s32 pakRepairFailedMsgLine1;
+extern s32 pakErrorMsgLine2;
+extern s32 pakStatusMsgTable;
+extern char sDebugUnknownCaseFmt[];
 extern char pakSlotInfo[];
-extern s8 D_800699FC;
+extern s8 rumblePakDoneFlag;
 extern s8 firstPakErrorSlot;
 extern s8 pakSlot;
-extern s8 D_80069A00;
+extern s8 pakFirstProbeFailed;
 extern s32 pakSaveSize;
 extern s32 D_80069A40;
 extern s32 D_80069A44;
-extern s32 D_80069A48;
-extern u8 D_80069A4C;
+extern s32 pakFreeBytes;
+extern u8 pakFreeBlocks;
 extern u8 D_80069A50[];
-extern u8 D_80069A54[];
-extern u8 D_80069A58[];
+extern u8 sPakNoteGameId[];
+extern u8 sPakNoteCompanyCode[];
 extern u8 D_80069A5E[];
 typedef struct { u8 used; u8 pad[0x16]; } PakEntry;
 extern PakEntry pakEntries[];
@@ -48,7 +48,7 @@ extern s8 rumblePakFound;
 extern s32 pakTimeout;
 extern s32 pakResult;
 extern u8 pakCommand;
-extern s8 D_800A5518;
+extern s8 pakSaveDoneFlag;
 typedef struct { u16 f0; u8 pad[6]; } Slot_800F1AB2;
 extern Slot_800F1AB2 rumbleSlots[];
 extern s8 currentRumbleSlot;
@@ -59,14 +59,14 @@ s32 func_80026D50(s32 arg0) {
     s32 count;
     u16 buttons;
 
-    if (D_80060ED0 != arg0) {
+    if (pakMenuMode != arg0) {
         D_80060ED1 = 0;
-        D_80060ED0 = arg0;
+        pakMenuMode = arg0;
     }
 
     switch (D_80060ED1) {
     case 0x0:
-        D_800A5518 = 0;
+        pakSaveDoneFlag = 0;
         if (pakFileIndex < 0) {
             pakFileIndex = 0;
         }
@@ -84,7 +84,7 @@ s32 func_80026D50(s32 arg0) {
                 D_80060ED1 = 8;
                 ret = 0x5B;
             } else if (pakSlot >= 0) {
-                if (D_80069A00 != 0) {
+                if (pakFirstProbeFailed != 0) {
                     D_80060ED2 = 0x78;
                     D_80060ED1 = 0x53;
                 } else {
@@ -101,7 +101,7 @@ s32 func_80026D50(s32 arg0) {
         if (!(updatePakIndex() & 0xFF)) {
             ret = 1;
         } else if (pakResult == 0) {
-            if (D_80060ED0 == 1 && (D_80069A44 >= D_80069A40 || D_80069A48 < pakSaveSize)) {
+            if (pakMenuMode == 1 && (D_80069A44 >= D_80069A40 || pakFreeBytes < pakSaveSize)) {
                 count = 0;
                 for (i = 0; i < 0x10; i++) {
                     if (isPakEntryValid(i) != 0) {
@@ -121,18 +121,18 @@ s32 func_80026D50(s32 arg0) {
     case 0x3: {
         s8 ok;
         rumblePakDrawList();
-        if (D_80060ED0 == 0) {
+        if (pakMenuMode == 0) {
             ret = (-(isPakEntryValid(pakFileIndex) == 0) & 3) | 2;
             D_80060ED1 = 0x14;
-        } else if (D_80060ED0 == 2) {
+        } else if (pakMenuMode == 2) {
             ret = pakEntries[pakFileIndex].used ? 0xD : 4;
             D_80060ED1 = 0x4F;
         } else {
             ret = 4;
             if (pakEntries[pakFileIndex].used != 0) {
-                ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + D_80069A48) < 0x200U;
+                ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
             } else {
-                ok = D_80069A4C < 2U;
+                ok = pakFreeBlocks < 2U;
             }
             if (ok == 0) {
                 ret = 0xA;
@@ -202,10 +202,10 @@ s32 func_80026D50(s32 arg0) {
     case 0x9:
         if (pakCommand == 0) {
             if (pakResult != 0) {
-                printLogLine(1, D_80060DF4);
-                printLogLine(1, D_80060DF8);
+                printLogLine(1, pakRepairFailedMsgLine1);
+                printLogLine(1, pakErrorMsgLine2);
             } else {
-                printLogLine(1, D_80060DFC);
+                printLogLine(1, pakStatusMsgTable);
             }
             D_80060ED1 = 4;
         }
@@ -247,7 +247,7 @@ s32 func_80026D50(s32 arg0) {
                 D_80060ED1 = 0x19;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 D_80060ED1 = 0x23;
             }
@@ -257,7 +257,7 @@ s32 func_80026D50(s32 arg0) {
         if (pollPakChecksum() & 0xFF) {
             if (pakResult == 0) {
                 ret = 0x65;
-                D_800A5518 = 1;
+                pakSaveDoneFlag = 1;
                 D_80060ED1 = 0;
             } else if (pakResult == -1) {
                 D_80060ED2 = 0x78;
@@ -284,7 +284,7 @@ s32 func_80026D50(s32 arg0) {
             if (rumblePakFound != 0) {
                 D_80060ED1 = 0x21;
             } else {
-                if (D_800699FC != 0) {
+                if (rumblePakDoneFlag != 0) {
                     pakResult = 2;
                 }
                 D_80060ED1 = 6;
@@ -307,9 +307,9 @@ s32 func_80026D50(s32 arg0) {
         s8 ok;
         ret = 4;
         if (pakEntries[pakFileIndex].used != 0) {
-            ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + D_80069A48) < 0x200U;
+            ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
         } else {
-            ok = D_80069A4C < 2U;
+            ok = pakFreeBlocks < 2U;
         }
         if (ok == 0) {
             ret = 0xA;
@@ -357,7 +357,7 @@ s32 func_80026D50(s32 arg0) {
         if (updatePakSaveState() & 0xFF) {
             if (pakResult == 0) {
                 ret = 0x66;
-                D_800A5518 = 1;
+                pakSaveDoneFlag = 1;
                 D_80060ED1 = 0;
             } else {
                 D_80060ED1 = 6;
@@ -398,7 +398,7 @@ s32 func_80026D50(s32 arg0) {
                 D_80060ED1 = 0x40;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 D_80060ED1 = 0x23;
             }
@@ -407,11 +407,11 @@ s32 func_80026D50(s32 arg0) {
     case 0x48:
         if (stepRumblePakInit() & 0xFF) {
             if (pakResult == 0) {
-                queuePakCommand(6, (pakSlot * 0x68) + pakSlotInfo, *(u16 *)(D_80069A58 + (pakFileIndex << 5)), *(u32 *)(D_80069A54 + (pakFileIndex << 5)), D_80069A5E + (pakFileIndex << 5), D_80069A5E + (pakFileIndex << 5) - 4, 0, 0);
+                queuePakCommand(6, (pakSlot * 0x68) + pakSlotInfo, *(u16 *)(sPakNoteCompanyCode + (pakFileIndex << 5)), *(u32 *)(sPakNoteGameId + (pakFileIndex << 5)), D_80069A5E + (pakFileIndex << 5), D_80069A5E + (pakFileIndex << 5) - 4, 0, 0);
                 D_80060ED1 = 0x44;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 D_80060ED1 = 0x23;
             }
@@ -440,7 +440,7 @@ s32 func_80026D50(s32 arg0) {
                 D_80060ED1 = 0x3F;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 if (pakResult == 0xA) {
                     D_80060ED1 = 6;
@@ -484,11 +484,11 @@ s32 func_80026D50(s32 arg0) {
         ret = 0x15;
         if (stepRumblePakInit() & 0xFF) {
             if (pakResult == 0) {
-                queuePakCommand(6, (pakSlot * 0x68) + pakSlotInfo, *(u16 *)(D_80069A58 + (pakFileIndex << 5)), *(u32 *)(D_80069A54 + (pakFileIndex << 5)), D_80069A5E + (pakFileIndex << 5), D_80069A5E + (pakFileIndex << 5) - 4, 0, 0);
+                queuePakCommand(6, (pakSlot * 0x68) + pakSlotInfo, *(u16 *)(sPakNoteCompanyCode + (pakFileIndex << 5)), *(u32 *)(sPakNoteGameId + (pakFileIndex << 5)), D_80069A5E + (pakFileIndex << 5), D_80069A5E + (pakFileIndex << 5) - 4, 0, 0);
                 D_80060ED1 = 0x52;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 D_80060ED1 = 0x23;
             }
@@ -538,10 +538,9 @@ s32 func_80026D50(s32 arg0) {
         break;
     }
     default:
-        debugPrintf(s_Unknown_case_d_8006496C, D_80060ED1);
+        debugPrintf(sDebugUnknownCaseFmt, D_80060ED1);
         break;
     }
 
     return ret;
 }
-

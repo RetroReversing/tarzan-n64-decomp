@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void tryPlayerHurtFlash(void);
 extern void updateActorMotion(s32);
 extern s32 advanceAnimScript(void);
 extern s32 buttonsHeld;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerMode;
 extern void *playerAnchorNode;
 extern u16 prevPlayerMode;
@@ -24,7 +24,7 @@ extern void (*D_8023C858)(void);
   {
     p = playerAnchorNode;
     y = *((s32 *) (((s8 *) p) + 0xC));
-    landY = playerTimerStart;
+    landY = playerGrabBaseY;
     y = y - 0xB0;
     *((s32 *) (((s8 *) p) + 0xC)) = y;
     if ((y - landY) < 0x58)
@@ -53,4 +53,3 @@ extern void (*D_8023C858)(void);
     fn();
   }
 }
-

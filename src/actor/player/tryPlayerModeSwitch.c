@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 isPlayerFacingContact(void);
 extern s32 buttonsHeld;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 prevPlayerMode;
 extern u8 updatePlayerTagStateOverlay[];
 
@@ -15,7 +15,7 @@ extern u8 updatePlayerTagStateOverlay[];
 
     if (!(playerStatusFlags & 0xF000)) {
         if ((targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask)) {
-            if (playerFlag2 == 0) {
+            if (playerHurtReactionPending == 0) {
                 prevMode = playerMode;
                 playerMode = 1;
                 prevPlayerMode = prevMode;
@@ -28,4 +28,3 @@ extern u8 updatePlayerTagStateOverlay[];
     }
     return 0;
 }
-

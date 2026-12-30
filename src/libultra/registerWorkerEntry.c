@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to registerWorkerEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 workerLockAcquire();
 s32 workerLockRelease();
-extern s32 D_800829F0;
-extern char D_800829F4[];
+extern s32 soundRecordCount;
+extern char soundRecordTable[];
 extern char D_800829F6[];
 extern char D_800829F8[];
 
@@ -23,7 +23,7 @@ s32 __repair_phase_var_v1_2;
     flagArg = flags;
     block = data;
     scanOffset = id;
-    numEntries = D_800829F0;
+    numEntries = soundRecordCount;
     matchIdx = 0;
     entryKey = scanOffset;
     entryFlags = flagArg;
@@ -31,7 +31,7 @@ s32 __repair_phase_var_v1_2;
         u32 maskedKey = entryKey & 0xFFFF;
         scanOffset = 0;
         for (;;) {
-            if (*(u16 *)(D_800829F4 + scanOffset) != maskedKey) {
+            if (*(u16 *)(soundRecordTable + scanOffset) != maskedKey) {
                 matchIdx += 1;
                 scanOffset += 8;
                 if (matchIdx < numEntries) continue;
@@ -39,13 +39,13 @@ s32 __repair_phase_var_v1_2;
             break;
         }
     }
-    if (matchIdx == D_800829F0) {
+    if (matchIdx == soundRecordCount) {
         if (matchIdx < 0x80) {
             s32 entryOffset;
             workerLockAcquire(scanOffset);
             __repair_phase_temp_a2 = entryFlags & 0xFFFF;
-            entryOffset = D_800829F0 * 8;
-            *(u16 *)(D_800829F4 + (unsigned)entryOffset) = entryKey;
+            entryOffset = soundRecordCount * 8;
+            *(u16 *)(soundRecordTable + (unsigned)entryOffset) = entryKey;
             *(u16 *)(D_800829F6 + entryOffset) = entryFlags;
             *(void **)(D_800829F8 + entryOffset) = block;
             __repair_phase_var_v1_2 = 0;
@@ -56,11 +56,10 @@ s32 __repair_phase_var_v1_2;
                     block += 0xC;
                 } while (__repair_phase_var_v1_2 < __repair_phase_temp_a2);
             }
-            D_800829F0 += 1;
+            soundRecordCount += 1;
             workerLockRelease();
             return 1;
         }
     }
     return 0;
 }
-

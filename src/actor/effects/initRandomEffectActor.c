@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0D9CA8.h"
+
 u32 Rand_Range(u32);
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 void *func_8000E9FC(void *, void *);
 void func_8000EC54(void *);
-extern char D_80173858[];
-extern char D_8005B140[];
+extern char effectTagDesc[];
+extern char gEffectMotionTemplate[];
 typedef struct { char pad0[0xE]; u16 mE; void *m10; s32 m14; s32 m18; char pad1C[0x8A]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; } Sub;
 typedef struct { char pad0[0x38]; Sub *m38; char pad3C[0xE]; s16 m4A; } Obj;
 typedef struct { char pad0[0x16]; s16 m16; } Fx;
@@ -17,13 +17,13 @@ typedef struct { char pad0[0xC]; s32 mC; s32 m10; s32 m14; char pad18[0xC]; s32 
     Ret *effComp;
 
     motion->mE |= 0x1000;
-    motion->m10 = D_8005B140;
-    fxComp = func_8000E9FC(arg0, D_80173858);
+    motion->m10 = gEffectMotionTemplate;
+    fxComp = func_8000E9FC(arg0, effectTagDesc);
     if (fxComp != 0) {
         fxComp->m16 = __builtin_abs(motion->m14) % 24;
         func_8000EC54(arg0);
     }
-    effComp = func_8000B464(arg0, 0x60, 0x20000000);
+    effComp = spawnComponent(arg0, 0x60, 0x20000000);
     if (effComp != 0) {
         effComp->mC = 2;
         effComp->m14 = Rand_Range(0x40) + 0x80;
@@ -40,4 +40,3 @@ typedef struct { char pad0[0xC]; s32 mC; s32 m10; s32 m14; char pad18[0xC]; s32 
     motion->mB0 = 0xC00;
     arg0->m4A = 0;
 }
-

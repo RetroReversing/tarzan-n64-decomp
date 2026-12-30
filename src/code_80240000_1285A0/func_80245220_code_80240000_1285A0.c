@@ -98,7 +98,7 @@ extern s32 D_8024D680;
 extern s32 D_8024D684;
 extern Actor *D_8024D694;
 extern Actor *D_8024D6A8;
-extern s32 kind0SpriteActor;
+extern s32 spriteActorKind0;
 extern Actor *D_8024E020;
 extern Actor *D_8024E024;
 extern s32 D_8024E640[];
@@ -179,7 +179,7 @@ void func_80245220_code_80240000_1285A0(Actor *actor) {
         if (checkActorHitBoxes(actor) != 0) {
             if (comp->kind == 0 && comp->state != 9) {
                 playSfxAt(0x1C3, &actor->unk38->unk104, &actor->unk38->pos);
-                if (kind0SpriteActor == 0) {
+                if (spriteActorKind0 == 0) {
                     comp->savedState = comp->state;
                     setSequenceIndex(comp->seq, comp->baseSeq + 9);
                     comp->state = 9;

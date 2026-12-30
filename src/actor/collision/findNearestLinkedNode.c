@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 probeSurfaceHeight(void *, void *, s32);
 s32 getSegmentEntries(void *, void **);
 extern void *activeActorList;
@@ -71,5 +71,3 @@ extern void *linkedNode;
   playerEventFlags |= bestFlags << 0x10;
   return bestDist;
 }
-
-

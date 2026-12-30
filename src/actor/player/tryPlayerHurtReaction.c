@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 steerPlayerTowardContact(void);
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
 extern void (*D_8023C8B8)(void);
@@ -18,7 +18,7 @@ extern u16 prevPlayerMode;
  * previous mode, and sets the invulnerability and flash timers. Returns 1 if a reaction started. */
 s32 tryPlayerHurtReaction(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             switch (targetMode) {
                 case 4:
                     prevPlayerMode = playerMode;
@@ -62,9 +62,8 @@ s32 tryPlayerHurtReaction(void) {
             }
             return 1;
         }
-        playerFlag2 = 1;
+        playerHurtReactionPending = 1;
         steerPlayerTowardContact();
     }
     return 0;
 }
-

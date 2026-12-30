@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 struct Pair {
     s32 a;
     s32 b;
@@ -16,7 +16,7 @@ struct Node {
 
 extern struct Node *allocBucketNode(void *);
 extern struct Node *freeNodePool;
-extern int D_80060530;
+extern int bucketLevelFinest;
 
 /* Takes a free node as a bucket owner, allocates a bucket block, and links 32 pool nodes to it. */ struct Node *allocNodeBucket(void) {
     struct Pair proto;
@@ -28,7 +28,7 @@ extern int D_80060530;
 
     bucket = freeNodePool;
     freeNodePool = bucket->next;
-    block = allocBucketNode(&D_80060530);
+    block = allocBucketNode(&bucketLevelFinest);
     proto = block->p;
     prevNode = NULL;
     remaining = 0x20;
@@ -46,4 +46,3 @@ extern int D_80060530;
     bucket->owner = block;
     return bucket;
 }
-

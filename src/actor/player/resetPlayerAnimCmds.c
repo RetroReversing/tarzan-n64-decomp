@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -35,4 +35,3 @@ extern s32 playerAnimCmdTable;
     M2C_FIELD(animScript, s32 *, 0xC) = startCmds;
     do { func_8016DF24(startCmds); } while (0);
 }
-

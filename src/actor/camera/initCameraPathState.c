@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* Resets the camera path state when a camera sequence starts: clears sound and mode globals, centres
  * the camera on the player, attaches the path follower and the two probe components, and rebuilds
  * the arc height table. */
@@ -65,11 +65,11 @@ s32 updatePathFollower(void *);
 s32 findPathSegmentForPoint(void *, void *);
 void *playSfxAt(s32, void **, void *);
 void func_80249E40_code_80240000_1285A0(void);
-extern s32 D_8006011C;
-extern s32 D_8006032C;
+extern s32 startupDataBlockA;
+extern s32 gAltStateBlockPtr;
 extern Vec3i camTargetPosX;
 extern s32 * volatile trackPathTable;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 assetBlockBase;
 extern u16 playerHurtType;
 extern AnchorNode *playerAnchorNode;
@@ -121,10 +121,10 @@ void initCameraPathState(void) {
     resetAmbientSoundTimer();
     {
         s32 *p;
-        if (startupConfigVariant == 0) {
-            p = (s32 *)(D_8006011C + 0x40);
+        if (displayConfigVariant == 0) {
+            p = (s32 *)(startupDataBlockA + 0x40);
         } else {
-            p = (s32 *)(D_8006032C + 0x40);
+            p = (s32 *)(gAltStateBlockPtr + 0x40);
         }
         p[0x14 / 4] = 0;
     }
@@ -239,4 +239,3 @@ void initCameraPathState(void) {
     D_8024D6A4 = 0;
     D_8024D6A8 = 0;
 }
-

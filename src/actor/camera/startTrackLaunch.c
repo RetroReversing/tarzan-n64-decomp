@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     char pad0[0x14];
     s32 x;
@@ -32,9 +32,9 @@ s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
 void *playSfxAt(s32, void **, void *);
 s32 recordHitScore(s32, s32, s32, s32 *);
-s32 func_8016DF24_code_8015C000(s32);
+s32 advanceAnimScript(s32);
 
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s16 D_80192278;
 extern s32 cameraTrackActive;
 extern State6FC4 D_80246FC4;
@@ -78,7 +78,7 @@ extern Node *playerNode;
     D_80247DE4 = playerNode->y + 0x100;
     D_80247DCC = 1;
     D_80247DD0 = 0;
-    flags = &D_800DD21C;
+    flags = &gCheatFlags;
     *flags &= ~4;
     recordHitScore(0, 0x200, D_80247DE4, flags);
     D_80192278 = 0x14;
@@ -88,6 +88,5 @@ extern Node *playerNode;
     playerAnimScript->unkC = D_8024740C;
     playerAnimScript->unk14 = -1;
     playerAnimScript->unk16 = -1;
-    func_8016DF24_code_8015C000(D_8024740C);
+    advanceAnimScript(D_8024740C);
 }
-

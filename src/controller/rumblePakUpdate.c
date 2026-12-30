@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern u8 D_80060EC4[];
-extern u8 D_80069770;
+#include "common_main.h"
+
+extern u8 rumblePakStateBytes[];
+extern u8 rumblePakTimer;
 extern char D_80069858[];
-extern s8 D_800699FC;
+extern s8 rumblePakDoneFlag;
 extern s8 D_800699FE;
 extern s8 rumblePakFound;
 extern s32 pakResult;
@@ -18,7 +18,7 @@ s32 rumblePakProbeStep(void);
 s32 stepRumblePakInit(void);
 s32 queuePakCommand(s32, s32, s32, s32, s32, s32, s32, s32);
 
-#define pakState D_80060EC4[2]
+#define pakState rumblePakStateBytes[2]
 
 /* Rumble Pak state machine, one step per frame: walks the pak through init, probe and
  * error-retry states and returns the status code the caller shows to the player. */
@@ -38,7 +38,7 @@ s32 rumblePakUpdate(void) {
             ret = 0x5A;
             goto L_clr;
         case 2:
-            D_80069770 = 0x3C;
+            rumblePakTimer = 0x3C;
             pakState = 0x33;
             break;
         case 7:
@@ -50,7 +50,7 @@ s32 rumblePakUpdate(void) {
         case 5:
         case 6:
         case 9:
-            D_80069770 = 0x5A;
+            rumblePakTimer = 0x5A;
             pakState = 0x3C;
             break;
         case 10:
@@ -134,7 +134,7 @@ s32 rumblePakUpdate(void) {
             break;
         }
         if ((v == 2) || (v == 0)) {
-            D_800699FC = 1;
+            rumblePakDoneFlag = 1;
         }
         goto L_70;
     case 0x23:
@@ -144,7 +144,7 @@ s32 rumblePakUpdate(void) {
         if (rumblePakFound != 0) {
             goto L_set2;
         }
-        if (D_800699FC != 0) {
+        if (rumblePakDoneFlag != 0) {
             pakResult = 2;
         }
         goto L_clr;
@@ -165,7 +165,7 @@ s32 rumblePakUpdate(void) {
         }
         if (pakResult != 0xA) {
             if (pakResult == 2) {
-                D_800699FC = 1;
+                rumblePakDoneFlag = 1;
             }
             goto L_70;
         }
@@ -209,7 +209,7 @@ s32 rumblePakUpdate(void) {
         if (pakResult != 2) {
             goto L_70;
         }
-        D_800699FC = 1;
+        rumblePakDoneFlag = 1;
         goto L_70;
     case 0x2C:
         if (!(stepRumblePakInit() & 0xFF)) {
@@ -235,7 +235,7 @@ s32 rumblePakUpdate(void) {
     L_67:
         if ((v == 2) || (v == 0)) {
         
-            D_800699FC = 1;
+            rumblePakDoneFlag = 1;
         }
     L_70:
         pakState = 0x23;
@@ -245,10 +245,10 @@ s32 rumblePakUpdate(void) {
             return ret;
         }
         if (pakResult != 0) {
-            D_80069770 = 0x5A;
+            rumblePakTimer = 0x5A;
             pakState = 0x31;
         } else {
-            D_80069770 = 0x5A;
+            rumblePakTimer = 0x5A;
             pakState = 0x32;
         }
         break;
@@ -256,9 +256,9 @@ s32 rumblePakUpdate(void) {
         ret = 0x5B;
         goto L_77;
     case 0x31:
-        D_80069770--;
+        rumblePakTimer--;
         ret = 0x5D;
-        if (!(D_80069770 & 0xFF)) {
+        if (!(rumblePakTimer & 0xFF)) {
         L_77:
             next_st = 0x29;
         L_78:
@@ -268,27 +268,27 @@ s32 rumblePakUpdate(void) {
         }
         goto L_ret;
     case 0x32:
-        D_80069770--;
+        rumblePakTimer--;
         ret = 0x5E;
-        if (!(D_80069770 & 0xFF)) {
+        if (!(rumblePakTimer & 0xFF)) {
             pakResult = 0;
             ret = 0x32;
             goto L_clr;
         }
         goto L_ret;
     case 0x33:
-        D_80069770--;
+        rumblePakTimer--;
         ret = 0x5F;
-        if (!(D_80069770 & 0xFF)) {
+        if (!(rumblePakTimer & 0xFF)) {
             pakResult = 0;
             ret = 0x32;
             goto L_clr;
         }
         goto L_ret;
     case 0x3C:
-        D_80069770--;
+        rumblePakTimer--;
         ret = 0x61;
-        if (!(D_80069770 & 0xFF)) {
+        if (!(rumblePakTimer & 0xFF)) {
             ret = 0x32;
         L_clr:
             pakState = 0;
@@ -303,4 +303,3 @@ s32 rumblePakUpdate(void) {
 L_ret:
     return ret;
 }
-

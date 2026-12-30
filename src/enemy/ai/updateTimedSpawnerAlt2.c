@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in updateTimedSpawnerAlt in TARZAN (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -75,4 +75,3 @@ void updateTimedSpawnerAlt2(void *spawner) {
         freeActor(spawner);
     }
 }
-

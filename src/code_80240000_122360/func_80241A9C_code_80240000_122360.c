@@ -56,7 +56,7 @@ s16 stepActorTrack(void *);
 s32 func_8015C864_code_8015C000(void *, s32);
 s32 func_80163F64_code_8015C000(void *);
 s32 recordHitScore(void *, s32);
-s32 func_80172110_code_8015C000(void *);
+s32 isTouchingPlayer(void *);
 s32 steerAroundNearbyActors(void *, LocalVec3 *);
 s32 func_802414D0_code_80240000_122360(LocalVec3 *);
 
@@ -204,7 +204,7 @@ void func_80241A9C_code_80240000_122360(LocalActor *actor) {
                 setSequenceIndex(seq, 0);
             }
         }
-        if (func_80172110_code_8015C000(ent) != 0) {
+        if (isTouchingPlayer(ent) != 0) {
             recordHitScore(actor, 8);
             actor->active = 0;
             setSequenceIndex(seq, 8);
@@ -276,7 +276,7 @@ void func_80241A9C_code_80240000_122360(LocalActor *actor) {
                 setSequenceIndex(seq, 0);
             }
         }
-        if (func_80172110_code_8015C000(ent) != 0) {
+        if (isTouchingPlayer(ent) != 0) {
             recordHitScore(actor, 8);
         }
         break;
@@ -306,7 +306,7 @@ void func_80241A9C_code_80240000_122360(LocalActor *actor) {
                 comp->state = 10;
             }
         }
-        if (func_80172110_code_8015C000(ent) != 0) {
+        if (isTouchingPlayer(ent) != 0) {
             recordHitScore(actor, 8);
         }
         break;
@@ -324,7 +324,7 @@ void func_80241A9C_code_80240000_122360(LocalActor *actor) {
             comp->state = 11;
             setSequenceIndex(seq, 0);
         }
-        if (func_80172110_code_8015C000(ent) != 0) {
+        if (isTouchingPlayer(ent) != 0) {
             recordHitScore(actor, 8);
         }
         break;

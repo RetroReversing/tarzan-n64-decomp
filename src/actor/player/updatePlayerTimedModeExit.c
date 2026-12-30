@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     u8 pad0[0xC];
     s32 timer;
@@ -16,7 +16,7 @@ extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
 extern u16 toggleButtonMask;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern PlayerAnchor *playerAnchorNode;
 extern s32 playerTimerLimit;
 extern AnimCue updatePlayerAnimCue;
@@ -30,8 +30,8 @@ extern u16 prevPlayerMode;
     updateActorMotion(1);
     if (advanceAnimScript() == 8) {
         playerAnchorNode->timer += 0xA0;
-        if (playerAnchorNode->timer - playerTimerStart > playerTimerLimit) {
-            playerAnchorNode->timer = playerTimerStart + playerTimerLimit;
+        if (playerAnchorNode->timer - playerGrabBaseY > playerTimerLimit) {
+            playerAnchorNode->timer = playerGrabBaseY + playerTimerLimit;
             prevPlayerMode = playerMode;
             playerMode = 0x19;
             updatePlayerAnimCue.onEnd();
@@ -42,4 +42,3 @@ extern u16 prevPlayerMode;
         }
     }
 }
-

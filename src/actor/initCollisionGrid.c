@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 loadFileSizedSync(void *);
 s32 countSignificantBits(u32);
 s32 loadBlockWordAndFree(s32 *);
@@ -11,12 +11,12 @@ void initSlotHandles(s32 *);
 s32 allocQuadBlock(s32, void *);
 void bindEntryListTables(void *);
 void initSpriteBatch(s32 *);
-extern s32 D_80060100;
-extern void *D_8006011C;
-extern s32 D_80060310;
-extern void *D_8006032C;
+extern s32 cameraSettingsTableA;
+extern void *startupDataBlockA;
+extern s32 cameraConfigAlt;
+extern void *gAltStateBlockPtr;
 extern s32 quadBlockHeap;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 
 typedef struct {
     s32 x;
@@ -55,14 +55,14 @@ typedef struct {
     initSlotHandles(source);
     ((Rec_arg0 *)state)->m0 = source;
     ((Rec_arg0 *)state)->m4 = mode;
-    if (startupConfigVariant == 0) {
-        ((s32 *)D_8006011C)[0x54 / 4] = 1;
+    if (displayConfigVariant == 0) {
+        ((s32 *)startupDataBlockA)[0x54 / 4] = 1;
     } else {
-        ((s32 *)D_8006032C)[0x54 / 4] = 1;
+        ((s32 *)gAltStateBlockPtr)[0x54 / 4] = 1;
     }
-    table = &D_80060100;
-    if (startupConfigVariant == 1) {
-        table = &D_80060310;
+    table = &cameraSettingsTableA;
+    if (displayConfigVariant == 1) {
+        table = &cameraConfigAlt;
     }
     sourceCopy = (s32 *)((Rec_arg0 *)state)->m0;
     cellSource = *(s32 *)((s8 *)(*(void **)((s8 *)table + 0x1C)) + 0xC);
@@ -94,4 +94,3 @@ typedef struct {
     ((Rec_arg0 *)state)->m14050 = gridSize - 1;
     ((Rec_arg0 *)state)->m14054 = allocQuadBlock(gridSize, &quadBlockHeap);
 }
-

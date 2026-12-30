@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,13 +21,12 @@ extern f32 m2c_fbits;
 void drawActorTree(void *); /* matched callee */
 M2C_UNK updateTitleIdleActions(s32);           /* extern */
 M2C_UNK func_801636A8_code_801636A8();              /* extern */
-M2C_UNK func_80163B9C_code_80163B9C();              /* extern */
-extern M2C_UNK D_801748A8;
+M2C_UNK teardownBlendedEntry();              /* extern */
+extern M2C_UNK followCameraActor;
 
 void func_8016361C_code_8016361C(s32 arg0) {
-    func_80163B9C_code_80163B9C();
+    teardownBlendedEntry();
     updateTitleIdleActions(arg0);
     func_801636A8_code_801636A8();
-    drawActorTree(&D_801748A8);
+    drawActorTree(&followCameraActor);
 }
-

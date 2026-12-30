@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad0[0xC];
     s16 f0C;
@@ -33,8 +33,8 @@ typedef struct {
     Entry entries[4];
 } Outer;
 
-extern s32 D_8005B140;
-extern s32 startupConfigVariant;
+extern s32 gEffectMotionTemplate;
+extern s32 displayConfigVariant;
 extern s32 assetBlockBase;
 extern s32 D_80173614[4];
 extern u16 dialTintTable;
@@ -70,7 +70,7 @@ extern u16 dialTintB;
     D_80191410.f0E = 0x8500;
     D_80191410.f54 = 0x3000;
     D_80191410.f10 = assetBlockBase + 0x6C;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         D_80191410.f58 = 0x1A00;
     } else {
         D_80191410.f58 = 0x2400;
@@ -84,7 +84,7 @@ extern u16 dialTintB;
     D_80191554.f10 = assetBlockBase + 0x6C;
     D_80191554.f0E = 0x8100;
     D_80191554.f54 = 0x3000;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         D_80191554.f58 = 0x1A00;
     } else {
         D_80191554.f58 = 0x2400;
@@ -94,7 +94,7 @@ extern u16 dialTintB;
     compassMirrorObj->f5C = 0;
     compassMirrorObj->fA6 = 1;
     compassMirrorObj->f0C = 0x200D;
-    D_80191698.f10 = (s32)&D_8005B140;
+    D_80191698.f10 = (s32)&gEffectMotionTemplate;
     D_80191698.f0C = 0x2000;
     D_80191698.f38 = &D_80190E48;
     D_80191698.fA6 = 1;
@@ -115,7 +115,7 @@ extern u16 dialTintB;
     D_80190E54.entries[2].f00 = 0x200F;
 
     readoutObjA = &D_801917DC;
-    D_801917DC.f10 = (s32)&D_8005B140;
+    D_801917DC.f10 = (s32)&gEffectMotionTemplate;
     D_801917DC.f0C = 0x2000;
     D_801917DC.f38 = &D_80190040;
     D_801917DC.f0E = 0x100;
@@ -140,4 +140,3 @@ extern u16 dialTintB;
     dialTintG = D_801736CE;
     dialTintB = D_801736D0;
 }
-

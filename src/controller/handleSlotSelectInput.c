@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 void fadeOutDialogScene(void *);
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern M2C_UNK D_800DD259;
 extern s32 D_8016B768;
 extern s32 slotSelectIndex;
@@ -60,7 +60,7 @@ extern M2C_UNK inputSlotRaw;
         if (temp_v1 == -1) {
             goto block_18;
         }
-        if (D_800DD21C & 0x8000) {
+        if (gCheatFlags & 0x8000) {
             goto block_18;
         }
         if (((u8) M2C_FIELD(((unsigned char *)(&D_800DD259) + (temp_v1 * 2)), u8 *, 0) >> 1) & 0x3F & M2C_FIELD(temp_a0, s32 *, 0x10)) {
@@ -74,4 +74,3 @@ block_18:
         playSfxAt(0x9C, NULL, NULL);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void releaseSoundEmitterSlot(s32 *);
 extern s32 advanceAnimScript(void);
 extern s32 updateActorMotion(s32);
@@ -11,7 +11,7 @@ extern s32 tryHurtReaction(void);
 extern s32 setPlayerAnimState(s32);
 extern s32 buttonsHeld;
 extern u16 playerMode;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHitSoundHandle;
 extern u16 prevPlayerMode;
 extern void (*playerIdleEnterHook)(void);
 
@@ -20,7 +20,7 @@ extern void (*playerIdleEnterHook)(void);
     u16 prevMode;
 
     if ((tryHurtReaction() != 0) || (func_80232530_code_80232010() != 0) || (func_802326A8_code_80232010() != 0) || (func_802329A4_code_80232010() != 0)) {
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
         return;
     }
     updateActorMotion(1);
@@ -34,12 +34,11 @@ extern void (*playerIdleEnterHook)(void);
         fellBack = 0;
     }
     if (fellBack != 0) {
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
         return;
     }
     if ((advanceAnimScript() == 8) && !(buttonsHeld & 0x100000)) {
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
         setPlayerAnimState(0x20);
     }
 }
-

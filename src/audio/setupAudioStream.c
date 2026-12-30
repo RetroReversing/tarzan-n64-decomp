@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct 
 {
   u16 rate;
@@ -25,10 +25,10 @@ void bzero(void *, s32);
 void osWritebackDCache(void *, s32);
 void workerLockAcquire(void);
 void workerLockRelease(void);
-extern u32 audioRateScale;
-extern void *audioStreamChunk;
+extern u32 audioOutputRateScale;
+extern void *audioActiveStream;
 extern s32 audioStreamPos;
-extern void *audioStreamBuf;
+extern void *audioStreamSampleBuf;
 extern void *(*audioAllocFn)(s32, s32);
 
 /* Builds an audio stream descriptor from params: sample counts are scaled to the output rate and padded to 192-sample blocks, then the descriptor is published as the current stream under the worker lock. */
@@ -39,22 +39,22 @@ void setupAudioStream(AudioStreamParams *params)
   s32 bytes;
   AudioStreamDesc *desc;
   u32 i;
-  if (audioStreamBuf != NULL)
+  if (audioStreamSampleBuf != NULL)
   {
-    u32 scaled = params->rate * audioRateScale;
+    u32 scaled = params->rate * audioOutputRateScale;
     rate = scaled / 1000;
     rate = ((rate / 192) * 192) + 192;
     desc = audioAllocFn(0x48, 0);
     bytes = rate * 2;
-    desc->buf = audioStreamBuf;
-    bzero(audioStreamBuf, bytes);
+    desc->buf = audioStreamSampleBuf;
+    bzero(audioStreamSampleBuf, bytes);
     osWritebackDCache(desc->buf, bytes);
     desc->size = rate;
     desc->pan = params->pan << 8;
     desc->count = params->count;
     for (i = 0; i < params->count; i++)
     {
-      desc->lens[i] = (rate = (short) (((audioRateScale * params->lens[i]) / 1000) + 3)) & 0xFFFC;
+      desc->lens[i] = (rate = (short) (((audioOutputRateScale * params->lens[i]) / 1000) + 3)) & 0xFFFC;
       desc->vol[i] = params->vol[i] << 8;
     }
 
@@ -76,8 +76,7 @@ void setupAudioStream(AudioStreamParams *params)
     osWritebackDCache(desc, 0x48);
     workerLockAcquire();
     audioStreamPos = 0;
-    audioStreamChunk = desc;
+    audioActiveStream = desc;
     workerLockRelease();
   }
 }
-

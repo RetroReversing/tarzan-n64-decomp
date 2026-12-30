@@ -1,18 +1,18 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to initAudioMixer in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80238544 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to initAudioMixer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void audioInitVoices(u16, u32);
 void audioSetupRateBuffer(u16, u32, u8);
-extern const char s_N64_RSP_mixer_V1_1_80064DA0[];
+extern const char sAudioRspMixerVersionStr[];
 extern f64 D_80064DB8;
 extern s32 seqTickCounter;
 extern s32 seqTickPeriod;
-extern s32 audioStreamChunk;
-extern s32 audioStreamBuf;
+extern s32 audioActiveStream;
+extern s32 audioStreamSampleBuf;
 extern s32 audioStreamBufLen;
-extern u16 audioMixedIndex;
+extern u16 audioMixedRingIndex;
 extern s32 (*audioRegisterFrameFn)(s32 *);
 extern s32 sndTempoBase;
 extern s32 audioSampleRate;
@@ -63,20 +63,20 @@ inline static u32 *inline_fn(u32 *arg0)
   {
     {s32 n; u32 streamBufLen; u32 p; 
     streamSamples = ((u32) temp_v0 * streamSamples) / 1000;
-    audioStreamChunk = 0;
+    audioActiveStream = 0;
     temp_v0 = (u32) streamSamples / 192;
     alignedSamples = temp_v0 * 192;
     temp_v0 = (s32) audioAllocFn;
     streamBufLen = alignedSamples + 192;
     audioStreamBufLen = streamBufLen;
-    audioStreamBuf = ((s32 (*)(s32, s32, s32)) temp_v0)(streamBufLen * 2, 0, streamBufLen);
+    audioStreamSampleBuf = ((s32 (*)(s32, s32, s32)) temp_v0)(streamBufLen * 2, 0, streamBufLen);
     }
   }
   else
   {
-    audioStreamBuf = 0;
+    audioStreamSampleBuf = 0;
   }
-  audioMixedIndex = 0xFFFF;
+  audioMixedRingIndex = 0xFFFF;
   audioMixHook = 0;
   audioPreFrameHook = 0;
   audioRegisterFrameFn(&updateAudioFrame);
@@ -93,22 +93,21 @@ inline static u32 *inline_fn(u32 *arg0)
   seqTickCounter = framesPerTick;
   sndTempoBase = (alignedSamples + framesPerTick) << 6;
   sampleRate = *sampleRatePtr;
-  firstChar = s_N64_RSP_mixer_V1_1_80064DA0[0];
+  firstChar = sAudioRspMixerVersionStr[0];
   D_800892E9 = 0x10;
   D_800892E8 = 1;
   audioSampleRate = sampleRate;
   /*__repair_loop_weight*/do { charIdx = 0; } while (0);
   if (firstChar != 0) {
     do {
-      if (audioStreamBuf) {
-        mixerVersionString[charIdx & 0xFF] = (u8) s_N64_RSP_mixer_V1_1_80064DA0[charIdx & 0xFF];
+      if (audioStreamSampleBuf) {
+        mixerVersionString[charIdx & 0xFF] = (u8) sAudioRspMixerVersionStr[charIdx & 0xFF];
         charIdx += 1;
       } else {
-        mixerVersionString[charIdx & 0xFF] = (u8) s_N64_RSP_mixer_V1_1_80064DA0[charIdx & 0xFF];
+        mixerVersionString[charIdx & 0xFF] = (u8) sAudioRspMixerVersionStr[charIdx & 0xFF];
         charIdx += 1;
       }
-    } while (s_N64_RSP_mixer_V1_1_80064DA0[charIdx & 0xFF] != 0);
+    } while (sAudioRspMixerVersionStr[charIdx & 0xFF] != 0);
   }
   mixerVersionString[charIdx & 0xFF] = 0;
 }
-

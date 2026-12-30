@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11E828.h"
+
 u32 Rand_Range(u32);
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 void *attachActorDataBlock(void *, s32);
 extern s32 D_8008A780[];
 
@@ -85,7 +85,7 @@ void spawnPartBurst(BurstOwner *owner) {
     s32 i;
     s32 baseValue;
 
-    effect = func_8000B464(owner, 0x220, 0x10000000);
+    effect = spawnComponent(owner, 0x220, 0x10000000);
     if (effect != 0) {
         owner->m38->m10 = D_8008A780[0];
         owner->m38->mC = 0x5021;
@@ -142,4 +142,3 @@ void spawnPartBurst(BurstOwner *owner) {
         }
     }
 }
-

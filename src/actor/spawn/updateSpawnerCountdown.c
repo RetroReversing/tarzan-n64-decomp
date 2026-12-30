@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 /* fitted from the matched look-alike updateSpawnCountdownOverlay (96% similar) by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -65,4 +65,3 @@ typedef struct { s32 w[2]; } __repair_words2;
         func_8000AD60(spawner);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 osContStartReadData(s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 osEepromProbe(s32);
@@ -8,7 +8,7 @@ s32 osSetEventMesg();
 s8 osContInit(void *, u8 *, void *);
 void updateControllers(void);
 
-extern s32 D_80060E70;
+extern s32 pakMsgPtrTable;
 extern u8 contMsgQueue[];
 extern u8 contMsgBuf[];
 extern u8 contStatusData[];
@@ -16,15 +16,15 @@ extern u8 stickDpadEnabled[];
 extern s32 pakSaveSize;
 extern s16 rumbleFramesLeft[];
 extern s16 rumbleElapsed[];
-extern s16 pakRetryCooldown[];
+extern s16 rumblePakRetryCooldown[];
 extern s8 contPollEnabled;
 extern s8 startButtonHeld;
-extern s8 D_80069DF8;
+extern s8 rumblePakRetryFlag;
 extern s8 contInitStatus;
 extern s8 eepromPresent;
 extern s32 D_80088BF8;
 extern s8 pakCommand;
-extern s8 D_800A5518;
+extern s8 pakSaveDoneFlag;
 extern u8 rumblePakReady[];
 extern u8 rumbleFlags[];
 extern u16 contState;
@@ -37,8 +37,8 @@ extern u8 tvNotPal;
 
     i = 0;
     contPollEnabled = 0;
-    D_800A5518 = 0;
-    D_80069DF8 = 0;
+    pakSaveDoneFlag = 0;
+    rumblePakRetryFlag = 0;
     pakCommand = 0;
     currentRumbleSlot = 0;
     pakSaveSize = 0;
@@ -47,10 +47,10 @@ extern u8 tvNotPal;
         rumblePakReady[i] = 0;
         rumbleFramesLeft[i] = 0;
         rumbleElapsed[i] = 0;
-        pakRetryCooldown[i] = 0;
+        rumblePakRetryCooldown[i] = 0;
         rumbleFlags[i] = 2;
     }
-    D_80088BF8 = D_80060E70;
+    D_80088BF8 = pakMsgPtrTable;
     osCreateMesgQueue(contMsgQueue, (s32)contMsgBuf, 1);
     osSetEventMesg(5, contMsgQueue, 1);
     contInitStatus = osContInit(contMsgQueue, &connectedPads, contStatusData);

@@ -36,8 +36,8 @@ void drawActorTree(void *); /* matched callee */
 void releaseStaleEntries(u8 *, s32); /* matched callee */
 void setupEntryViewport(void *, s32, s32, void *, s32); /* matched callee */
 void waitForViewGfxIfActive(void); /* matched callee */
-M2C_UNK func_801601FC_code_801601FC(void *, void *); /* extern */
-M2C_UNK func_80163B9C_code_80163B9C(s32);           /* extern */
+M2C_UNK drawLabelValueText(void *, void *); /* extern */
+M2C_UNK teardownBlendedEntry(s32);           /* extern */
 extern char D_8016A040[];
 extern char D_8016A074[];
 extern char D_8016A0A8[];
@@ -139,7 +139,7 @@ extern char D_8016B0E0[];
 extern char D_8016B114[];
 extern char D_8016B148[];
 extern char D_8016B168[];
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern u8 D_800DD259[];
 extern s32 D_80166BFC[];
 extern u32 D_80166C3C;
@@ -151,7 +151,7 @@ extern s32 slotSelectIndex;
 extern M2C_UNK D_80174758;
 extern s16 D_80174764;
 extern void *activeViewDesc;
-extern M2C_UNK camTargetPosZ;
+extern M2C_UNK camTargetSlots;
 extern M2C_UNK findTargetInCone;
 extern M2C_UNK followPathAt;
 extern M2C_UNK getObjectHorizontalDistance;
@@ -192,14 +192,14 @@ void func_80160260_code_80160260(s32 arg0) {
     case 5:
         temp_s2 = &((SlotInfo *)((unsigned char *)(&getVectorDistance) + 0x20))[slotSelectIndex];
         temp_v1 = temp_s2->unk0C;
-        if ((temp_v1 == -1) || (D_800DD21C & 0x8000) || ((D_800DD259[temp_v1 * 2] >> 1) & 0x3F & temp_s2->unk10)) {
+        if ((temp_v1 == -1) || (gCheatFlags & 0x8000) || ((D_800DD259[temp_v1 * 2] >> 1) & 0x3F & temp_s2->unk10)) {
             D_80174764 = (s16) M2C_FIELD(((unsigned char *)(&D_80166CFC) + (slotSelectIndex * 0x1C)), s32 *, 0);
             setupEntryViewport((unsigned char *)(&getObjectHorizontalDistance) + 0x1C, (s32) ((unsigned char *)(&updatePathSegmentProgress) + 0x58), 0, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
         } else {
             D_80174764 = (s16) M2C_FIELD(((unsigned char *)(&D_80166CF8) + (slotSelectIndex * 0x1C)), s32 *, 0);
         }
         drawActorTree(&D_80174758);
-        M2C_FIELD(&camTargetPosZ, s32 *, 0xC) = 0x280;
+        M2C_FIELD(&camTargetSlots, s32 *, 0xC) = 0x280;
         drawActorTree((unsigned char *)(&updateFollowCamera) + 0x11C);
         temp_s1 = (unsigned char *)(&getObjectHorizontalDistance) + 0x1C;
         temp_s0 = (unsigned char *)(&updatePathSegmentProgress) + 0x58;
@@ -207,7 +207,7 @@ void func_80160260_code_80160260(s32 arg0) {
         setupEntryViewport(temp_s1, (s32) temp_s0, 1, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
         sp18 = *(Pair *)temp_s0;
         setupEntryViewport((unsigned char *)(&followPathAt) + 0x94, (s32) &sp18, temp_s2->unk14, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
-        func_80163B9C_code_80163B9C(arg0);
+        teardownBlendedEntry(arg0);
         return;
     case 3:
     case 4:
@@ -218,16 +218,16 @@ void func_80160260_code_80160260(s32 arg0) {
         case 0:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A040, D_8016A074);
+                drawLabelValueText(D_8016A040, D_8016A074);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A0A8, D_8016A0DC);
+                drawLabelValueText(D_8016A0A8, D_8016A0DC);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A110, D_8016A13C);
+                drawLabelValueText(D_8016A110, D_8016A13C);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016A168, D_8016A198);
+                drawLabelValueText(D_8016A168, D_8016A198);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -236,13 +236,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 1:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A1C4, D_8016A1F8);
+                drawLabelValueText(D_8016A1C4, D_8016A1F8);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A22C, D_8016A260);
+                drawLabelValueText(D_8016A22C, D_8016A260);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A294, D_8016A2C4);
+                drawLabelValueText(D_8016A294, D_8016A2C4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -251,13 +251,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 2:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A2E0, D_8016A314);
+                drawLabelValueText(D_8016A2E0, D_8016A314);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A348, D_8016A378);
+                drawLabelValueText(D_8016A348, D_8016A378);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A3AC, D_8016A3DC);
+                drawLabelValueText(D_8016A3AC, D_8016A3DC);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -266,13 +266,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 3:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A404, D_8016A438);
+                drawLabelValueText(D_8016A404, D_8016A438);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A468, D_8016A49C);
+                drawLabelValueText(D_8016A468, D_8016A49C);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A4C8, D_8016A4E4);
+                drawLabelValueText(D_8016A4C8, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -281,13 +281,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 4:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A4E8, D_8016A51C);
+                drawLabelValueText(D_8016A4E8, D_8016A51C);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A54C, D_8016A580);
+                drawLabelValueText(D_8016A54C, D_8016A580);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A5B8, D_8016A4E4);
+                drawLabelValueText(D_8016A5B8, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -296,10 +296,10 @@ void func_80160260_code_80160260(s32 arg0) {
         case 5:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A5E0, D_8016A614);
+                drawLabelValueText(D_8016A5E0, D_8016A614);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A648, D_8016A670);
+                drawLabelValueText(D_8016A648, D_8016A670);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -308,16 +308,16 @@ void func_80160260_code_80160260(s32 arg0) {
         case 6:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A688, D_8016A6BC);
+                drawLabelValueText(D_8016A688, D_8016A6BC);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A6E8, D_8016A718);
+                drawLabelValueText(D_8016A6E8, D_8016A718);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A744, D_8016A774);
+                drawLabelValueText(D_8016A744, D_8016A774);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016A7A0, D_8016A4E4);
+                drawLabelValueText(D_8016A7A0, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -326,13 +326,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 7:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A7CC, D_8016A800);
+                drawLabelValueText(D_8016A7CC, D_8016A800);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A82C, D_8016A85C);
+                drawLabelValueText(D_8016A82C, D_8016A85C);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A888, D_8016A4E4);
+                drawLabelValueText(D_8016A888, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -341,13 +341,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 8:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A8AC, D_8016A8D8);
+                drawLabelValueText(D_8016A8AC, D_8016A8D8);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A904, D_8016A934);
+                drawLabelValueText(D_8016A904, D_8016A934);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016A960, D_8016A4E4);
+                drawLabelValueText(D_8016A960, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -356,19 +356,19 @@ void func_80160260_code_80160260(s32 arg0) {
         case 9:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016A97C, D_8016A9AC);
+                drawLabelValueText(D_8016A97C, D_8016A9AC);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016A9DC, D_8016AA04);
+                drawLabelValueText(D_8016A9DC, D_8016AA04);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AA28, D_8016AA44);
+                drawLabelValueText(D_8016AA28, D_8016AA44);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AA74, D_8016AAA4);
+                drawLabelValueText(D_8016AA74, D_8016AAA4);
                 return;
             case 4:
-                func_801601FC_code_801601FC(D_8016AACC, D_8016AAF8);
+                drawLabelValueText(D_8016AACC, D_8016AAF8);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -377,16 +377,16 @@ void func_80160260_code_80160260(s32 arg0) {
         case 10:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AB08, D_8016AB38);
+                drawLabelValueText(D_8016AB08, D_8016AB38);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016AB64, D_8016AB94);
+                drawLabelValueText(D_8016AB64, D_8016AB94);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016ABC4, D_8016ABF4);
+                drawLabelValueText(D_8016ABC4, D_8016ABF4);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AC1C, D_8016AC4C);
+                drawLabelValueText(D_8016AC1C, D_8016AC4C);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -395,13 +395,13 @@ void func_80160260_code_80160260(s32 arg0) {
         case 11:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AC70, D_8016ACA0);
+                drawLabelValueText(D_8016AC70, D_8016ACA0);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016ACCC, D_8016ACF8);
+                drawLabelValueText(D_8016ACCC, D_8016ACF8);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AD28, D_8016AD58);
+                drawLabelValueText(D_8016AD28, D_8016AD58);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -410,16 +410,16 @@ void func_80160260_code_80160260(s32 arg0) {
         case 12:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AD70, D_8016ADA0);
+                drawLabelValueText(D_8016AD70, D_8016ADA0);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016ADCC, D_8016ADF8);
+                drawLabelValueText(D_8016ADCC, D_8016ADF8);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AE1C, D_8016AE48);
+                drawLabelValueText(D_8016AE1C, D_8016AE48);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AE74, D_8016A4E4);
+                drawLabelValueText(D_8016AE74, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -428,25 +428,25 @@ void func_80160260_code_80160260(s32 arg0) {
         case 13:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AE8C, D_8016AEB8);
+                drawLabelValueText(D_8016AE8C, D_8016AEB8);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016AEE4, D_8016AF10);
+                drawLabelValueText(D_8016AEE4, D_8016AF10);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AF40, D_8016AF6C);
+                drawLabelValueText(D_8016AF40, D_8016AF6C);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AF98, D_8016AFC8);
+                drawLabelValueText(D_8016AF98, D_8016AFC8);
                 return;
             case 4:
-                func_801601FC_code_801601FC(D_8016AFF8, D_8016B028);
+                drawLabelValueText(D_8016AFF8, D_8016B028);
                 return;
             case 5:
-                func_801601FC_code_801601FC(D_8016B054, D_8016A4E4);
+                drawLabelValueText(D_8016B054, D_8016A4E4);
                 return;
             case 6:
-                func_801601FC_code_801601FC(D_8016B07C, D_8016A4E4);
+                drawLabelValueText(D_8016B07C, D_8016A4E4);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -455,25 +455,25 @@ void func_80160260_code_80160260(s32 arg0) {
         case 14:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AE8C, D_8016AEB8);
+                drawLabelValueText(D_8016AE8C, D_8016AEB8);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016AEE4, D_8016AF10);
+                drawLabelValueText(D_8016AEE4, D_8016AF10);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AF40, D_8016AF6C);
+                drawLabelValueText(D_8016AF40, D_8016AF6C);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AF98, D_8016AFC8);
+                drawLabelValueText(D_8016AF98, D_8016AFC8);
                 return;
             case 4:
-                func_801601FC_code_801601FC(D_8016AFF8, D_8016B028);
+                drawLabelValueText(D_8016AFF8, D_8016B028);
                 return;
             case 5:
-                func_801601FC_code_801601FC(D_8016B054, D_8016A4E4);
+                drawLabelValueText(D_8016B054, D_8016A4E4);
                 return;
             case 6:
-                func_801601FC_code_801601FC(D_8016B0A4, D_8016B0CC);
+                drawLabelValueText(D_8016B0A4, D_8016B0CC);
                 return;
             default:
                 D_80166C40 = 0xFF;
@@ -482,32 +482,32 @@ void func_80160260_code_80160260(s32 arg0) {
         case 15:
             switch (D_80166C40) {
             case 0:
-                func_801601FC_code_801601FC(D_8016AE8C, D_8016AEB8);
+                drawLabelValueText(D_8016AE8C, D_8016AEB8);
                 return;
             case 1:
-                func_801601FC_code_801601FC(D_8016AEE4, D_8016AF10);
+                drawLabelValueText(D_8016AEE4, D_8016AF10);
                 return;
             case 2:
-                func_801601FC_code_801601FC(D_8016AF40, D_8016AF6C);
+                drawLabelValueText(D_8016AF40, D_8016AF6C);
                 return;
             case 3:
-                func_801601FC_code_801601FC(D_8016AF98, D_8016AFC8);
+                drawLabelValueText(D_8016AF98, D_8016AFC8);
                 return;
             case 4:
-                func_801601FC_code_801601FC(D_8016AFF8, D_8016B028);
+                drawLabelValueText(D_8016AFF8, D_8016B028);
                 return;
             case 5:
-                func_801601FC_code_801601FC(D_8016B054, D_8016A4E4);
+                drawLabelValueText(D_8016B054, D_8016A4E4);
                 return;
             case 6:
-                func_801601FC_code_801601FC(D_8016B0E0, D_8016B114);
+                drawLabelValueText(D_8016B0E0, D_8016B114);
                 return;
             default:
                 D_80166C40 = 0xFF;
                 return;
             }
         default:
-            func_801601FC_code_801601FC(D_8016B148, D_8016B168);
+            drawLabelValueText(D_8016B148, D_8016B168);
             if (D_80166C40 != 0) {
                 D_80166C40 = 0xFF;
             }

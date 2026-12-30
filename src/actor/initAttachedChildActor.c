@@ -1,43 +1,35 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 assetBlockBase;
-u32 Rand_Range(u32 range);
-void attachToOwner(void *node);
-void * initTaggedComponent(s32 owner, void *desc);
-extern s32 updatePatrolEnemyAlt3;
+#include "common_code_801E38B8_104C70.h"
 
 typedef struct {
     char pad0[0x38];
-    void *m38;
+    SpawnComponent *child;
     char pad3C[0xC];
-    s16 m48;
+    s16 state;
     char pad4A[0x2];
-    s32 m4C;
-    s32 m50;
-} Rec_initAttachedChildActor_arg0;
-typedef struct {
-    char pad0[0x10];
-    s32 m10;
-    char pad14[0x92];
-    s16 mA6;
-    char padA8[0x98];
-    s16 m140;
-} Rec_initAttachedChildActor_temp_a0;
+    s32 waitLeft;
+    s32 bobIndex;
+} AttachedChildActor;
 
-void initAttachedChildActor(void *arg0) {
-    void *temp_a0;
+extern s32 assetBlockBase;
+extern s32 updatePatrolEnemyAlt3;
+u32 Rand_Range(u32 range);
+void attachToOwner(void *node);
+void *initTaggedComponent(s32 owner, void *desc);
 
-    temp_a0 = (((Rec_initAttachedChildActor_arg0 *) arg0)->m38);
-    if (temp_a0 != NULL) {
-        (((Rec_initAttachedChildActor_temp_a0 *) temp_a0)->mA6) = 1;
-        (((Rec_initAttachedChildActor_temp_a0 *) temp_a0)->m140) = 0;
-        (((Rec_initAttachedChildActor_temp_a0 *) temp_a0)->m10) = (s32) (assetBlockBase + 0x654);
-        attachToOwner(temp_a0);
-        initTaggedComponent((s32) arg0, (unsigned char *)(&updatePatrolEnemyAlt3) + 0x128);
-        (((Rec_initAttachedChildActor_arg0 *) arg0)->m48) = 0;
-        (((Rec_initAttachedChildActor_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x32U) + 0xA);
-        (((Rec_initAttachedChildActor_arg0 *) arg0)->m50) = 0;
+/* Sets up an actor's child component: if it has one, the child is pointed at the actor asset block, attached to its owner and initialised, then the actor's state is reset and its wait timer is randomised. */
+void initAttachedChildActor(void *actor) {
+    AttachedChildActor *self = (AttachedChildActor *) actor;
+    SpawnComponent *child;
+
+    child = self->child;
+    if (child != NULL) {
+        child->unkA6 = 1;
+        child->unk140 = 0;
+        child->unk10 = (s32) (assetBlockBase + 0x654);
+        attachToOwner(child);
+        initTaggedComponent((s32) actor, (unsigned char *)(&updatePatrolEnemyAlt3) + 0x128);
+        self->state = 0;
+        self->waitLeft = (s32) (Rand_Range(0x32U) + 0xA);
+        self->bobIndex = 0;
     }
 }
-

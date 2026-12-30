@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern s32 boundsMinX;
+#include "common_main.h"
+
+extern s32 cullBoundsMinX;
 extern s32 boundsMinZ;
 extern s32 boundsMaxX;
 extern s32 boundsMaxZ;
@@ -9,7 +9,7 @@ extern s32 boundsMaxZ;
     s32 posX;
 
     posX = pos[0];
-    if (posX < boundsMinX) {
+    if (posX < cullBoundsMinX) {
         return 1;
     }
     if (boundsMaxX < posX) {
@@ -21,4 +21,3 @@ extern s32 boundsMaxZ;
     }
     return 1;
 }
-

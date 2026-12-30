@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 s32 func_80005EB0(s32, s32, void *);
 s32 func_8000B3E8(void *, void *);
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 extern s32 D_8008A780;
 extern u8 D_8009ED00[];
 extern void *D_801921C8;
@@ -32,7 +32,7 @@ extern u8 tickPlayerHurtInvuln[];
                     *(s16 *)((s8 *)linkedObj + 0xA2) = *(u16 *)((s8 *)linkedObj + 0x132) ^ 0x800;
                 }
             }
-            component = func_8000B464(actor, 0x18, 0x10000004);
+            component = spawnComponent(actor, 0x18, 0x10000004);
             if (component != NULL) {
                 *(s16 *)((s8 *)component + 0xC) = 0;
                 *(s16 *)((s8 *)component + 0xE) = 0;
@@ -45,4 +45,3 @@ extern u8 tickPlayerHurtInvuln[];
         func_8000B3E8(D_8009ED00, actor);
     }
 }
-

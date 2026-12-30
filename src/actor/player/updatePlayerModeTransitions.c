@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 s32 tryAnchorStep(void);
 void steerPlayerTowardContact(void);
@@ -11,12 +11,12 @@ extern s32 buttonLatchFlags;
 extern u16 toggleButtonMask;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern u16 playerAnimId;
 extern void *playerAnchorNode;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern void *playerEventSource;
 extern u16 playerInvulnTimer;
 extern void *playerAnimScript;
@@ -34,7 +34,7 @@ static inline s32 checkMode11Transition(void) {
     }
     if (buttonsHeld & targetButtonMask) {
         if ((buttonsHeld & 0x400) || (*(s16 *)((s8 *)playerEventSource + 0x12) < 0x100)) {
-            if (playerFlag2 == 0) {
+            if (playerHurtReactionPending == 0) {
                 u16 prevMode = playerMode;
                 playerMode = 0x11;
                 prevPlayerMode = prevMode;
@@ -57,7 +57,7 @@ static inline s32 isAnchorFar(void) {
 
 static inline s32 checkHurtTransition(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             u16 prevMode = playerMode;
             playerMode = 8;
             prevPlayerMode = prevMode;
@@ -78,7 +78,7 @@ static inline s32 checkHurtTransition(void) {
             }
             return 1;
         }
-        playerFlag2 = 1;
+        playerHurtReactionPending = 1;
         steerPlayerTowardContact();
         return 0;
     }

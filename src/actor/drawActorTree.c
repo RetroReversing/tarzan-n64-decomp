@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 x;
     s16 y;
@@ -67,9 +67,9 @@ typedef struct {
     Extra *extra;     /* 0x100 */
 } Arg;
 
-extern void *D_8005B4AC;
+extern void *gCurrentModelHolder;
 extern s16 actorMatrix;
-extern s16 D_8005B50A;
+extern s16 actorMatrix01;
 extern s16 D_8005B50C;
 extern s16 D_8005B50E;
 extern s16 D_8005B510;
@@ -78,7 +78,7 @@ extern s16 D_8005B514;
 extern s16 D_8005B516;
 extern s16 D_8005B518;
 extern s32 actorViewX[3];
-extern Vec lastActorPosX;
+extern Vec lastActorPos;
 extern Mtx *lastViewMatrix[];
 
 void setActorBlendState(void *arg0, s32 arg1, s32 *arg2);
@@ -106,7 +106,7 @@ void drawActorTree(Arg *actor) {
 
     if (obj != NULL && (actor->flags & 0x8000) && obj->valid != 0) {
         actorBuildMatrix(actor, extra);
-        ((struct { __typeof__(D_8005B4AC) m; } *) &D_8005B4AC)->m = actor->obj;
+        ((struct { __typeof__(gCurrentModelHolder) m; } *) &gCurrentModelHolder)->m = actor->obj;
         setActorBlendState(child, extra->fB0, &extra->fB4);
         switch (actor->id & 0x7000) {
         case 0x0000:
@@ -145,7 +145,7 @@ check_children:
         Mtx *m = (Mtx *)((u8 *)actorViewX - 0x14);
         *p = m;
     } while (0);
-        lastActorPosX = *(Vec *)actorViewX;
+        lastActorPos = *(Vec *)actorViewX;
 
         child = children->items;
         i = children->count;
@@ -168,7 +168,7 @@ check_children:
                             s32 cx = child->x;
                             s32 cy = child->y;
                             s32 cz = child->z;
-                            actorViewX[0] = (actorMatrix * cx + D_8005B50A * cy + D_8005B50C * cz) >> 12;
+                            actorViewX[0] = (actorMatrix * cx + actorMatrix01 * cy + D_8005B50C * cz) >> 12;
                             { s32 *t0 = actorViewX; t0[1] = (D_8005B50E * cx + D_8005B510 * cy + D_8005B512 * cz) >> 12; }
                             { s32 *t1 = actorViewX; t1[2] = (D_8005B514 * cx + D_8005B516 * cy + D_8005B518 * cz) >> 12; }
                             { s32 x = mtx->t[0] + parentPos.x; s32 y = mtx->t[1] + parentPos.y; s32 z = mtx->t[2] + parentPos.z;
@@ -197,4 +197,3 @@ check_children:
         }
     }
 }
-

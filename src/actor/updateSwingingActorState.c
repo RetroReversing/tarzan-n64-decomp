@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s16 a;
     signed int b : 16;
@@ -39,7 +39,7 @@ extern S1 *findComponentByTag(Arg0 *, s32);
 extern s32 isActorOutOfBounds(Arg0 *);
 extern s32 isActorNearTarget(S0 *, s32, s32, s16);
 extern SinCos angleCosTable[];
-extern struct { u16 a; } D_800DD22C;
+extern struct { u16 a; } dialogInputFlags;
 extern u16 D_80173784[];
 extern u16 playerStatusFlags;
 extern u16 playerHurtType;
@@ -120,7 +120,7 @@ void updateSwingingActorState(Arg0 *actor) {
                 remaining = actor->m4C - 1;
                 actor->m4C = remaining;
                 if (remaining < 0) {
-                    D_800DD22C.a |= 0x8001;
+                    dialogInputFlags.a |= 0x8001;
                 }
                 break;
             }
@@ -130,4 +130,3 @@ void updateSwingingActorState(Arg0 *actor) {
         freeActor(actor);
     }
 }
-

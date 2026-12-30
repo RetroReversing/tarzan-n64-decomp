@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E3414.h"
+
 typedef struct { char p[0xA2]; s16 mA2; } E_;
 typedef struct { char p[0x1C]; s32 m1C; } F_;
 typedef struct { char p[0xC]; s32 mC; } V_;
@@ -21,7 +21,7 @@ s32 func_8016DF24(void);
 /* While the camera component is present, turns the player node toward the camera's yaw by a fraction of
  * the difference and advances the anchor. Once func_8016DF24 reports a result, switches the player
  * to mode 1 and calls the callback. */
-void followCameraYawStep(void) {
+/* While the camera component is present, turns the player node toward the camera's yaw by a fraction of the difference and advances the anchor; once the mode check reports a result, switches the player to mode 1 and calls the callback. */ void followCameraYawStep(void) {
     F_ *cam = func_8000B9E8(cameraActor, 0x40000000);
     if (cam != NULL) {
         s32 yaw = (-cam->m1C + 0x800) & 0xFFF;
@@ -39,9 +39,9 @@ void followCameraYawStep(void) {
         }
     }
     if (func_8016DF24() != 0) {
-        u16 prevMode = D_801921BC;
+        u16 prevPlayerMode = D_801921BC;
         D_801921BC = 1;
-        D_801922C0 = prevMode;
+        D_801922C0 = prevPlayerMode;
         D_802473B4();
     }
 }

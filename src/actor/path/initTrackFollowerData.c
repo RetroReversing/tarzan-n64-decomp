@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -23,18 +23,17 @@ extern ObjData *playerNode;
 extern ObjData *trackFollowerData;
 ObjData *attachActorDataBlock(void *, s32);
 
-/* Attaches a follower data block (type 5) to the actor, seeds it from the asset block and the
- * player's position, and sets its speed and flag bits. */
+/* Attaches a track-follower data block (type 5) to the actor, seeds it from the asset block and the player's position, and sets its speed and flag bits. */
 void initTrackFollowerData(void *actor) {
-    ObjData *data;
+    ObjData *follower;
 
-    data = attachActorDataBlock(actor, 5);
-    trackFollowerData = data;
-    if (data != NULL) {
-        data->mC = 0x2010;
-        data->mE |= 0xC41;
-        data->m10 = assetBlockBase + 0x57C;
-        data->m14 = playerNode->m14;
+    follower = attachActorDataBlock(actor, 5);
+    trackFollowerData = follower;
+    if (follower != NULL) {
+        follower->mC = 0x2010;
+        follower->mE |= 0xC41;
+        follower->m10 = assetBlockBase + 0x57C;
+        follower->m14 = playerNode->m14;
         trackFollowerData->m6C = -0x64;
         trackFollowerData->m30 = 0x400;
         trackFollowerData->mE |= 0x441;

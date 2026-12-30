@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743643.h"
+
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
@@ -22,17 +22,17 @@ typedef struct TableRow {
     u8 pad4[0x20];
 } TableRow;
 
-extern Obj D_8005B284;
-extern char D_8005B298[];
+extern Obj defaultStageObject;
+extern char gEmptyItemCallbacks[];
 extern u16 actorPoolCount;
-extern s32 D_8009ED30;
+extern s32 stageHeapSize;
 extern u16 actorPoolEnd;
 extern s32 D_800DD1F4;
-extern Obj *D_800DD1F8;
+extern Obj *gStageObjectDef;
 extern void *itemCallbacks;
-extern TableRow * volatile D_800DD200;
+extern TableRow * volatile stageObjectRowTable;
 extern s32 hudRowState;
-extern u16 D_800DD232;
+extern u16 activeObjectSlotSel;
 extern s8 probeMode;
 extern u16 actorPoolStart;
 
@@ -69,26 +69,25 @@ done:
     actorPoolStart = poolStart;
     actorPoolCount = poolEnd;
     actorPoolEnd = poolEnd;
-    D_8009ED30 = poolSize;
+    stageHeapSize = poolSize;
     if (defaultObj == NULL) {
-        defaultObj = &D_8005B284;
+        defaultObj = &defaultStageObject;
     }
-    D_800DD1F8 = defaultObj;
+    gStageObjectDef = defaultObj;
     callbackTable = arg0[rowIndex].unkC;
     if (callbackTable == NULL) {
-        callbackTable = D_8005B298;
+        callbackTable = gEmptyItemCallbacks;
     }
     itemCallbacks = callbackTable;
-    D_800DD200 = (TableRow *)D_800DD1F8->unkC;
-    hudDefault = D_800DD1F8->unk0;
-    row = D_800DD200;
-    D_800DD232 = hudDefault;
-    e = D_800DD1F8->unk8;
+    stageObjectRowTable = (TableRow *)gStageObjectDef->unkC;
+    hudDefault = gStageObjectDef->unk0;
+    row = stageObjectRowTable;
+    activeObjectSlotSel = hudDefault;
+    e = gStageObjectDef->unk8;
     idx = hudRowState;
     D_800DD1F4 = e;
     rowValue = row[idx].unk0;
     if (rowValue != -1) {
-        D_800DD232 = rowValue;
+        activeObjectSlotSel = rowValue;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F0754.h"
+
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 void setActorMoveSpeed(void *, void *, s32, s32);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_801612E8_code_801612E8(void);
 void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
@@ -47,8 +47,8 @@ typedef struct {
     s8 b5;
 } HudState;
 
-extern s32 D_800DD21C;
-extern s32 D_800DD228;
+extern s32 gCheatFlags;
+extern s32 hudAllRowsFlag;
 extern s32 D_8016B740;
 extern s32 D_8016B76C;
 extern s32 currentMenuScreen;
@@ -64,7 +64,7 @@ extern s32 hudCompleteAllRows;
 extern s32 D_80172144;
 extern ViewDesc *activeViewDesc;
 extern u8 camTargetPosX;
-extern s32 camTargetPosZ[];
+extern s32 camTargetSlots[];
 extern s8 coinCount;
 extern HudState hudRowState;
 extern u8 isBearingInBackHalf[];
@@ -81,7 +81,7 @@ extern u8 updateProbeActor[];
     s32 i;
     s32 tmp;
 
-    if (D_800DD21C & 1) {
+    if (gCheatFlags & 1) {
         hudRowState.b5 = 0x3F;
     }
     loadAssetObjectFromRecord(isBearingInBackHalf + 8);
@@ -92,7 +92,7 @@ extern u8 updateProbeActor[];
     pendingMenuScreen = updateProbeActor + 0xA8;
     initCameraState(&camTargetPosX, tmp);
     entry = (InitEntry *)((u8 *)isPosInProbeZoneStrict + 0x14);
-    camTargetPosZ[3] = 0x384;
+    camTargetSlots[3] = 0x384;
     if (D_80171EDC != 0) {
         entry = (InitEntry *)((u8 *)isPosInProbeZone + 0x90);
     }
@@ -125,7 +125,7 @@ extern u8 updateProbeActor[];
         func_80165030_code_80165030(i);
     }
     {
-        s32 *p = &D_800DD228;
+        s32 *p = &hudAllRowsFlag;
         if (*p == 0 && (hudRowState.b4 & 0xF) == 0xF) {
             *p = 1;
         } else {
@@ -151,4 +151,3 @@ extern u8 updateProbeActor[];
     recordProbeBonus(score);
     waitForViewGfxIfActive();
 }
-

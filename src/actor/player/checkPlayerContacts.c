@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct Vec3 {
     s32 x;
     s32 y;
@@ -59,7 +59,7 @@ void setPlayerPathPoint(Ent *, s32, s32);
 extern s32 buttonsHeld;
 extern u16 targetButtonMask;
 extern Node *objectNodeList;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern s32 playerLoopCount;
 extern u16 playerHurtType;
 extern u16 playerMode;
@@ -208,10 +208,10 @@ s32 checkPlayerContacts(void) {
                 return 1;
             }
         }
-        if ((D_80192228->m14 & 0x40) && playerTimerStart < probeY && probeY <= playerTimerStart + timerLimit && (dx * dx + dz * dz < 0x2400)) {
+        if ((D_80192228->m14 & 0x40) && playerGrabBaseY < probeY && probeY <= playerGrabBaseY + timerLimit && (dx * dx + dz * dz < 0x2400)) {
             playerTaggedActor = NULL;
             setPlayerPathPoint(D_80192228, D_801921CC, 0);
-            playerAnchorNode->mC = playerTimerStart + ((probeY - playerTimerStart) / D_8019231C) * D_8019231C;
+            playerAnchorNode->mC = playerGrabBaseY + ((probeY - playerGrabBaseY) / D_8019231C) * D_8019231C;
             switch (playerHurtType) {
             case 1:
                 prevPlayerMode = playerMode;

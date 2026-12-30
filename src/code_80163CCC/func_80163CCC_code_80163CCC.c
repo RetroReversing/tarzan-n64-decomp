@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8015C220_code_8015C220();              /* extern */
-M2C_UNK func_80163878_code_80163878(void *);        /* extern */
+M2C_UNK requestMenuScreen(void *);        /* extern */
 extern s32 inputSlotMask;
 extern s32 inputSlotRaw;
 extern M2C_UNK stepPathFollower;
@@ -27,7 +27,6 @@ extern M2C_UNK stepPathFollower;
 void func_80163CCC_code_80163CCC(void) {
     func_8015C220_code_8015C220();
     if (inputSlotRaw & inputSlotMask & 0x4000) {
-        func_80163878_code_80163878((unsigned char *)(&stepPathFollower) + 0xD4);
+        requestMenuScreen((unsigned char *)(&stepPathFollower) + 0xD4);
     }
 }
-

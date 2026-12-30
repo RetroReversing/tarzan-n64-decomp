@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct { s32 x, y, z; } Vec3;
 
 s32 intSqrt(s32); /* extern */
@@ -11,4 +11,3 @@ s32 intSqrt(s32); /* extern */
     delta.z = from.z - to.z;
     return intSqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) >> 6;
 }
-

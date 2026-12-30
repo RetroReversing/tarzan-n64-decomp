@@ -23,8 +23,8 @@ extern u16 playerAnimId;
 extern void *playerNode;
 extern s32 D_8019223C;
 extern s32 D_80192244;
-extern s32 playerFlag2;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHurtReactionPending;
+extern s32 playerHitSoundHandle;
 extern u16 prevPlayerMode;
 extern s32 playerSpeed;
 extern void (*D_8023C748)(void);
@@ -215,9 +215,9 @@ void updatePlayerMoveState(void) {
     updateActorMotion(1);
     if (tryAnchorStep() == 0) {
         SET_STATE(0x10, D_8023C7B8);
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
     }
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         SET_STATE(0x2, D_8023C748);
     }
 }

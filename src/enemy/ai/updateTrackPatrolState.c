@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1031D4.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,8 +23,8 @@ s32 isActorOutOfBounds(void *); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-s32 func_80172110_code_8015C000(void *);            /* extern */
-s32 func_80172564_code_8015C000(void *);            /* extern */
+s32 isTouchingPlayer(void *);            /* extern */
+s32 getSignedPlayerDistance(void *);            /* extern */
 
 /* Per-frame state machine for a track-patrol actor: it turns toward the player, waits a short delay, then switches between approach, attack and retreat states and flips its facing when needed; frees the actor when it leaves the track bounds. */ void updateTrackPatrolState(s8 *actor) {
     s32 command;
@@ -41,7 +41,7 @@ s32 func_80172564_code_8015C000(void *);            /* extern */
         component = findComponentByTag(actor, 0x400);
         if (component != NULL) {
             command = stepActorTrack(actor);
-            playerOffset = func_80172564_code_8015C000((unsigned char *)(track) + 0x14);
+            playerOffset = getSignedPlayerDistance((unsigned char *)(track) + 0x14);
             if (M2C_FIELD(track, u8 *, 0x75) != 0) {
                 playerOffset = ~playerOffset + 1;
             }
@@ -50,7 +50,7 @@ s32 func_80172564_code_8015C000(void *);            /* extern */
             if (delayTimer != 0) {
                 M2C_FIELD(track, u8 *, 0x74) = (u8) (delayTimer - 1);
             } else {
-                touching = func_80172110_code_8015C000(track);
+                touching = isTouchingPlayer(track);
             }
             steerActorMotion(actor, M2C_FIELD(actor, s32 *, 0x50));
             playerOffset = (playerOffset > -1000 && playerOffset < 0);
@@ -107,4 +107,3 @@ block_23:
         freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 initActorDefaults(s32 *);
 extern struct 
 {
@@ -8,7 +8,7 @@ extern struct
 } D_80086004;
 extern s32 D_8008600C;
 extern s32 D_80086010;
-extern s16 D_80086014;
+extern s16 effectElemTemplateHead;
 extern s16 D_80086016;
 extern s32 D_80086018;
 extern s32 D_8008601C;
@@ -16,7 +16,7 @@ extern s32 D_80086020;
 extern s32 D_80086024;
 extern s32 D_80086028;
 extern s32 D_8008602C;
-extern s32 D_80086030;
+extern s32 gDefaultScaleZ;
 extern s32 D_8008603C;
 extern s32 D_80086040;
 extern s32 D_80086044;
@@ -47,7 +47,7 @@ extern s32 D_80086098;
 extern s32 D_8008609C;
 extern s32 D_800860A0;
 extern s32 D_800860A4;
-extern s32 D_80086328;
+extern s32 actorBlockPool;
 extern s32 D_8008632C;
 extern s32 D_80086330;
 extern s8 D_80086334;
@@ -80,7 +80,7 @@ extern s32 D_800892A4;
 extern s32 D_800892A8;
 extern s32 D_800892AC;
 extern s32 D_800892B0;
-extern s32 *D_800892B4;
+extern s32 *resetHookA;
 extern s32 *D_800892B8;
 extern s32 D_800892BC;
 extern s32 D_800892C0;
@@ -106,7 +106,7 @@ extern s16 D_800A5A90;
 extern s16 D_800A5A92;
 extern s16 D_800A5A94;
 extern s16 D_800A5A96;
-extern s32 D_800A5E20;
+extern s32 sTemplateOwnedBlk;
 extern s32 D_800A5E24;
 extern s32 D_800A5E28;
 extern s32 D_800A5E2C;
@@ -127,7 +127,7 @@ inline static int inline_fn()
 void resetGlobalState(void)
 {
   D_800892B0 = 2;
-  D_800892B4 = &noopResetHook;
+  resetHookA = &noopResetHook;
   D_800892B8 = &noopResetHook;
   *((u8 *) (&D_800892C4)) = 0x80;
   *((u16 *) (&D_800892C6)) = 0xFF;
@@ -170,12 +170,12 @@ void resetGlobalState(void)
   D_80086040 = 0;
   D_80086068 = 0;
   D_8008606C = 0;
-  D_80086030 = 0x1000;
+  gDefaultScaleZ = 0x1000;
   D_8008602C = 0x1000;
   D_80086028 = 0x1000;
   D_80086018 = 0;
   *((u8 *) (&D_8008607D)) = 0;
-  *((u16 *) (&D_80086014)) = 0;
+  *((u16 *) (&effectElemTemplateHead)) = 0;
   D_80086074 = 0;
   D_80086078 = 0;
   *((u16 *) (&D_8008607E)) = 0;
@@ -206,7 +206,7 @@ void resetGlobalState(void)
   *((u16 *) (&D_800A5A92)) = 0;
   *((u16 *) (&D_800A5A94)) = 0;
   *((u16 *) (&D_800A5A96)) = 0x8000;
-  D_800A5E20 = 0;
+  sTemplateOwnedBlk = 0;
   D_800A5E28 = 0;
   D_800A5E24 = 0;
   D_800A5E2C = 0;
@@ -215,7 +215,7 @@ void resetGlobalState(void)
   *((u16 *) (&D_800A5E36)) = inline_fn();
   *((u16 *) (&D_800A5E3A)) = 0;
   *((u16 *) (&D_800A5E38)) = inline_fn();
-  D_80086328 = 0;
+  actorBlockPool = 0;
   D_80086330 = 0;
   D_8008632C = 0;
   *((u8 *) (&D_80086337)) = 0;
@@ -238,5 +238,3 @@ void resetGlobalState(void)
   D_8008636C = 0;
   D_80086368 = 0;
 }
-
-

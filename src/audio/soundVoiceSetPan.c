@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008E4A8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s32 soundResolveHandle(u32);
 extern void voiceStoreParam(u8, u8, u8, u8);
 extern s32 voiceNextHandle, voiceFlags, voiceHandles;
-extern u8 D_800DD2E3, D_800DD2ED;
+extern u8 D_800DD2E3, voiceSlotIds;
 
 /* Sets the pan value on every voice that belongs to the sound key, walking its voice chain. Returns 0 if at least one voice was found, otherwise -1. */ s32 soundVoiceSetPan(u32 key, s32 value)
 {
@@ -18,7 +18,7 @@ again:
     offset = index * 0x1a0;
     if (*(s32 *)((s8 *)&voiceHandles + offset) != handle) goto done;
     if (*(s32 *)((s8 *)&voiceFlags + offset) & 2) {
-        voiceStoreParam(10, index, *(&D_800DD2ED + offset), value & 0xff);
+        voiceStoreParam(10, index, *(&voiceSlotIds + offset), value & 0xff);
     } else {
         voiceStoreParam(10, index, *(&D_800DD2E3 + index * 0x1a0), value & 0xff);
     }

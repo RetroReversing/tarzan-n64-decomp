@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -102,7 +102,7 @@ extern SlideEntry_t D_8023D0C0[];
 extern s32 slideFramesX;
 extern s32 slideStepZ;
 extern s32 D_8023D51C;
-extern void *slideNextTarget;
+extern void *slideTargetActor;
 extern s32 playerAnimEntryIndex;
 extern Comp_B42F8 *D_8023D528;
 extern s32 slideStepY;
@@ -132,7 +132,7 @@ void updatePlayerSlideCapture(Actor_B42F8 *actor) {
                 playerInvulnTimer = 0x3C;
                 D_8023D51C = 0;
                 playerMeterState = 0x8000;
-                slideNextTarget = actor;
+                slideTargetActor = actor;
                 playerAnimEntryIndex = actor->m4C;
                 comp->mE ^= 0x8000;
                 deactivateEntryById(8);
@@ -234,7 +234,7 @@ void updatePlayerSlideCapture(Actor_B42F8 *actor) {
             }
             freeEntryById(8);
             freeActorWithLinkedFlag(actor);
-            slideNextTarget = NULL;
+            slideTargetActor = NULL;
             return;
         }
     }
@@ -242,4 +242,3 @@ void updatePlayerSlideCapture(Actor_B42F8 *actor) {
         freeActor(actor);
     }
 }
-

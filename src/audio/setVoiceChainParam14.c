@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003B6A8 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023B4D8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainParam14Alt in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -10,7 +10,7 @@ extern char voiceNextHandle[];
 extern char voiceFlags[];
 extern char voiceHandles[];
 extern unsigned char D_800DD2E3[];
-extern unsigned char D_800DD2ED[];
+extern unsigned char voiceSlotIds[];
 /* Walks a chain of linked voices and stores a 14-bit value on each as two 7-bit halves (high then low). Returns 0 if any voice was updated, -1 otherwise. */ /* Walks a chain of linked voices and stores a 14-bit value on each as two 7-bit halves (high then low). Returns 0 if any voice was updated, -1 otherwise. */ s32 setVoiceChainParam14(s32 byteOffset, s32 value)
 {
   s32 result = -1;
@@ -29,8 +29,8 @@ extern unsigned char D_800DD2ED[];
     }
     if ((*((s32 *) (voiceFlags + byteOffset))) & 2)
     {
-      voiceStoreParam(128, voiceIndex, D_800DD2ED[byteOffset], ((u32)(value & 0xffff)) >> 7);
-      voiceStoreParam(129, voiceIndex, D_800DD2ED[byteOffset], value & 0x7f);
+      voiceStoreParam(128, voiceIndex, voiceSlotIds[byteOffset], ((u32)(value & 0xffff)) >> 7);
+      voiceStoreParam(129, voiceIndex, voiceSlotIds[byteOffset], value & 0x7f);
     }
     else
     {
@@ -44,4 +44,3 @@ extern unsigned char D_800DD2ED[];
   }
   return result;
 }
-

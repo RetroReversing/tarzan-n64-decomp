@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_801C4FF4_code_80132000 in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D220 in THPS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006EF78 in THPS3 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,4 +32,3 @@ void func_80163754_code_80163754(void) {
     loadAssetObjectFromRecord((s32) &D_801684C8);
     loadAssetObjectFromRecord((s32) &D_801684EC);
 }
-

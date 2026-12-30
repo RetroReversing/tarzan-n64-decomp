@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FEED0.h"
+
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -44,7 +44,7 @@ typedef struct { u8 pad0[0xD]; s8 fD; u8 padE[2]; s32 f10, f14, pad18, f1C, f20,
 extern Meter *playerMeter;
 typedef struct { u8 pad[0xE]; u16 flags; } PNode;
 extern PNode *playerNode;
-extern s16 playerStateFlags;
+extern s16 playerHitFlags;
 extern s16 playerStatusFlags;
 extern u16 playerTargetHeading;
 extern u16 targetMode;
@@ -155,7 +155,7 @@ extern void *trackFollowerData;
                 func_8016C82C_code_8015C000(0x1B);
                 playerHurtActive = 0;
                 playerHurtDamage = 0;
-                playerStateFlags = 0;
+                playerHitFlags = 0;
                 lastHitSource = 0;
                 playerStatusFlags = 0;
                 M2C_FIELD(&arcTanTable, s32 *, 0x408) = 0;
@@ -185,4 +185,3 @@ extern void *trackFollowerData;
         }
     }
 }
-

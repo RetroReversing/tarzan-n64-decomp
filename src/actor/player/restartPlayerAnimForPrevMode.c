@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void startPlayerAnim(s32);
 extern char *playerMeter;
 extern char *playerNode;
@@ -14,4 +14,3 @@ extern u16 prevPlayerMode;
     *(u8 *)(playerNode + 0x75) = ~*(u8 *)(playerNode + 0x75);
     *(s32 *)(playerMeter + 0x1C) = 0;
 }
-

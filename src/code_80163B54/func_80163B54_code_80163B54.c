@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,13 +19,12 @@ extern f32 m2c_fbits;
 #endif
 
 void setupEntryViewport(void *, s32, s32, void *, s32); /* matched callee */
-M2C_UNK func_80163AD0_code_80163AD0();              /* extern */
+M2C_UNK refreshViewEntryAndRelease();              /* extern */
 extern void *activeViewDesc;
 extern M2C_UNK spawnTrailEffect;
 extern M2C_UNK updatePathSegmentProgress;
 
 void func_80163B54_code_80163B54(void) {
-    func_80163AD0_code_80163AD0();
+    refreshViewEntryAndRelease();
     setupEntryViewport((unsigned char *)(&spawnTrailEffect) + 0xC8, (s32) ((unsigned char *)(&updatePathSegmentProgress) + 0x58), 6, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
 }
-

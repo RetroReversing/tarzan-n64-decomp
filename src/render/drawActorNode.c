@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
 
 typedef struct {
     s32 off : 24;
@@ -36,8 +35,8 @@ typedef struct {
 s32 func_80014FA0(s32 *, u8 *, s16, s32 *, s32);
 void drawTransformedActor(s32 *, s32 *, u16);
 extern void *D_8005B4A8;
-extern void *D_8005B4C4;
-extern s16 D_8005B4E2;
+extern void *actorBlendDataPtr;
+extern s16 actorBlendAmount;
 extern s32 actorMatrix;
 
 
@@ -85,13 +84,11 @@ extern s32 actorMatrix;
         func_80014FA0(dataPtr, dataPtr2, arg0->field78, &actorMatrix, arg0->flags & 0x800);
     } else {
         if (arg0->field7A > 0) {
-            D_8005B4E2 = arg0->field7A;
-            D_8005B4C4 = arg0->field80;
+            actorBlendAmount = arg0->field7A;
+            actorBlendDataPtr = arg0->field80;
         } else {
-            D_8005B4E2 = 0;
+            actorBlendAmount = 0;
         }
         drawTransformedActor(dataPtr, dataPtr, arg0->flags);
     }
 }
-
-

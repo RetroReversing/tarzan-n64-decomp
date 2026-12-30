@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -24,14 +24,14 @@ typedef struct {
     u8 *base;
 } Holder;
 
-extern Vec3 lastActorPosX;
+extern Vec3 lastActorPos;
 s32 drawTransformedActor();
 RetStruct *transformActorToView();
 s32 renderActorIfVisible();
 s32 getOffsetRefValue();
 extern void *D_8005B4A8;
-extern Holder *D_8005B4AC;
-extern s16 D_8005B4E2;
+extern Holder *gCurrentModelHolder;
+extern s16 actorBlendAmount;
 extern void *lastViewMatrix;
 
 /* Draws an actor according to its render type: type 0 draws if its visibility lookup is
@@ -55,13 +55,13 @@ void renderActorByType(Obj *actor, s32 pass) {
     case 1:
         viewInfo = transformActorToView(actor, pass);
         lastViewMatrix = viewInfo;
-        lastActorPosX = viewInfo->pos;
+        lastActorPos = viewInfo->pos;
         offsets = (s32 *)((u8 *)actor + (actor->off + 4));
-        tableBase = D_8005B4AC->base;
+        tableBase = gCurrentModelHolder->base;
         nodeData = (s32 *)(tableBase + (*((s32 *)((u8 *)offsets + (actor->idx << 2))) >> 8));
         pairEntry = &((s32 *)(tableBase + (*(s32 *)(tableBase + 4) + 4)))[*nodeData];
         D_8005B4A8 = (u8 *)pairEntry + *pairEntry;
-        D_8005B4E2 = 0;
+        actorBlendAmount = 0;
         drawTransformedActor(nodeData, nodeData, 0);
         break;
     case 2:

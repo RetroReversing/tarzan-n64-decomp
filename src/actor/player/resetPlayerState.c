@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,21 +33,21 @@ extern s32 playerLoopCount;
 extern s16 playerHurtDamage;
 extern s32 playerSpeedScale;
 extern s16 playerMode;
-extern s16 playerStateFlags;
+extern s16 playerHitFlags;
 extern u16 playerHealth;
 extern s32 D_801921D0;
 extern s32 playerHurtActive;
 extern s32 cameraActor;
 extern s32 D_80192218;
 extern s32 prevVerticalDelta;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern s16 playerInvulnTimer;
 extern s16 maxSnapDist;
 extern s32 playerEventFlags;
 extern s16 pendingPlayerMode;
 extern s16 D_80192278;
 extern s32 D_80192288;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHitSoundHandle;
 extern s32 D_8019229C;
 extern s32 D_801922A0;
 extern s16 playerSavedHeading;
@@ -62,7 +62,7 @@ extern s32 playerTaggedActor;
     maxSnapDist = 0x40;
     playerInvulnTimer = 0x1E;
     dialHoldFlags = 0;
-    playerFlag2 = 0;
+    playerHurtReactionPending = 0;
     playerHurtActive = 0;
     D_8019218C = 0;
     playerLoopCount = 0;
@@ -81,7 +81,7 @@ extern s32 playerTaggedActor;
     linkedNode = 0;
     playerEventFlags = 0;
     D_801922BE = 0;
-    hitSoundEmitterSlot = 0;
+    playerHitSoundHandle = 0;
     D_8019229C = 0;
     D_801922A0 = 0;
     D_801921D0 = 1;
@@ -97,8 +97,7 @@ extern s32 playerTaggedActor;
     D_80190844 = 0;
     pickupSfxCooldown = 0;
     playerHurtDamage = 0;
-    playerStateFlags = 0;
+    playerHitFlags = 0;
     lastHitSource = 0;
     D_80192288 = 0;
 }
-

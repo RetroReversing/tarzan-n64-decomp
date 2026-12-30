@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 s32 binarySearchRecords();
 extern s16 D_80078D70;
-extern s32 D_800829F0;
+extern s32 soundRecordCount;
 extern char D_800829F6[];
 extern char D_800829F8[];
 extern s32 compareSoundRecordId;
@@ -32,7 +32,7 @@ int __repair_literal;
     bankIndex = 0;
 __repair_literal = 0;
 
-    if (D_800829F0 > __repair_literal) {
+    if (soundRecordCount > __repair_literal) {
         s32 *callback = &compareSoundRecordId;
         byteOffset = 0;
         for (;;) {
@@ -42,7 +42,7 @@ __repair_literal = 0;
                 break;
             }
             byteOffset += 8;
-            if (bankIndex >= D_800829F0) {
+            if (bankIndex >= soundRecordCount) {
                 goto block_4;
             }
         }
@@ -52,4 +52,3 @@ block_4:
     }
     return foundRecord;
 }
-

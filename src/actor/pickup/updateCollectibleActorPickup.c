@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -28,7 +28,7 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 s32 func_801606E0_code_8015C000();
 s32 func_80167D1C_code_8015C000();
-extern char D_800DD22E[];
+extern char bonusCountLimit[];
 extern s32 collectSpriteTemplate;
 extern s32 hudTimer;
 extern void *playerNode;
@@ -76,4 +76,3 @@ void updateCollectibleActorPickup(void *actor) {
         freeActor(actor);
     }
 }
-

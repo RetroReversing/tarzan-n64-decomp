@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void advanceAnimScript(void);
 void updateActorMotion(s32);
 s32 tryAnchorStep(void);
@@ -34,4 +34,3 @@ extern void (*playerIdleEnterHook)(void);
     }
     advanceAnimScript();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -16,7 +16,7 @@ extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 cameraAngles[];
 extern s32 buttonLatchFlags;
-extern u8 *D_800E451C;
+extern u8 *playerActor;
 extern s32 playerMeterTimer;
 extern u16 targetButtonMask;
 extern u8 *playerMeter;
@@ -24,7 +24,7 @@ extern u16 playerMode;
 extern u16 playerAnimId;
 extern u8 *playerNode;
 extern u16 targetMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern s32 playerEventFlags;
 extern s32 meterStep;
 extern u16 prevPlayerMode;
@@ -44,10 +44,10 @@ void updatePlayerReaction(void) {
     }
     buttonLatchFlags &= ~0x100000;
 
-    if (D_800E451C != NULL) {
-        *(s16 *)(D_800E451C + 0x48) = 7;
+    if (playerActor != NULL) {
+        *(s16 *)(playerActor + 0x48) = 7;
     }
-    D_800E451C = NULL;
+    playerActor = NULL;
 
     if (playerAnimId == 0x16) {
         cameraAngles[0x28 / 4] = 0x32;
@@ -80,7 +80,7 @@ void updatePlayerReaction(void) {
         playerMode = 0x2D;
         onPlayerSnapped();
         handled = 1;
-    } else if ((playerInputFlags & 0x200) && (buttonsHeld & 0x200000)) {
+    } else if ((playerContactFlags & 0x200) && (buttonsHeld & 0x200000)) {
         switch (Rand_Range(4)) {
             case 1:
                 playSfxAt(0x185, NULL, (Vec3i *)(playerNode + 0x14));
@@ -100,7 +100,7 @@ void updatePlayerReaction(void) {
         playerMode = 0x2D;
         onPlayerSnapped();
         handled = 1;
-    } else if (playerInputFlags & 0x100) {
+    } else if (playerContactFlags & 0x100) {
         switch (Rand_Range(4)) {
             case 1:
                 playSfxAt(0x185, NULL, (Vec3i *)(playerNode + 0x14));
@@ -160,4 +160,3 @@ void updatePlayerReaction(void) {
         }
     }
 }
-

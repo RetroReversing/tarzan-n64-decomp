@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 /* identical to updateTimedEnemyActor (matched), with its names changed by decompdecomp */
 s32 playSfxAt(s32, s32, void *);
 s32 freeActor(void *);
@@ -39,4 +39,3 @@ extern s16 D_80247850[];
         freeActor(actor);
     }
 }
-

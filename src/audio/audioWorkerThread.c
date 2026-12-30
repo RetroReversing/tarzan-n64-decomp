@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioSilenceThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void bzero(void *, s32);
 extern s32 osAiSetNextBuffer(s32, s32);
@@ -8,9 +8,9 @@ extern s32 osRecvMesg(void *, u8 **, s32);
 extern u8 workerMsgQueue[24];
 extern s32 audioBufferRing[24];
 extern volatile u8 audioRingIndex;
-extern u32 audioRateScale;
+extern u32 audioOutputRateScale;
 extern u8 bootReadyFlag;
-extern volatile u16 audioRingCount;
+extern volatile u16 audioRingBufferCount;
 extern s32 (*audioAllocFn)(s32, s32);
 extern u8 audioUseAltRate;
 
@@ -24,12 +24,12 @@ extern u8 audioUseAltRate;
     u8 shutdown;
 
     ringBufferCount = (-(audioUseAltRate != 0) & 0x18) | 0x10;
-    audioRingCount = ringBufferCount;
-    if (audioRateScale < 0x5623U) {
-        audioRingCount = ringBufferCount >> 1;
+    audioRingBufferCount = ringBufferCount;
+    if (audioOutputRateScale < 0x5623U) {
+        audioRingBufferCount = ringBufferCount >> 1;
     }
-    audioBufferRing[0] = audioAllocFn(audioRingCount * 0x300, 0x80);
-    ringCount = *(u16 *)&audioRingCount;
+    audioBufferRing[0] = audioAllocFn(audioRingBufferCount * 0x300, 0x80);
+    ringCount = *(u16 *)&audioRingBufferCount;
     i = 1;
     if (i < ringCount) {
         s32 ringEnd = ringCount;
@@ -38,9 +38,9 @@ extern u8 audioUseAltRate;
             i++;
         } while (i < ringEnd);
     }
-    bzero((void *)audioBufferRing[0], audioRingCount * 0x300);
+    bzero((void *)audioBufferRing[0], audioRingBufferCount * 0x300);
     shutdown = 0;
-    osWritebackDCache(audioBufferRing[0], audioRingCount * 0x300);
+    osWritebackDCache(audioBufferRing[0], audioRingBufferCount * 0x300);
     audioRingIndex = 0;
     osAiSetNextBuffer(audioBufferRing[0], 0x300);
     do {
@@ -48,7 +48,7 @@ extern u8 audioUseAltRate;
         if (!bootReadyFlag) {
             switch (*workerMsg) {
             case 1:
-                audioRingIndex = (audioRingIndex + 1) % (s32)audioRingCount;
+                audioRingIndex = (audioRingIndex + 1) % (s32)audioRingBufferCount;
                 osAiSetNextBuffer(audioBufferRing[audioRingIndex], 0x300);
                 break;
             case 255:
@@ -58,4 +58,3 @@ extern u8 audioUseAltRate;
         }
     } while (!shutdown);
 }
-

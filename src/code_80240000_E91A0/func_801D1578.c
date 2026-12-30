@@ -44,7 +44,7 @@ void steerActorMotion(void *, s32);
 s16 stepActorTrack(void *);
 s32 func_80163F64_code_8015C000(void *);
 s32 recordHitScore(void *, s32);
-s32 func_80172110_code_8015C000(void *);
+s32 isTouchingPlayer(void *);
 
 extern s32 D_802499F0;
 extern Body *contactActor;
@@ -108,7 +108,7 @@ void func_801D1578(Actor *arg0) {
                 diff = 0x7FFFFFFF;
             }
             trig = func_80163F64_code_8015C000(arg0);
-            if (func_80172110_code_8015C000(body) != 0) {
+            if (isTouchingPlayer(body) != 0) {
                 recordHitScore(arg0, 0x100C);
                 contactActor = body;
             }

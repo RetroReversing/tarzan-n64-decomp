@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 dispatchTrackCursor(s32 *, s32, s32);
 s32 findPathNode(s32, s32);
 s32 interpolatePathSegment(s32, void *);
@@ -62,7 +62,7 @@ typedef struct {
 
 typedef struct { s32 unk0; s32 unk4; s32 unk8; } D_800652F0_record;
 extern D_800652F0_record D_800652F0;
-extern volatile s32 D_800652FC;
+extern volatile s32 trackPathNodeCurrent;
 extern s32 trackSlack;
 extern UnkA7A0 *cellBspHeader[];
 extern s32 *trackPathTable[];
@@ -77,7 +77,7 @@ extern s32 *trackPathTable[];
 
     D_800652F0.unk0 = arg2->f8;
     D_800652F0.unk8 = arg0;
-    D_800652FC = findPathNode(D_800652F0.unk0, arg2->f4);
+    trackPathNodeCurrent = findPathNode(D_800652F0.unk0, arg2->f4);
     sub = &arg3->sub.f0;
     D_800652F0.unk4 = arg2->f4 + arg0;
     do {
@@ -90,7 +90,7 @@ extern s32 *trackPathTable[];
 
     sub[1] = D_800652F0.unk0;
     sub[0] = D_800652F0.unk4;
-    curEntry = (Entry *)D_800652FC;
+    curEntry = (Entry *)trackPathNodeCurrent;
     if (curEntry->flags & 0x2000) {
         goto else_1;
     }
@@ -109,7 +109,7 @@ extern s32 *trackPathTable[];
         return 2;
     }
     if ((flags & 0xC000) == 0x8000) {
-        if (((flags & 0xC080) == 0x8000) || (D_800652F0.unk4 != ((Entry *)D_800652FC)->fC)) {
+        if (((flags & 0xC080) == 0x8000) || (D_800652F0.unk4 != ((Entry *)trackPathNodeCurrent)->fC)) {
             link_a = curEntry->link_a;
             nextEntry = &((Header *) &((Rec_base *) trackPathTable[0])->unk4[link_a][((Rec_item1 *) trackPathTable[0])->unk4[link_a]])->entries[curEntry->link_b];
             sub[1] = link_a;
@@ -120,10 +120,9 @@ extern s32 *trackPathTable[];
     return 1;
 
 else_1:
-    arg3->sub.entry = (Entry *)D_800652FC;
+    arg3->sub.entry = (Entry *)trackPathNodeCurrent;
     if (result & 2) {
         arg3->flags |= 2;
     }
     return 1;
 }
-

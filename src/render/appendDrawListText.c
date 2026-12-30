@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 rumbleCursorMaxRow;
-extern char D_8008671C[];
-extern char D_800DB618[];
-extern char D_800DB7E8[];
+extern char highScoreRankChars[];
+extern char highScoreValues[];
+extern char highScoreNames[];
 inline static char *inline_fn(char *arg0)
 {
   return arg0;
@@ -24,14 +24,14 @@ void appendDrawListText(u8 *text, s8 kind, s8 param)
     charIndex = 0;
     do
     {
-      *(inline_fn(inline_fn2(D_800DB7E8)) + charIndex) = *((u8 *) src);
-      *(rumbleCursorMaxRow + D_800DB618) = param;
+      *(inline_fn(inline_fn2(highScoreNames)) + charIndex) = *((u8 *) src);
+      *(rumbleCursorMaxRow + highScoreValues) = param;
       src += 1;
       charIndex += 1;
-      *(inline_fn2(D_800DB7E8) + charIndex) = 0;
+      *(inline_fn2(highScoreNames) + charIndex) = 0;
     }
     while ((*((u8 *) (((char *) src) + (-1)))) != 0);
-    *(D_8008671C + rumbleCursorMaxRow) = kind;
+    *(highScoreRankChars + rumbleCursorMaxRow) = kind;
     rumbleCursorMaxRow += 1;
   }
 }

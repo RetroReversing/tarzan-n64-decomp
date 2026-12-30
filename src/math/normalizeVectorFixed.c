@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 f32 func_8003D2C0(f32);
 
 /* Scales an integer vector to a fixed length of 4096 (1.0 in 4.12 fixed point) and writes it to out. Vectors shorter than 1 are copied unscaled. */ void normalizeVectorFixed(s32 *vec, s32 *out) {
@@ -13,4 +13,3 @@ f32 func_8003D2C0(f32);
     out[1] = (s32)(y * len);
     out[2] = (s32)(z * len);
 }
-

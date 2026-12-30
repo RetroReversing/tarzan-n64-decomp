@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-extern void *D_800E451C;
+#include "common_code_80232018_B42F8.h"
+
+extern void *playerActor;
 extern s32 D_8019218C;
 extern u16 playerMode;
 extern void *playerAnchorNode;
@@ -47,12 +47,11 @@ s32 *spawnActor(s32, s32, s32, u16, u16);
             spawnActor(0, 0, 0, 0x10, 0x11);
             break;
         case 8:
-            if (D_800E451C != NULL) {
-                *(s16 *)((u8 *)D_800E451C + 0x48) = 7;
+            if (playerActor != NULL) {
+                *(s16 *)((u8 *)playerActor + 0x48) = 7;
             }
-            D_800E451C = NULL;
+            playerActor = NULL;
             break;
         }
     }
 }
-

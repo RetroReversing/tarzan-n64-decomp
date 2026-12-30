@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct { u8 pad0[0xC]; s32 flags; } ContactHit;
 typedef struct { u8 pad0[0x4]; } PlayerNode;
 s32 getSegmentEntries(PlayerNode *, ContactHit **);
@@ -23,4 +23,3 @@ ContactHit *findPlayerContactHit(void) {
     }
     return NULL;
 }
-

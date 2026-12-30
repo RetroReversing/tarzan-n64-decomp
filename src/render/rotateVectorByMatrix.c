@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void *lastViewMatrix;
 
 /* Multiplies a 3x3 fixed-point (12-bit) rotation matrix by the input vector and writes the result to outVec; also records the matrix as lastViewMatrix. */ void rotateVectorByMatrix(s16 *matrix, s16 *inVec, s16 *outVec) {
@@ -17,4 +17,3 @@ extern void *lastViewMatrix;
     outVec[1] = (s16) (((matrix[3] * vx) + (matrix[4] * vy) + (matrix[5] * vz)) >> 12);
     outVec[2] = (s16) (((matrix[6] * vx) + (matrix[7] * vy) + (matrix[8] * vz)) >> 12);
 }
-

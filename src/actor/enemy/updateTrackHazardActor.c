@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,7 +25,7 @@ void freeActorWithLinkedFlag(void *);
 s32 isActorOutOfBounds(void *);
 void * playSfxAt(s32, void **, void *);
 s32 * spawnActor(s32, s32, s32, u16, u16);
-s32 func_80168A88_code_8015C000(s32, void *);
+s32 isBearingInBackHalf(s32, void *);
 M2C_UNK recordHitScore(void *, M2C_UNK);
 extern void (*D_802473D4)(void);
 extern void (*D_802473DC)(void);
@@ -35,7 +35,7 @@ extern u16 playerMode;
 typedef struct { u8 pad[0x14]; s32 x; s32 y; s32 z; } PNode;
 extern PNode *playerNode;
 extern u16 prevPlayerMode;
-extern void *trackedActor;
+extern void *cameraTrackedActor;
 
 typedef struct { s32 x; s32 y; s32 z; } Sp18Record;
 /* Track hazard: while the tracked actor is set, pushes the player out of this hazard's segment and, unless the player is invulnerable or already in mode 5, 6 or 8, switches the player into mode 5 or 6. Once the tracked actor has passed it, it changes its component to kind 0xC, spawns a burst with a random sound and frees itself. Also frees itself when out of bounds. */
@@ -49,7 +49,7 @@ void updateTrackHazardActor(void *hazard) {
     u32 randRoll;
     void *hazardComp;
 
-    if (trackedActor != NULL) {
+    if (cameraTrackedActor != NULL) {
         hazardComp = findComponentByTag(hazard, 0x10000000);
         if ((hazardComp != NULL) && (M2C_FIELD(hazardComp, s32 *, 0xC) == 7)) {
             if (checkSegmentPairCollision((s32)playerNode, 0x200, M2C_FIELD(hazard, s32 *, 0x38), 4, (s32) &hitFlag, (s32) &push.x) != 0) {
@@ -57,7 +57,7 @@ void updateTrackHazardActor(void *hazard) {
                 playerNode->z += push.z;
                 if ((playerMode != 8) && (((playerMode != 5) || (playerMode != 6)) != 0) && (playerInvulnTimer == 0)) {
                     recordHitScore(hazard, 0x2004);
-                    if (func_80168A88_code_8015C000(cameraActor, hazard) != 0) {
+                    if (isBearingInBackHalf(cameraActor, hazard) != 0) {
                         prevPlayerMode = playerMode;
                         playerMode = 5;
                         D_802473D4();
@@ -68,7 +68,7 @@ void updateTrackHazardActor(void *hazard) {
                     }
                 }
             }
-            if ((trackedActor != NULL) && (M2C_FIELD(M2C_FIELD(hazard, s32 *, 0x38), s32 *, 0x1C) >= (M2C_FIELD(M2C_FIELD(trackedActor, M2C_UNK **, 0x38), s32 *, 0x1C) - 0x2BC))) {
+            if ((cameraTrackedActor != NULL) && (M2C_FIELD(M2C_FIELD(hazard, s32 *, 0x38), s32 *, 0x1C) >= (M2C_FIELD(M2C_FIELD(cameraTrackedActor, M2C_UNK **, 0x38), s32 *, 0x1C) - 0x2BC))) {
                 M2C_FIELD(hazardComp, s32 *, 0xC) = 0xC;
                 childNode = M2C_FIELD(hazard, s32 *, 0x38);
                 M2C_FIELD(childNode, u16 *, 0xE) = (u16) (M2C_FIELD(childNode, u16 *, 0xE) & 0x7FFF);

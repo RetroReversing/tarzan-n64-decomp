@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008F2D4 in TWINE (matched), with its names changed by decompdecomp */
 void initSoundHandlePool(void);
 void initVoiceAllocator(void);
 void clearVoiceTables(void);
-extern s32 D_800833A0;
-extern s8 D_80089990;
+extern s32 audioPoolSize;
+extern s8 cameraViewMode;
 extern u8 D_8009E7F4[];
-extern u8 D_8009E7F8[];
+extern u8 sndVoiceTargetVolume[];
 extern u8 seqPlayerDataPtrs[];
 extern u8 seqPlayerStates[];
 extern u8 D_8009E80C[];
@@ -19,7 +19,7 @@ extern s32 audioOutputRate;
 extern u8 voicePool[];
 extern u8 voiceFlags[];
 extern u8 D_800DD2C0[];
-extern u8 D_800DD2C6[];
+extern u8 voiceMinStealPriority[];
 extern u8 D_800DD2C8[];
 extern u8 D_800DD2D0[];
 extern u8 D_800DD2D8[];
@@ -29,11 +29,11 @@ extern u8 D_800DD2E1[];
 extern u8 D_800DD2E2[];
 extern u8 voiceHandles[];
 extern u8 D_800DD300[];
-extern u8 D_800DD324[];
+extern u8 voiceRecPriority[];
 extern u8 D_800DD330[];
 extern u8 D_800DD331[];
 extern u8 D_800DD332[];
-extern u8 D_800DD355[];
+extern u8 voiceInUseFlags[];
 extern u8 D_800DD356[];
 extern u8 D_800DD404[];
 extern u8 D_800DD408[];
@@ -68,14 +68,14 @@ extern s16 D_800E18C6;
     D_800A5E0C = 0x2800;
     poolSize = 0x1800;
     audioOutputRate = arg0;
-    D_800833A0 = poolSize;
-    D_80089990 = 0;
+    audioPoolSize = poolSize;
+    cameraViewMode = 0;
     do {
         *(s32 *)(voiceHandles + offset) = noVoiceId;
         *(s32 *)(voicePool + offset) = 0;
         *(s32 *)(voiceFlags + offset) = 0;
         *(s32 *)(D_800DD2C0 + offset) = 0;
-        *(D_800DD2C6 + offset) = 0;
+        *(voiceMinStealPriority + offset) = 0;
         *(s16 *)(D_800DD300 + offset) = 0;
         *(D_800DD2E2 + offset) = unassignedFlag;
         *(s32 *)(D_800DD2C8 + offset) = 0;
@@ -86,13 +86,13 @@ extern s16 D_800E18C6;
         *(s32 *)(D_800DD2DC + offset) = 0;
         *(D_800DD2E0 + offset) = 0;
         *(D_800DD2E1 + offset) = 0;
-        *(D_800DD355 + offset) = 0;
+        *(voiceInUseFlags + offset) = 0;
         *(D_800DD356 + offset) = defaultKind;
         *(s32 *)(D_800DD404 + offset) = 0;
         *(s16 *)(D_800DD408 + offset) = 0;
         *(s32 *)(D_800DD410 + offset) = 0;
         *(s16 *)(D_800DD414 + offset) = 0;
-        *(s32 *)(D_800DD324 + offset) = defaultPriority;
+        *(s32 *)(voiceRecPriority + offset) = defaultPriority;
         *(D_800DD330 + offset) = 0;
         offset += 0x1A0;
         i += 1;
@@ -103,7 +103,7 @@ extern s16 D_800E18C6;
     offset = 0;
     do {
         *(s32 *)(D_8009E7F4 + offset) = 0;
-        *(s32 *)(D_8009E7F8 + offset) = 0;
+        *(s32 *)(sndVoiceTargetVolume + offset) = 0;
         *(s32 *)(seqPlayerDataPtrs + offset) = 0;
         *(seqPlayerStates + offset) = defaultMode;
         *(s32 *)(D_8009E80C + offset) = defaultVolume;
@@ -131,5 +131,3 @@ extern s16 D_800E18C6;
     } while (i >= 0);
     clearVoiceTables();
 }
-
-

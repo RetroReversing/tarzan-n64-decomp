@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ extern s32 keyTableCount;
 extern s32 sortedEntryCount;
 extern char sortedBuckets[];
 extern char D_8007E1F2[];
-extern s32 D_800829F0;
+extern s32 soundRecordCount;
 
 /* Resets the audio resource counters and key table, then clears the 16-bit bucket entries in
  * sortedBuckets and D_8007E1F2 (one every 4 bytes, up to 0x800) and calls noopAudioResetHook. */
@@ -33,7 +33,7 @@ void resetAudioResourceTables(void) {
     refEntryCount = 0;
     countedEntryCount = 0;
     keyTableCount = 0;
-    D_800829F0 = 0;
+    soundRecordCount = 0;
     sortedEntryCount = 0;
     do {
         *(s16 *)(sortedBuckets + offset) = 0;
@@ -42,4 +42,3 @@ void resetAudioResourceTables(void) {
     } while (offset < 0x800);
     noopAudioResetHook();
 }
-

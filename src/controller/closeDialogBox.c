@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern s32 playDialogClip();
 extern s32 resetRenderBuffers();
 extern s32 initSoundEmitterPool();
@@ -16,13 +16,13 @@ extern s32 resetRumbleState();
 extern s32 emptyDialogStub();
 extern s32 releaseDialogResources();
 extern char dialogStepTable[];
-extern char D_8005A154[];
+extern char renderBufferTable[];
 extern char viewportDefault[];
 extern char viewportAlt[];
 extern char groupFirstSlot[];
-extern s32 startupConfigVariant;
-extern s32 D_800DD1F0;
-extern u16 D_800DD22C;
+extern s32 displayConfigVariant;
+extern s32 dialogVoiceSuppressed;
+extern u16 dialogInputFlags;
 extern u16 dialHoldFlags;
 extern s8 bonusTickCounter;
 
@@ -42,17 +42,17 @@ extern s8 bonusTickCounter;
         releaseDialogResources();
         initSoundEmitterPool();
         unloadCurrentAnimBlockWrapper();
-        resetRenderBuffers(D_8005A154, (char *)groupFirstSlot + 0x100);
-        if (D_800DD1F0 == 0) {
+        resetRenderBuffers(renderBufferTable, (char *)groupFirstSlot + 0x100);
+        if (dialogVoiceSuppressed == 0) {
             dialogEntry = (bonusTickCounter * 0x3C) + dialogStepTable;
-            if ((D_800DD22C & 0x8001) == 0x8001) {
+            if ((dialogInputFlags & 0x8001) == 0x8001) {
                 playDialogClip(*(s32 *)(dialogEntry + 0x28), 0x5A, 0, 0xFFFF);
                 goto block_8;
             }
-            if ((D_800DD22C & 0x8080) == 0x8080) {
+            if ((dialogInputFlags & 0x8080) == 0x8080) {
                 playDialogClip(*(s32 *)(dialogEntry + Rand_Range(2) * 4 + 0x20), 0x5A, 0, 0xFFFF);
                 boxConfig = viewportDefault;
-                if (startupConfigVariant == 1) {
+                if (displayConfigVariant == 1) {
                     boxConfig = viewportAlt;
                 }
                 setActiveViewport(boxConfig);
@@ -64,7 +64,7 @@ extern s8 bonusTickCounter;
         } else {
 block_8:
             boxConfig = viewportDefault;
-            if (startupConfigVariant == 1) {
+            if (displayConfigVariant == 1) {
                 boxConfig = viewportAlt;
             }
             setActiveViewport(boxConfig);

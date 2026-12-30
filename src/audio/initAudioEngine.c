@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,8 +22,8 @@ s32 clearRingVoiceFlags();
 s32 clearSoundLists();
 s32 resetAudioResourceTables();
 extern s8 sceneGroupsReady;
-extern s8 D_80086170;
-extern s8 D_8008637C;
+extern s8 audioMaxVoiceCount;
+extern s8 audioMaxVoicesA;
 extern s8 voiceCheckActive;
 extern u8 ringVoiceCount;
 
@@ -39,8 +39,8 @@ s32 initAudioEngine(s32 audioHeap, u8 voiceCount, s8 configA, s8 configB, u16 ar
     } else {
         ringVoiceCount = 0x20;
     }
-    D_8008637C = configB;
-    D_80086170 = configA;
+    audioMaxVoicesA = configB;
+    audioMaxVoiceCount = configA;
     temp_v0 = initAudioSystem(&audioHeap, ringVoiceCount, arg4, arg5);
     if (temp_v0 == 0) {
         __repair_arg0 = audioHeap;
@@ -55,4 +55,3 @@ s32 initAudioEngine(s32 audioHeap, u8 voiceCount, s8 configA, s8 configB, u16 ar
     }
     return temp_v0;
 }
-

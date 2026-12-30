@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3i;
@@ -25,7 +25,7 @@ typedef struct {
 
 extern s32 itemArrayCount;
 extern Bounds itemActiveBounds;
-extern s32 boundsMinX;
+extern s32 cullBoundsMinX;
 extern Callbacks *itemCallbacks;
 extern Item *itemArray;
 
@@ -45,7 +45,7 @@ void updateItemList(void) {
     if (itemCallbacks->fn4 != NULL) {
         itemCallbacks->fn4();
     } else {
-        setCamTargetBounds(&itemActiveBounds, &boundsMinX);
+        setCamTargetBounds(&itemActiveBounds, &cullBoundsMinX);
     }
     for (itemIndex = 0; itemIndex < itemArrayCount; itemIndex++, item++) {
         if (!(item->flags & 0x8001)) {
@@ -63,4 +63,3 @@ void updateItemList(void) {
         }
     }
 }
-

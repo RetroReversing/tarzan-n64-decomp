@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 struct Obj {
     s32 pad0[2];
     struct Obj *f8;
@@ -10,8 +10,8 @@ struct Obj {
 };
 
 struct Obj *allocNodeBucket(void);
-extern struct Obj *D_80060584;
-extern struct Obj *D_80060588;
+extern struct Obj *sActivePoolBucket;
+extern struct Obj *poolExhaustedBucketList;
 
 /**
  * Pops a node from the pool bucket list.
@@ -23,12 +23,12 @@ void *popPoolNode(void) {
     struct Obj *head;
     s32 freeCount;
 
-    bucket = D_80060584;
+    bucket = sActivePoolBucket;
     if (bucket == NULL) {
         bucket = allocNodeBucket();
         bucket->fC = NULL;
         bucket->f8 = NULL;
-        D_80060584 = bucket;
+        sActivePoolBucket = bucket;
     }
     node = bucket->f14;
     nextNode = node->f8;
@@ -37,17 +37,16 @@ void *popPoolNode(void) {
     bucket->f14 = nextNode;
     if (freeCount == 0) {
         head = bucket->f8;
-        D_80060584 = head;
+        sActivePoolBucket = head;
         if (head != NULL) {
             head->fC = NULL;
         }
-        bucket->f8 = D_80060588;
-        if (D_80060588 != NULL) {
-            D_80060588->fC = bucket;
+        bucket->f8 = poolExhaustedBucketList;
+        if (poolExhaustedBucketList != NULL) {
+            poolExhaustedBucketList->fC = bucket;
         }
         bucket->fC = NULL;
-        D_80060588 = bucket;
+        poolExhaustedBucketList = bucket;
     }
     return node;
 }
-

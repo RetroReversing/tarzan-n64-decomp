@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern s8 *trackPathTable;
-extern s8 *D_8006011C;
-extern s8 *D_8006032C;
-extern s32 startupConfigVariant;
+extern s8 *startupDataBlockA;
+extern s8 *gAltStateBlockPtr;
+extern s32 displayConfigVariant;
 extern s32 D_80249478;
 extern s32 D_8024947C;
 extern s32 D_80249480;
@@ -58,11 +58,10 @@ void beginRaceCountdown(void);
     D_80249480 = projected[0];
     sampleTrackPathAtTime(pathIndex, D_8024949C, &projected[0]);
     D_8024948C = projected[0];
-    if (startupConfigVariant == 0) {
-        playerState = D_8006011C + 0x40;
+    if (displayConfigVariant == 0) {
+        playerState = startupDataBlockA + 0x40;
     } else {
-        playerState = D_8006032C + 0x40;
+        playerState = gAltStateBlockPtr + 0x40;
     }
     *(s32 *)(playerState + 0x14) = 0;
 }
-

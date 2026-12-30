@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 extern s32 playerEventFlags;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern s32 buttonsHeld;
 extern u8 *playerNode;
 extern u16 playerMode;
@@ -38,7 +38,7 @@ s32 tryEnterMode7OnPress(void) {
         D_802384CC();
         return 1;
     }
-    if ((playerInputFlags & 0x200) && (buttonsHeld & 0x200000)) {
+    if ((playerContactFlags & 0x200) && (buttonsHeld & 0x200000)) {
         playSfxAt(0x113, NULL, playerNode + 0x14);
         playRandomSfx();
         prevPlayerMode = playerMode;
@@ -46,7 +46,7 @@ s32 tryEnterMode7OnPress(void) {
         D_802384CC();
         return 1;
     }
-    if (playerInputFlags & 0x100) {
+    if (playerContactFlags & 0x100) {
         playSfxAt(0x114, NULL, playerNode + 0x14);
         playRandomSfx();
         prevPlayerMode = playerMode;

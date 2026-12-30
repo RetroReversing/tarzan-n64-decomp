@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void * attachActorDataBlock(void *, s32);
 void * findComponentByTag(void *, s32);
 s32 * spawnActor(s32, s32, s32, u16, u16);
@@ -9,9 +9,9 @@ void func_80168750_code_8015C000(void *);
 s32 func_80168858_code_8015C000(void *, void *);
 void func_80169348_code_8015C000(void *, void *);
 void func_8024039C_code_80240000_E1400(void);
-extern s32 D_8006011C;
-extern s32 D_8006032C;
-extern void *D_80246FB0;
+extern s32 startupDataBlockA;
+extern s32 gAltStateBlockPtr;
+extern void *cameraTargetDataBlock;
 extern s32 (*D_802473B4)(void);
 extern s32 D_80247430;
 extern s32 assetBlockBase;
@@ -20,10 +20,10 @@ extern void *playerAnchorNode;
 extern u16 playerMode;
 extern void *playerNode;
 extern u16 prevPlayerMode;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern u8 *trackPathTable;
 extern u8 *cellEntryOffsets[];
-extern s32 *trackedActor;
+extern s32 *cameraTrackedActor;
 
 typedef struct { char pad0[0x14]; s32 m14; } Rec_var_v0;
 typedef struct { char pad0[0x4]; s32 m4; } Rec_playerAnchorNode;
@@ -47,15 +47,15 @@ typedef struct { char pad0[0xC]; s16 mC; u16 mE; s32 m10; char pad14[0x1C]; s32 
     void *cameraBlock;
     s32 defaultMode;
 
-    if (startupConfigVariant == 0) {
-        cameraBlock = (void *)(D_8006011C + 0x40);
+    if (displayConfigVariant == 0) {
+        cameraBlock = (void *)(startupDataBlockA + 0x40);
     } else {
-        cameraBlock = (void *)(D_8006032C + 0x40);
+        cameraBlock = (void *)(gAltStateBlockPtr + 0x40);
     }
     do { (((Rec_var_v0 *) cameraBlock)->m14) = 0; } while (0);
     prevMode = playerMode;
     D_80247430 = 0;
-    trackedActor = NULL;
+    cameraTrackedActor = NULL;
     defaultMode = 1;
     playerMode = defaultMode;
     prevPlayerMode = prevMode;
@@ -120,7 +120,7 @@ typedef struct { char pad0[0xC]; s16 mC; u16 mE; s32 m10; char pad14[0x1C]; s32 
     (((Rec_playerNode *) playerNode)->mAC) = 0x1800;
     (((Rec_playerNode *) playerNode)->mB0) = 0x1800;
     actorDataBlock = attachActorDataBlock(cameraActor, 5);
-    D_80246FB0 = actorDataBlock;
+    cameraTargetDataBlock = actorDataBlock;
     if (actorDataBlock != NULL) {
         (((Rec_temp_v0_6 *) actorDataBlock)->m30) = 0x400;
         (((Rec_temp_v0_6 *) actorDataBlock)->mC) = 0x203F;
@@ -129,6 +129,5 @@ typedef struct { char pad0[0xC]; s16 mC; u16 mE; s32 m10; char pad14[0x1C]; s32 
         (((Rec_temp_v0_6 *) actorDataBlock)->m10) = (s32) (assetBlockBase + 0x2E68);
     }
     func_8024039C_code_80240000_E1400();
-    trackedActor = spawnActor(0, 0, 0, 0x86U, 0x11U);
+    cameraTrackedActor = spawnActor(0, 0, 0, 0x86U, 0x11U);
 }
-

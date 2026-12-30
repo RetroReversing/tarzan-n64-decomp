@@ -1,0 +1,40 @@
+#include "common_code_801E38B8_102A38.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void attachToOwner(void *); /* matched callee */
+s32 freeActor(void *); /* matched callee */
+void * initTaggedComponent(s32, void *); /* matched callee */
+extern M2C_UNK activateActorForCameraAlt;
+extern s32 assetBlockBase;
+
+/* When the actor has an owner, sets the owner's data pointer and attaches the actor to it, then tags the actor; frees the actor if its flag at +0x44 is set. */ void attachEnemyBehavior(void *actor) {
+    void *owner;
+
+    owner = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (owner != NULL) {
+        M2C_FIELD(owner, s32 *, 0x10) = (s32) (assetBlockBase + 0x3084);
+        attachToOwner(owner);
+        M2C_FIELD(owner, s16 *, 0xA6) = 1;
+        initTaggedComponent((s32) actor, (unsigned char *)(&activateActorForCameraAlt) + 0x18);
+    }
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
+    }
+}

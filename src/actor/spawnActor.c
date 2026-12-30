@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -8,7 +8,7 @@ void *attachActorDataBlock(s32 *, M2C_UNK);
 void *attachActorExtension(s32 *);
 extern s32 *freeActorHead;
 extern s32 defaultActorTemplate;
-extern s32 D_8008A5B0;
+extern s32 actorTypeLimit;
 extern s32 D_800E18A0;
 extern s32 *activeActorHead;
 
@@ -28,7 +28,7 @@ typedef struct { s32 w[4]; } __repair_words4;
     void *component;
 
     actor = NULL;
-    if (arg3 != 0 && arg3 < D_8008A5B0) {
+    if (arg3 != 0 && arg3 < actorTypeLimit) {
         freeNode = freeActorHead;
         if (freeNode != NULL) {
             nextFree = M2C_FIELD(freeNode, s32 **, 0x10);
@@ -91,4 +91,3 @@ typedef struct { s32 w[4]; } __repair_words4;
     }
     return actor;
 }
-

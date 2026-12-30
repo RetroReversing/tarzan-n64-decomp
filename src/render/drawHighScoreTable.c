@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 drawTextStringFont2();
 s32 sprintf();
 extern s32 rumbleFreeBlocks;
 extern s32 rumbleCursorMaxRow;
 extern s32 rumbleCursorRow;
 extern s32 rumblePakScrollArrows;
-extern u8 D_8008671C[];
+extern u8 highScoreRankChars[];
 extern s32 wobblePhase;
-extern u8 D_800DB618[];
-extern u8 D_800DB7E8[];
+extern u8 highScoreValues[];
+extern u8 highScoreNames[];
 
 // Draws the high score table: one row per entry (name, rank letter, score),
 // with the entry at rumbleCursorRow highlighted, then the total under the list.
@@ -41,17 +41,17 @@ s32 drawHighScoreTable(void) {
                     color = (-((wobblePhase & 8) != 0) & 0xFFFFFF) | 0x80FF80;
                 }
                 var_a0 = 0x9E;
-                if (*(D_800DB7E8 + nameOffset) != 0) {
+                if (*(highScoreNames + nameOffset) != 0) {
                     xPixel = xPos >> 0x10;
-                    drawTextStringFont2(0x9E, xPixel, nameOffset + D_800DB7E8, color);
-                    rankChar = *(D_8008671C + i);
+                    drawTextStringFont2(0x9E, xPixel, nameOffset + highScoreNames, color);
+                    rankChar = *(highScoreRankChars + i);
                     if (rankChar >= 0x21U) {
                         buf[0] = rankChar;
                         buf[1] = 0;
                         drawTextStringFont2(0x12E, xPixel, ".", color);
                         drawTextStringFont2(0x137, xPixel, buf, color);
                     }
-                    sprintf(buf, "%d", *(D_800DB618 + i));
+                    sprintf(buf, "%d", *(highScoreValues + i));
                     var_a0 = 0x149;
                     var_a1 = xPixel;
                     var_a2 = buf;

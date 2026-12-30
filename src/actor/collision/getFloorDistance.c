@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Returns the actor's distance to the floor. If it is grounded on a floor with flag 0x800 and is not above it, reports a large distance and sets flag 4 on the actor. */ s32 getFloorDistance(void *actor) {
     s32 distance;
     void *floor;
@@ -18,4 +18,3 @@
     }
     return distance;
 }
-

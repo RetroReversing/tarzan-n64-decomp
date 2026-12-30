@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1e117e2e3ec1506bd3c3.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FEE20.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -41,24 +41,23 @@ typedef struct {
     s32 mC;
 } Rec_setupEnemyComponent_temp_v0;
 
-void setupEnemyComponent(void *arg0) {
-    s32 *temp_v1;
-    void *temp_v0;
-    void *temp_v1_2;
+/* Spawns a 0x1C-byte component for an enemy, sets the camera flag bit 2, configures the component's asset and flags, and records the enemy in D_802447D8. */ void setupEnemyComponent(void *enemy) {
+    s32 *cameraFlags;
+    void *part;
+    void *component;
 
-    temp_v0 = spawnComponent(arg0, 0x1C, 0x10000000);
-    if (temp_v0 != NULL) {
-        temp_v1 = (((Rec_setupEnemyComponent_cameraState *) cameraState)->m2C);
-        *temp_v1 |= 2;
-        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x288);
-        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s16 *, 0xC) = 0x200D;
-        attachToOwner((((Rec_setupEnemyComponent_arg0 *) arg0)->m38));
-        temp_v1_2 = (((Rec_setupEnemyComponent_arg0 *) arg0)->m38);
-        (((Rec_setupEnemyComponent_temp_v1_2 *) temp_v1_2)->mE) |= 0x800;
-        (((Rec_setupEnemyComponent_temp_v0 *) temp_v0)->mC) = 0;
-        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s32 *, 0x6C) = -0x40;
-        D_802447D8 = arg0;
-        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s16 *, 0xA6) = 0;
+    part = spawnComponent(enemy, 0x1C, 0x10000000);
+    if (part != NULL) {
+        cameraFlags = (((Rec_setupEnemyComponent_cameraState *) cameraState)->m2C);
+        *cameraFlags |= 2;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) enemy)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x288);
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) enemy)->m38), s16 *, 0xC) = 0x200D;
+        attachToOwner((((Rec_setupEnemyComponent_arg0 *) enemy)->m38));
+        component = (((Rec_setupEnemyComponent_arg0 *) enemy)->m38);
+        (((Rec_setupEnemyComponent_temp_v1_2 *) component)->mE) |= 0x800;
+        (((Rec_setupEnemyComponent_temp_v0 *) part)->mC) = 0;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) enemy)->m38), s32 *, 0x6C) = -0x40;
+        D_802447D8 = enemy;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) enemy)->m38), s16 *, 0xA6) = 0;
     }
 }
-

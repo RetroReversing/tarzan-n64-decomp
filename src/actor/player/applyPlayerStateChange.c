@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 angleDiff(s32, s32); /* matched callee */
 u32 playerFacesAwayFromCamera(void); /* matched callee */
 
@@ -109,4 +109,3 @@ extern s32 D_80192320;
         }
     }
 }
-

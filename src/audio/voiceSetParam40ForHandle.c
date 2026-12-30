@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to voiceSetParam40ForHandle in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern void workerLockAcquire(void);
 extern void workerLockRelease(void);
@@ -7,7 +7,7 @@ extern s32 soundResolveHandle(s32);
 extern void voiceStoreParam(u8, u8, u8, u8);
 extern u8 sceneGroupsReady;
 extern s32 voiceNextHandle, voiceFlags, voiceHandles;
-extern u8 D_800DD2E3, D_800DD2ED;
+extern u8 D_800DD2E3, voiceSlotIds;
 
 /* Sets parameter 0x40 on every voice in the chain that starts at the resolved handle; returns -1 if none. */
 /* Sets parameter 0x40 on every voice in the chain that starts at the resolved handle; returns -1 if none were found. */ s32 voiceSetParam40ForHandle(s32 handle, s32 paramValue) {
@@ -27,7 +27,7 @@ again:        {
             voiceOffset = voiceIndex * 0x1A0;
             if (*(s32 *)((s8 *)&voiceHandles + voiceOffset) != voiceHandle) goto unlock;
             if (*(s32 *)((s8 *)&voiceFlags + voiceOffset) & 2) {
-                do { voiceStoreParam(64, voiceIndex, *(&D_800DD2ED + voiceOffset), value); } while (0);
+                do { voiceStoreParam(64, voiceIndex, *(&voiceSlotIds + voiceOffset), value); } while (0);
             } else {
                 voiceStoreParam(64, voiceIndex, *(&D_800DD2E3 + voiceIndex * 0x1A0), value);
             }

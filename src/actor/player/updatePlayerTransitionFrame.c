@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 s32 tryAnchorStep(void);
 void updateActorMotion(s32);
@@ -8,11 +8,11 @@ extern s32 buttonsPressed;
 extern u16 toggleButtonMask;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s16 playerAnimId;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern void *playerAnimScript;
 extern s16 playerFlashTimer;
@@ -38,7 +38,7 @@ static inline s32 checkMode5Transition(void) {
 
 static inline s32 checkHurtTransition(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             u16 prev = playerMode;
             playerMode = 8;
             prevPlayerMode = prev;
@@ -92,11 +92,10 @@ static inline s32 checkHurtTransition(void) {
         prevPlayerMode = prev;
         (*(void (**)(void))(updatePlayerTagReturn + 0x34))();
     }
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         u16 prev = playerMode;
         playerMode = 2;
         prevPlayerMode = prev;
         (*(void (**)(void))(updatePlayerTagStateOverlay + 0xE8))();
     }
 }
-

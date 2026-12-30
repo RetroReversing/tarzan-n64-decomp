@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 soundResolveHandle(u32);
 extern s32 voiceStoreParam(s32, s32, u8, s32);
 extern s32 voiceNextHandle, voiceFlags, voiceHandles;
-extern u8 D_800DD2E3, D_800DD2ED;
+extern u8 D_800DD2E3, voiceSlotIds;
 
 /* Sets the volume of a playing sound. The sound's voice is found through its handle, then the
  * voice chain is walked until the handle no longer matches. Returns 0 if the volume was set,
@@ -21,7 +21,7 @@ again:
         if (*(s32 *)((s8 *)&voiceHandles + voiceOffset) != voiceHandle) goto done;
         {
             if (*(s32 *)((s8 *)&voiceFlags + voiceOffset) & 2) {
-                voiceStoreParam(7, voiceIndex, *(&D_800DD2ED + voiceOffset), volume & 0xff);
+                voiceStoreParam(7, voiceIndex, *(&voiceSlotIds + voiceOffset), volume & 0xff);
             } else {
                 voiceStoreParam(7, voiceIndex, *(&D_800DD2E3 + voiceIndex * 0x1a0), volume & 0xff);
             }

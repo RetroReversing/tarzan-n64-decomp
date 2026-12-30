@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to voiceResetSlot in TWINE (local match library) (matched), with its names changed by decompdecomp */
-extern u8 *audioVoices;
+extern u8 *audioVoiceBase;
 #define FIELD(p, T, off) (*(T *)((u8 *)(p) + (off)))
-/* Resets one audio voice slot in audioVoices. Active voices get their state cleared and a fixed 0x14 value stored; a voice flagged as pending is only un-flagged. */ void voiceResetSlot(s32 voiceIndex) {
+/* Resets one audio voice slot in audioVoiceBase. Active voices get their state cleared and a fixed 0x14 value stored; a voice flagged as pending is only un-flagged. */ void voiceResetSlot(s32 voiceIndex) {
     u8 *voices;
     void *voice;
-    voices = audioVoices;
+    voices = audioVoiceBase;
     voice = (void *)((u32)(voiceIndex * 0x68) + (u32)voices);
     if (FIELD(voice, u8, 0) != 0) {
         FIELD(voice, u16, 0x28) = 0x14U;

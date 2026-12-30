@@ -103,8 +103,8 @@ extern Hdr *playerNode;
 extern SubE0 *playerAnchorNode;
 extern Sub1EC *D_801921EC;
 extern u16 targetMode;
-extern u16 playerInputFlags;
-extern s32 playerFlag2;
+extern u16 playerContactFlags;
+extern s32 playerHurtReactionPending;
 extern u16 playerTargetHeading;
 extern Ent *playerEventSource;
 extern s16 maxSnapDist;
@@ -129,7 +129,7 @@ static inline void check_node(void) {
         node = cameraFollowList;
         flags = *(u16 *)&ent->m14;
         D_80192194 = ent->m14;
-        playerInputFlags = flags;
+        playerContactFlags = flags;
         while (node != NULL) {
             node->m42 &= ~0xC0;
             if (node->m3D == (flags & 0xFF)) {
@@ -234,12 +234,12 @@ void updateActorMotion(s32 arg0) {
     playerEventSource = NULL;
     D_801922B8 = NULL;
     D_80192194 = 0;
-    playerInputFlags = 0;
+    playerContactFlags = 0;
     playerEventFlags &= 0xFFFF0000;
 
     switch (targetMode) {
     case 4:
-        playerFlag2 = 0;
+        playerHurtReactionPending = 0;
         if (arg0 != 0) {
             playerAnchorNode->m8 += playerNode->m54;
             playerAnchorNode->m10 += playerNode->m5C;
@@ -272,9 +272,9 @@ void updateActorMotion(s32 arg0) {
         playerTargetHeading = (playerTargetHeading + D_80192276) ^ 0x800;
         playerTurnRate = (0x400 - playerNode->m130) & 0xFFF;
         if (playerEventSource->m14 & 0x2000) {
-            playerFlag2 = 1;
+            playerHurtReactionPending = 1;
         } else {
-            playerFlag2 = 0;
+            playerHurtReactionPending = 0;
         }
         break;
     case 2:
@@ -291,7 +291,7 @@ void updateActorMotion(s32 arg0) {
             playerTargetHeading ^= 0x800;
             playerTurnRate = (0x400 - playerNode->m130) & 0xFFF;
         }
-        playerFlag2 = playerNode->m13C & 2;
+        playerHurtReactionPending = playerNode->m13C & 2;
         if (launchObject != NULL) {
             if (playerTaggedActor != 0) {
                 launchObject->mE &= ~0x8000;
@@ -345,7 +345,7 @@ void updateActorMotion(s32 arg0) {
         a4 = -tmp & 0xFFF;
         playerNode->m3C.y = -(tmp * ((SinCos *)angleCosTable)[a4].sin) >> 12;
         playerNode->mA4 = a4; }
-        playerFlag2 = playerNode->m13C & 2;
+        playerHurtReactionPending = playerNode->m13C & 2;
         if (launchObject != NULL) {
             launchObject->m108 = 1;
             launchObject->m110 = playerNode->m110;
@@ -376,7 +376,7 @@ void updateActorMotion(s32 arg0) {
             launchObject->m1C = playerNode->m1C;
             launchObject->m6C = -0x20;
         }
-        playerFlag2 = 0;
+        playerHurtReactionPending = 0;
         if (arg0 != 0) {
             playerAnchorNode->m8 += playerNode->m54;
             playerAnchorNode->m10 += playerNode->m5C;
@@ -384,7 +384,7 @@ void updateActorMotion(s32 arg0) {
         }
         break;
     default:
-        playerFlag2 = 0;
+        playerHurtReactionPending = 0;
         if (arg0 != 0) {
             playerAnchorNode->m8 += playerNode->m54;
             playerAnchorNode->m10 += playerNode->m5C;

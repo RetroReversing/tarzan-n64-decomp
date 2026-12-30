@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to updateAudioVoice in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023724C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -10,13 +10,13 @@ s32 slotFindOrAlloc();
 s32 lookupCachedBlocks();
 f64 truncToU32Float();
 s32 func_80060F10();
-extern f64 D_80064D80;
+extern f64 f64Pow2_31ConvThreshold;
 extern f64 D_80064D88;
 extern f64 D_80064D90;
 extern u8 *audioFrameBase;
 extern u16 *audioFrameIdx;
-extern s32 D_800DD140;
-extern s32 D_800DD1A8;
+extern s32 audioCmdWritePosAligned;
+extern s32 audioCmdWritePtr;
 typedef struct Voice {
   u8 m0; u8 m1; u16 m2; u16 m4; u16 pad6; f64 m8; u8 pad10[8];
   s16 m18; s16 m1A; s16 m1C; s16 m1E; u8 pad20[12];
@@ -94,23 +94,23 @@ static inline unsigned int repair_scaled_offset(unsigned int value)
   AudioCmd *temp_s1;
   u16 cmdCount;
   u16 *tab;
-  s32 oldPos = D_800DD140;
+  s32 oldPos = audioCmdWritePosAligned;
   tab = (u16 *) (audioFrameBase + ((*audioFrameIdx) * 0xA10));
   cmdCount = *tab;
-  temp_a1 = D_800DD1A8 + 0x50;
-  D_800DD1A8 = temp_a1;
+  temp_a1 = audioCmdWritePtr + 0x50;
+  audioCmdWritePtr = temp_a1;
   temp_s1 = (AudioCmd *) (((char *) tab) + (cmdCount * 0x50 + 0x10));
-  D_800DD140 = func_80060F10(oldPos, temp_a1);
+  audioCmdWritePosAligned = func_80060F10(oldPos, temp_a1);
   temp_s0_2 = ((u32) (((arg0->m4) * 0xC0) + 0xFFF)) >> 0xC;
   temp_fv0 = truncToU32Float(arg0->m8);
   temp_s0_2 = temp_s0_2 + 6;
-  if (!(D_80064D80 <= temp_fv0))
+  if (!(f64Pow2_31ConvThreshold <= temp_fv0))
   {
     var_a1 = (s32) temp_fv0;
   }
   else
   {
-    var_a1 = (s32) (temp_fv0 - D_80064D80); var_a1 |= 0x80000000;
+    var_a1 = (s32) (temp_fv0 - f64Pow2_31ConvThreshold); var_a1 |= 0x80000000;
   }
   temp_a0 = ((*(volatile u32 *) &arg0->m34)) + ((*(volatile u32 *) &arg0->m38));
   temp_a3_2 = (*(volatile u32 *) &arg0->m38);
@@ -381,5 +381,3 @@ temp_s1->m44 = 0;
   advanceLoopPosition(arg0, 0xC0);
   arg0->m0 = nextState;
 }
-
-

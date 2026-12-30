@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
     s32 z;
 } Vec3i;
 
-extern void *soundEmitterActive;
+extern void *soundEmitterActiveHead;
 void *allocSoundEmitter(void);
 void releaseSoundEmitterSlot(void **);
 void queueGlobalSfx(s32);
@@ -23,7 +23,7 @@ void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos) {
     }
     emitter = allocSoundEmitter();
     if (emitter != NULL) {
-        head = &soundEmitterActive;
+        head = &soundEmitterActiveHead;
         *(void **)(emitter + 0x18) = *head;
         *(s32 *)(emitter + 0x14) = 0;
         *head = emitter;
@@ -45,4 +45,3 @@ void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos) {
     }
     return emitter;
 }
-

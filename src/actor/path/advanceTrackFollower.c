@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 trackPathTable[]; static inline s32 add(s32 a, s32 b) { return a + b; }
 void setTrackHeading(void *, void *);
 void *findPathSegmentAtTime(void *, s32);
@@ -24,4 +24,3 @@ s32 sampleSegmentAtTime(s32, void *, void *);
     *(s32 *)(follower + 0x18) = *(s32 *)(follower + 0x124);
     *(s32 *)(follower + 0x1C) = *(s32 *)(follower + 0x128);
 }
-

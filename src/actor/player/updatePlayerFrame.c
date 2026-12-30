@@ -37,9 +37,9 @@ M2C_UNK func_8024AB5C();
 extern M2C_UNK arcTanTable;
 extern s32 buttonsHeld;
 extern s32 lastHitSource;
-extern s32 D_800DB5EC;
-extern s32 D_800DD21C;
-extern u16 D_800DD22C;
+extern s32 prevButtonsHeld;
+extern s32 gCheatFlags;
+extern u16 dialogInputFlags;
 extern s32 pickupSfxCooldown;
 extern s32 D_80190844;
 extern M2C_UNK D_80192178;
@@ -48,7 +48,7 @@ extern M2C_UNK *D_8019219C;
 extern u16 playerStatusFlags;
 extern s16 playerHurtDamage;
 extern u16 playerHurtType;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerNode;
 extern s32 D_801921D0;
 extern s32 anchorActor;
@@ -57,7 +57,7 @@ extern M2C_UNK D_801921F8;
 extern s32 playerHurtActive;
 extern s32 D_80192218;
 extern s32 contactActor;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern s16 playerInvulnTimer;
 extern s32 playerAnimScript;
 extern u16 D_80192278;
@@ -80,21 +80,21 @@ extern void *playerSnapshot;
             if (D_80192278 != 0) {
                 D_80192278 -= 1;
             } else {
-                u16 *pendingInput = &D_800DD22C;
+                u16 *pendingInput = &dialogInputFlags;
                 *pendingInput |= 0x8040;
             }
         }
         if (!(playerStatusFlags & 0xF000)) {
             updatePlayerHurt(noTarget);
             playerHurtDamage = 0;
-            playerStateFlags &= 0xF000;
-            if (D_800DD21C < 0) {
-                if ((D_800DD21C & 0x10) && (D_800DB5EC & 0x20)) {
+            playerHitFlags &= 0xF000;
+            if (gCheatFlags < 0) {
+                if ((gCheatFlags & 0x10) && (prevButtonsHeld & 0x20)) {
                     D_80192278 = 0;
                     playerStatusFlags |= 0x8000;
                 }
-                if ((D_800DD21C & 0x20) && (D_800DB5EC & 0x8000)) {
-                    D_800DD22C = 0x8001;
+                if ((gCheatFlags & 0x20) && (prevButtonsHeld & 0x8000)) {
+                    dialogInputFlags = 0x8001;
                     playerStatusFlags |= 0x4000;
                 }
             }
@@ -154,15 +154,15 @@ extern void *playerSnapshot;
         contactActor = 0;
         anchorActor = findPlayerContactHit();
         updatePlayerAnchor();
-        contactFlags = playerInputFlags & 0xFFFF;
+        contactFlags = playerContactFlags & 0xFFFF;
         if (contactFlags != D_801922BE) {
-            if (playerInputFlags & 0xC000) {
+            if (playerContactFlags & 0xC000) {
                 playTableEffect(contactFlags);
             }
-            if (playerInputFlags & 0x2000) {
-                setAnimTable(playerInputFlags & 0xFF);
+            if (playerContactFlags & 0x2000) {
+                setAnimTable(playerContactFlags & 0xFF);
             }
-            D_801922BE = playerInputFlags;
+            D_801922BE = playerContactFlags;
         }
         if (!(playerStatusFlags & 0x2000)) {
             if (getNodeWorldPos(playerNode, 0x80, &D_80192178) != 0) {
@@ -177,7 +177,7 @@ extern void *playerSnapshot;
         } else {
             D_8019219C = NULL;
         }
-        playerStateFlags &= 0xF00;
+        playerHitFlags &= 0xF00;
         prevNode = lastHitSource;
         lastHitSource = 0;
         D_80192288 = prevNode;

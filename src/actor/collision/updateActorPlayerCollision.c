@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DADD8.h"
+
 void func_8000AD60(void *);
 s32 func_8000E880(void *);
 s32 checkSegmentPairCollision(void *, s32, void *, s32, void *, void *);
@@ -9,17 +9,16 @@ typedef struct { char pad0[0x14]; s32 m14; char pad18[4]; s32 m1C; char pad20[0x
 typedef struct { char pad0[0x38]; Sub *m38; } Obj;
 extern Sub *D_801921C8;
 
-/* Advances the actor's collision timer, pushes the player node by the collision offset when the segments overlap, and frees the actor once it is out of bounds. */ void updateActorPlayerCollision(Obj *arg0) {
+/* Advances the actor's collision timer, pushes the player node by the collision offset when the segments overlap, and frees the actor once it is out of bounds. */ /* Advances the actor's collision timer, pushes the player node by the collision offset when the segments overlap, and frees the actor once it is out of bounds. */ void updateActorPlayerCollision(Obj *actor) {
     Vec pushOffset;
     Pair hitPair;
 
-    arg0->m38->mA2 += 0x12;
-    if (checkSegmentPairCollision(D_801921C8, 0x200, arg0->m38, 0x200, &hitPair, &pushOffset) != 0) {
+    actor->m38->mA2 += 0x12;
+    if (checkSegmentPairCollision(D_801921C8, 0x200, actor->m38, 0x200, &hitPair, &pushOffset) != 0) {
         D_801921C8->m14 += pushOffset.x;
         D_801921C8->m1C += pushOffset.z;
     }
-    if (func_8000E880(arg0) != 0) {
-        func_8000AD60(arg0);
+    if (func_8000E880(actor) != 0) {
+        func_8000AD60(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008C160 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002A0E8 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -17,9 +17,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK workerLockMesgQueue;
+extern M2C_UNK audioWorkerLockQueue;
 
 /* Blocks until a message arrives on the audio worker lock queue, waiting for the worker to be released. */ void waitWorkerLockMesgQueue(void) {
-    osRecvMesg(&workerLockMesgQueue, 0, 1);
+    osRecvMesg(&audioWorkerLockQueue, 0, 1);
 }
-

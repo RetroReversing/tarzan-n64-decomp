@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 s32 playSfxAt();
 void *findComponentByTag();
 s16 stepActorTrack();
@@ -16,7 +16,7 @@ void updateTrackOffsetByKind();
 void snapshotCameraTarget();
 
 extern s32 D_80249484[];
-extern s16 checkpointTimer;
+extern s16 checkpointCamPhase;
 extern s32 raceCountdown;
 extern s16 checkpointFailed;
 extern u16 D_8024A276;
@@ -43,7 +43,7 @@ extern s16 checkpointIndex;
             if (raceCountdown == 0) {
                 targetData = *(void **)((s8 *)raceHudObj + 0x38);
                 setCamTargetPos(*(s32 *)((s8 *)targetData + 0x14), *(s32 *)((s8 *)targetData + 0x18), *(s32 *)((s8 *)targetData + 0x1C), targetPos);
-                if (targetPos[0] > 0x22000 && raceCountdown == 0 && checkpointTimer == 5) {
+                if (targetPos[0] > 0x22000 && raceCountdown == 0 && checkpointCamPhase == 5) {
                     D_8024A276 |= 1 << checkpointIndex;
                     snapshotCameraTarget(checkpointIndex);
                     *(u16 *)((s8 *)actorData + 0xE) &= 0x7FFF;
@@ -104,4 +104,3 @@ extern s16 checkpointIndex;
     }
     updateTrackOffsetByKind(actor);
 }
-

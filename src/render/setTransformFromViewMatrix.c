@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern s32 lastActorPosX;
+#include "common_main.h"
+
+extern s32 lastActorPos;
 extern s32 lastActorPosY;
 extern s32 lastActorPosZ;
 extern void *lastViewMatrix;
@@ -44,7 +44,7 @@ extern void *lastViewMatrix;
     *(s16 *)((s8 *)transform + 0x32) = (hA << 3);
     *(s32 *)((s8 *)transform + 0x34) = (h10 << 4);
 
-    *(s16 *)((s8 *)transform + 0x18) = (lastActorPosX >> 1);
+    *(s16 *)((s8 *)transform + 0x18) = (lastActorPos >> 1);
     *(s16 *)((s8 *)transform + 0x1A) = (lastActorPosY >> 1);
     *(s16 *)((s8 *)transform + 0x1C) = lastActorPosZ;
     *(s16 *)((s8 *)transform + 0x1E) = 1;

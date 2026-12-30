@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FD0E8.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct Obj {
     s32 flags;
@@ -45,7 +45,7 @@ typedef struct {
     u16 m44;
 } Rec_setupSpawnedActor_arg0;
 
-void setupSpawnedActor(Obj *arg0) {
+/* Sets up a spawned actor's child, binds it to the asset block, adds the actor to the track list head, and frees it if flagged. */ void setupSpawnedActor(Obj *arg0) {
     Obj *temp_a2;
 
     temp_a2 = arg0->childList;
@@ -61,4 +61,3 @@ void setupSpawnedActor(Obj *arg0) {
         freeActor(arg0);
     }
 }
-

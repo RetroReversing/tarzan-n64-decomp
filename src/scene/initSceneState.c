@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -9,7 +9,7 @@ void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
 void releaseSlotObject(s32);
 void func_8015FC30_code_8015FC30(void);
-void func_8016303C_code_8016303C(void);
+void releaseSceneObjectSlots(void);
 void noopPoolCallbackC(void);
 
 extern s32 D_8016B768;
@@ -48,7 +48,7 @@ extern Actor D_80174758;
 // Resets the scene's shared state and actor defaults, then sets up the camera and its follow target.
 void initSceneState(void) {
     func_80163780_code_80163780();
-    func_8016303C_code_8016303C();
+    releaseSceneObjectSlots();
     releaseSlotObject((s32) ((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C));
     noopPoolCallbackC();
     func_8015FC30_code_8015FC30();

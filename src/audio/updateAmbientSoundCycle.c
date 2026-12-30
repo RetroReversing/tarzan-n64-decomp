@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240008.h"
+
 u32 Rand_Range(u32); /* matched callee */
 void updateAmbientSound(void); /* matched callee */
 void *playSfxAt(s32, void **, void *); /* matched callee */
@@ -82,4 +82,3 @@ extern s32 D_80245CAC[]; /* updateChaseAttackState + 0xC */
         D_80246DD8 = 2;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to releaseVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -23,14 +23,14 @@ extern u8 activeVoiceCountA;
 extern u8 activeVoiceCountB;
 extern char voicePool[];
 extern s32 voiceFlags;
-extern u8 D_800DD2E4[];
+extern u8 voiceInPoolAFlags[];
 extern u8 freeChannelTail;
 extern char channelRecs[];
 extern struct { char value; char pad[3]; } freeChannelLinks[];
 extern u8 ringVoiceCount;
 
 typedef struct { unsigned char field_0; unsigned char field_1; unsigned short field_2; } __repair_record_temp_a0;
-/* Stops active voices (all, or only those not flagged in D_800DD2E4), unlinks them and returns their channels to the free list. */ /* Stops active voices (all, or only those not flagged in D_800DD2E4) and returns their slots to the pool. */ void releaseVoices(s32 keepFlagged) {
+/* Stops active voices (all, or only those not flagged in voiceInPoolAFlags), unlinks them and returns their channels to the free list. */ /* Stops active voices (all, or only those not flagged in voiceInPoolAFlags) and returns their slots to the pool. */ void releaseVoices(s32 keepFlagged) {
 int channelId;
 
     char *activeMaskPtr;
@@ -52,7 +52,7 @@ channelId = 0;
         voiceOffset = 0;
         do {
             if (*(s32 *)activeFlagPtr != 0) {
-                if (!(keepFlagged & 0xff) || (*(D_800DD2E4 + voiceOffset) == 0)) {
+                if (!(keepFlagged & 0xff) || (*(voiceInPoolAFlags + voiceOffset) == 0)) {
                     voiceState = voiceOffset + voicePool;
                     voiceListRemove(voiceState);
                     M2C_FIELD(voiceState, s32 *, 0x28) = 0;
@@ -96,5 +96,3 @@ block_13:
         } while (voiceIndex < (s32) ringVoiceCount);
     }
 }
-
-

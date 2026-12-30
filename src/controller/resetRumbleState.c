@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 rumbleFramesLeft[];
 extern u8 rumbleElapsed[];
-extern u8 pakRetryCooldown[];
+extern u8 rumblePakRetryCooldown[];
 extern u8 rumblePakReady[];
 extern u8 rumbleFlags[];
 
@@ -13,9 +13,8 @@ extern u8 rumbleFlags[];
         if (rumblePakReady[pakIndex] != 0) {
             *(u16 *)(rumbleFramesLeft + pakIndex * 2) = 0;
             *(u16 *)(rumbleElapsed + pakIndex * 2) = 0;
-            *(u16 *)(pakRetryCooldown + pakIndex * 2) = 0;
+            *(u16 *)(rumblePakRetryCooldown + pakIndex * 2) = 0;
             rumbleFlags[pakIndex] = 2;
         }
     }
 }
-

@@ -8,7 +8,7 @@ void func_801612E8_code_801612E8(void);
 void func_8016131C_code_8016131C(void);
 void func_80163754_code_80163754(void);
 void func_80163780_code_80163780(void);
-void func_80163878_code_80163878(s32);
+void requestMenuScreen(s32);
 void func_801638F0_code_801638F0(s32);
 s32 updateMenuScreenFrame(void);
 void initFontSystem(s32);
@@ -20,8 +20,8 @@ void func_8015E3DC_code_8015E3DC(void);
 void setupDialogScene(void);
 s32 areAllBonusItemsMaxed(void);
 void showHighScoreResult(s32);
-void func_80162FC0_code_80162FC0(void);
-void func_8016303C_code_8016303C(void);
+void loadSlotScreenAssets(void);
+void releaseSceneObjectSlots(void);
 void noopActorCallbackA(void *);
 void noopDialogHook(void);
 void noopViewHook(void);
@@ -39,10 +39,10 @@ void startSceneTransition(void *);
 void startScreenFade(s32, s32);
 s32 updatePakManager(void);
 
-extern s32 D_8005B970;
+extern s32 queuedSfxBlockTimer;
 extern s32 viewportDefault;
 extern s32 viewportAlt;
-extern s32 D_8009E7F0;
+extern s32 screenFadeStageCount;
 extern s8 bonusTickCounter;
 typedef struct { u32 pad0:25; u32 bits:6; u32 pad1:1; } S270;
 extern S270 D_800DD270;
@@ -70,7 +70,7 @@ extern s32 inputSlotRaw;
 extern u8 rumblePakReady;
 extern u16 screenFadeFlags;
 extern s16 screenFadeTimer;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 textFontId;
 extern s32 timeBonusTier;
 
@@ -140,7 +140,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
     case 4:
         if (!(screenFadeFlags & 0x8000) || screenFadeTimer == 0) {
             showHighScoreResult(1);
-            func_80163878_code_80163878((s32)&D_801677C8);
+            requestMenuScreen((s32)&D_801677C8);
             D_80172140 = 0xF;
             D_8016DC3C = 0x78;
         }
@@ -237,13 +237,13 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         }
         break;
     case 26:
-        if (D_8005B970 <= 0) {
+        if (queuedSfxBlockTimer <= 0) {
             D_80172140++;
             startScreenFade(2, 0x200);
         }
         break;
     case 31:
-        if (D_8005B970 <= 0) {
+        if (queuedSfxBlockTimer <= 0) {
             D_80172140++;
             selectAnimTableForId(0x14);
             startScreenFade(2, 0x200);
@@ -294,17 +294,17 @@ s32 func_8015ECC0_code_8015ECC0(void) {
     case 15:
     case 16:
         updateMenuScreenFrame();
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
             startScreenFade(1, 0x200);
         }
         break;
     case 38:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
             D_80172140 = 0x1D;
         }
         break;
     case 18:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
             loadAssetObjectFromRecord(&D_801667A4);
             clearRumbleScratch();
             D_80172140 = 0x16;
@@ -313,7 +313,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         }
         break;
     case 17:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
             loadAssetObjectFromRecord(&D_801667A4);
             D_80172140 = 0x13;
         }
@@ -348,24 +348,24 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         }
         break;
     case 23:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
             setupDialogScene();
         }
         break;
     case 37:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
-            func_8016303C_code_8016303C();
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
+            releaseSceneObjectSlots();
             func_80163780_code_80163780();
             func_8016131C_code_8016131C();
             returnZeroDialogCallback(0x8010, 0);
             { void *vp = &viewportDefault;
-            if (startupConfigVariant == 1) {
+            if (displayConfigVariant == 1) {
                 vp = &viewportAlt;
             }
             setActiveViewport(vp); }
             func_801612E8_code_801612E8();
             func_80163754_code_80163754();
-            func_80162FC0_code_80162FC0();
+            loadSlotScreenAssets();
             setAnimTable(0);
             startScreenFade(1, 0x200);
             startSceneTransition(&animSceneEntry);
@@ -378,7 +378,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         resetViewGlobals();
         noopViewHook();
         { void *vp = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             vp = &viewportAlt;
         }
         setActiveViewport(vp); }
@@ -395,8 +395,8 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         func_8001E930(0);
         break;
     case 40:
-        if (screenFadeTimer == 0 && D_8009E7F0 >= 4) {
-            func_8016303C_code_8016303C();
+        if (screenFadeTimer == 0 && screenFadeStageCount >= 4) {
+            releaseSceneObjectSlots();
             func_80163780_code_80163780();
             func_8016131C_code_8016131C();
             func_801638F0_code_801638F0((s32)&D_8016908C);

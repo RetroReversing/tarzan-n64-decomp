@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Finds the point on segment seg (start at 0-2, end at 7-9) closest to point, writes it to closest and returns its position along the segment in 0x1000 units. */ s32 closestPointOnSegment(s32 *seg, s32 *point, s32 *closest) {
     s32 toPoint[3];
     s32 segDir[3];
@@ -40,4 +40,3 @@
     }
     return frac;
 }
-

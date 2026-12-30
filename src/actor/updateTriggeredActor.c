@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_101F84.h"
+
 void *findComponentByTag(void *, s32);
 s32 freeActor(void *);
 void freeActorWithLinkedFlag(void *);
@@ -14,13 +14,13 @@ extern u8 cameraAngles[];
  * owner's trigger flag (+0x60) is set and the actor has a component tagged 0x10000004, it plays
  * the trigger sound, spawns the replacement actors at the owner's position and frees this actor.
  * Otherwise it frees the actor once it is out of bounds. */
-void updateTriggeredActor(void *arg0) {
+void updateTriggeredActor(void *actor) {
     void *owner;
     void *triggerComp;
 
-    owner = *(void **)((s8 *)arg0 + 0x38);
+    owner = *(void **)((s8 *)actor + 0x38);
     if (owner != NULL) {
-        triggerComp = findComponentByTag(arg0, 0x10000004);
+        triggerComp = findComponentByTag(actor, 0x10000004);
         if ((triggerComp != NULL) && (*(s32 *)((s8 *)owner + 0x60) != 0)) {
             playSfxAt(0x73, NULL, (u8 *)owner + 0x14);
             *(s32 *)(cameraAngles + 0x28) = 6;
@@ -28,11 +28,11 @@ void updateTriggeredActor(void *arg0) {
             startPadRumble(0, 2, 0xF);
             startPadRumble(0, 3, 0xF8);
             spawnActor(*(s32 *)((s8 *)owner + 0x14), *(s32 *)((s8 *)owner + 0x18), *(s32 *)((s8 *)owner + 0x1C), 0xF0U, 0x11U);
-            spawnActorVariant(arg0, *(u16 *)((s8 *)triggerComp + 0x12), *(u16 *)((s8 *)triggerComp + 0x14), *(u16 *)((s8 *)triggerComp + 0x16));
-            freeActorWithLinkedFlag(arg0);
+            spawnActorVariant(actor, *(u16 *)((s8 *)triggerComp + 0x12), *(u16 *)((s8 *)triggerComp + 0x14), *(u16 *)((s8 *)triggerComp + 0x16));
+            freeActorWithLinkedFlag(actor);
         }
     }
-    if (isActorOutOfBounds(arg0) != 0) {
-        freeActor(arg0);
+    if (isActorOutOfBounds(actor) != 0) {
+        freeActor(actor);
     }
 }

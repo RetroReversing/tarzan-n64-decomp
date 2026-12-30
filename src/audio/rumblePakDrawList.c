@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void resetRumbleCursor(void);
 void setRumblePakScrollArrows(s32, s32);
 void appendDrawListText(void *, u8, u32);
 void setRumbleCursorRow(s32);
 void setRumbleFreeBlocks(s32, s32, s32);
-extern s32 D_80060EC0;
-extern char D_800644D8[];
+extern s32 rumblePakListTopIndex;
+extern char sEmptyPakEntryName[];
 extern char D_80069A50[];
 extern u8 pakEntries[];
 extern char D_80069C51[];
@@ -27,25 +27,25 @@ extern s32 pakFileIndex;
 
     resetRumbleCursor();
     setRumblePakScrollArrows(0, 0);
-    if (pakFileIndex >= D_80060EC0 + 6) {
-        D_80060EC0 = pakFileIndex - 5;
+    if (pakFileIndex >= rumblePakListTopIndex + 6) {
+        rumblePakListTopIndex = pakFileIndex - 5;
     }
     row = 0;
-    if (pakFileIndex < D_80060EC0) {
-        D_80060EC0 = pakFileIndex;
+    if (pakFileIndex < rumblePakListTopIndex) {
+        rumblePakListTopIndex = pakFileIndex;
     }
     do {
-        slot = row + D_80060EC0;
+        slot = row + rumblePakListTopIndex;
         entryOffset = slot * 0x17;
         if (*(pakEntries + entryOffset) != 0) {
             appendDrawListText(D_80069C51 + entryOffset, *(D_80069C62 + entryOffset), *(u32 *)(D_80069A50 + (slot << 5)) >> 8);
         } else {
-            appendDrawListText(D_800644D8, 0, 0);
+            appendDrawListText(sEmptyPakEntryName, 0, 0);
         }
         row += 1;
     } while (row < 6);
-    setRumbleCursorRow(pakFileIndex - D_80060EC0);
-    setRumblePakScrollArrows(D_80060EC0 > 0, (D_80060EC0 + 6) < 0x10);
+    setRumbleCursorRow(pakFileIndex - rumblePakListTopIndex);
+    setRumblePakScrollArrows(rumblePakListTopIndex > 0, (rumblePakListTopIndex + 6) < 0x10);
     freeBlocks = 0x7B;
     entryIndex = 0;
     sizeOffset = 0;
@@ -60,4 +60,3 @@ extern s32 pakFileIndex;
     } while (entryIndex < 0x10);
     setRumbleFreeBlocks(freeBlocks, nameOffset, sizeOffset);
 }
-

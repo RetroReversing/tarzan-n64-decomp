@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80091654 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void setSoundVoiceVolume(u8, u16, u8, u8, s32);
 extern unsigned char sSoundEntities[];
 extern unsigned char D_8006BB4C[];
 extern unsigned char sSoundSlotInUse[];
 extern unsigned char D_8006C5E8[];
-extern unsigned char D_8006C604[];
+extern unsigned char sSoundSlotSoundId[];
 extern unsigned char D_8006C612[];
 extern unsigned char D_8006C614[];
 
@@ -76,7 +76,7 @@ void updateSoundSlot(s32 value, s32 param, s32 key, s32 mode)
       switch (__repair_phase_temp_a3)
       {
         case 0:
-          *(D_8006C604 + (key * 0xFF8)) = value;
+          *(sSoundSlotSoundId + (key * 0xFF8)) = value;
           return;
 
         case 1:
@@ -85,14 +85,14 @@ void updateSoundSlot(s32 value, s32 param, s32 key, s32 mode)
 
         case 2:
           var_v0 = key * 0xFF8;
-          *(D_8006C604 + var_v0) = value;
+          *(sSoundSlotSoundId + var_v0) = value;
           flags = (*(D_8006C612 + var_v0)) | 8;
           *(D_8006C612 + var_v0) = flags;
           break;
 
         case 3:
           __repair_phase_var_v0 = key * 0xFF8;
-          *(D_8006C604 + __repair_phase_var_v0) = value;
+          *(sSoundSlotSoundId + __repair_phase_var_v0) = value;
           flags = (*(D_8006C612 + __repair_phase_var_v0)) | 0x80;
           *(D_8006C612 + __repair_phase_var_v0) = flags;
           break;
@@ -103,4 +103,3 @@ void updateSoundSlot(s32 value, s32 param, s32 key, s32 mode)
   }
 
 }
-

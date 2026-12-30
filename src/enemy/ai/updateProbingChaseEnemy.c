@@ -29,12 +29,12 @@ s16 stepActorTrack(void *); /* matched callee */
 s32 func_801689F0_code_8015C000(void *, void *);    /* extern */
 s32 func_80168A40_code_8015C000(s32 *, s32);        /* extern */
 M2C_UNK func_8016AAB0_code_8015C000(void *, s32);   /* extern */
-M2C_UNK func_80240B58_code_80240000_E1400(void *, M2C_UNK, s32); /* extern */
+M2C_UNK triggerPlayerHitReaction(void *, M2C_UNK, s32); /* extern */
 extern void *cameraActor;
 extern s32 playerNode;
 extern s8 probeMode;
 extern s32 trackPathTable;
-extern void *trackedActor;
+extern void *cameraTrackedActor;
 
 typedef struct { s32 unk0; s32 unk4; s32 unk8; } Sp18Record;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; } Sp30Record;
@@ -110,9 +110,9 @@ else {
                 if (checkSegmentPairCollision(playerNode, 0x200, (s32) M2C_FIELD(actor, M2C_UNK **, 0x38), 0x200, (s32) &hitFlags, (s32) &hitRecord.unk0) != 0) {
                     M2C_FIELD(playerNode, s32 *, 0x14) = (s32) (M2C_FIELD(playerNode, s32 *, 0x14) + hitRecord.unk0);
                     M2C_FIELD(playerNode, s32 *, 0x1C) = (s32) (M2C_FIELD(playerNode, s32 *, 0x1C) + hitRecord.unk8);
-                    func_80240B58_code_80240000_E1400(actor, 6, playerNode);
+                    triggerPlayerHitReaction(actor, 6, playerNode);
                 }
-                if ((trackedActor != NULL) && (func_801689F0_code_8015C000(actor, cameraActor) != 0)) {
+                if ((cameraTrackedActor != NULL) && (func_801689F0_code_8015C000(actor, cameraActor) != 0)) {
                     if (M2C_FIELD(component, s32 *, 0x30) == 0) {
                         M2C_FIELD(component, s32 *, 0x28) = 0x3C;
                     }
@@ -129,9 +129,9 @@ else {
             if (checkSegmentPairCollision(playerNode, 0x200, (s32) M2C_FIELD(actor, M2C_UNK **, 0x38), 0x200, (s32) &hitFlags, (s32) &hitRecord.unk0) != 0) {
                 M2C_FIELD(playerNode, s32 *, 0x14) = (s32) (M2C_FIELD(playerNode, s32 *, 0x14) + hitRecord.unk0);
                 M2C_FIELD(playerNode, s32 *, 0x1C) = (s32) (M2C_FIELD(playerNode, s32 *, 0x1C) + hitRecord.unk8);
-                func_80240B58_code_80240000_E1400(actor, 6, playerNode);
+                triggerPlayerHitReaction(actor, 6, playerNode);
             }
-            if (abs(M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x1C) - M2C_FIELD(M2C_FIELD(trackedActor, M2C_UNK **, 0x38), s32 *, 0x1C)) < 0x864) {
+            if (abs(M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x1C) - M2C_FIELD(M2C_FIELD(cameraTrackedActor, M2C_UNK **, 0x38), s32 *, 0x1C)) < 0x864) {
                 M2C_FIELD(component, s32 *, 0x28) += 1;
             } else {
                 M2C_FIELD(component, s32 *, 0x28) -= 1;

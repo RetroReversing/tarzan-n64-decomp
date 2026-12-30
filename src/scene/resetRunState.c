@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern u16 D_80049A6A;
-extern s32 startupConfigVariant;
-extern s32 D_800DD21C;
+#include "common_main.h"
+
+extern u16 gStartingCoins;
+extern s32 displayConfigVariant;
+extern s32 gCheatFlags;
 extern s32 hudRowState;
 extern s8 timerFrameRate;
-extern s32 D_800DD228;
-extern s16 D_800DD22C;
+extern s32 hudAllRowsFlag;
+extern s16 dialogInputFlags;
 extern s16 dialHoldFlags;
 extern s16 viewportWidth;
 extern s32 timeBonusTier;
@@ -23,14 +23,14 @@ void resetRunState(void) {
     u16 startCoins;
     s32 modeFlag;
 
-    startCoins = D_80049A6A;
-    modeFlag = startupConfigVariant;
-    D_800DD21C = 0;
+    startCoins = gStartingCoins;
+    modeFlag = displayConfigVariant;
+    gCheatFlags = 0;
     hudRowState = 0;
     timeBonusTier = probeMode = 1;
     bonusTickCounter = -1;
-    D_800DD228 = 0;
-    D_800DD22C = 0;
+    hudAllRowsFlag = 0;
+    dialogInputFlags = 0;
     score = 0;
     viewportWidth = 0x200;
     dialHoldFlags = 0;
@@ -41,4 +41,3 @@ void resetRunState(void) {
     }
     timerFrameRate = timerStart;
 }
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern void startPlayerAnim(s32);
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u8 playerSideFlag;
 extern u16 playerMode;
 extern void *playerAnchorNode;
@@ -22,7 +22,7 @@ extern void (*playerModeCallback)(void);
         startPlayerAnim(0x82);
     }
     anchorNode = playerAnchorNode;
-    startTime = playerTimerStart;
+    startTime = playerGrabBaseY;
     elapsed = *((s32 *)(((s8 *)anchorNode) + 0xC)) + 0x70;
     limit = playerTimerLimit;
     *((s32 *)(((s8 *)anchorNode) + 0xC)) = elapsed;
@@ -34,4 +34,3 @@ extern void (*playerModeCallback)(void);
         playerModeCallback();
     }
 }
-

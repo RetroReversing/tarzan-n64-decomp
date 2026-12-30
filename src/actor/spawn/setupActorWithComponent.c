@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0D9B48.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,23 +36,22 @@ typedef struct {
     u16 mE;
 } Rec_setupActorWithComponent_temp_v1;
 
-void setupActorWithComponent(void *arg0) {
-    void *temp_v0;
-    void *temp_v1;
+/* Spawns a 0x14-byte component for the actor, configures it, and sets up the actor's child fields. */ void setupActorWithComponent(void *actor) {
+    void *component;
+    void *child;
 
-    temp_v0 = spawnComponent(arg0, 0x14, 0x10000000);
-    if (temp_v0 != NULL) {
-        (((Rec_setupActorWithComponent_temp_v0 *) temp_v0)->mE) = 0x240;
-        (((Rec_setupActorWithComponent_temp_v0 *) temp_v0)->m10) = 0x4000;
-        (((Rec_setupActorWithComponent_temp_v0 *) temp_v0)->m12) = 0x78;
-        (((Rec_setupActorWithComponent_temp_v0 *) temp_v0)->mC) = 0;
-        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x14AC);
-        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s16 *, 0xC) = 0x2002;
-        temp_v1 = (((Rec_setupActorWithComponent_arg0 *) arg0)->m38);
-        (((Rec_setupActorWithComponent_temp_v1 *) temp_v1)->mE) |= 0xC21;
-        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s16 *, 0xA6) = 3;
-        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s32 *, 0xB4) = 1;
-        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s32 *, 0x30) = 0xFFF;
+    component = spawnComponent(actor, 0x14, 0x10000000);
+    if (component != NULL) {
+        (((Rec_setupActorWithComponent_temp_v0 *) component)->mE) = 0x240;
+        (((Rec_setupActorWithComponent_temp_v0 *) component)->m10) = 0x4000;
+        (((Rec_setupActorWithComponent_temp_v0 *) component)->m12) = 0x78;
+        (((Rec_setupActorWithComponent_temp_v0 *) component)->mC) = 0;
+        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) actor)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x14AC);
+        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) actor)->m38), s16 *, 0xC) = 0x2002;
+        child = (((Rec_setupActorWithComponent_arg0 *) actor)->m38);
+        (((Rec_setupActorWithComponent_temp_v1 *) child)->mE) |= 0xC21;
+        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) actor)->m38), s16 *, 0xA6) = 3;
+        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) actor)->m38), s32 *, 0xB4) = 1;
+        M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) actor)->m38), s32 *, 0x30) = 0xFFF;
     }
 }
-

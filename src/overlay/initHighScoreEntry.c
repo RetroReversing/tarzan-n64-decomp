@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,22 +23,21 @@ void setEntryListMode(s32); /* matched callee */
 M2C_UNK func_80161D9C_code_80161D9C(M2C_UNK);       /* extern */
 M2C_UNK noopActorCallbackA(void *);                 /* extern */
 extern s32 D_80166EE0;
-extern s32 D_8016DC38;
-extern s32 D_80171E8C;
-extern M2C_UNK camTargetPosZ;
+extern s32 screenFadeState;
+extern s32 bonusMenuState;
+extern M2C_UNK camTargetSlots;
 extern M2C_UNK followPathAt;
 extern s32 textFontId;
 
 /* Resets the high score entry state, sets up the font and entry list, and starts the entry screen. */
 void initHighScoreEntry(void) {
-    D_80171E8C = 0;
-    D_8016DC38 = 0;
+    bonusMenuState = 0;
+    screenFadeState = 0;
     D_80166EE0 = -1;
     initFontSystem(0);
     noopActorCallbackA((unsigned char *)(&followPathAt) + 0x1CC);
     textFontId = 1;
     setEntryListMode(2);
     func_80161D9C_code_80161D9C(1);
-    M2C_FIELD(&camTargetPosZ, s32 *, 0xC) = 0x280;
+    M2C_FIELD(&camTargetSlots, s32 *, 0xC) = 0x280;
 }
-

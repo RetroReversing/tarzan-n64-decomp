@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 u32 Rand_Range(u32);
 s32 arcTan2(s32, s32);
 s32 checkSegmentPairCollision(s32, s32, s32, s32, s32, s32);

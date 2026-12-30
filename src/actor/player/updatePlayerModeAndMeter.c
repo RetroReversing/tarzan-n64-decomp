@@ -28,11 +28,11 @@ extern PlayerNode *playerNode;
 extern s32 playerHurtActive;
 extern s32 D_8019223C;
 extern B_ *playerAnimScript;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHitSoundHandle;
 extern u16 prevPlayerMode;
-extern s32 D_80236738;
+extern s32 chargeActive;
 extern s32 D_8023673C;
-extern s32 D_80236740;
+extern s32 chargeFrames;
 extern s32 D_80192244;
 extern s32 playerSpeed;
 
@@ -47,15 +47,15 @@ extern s32 D_80236604;
 extern s32 D_80236608;
 extern s32 D_80236610;
 
-void func_80234DB0_code_80232008(void);
+void easePlayerSpeedScale(void);
 void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 void releaseSoundEmitterSlot(s32 *emitterSlot);
-s32 func_8016DF24_code_8015C000(void);
+s32 advanceAnimScript(void);
 void func_801701DC_code_8015C000(s32);
 s32 func_80171928_code_8015C000(void);
 s32 tryEnterMode7Move(s32);
-s32 func_802351E0_code_80232008(s32);
-s32 func_802352F8_code_80232008(s32);
+s32 handlePlayerSpeedMoveKind(s32);
+s32 handlePlayerMoveKind(s32);
 
 static inline s32 tryHurt(void) {
     if (!(playerStatusFlags & 0x2000)) {
@@ -89,7 +89,7 @@ static inline s32 tryMode4(void) {
         playerAnimId = _a; \
         playerAnimScript->m14 = -1; \
         playerAnimScript->m16 = -1; \
-        func_8016DF24_code_8015C000(); \
+        advanceAnimScript(); \
     } while (0)
 
 /* Per-frame player mode update: runs the active mode handler, plays move anims and sfx, and drains the boost meter. */ void updatePlayerModeAndMeter(void) {
@@ -100,7 +100,7 @@ static inline s32 tryMode4(void) {
     oldDir = playerMoveDir;
     moveKind = *(s32 *)((u8 *)playerNode->m114 + 0x14) & 0xF;
     playerMoveDir = 0;
-    func_8016DF24_code_8015C000();
+    advanceAnimScript();
     playerSpeed = 0xC8;
     D_80192244 = 0x190;
     decayTarget = 0;
@@ -108,11 +108,11 @@ static inline s32 tryMode4(void) {
     switch (playerMode) {
     case 2:
         if (!tryEnterMode7Move(moveKind) &&
-            !func_802351E0_code_80232008(moveKind) &&
-            !func_802352F8_code_80232008(moveKind) &&
+            !handlePlayerSpeedMoveKind(moveKind) &&
+            !handlePlayerMoveKind(moveKind) &&
             !tryHurt() &&
             !tryMode4()) {
-            func_80234DB0_code_80232008();
+            easePlayerSpeedScale();
 
             if (!(buttonsHeld & 0x400)) {
                 D_8023673C = 0;
@@ -153,17 +153,17 @@ static inline s32 tryMode4(void) {
             }
             if (!(playerStatusFlags & 0x2000)) {
                 if (buttonsHeld & 0x400000) {
-                    if (D_80236738 == 0 && D_80236740 == 0) {
+                    if (chargeActive == 0 && chargeFrames == 0) {
                         playSfxAt(0xC6, &playerNode->sfxOwner, &playerNode->pos);
-                        D_80236740 = 0x3C;
-                        D_80236738 = 1;
+                        chargeFrames = 0x3C;
+                        chargeActive = 1;
                     }
                 } else {
-                    if (D_80236738 != 0) {
+                    if (chargeActive != 0) {
                         playSfxAt(0xC5, &playerNode->sfxOwner, &playerNode->pos);
                     }
-                    D_80236740 = 0;
-                    D_80236738 = 0;
+                    chargeFrames = 0;
+                    chargeActive = 0;
                 }
             }
             if (D_8019223C > 0xA0) {
@@ -181,8 +181,8 @@ static inline s32 tryMode4(void) {
         }
         break;
     case 4:
-        if (!func_802351E0_code_80232008(moveKind)) {
-            func_802352F8_code_80232008(moveKind);
+        if (!handlePlayerSpeedMoveKind(moveKind)) {
+            handlePlayerMoveKind(moveKind);
         }
         break;
     case 6:
@@ -195,12 +195,12 @@ static inline s32 tryMode4(void) {
         break;
     case 3:
         if (tryEnterMode7Move(moveKind) ||
-            func_802351E0_code_80232008(moveKind) ||
+            handlePlayerSpeedMoveKind(moveKind) ||
             tryHurt() ||
             tryMode4()) {
             break;
         }
-        func_80234DB0_code_80232008();
+        easePlayerSpeedScale();
         D_8019223C -= 0x10;
         if (D_8019223C < 0x60) {
             D_8019223C = 0x60;
@@ -240,6 +240,6 @@ static inline s32 tryMode4(void) {
     playerMeter->m1C = D_8019223C;
     func_801701DC_code_8015C000(1);
     if (func_80171928_code_8015C000() == 0) {
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
     }
 }

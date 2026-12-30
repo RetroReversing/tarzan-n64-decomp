@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void setPlayerAnimState(s32);
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u8 playerSideFlag;
 extern u16 playerMode;
 extern void *playerAnchorNode;
@@ -22,7 +22,7 @@ extern void (*D_8023C858)(void);
         setPlayerAnimState(0x77);
     }
     anchor = playerAnchorNode;
-    timerStart = playerTimerStart;
+    timerStart = playerGrabBaseY;
     timer = *((s32 *)(((s8 *)anchor) + 0xC)) + 0xB0;
     timerLimit = playerTimerLimit;
     *((s32 *)(((s8 *)anchor) + 0xC)) = timer;
@@ -34,4 +34,3 @@ extern void (*D_8023C858)(void);
         D_8023C858();
     }
 }
-

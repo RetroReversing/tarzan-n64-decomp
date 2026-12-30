@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,4 +28,3 @@ void func_8016365C_code_8016365C(void *arg0) {
     func_8015FC1C_code_8015FC1C(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x118));
     menuIdleFrames = 0;
 }
-

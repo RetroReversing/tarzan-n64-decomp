@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern char hudRowState[];
 extern u16 dialHoldFlags;
-extern char *hudMenuInfoPtr;
+extern char *hudActiveMenuInfo;
 extern s32 hudScrollSteps;
 extern char D_80191F88[];
 extern char hudRowColors[];
@@ -27,7 +27,7 @@ void updateHudMenuScroll(void) {
     u16 color;
     s32 bits;
 
-    if (hudMenuInfoPtr != NULL) {
+    if (hudActiveMenuInfo != NULL) {
         bits = *(u8 *)(hudRowState + 5);
         row = hudRowColors;
         do {
@@ -41,36 +41,36 @@ void updateHudMenuScroll(void) {
             bits = bits >> 1;
         } while ((s32)row < (s32)(hudRowColors + 0xF0));
         if (dialHoldFlags & 1) {
-            scroll = ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset;
+            scroll = ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset;
             if (scroll < 0) {
-                ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset = scroll + 0x100;
+                ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset = scroll + 0x100;
             } else {
-                ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset = 0;
+                ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset = 0;
             }
             goto block_19;
         }
         if (hudScrollSteps < 0) {
-            scrollPrev = ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset;
+            scrollPrev = ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset;
             if (scrollPrev >= -0x7FF) {
-                ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset = scrollPrev - 0x100;
+                ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset = scrollPrev - 0x100;
                 goto block_19;
             }
             goto block_20;
         }
-        scrollNow = ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset;
+        scrollNow = ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset;
         if (scrollNow < 0) {
-            ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset = scrollNow + 0x100;
+            ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset = scrollNow + 0x100;
         } else {
-            ((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset = 0;
+            ((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset = 0;
         }
         hudScrollSteps -= 1;
 block_19:
-        if (((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset < -0x7FF) {
+        if (((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset < -0x7FF) {
 block_20:
-            ((HudMenuInfo *) hudMenuInfoPtr)->rows = NULL;
+            ((HudMenuInfo *) hudActiveMenuInfo)->rows = NULL;
         } else {
-            ((HudMenuInfo *) hudMenuInfoPtr)->rows = D_80191F88;
+            ((HudMenuInfo *) hudActiveMenuInfo)->rows = D_80191F88;
         }
-        ((HudMenuInfo *) hudMenuInfoPtr)->scrollPos = (s16)((((HudMenuInfo *) hudMenuInfoPtr)->scrollOffset >> 1) & 0xFFF);
+        ((HudMenuInfo *) hudActiveMenuInfo)->scrollPos = (s16)((((HudMenuInfo *) hudActiveMenuInfo)->scrollOffset >> 1) & 0xFFF);
     }
 }

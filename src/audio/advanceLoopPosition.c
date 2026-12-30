@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u8 pad0;
     u8 loopEnabled;
@@ -15,12 +15,12 @@ typedef struct {
 } LoopPos;
 
 f64 truncToU32Float();
-extern f64 D_80064D40;
-extern f64 D_80064D48;
-extern f64 D_80064D50;
-extern f64 D_80064D58;
+extern f64 f64Fixed16_16Scale;
+extern f64 f64U32BiasLoop;
+extern f64 f64Pow2_32LoopFix;
+extern f64 f64U32BiasLoopLen;
 extern f64 D_80064D60;
-extern f64 D_80064D68;
+extern f64 f64Pow2_32StartFix;
 extern f64 D_80064D70;
 extern f64 D_80064D78;
 
@@ -50,12 +50,12 @@ void advanceLoopPosition(LoopPos *obj, s32 frames) {
 
     loopLen = obj->loopLen;
     frameCount = frames & 0xFFFF;
-    step = (f64) ((obj->speed * frameCount)) * D_80064D40;
+    step = (f64) ((obj->speed * frameCount)) * f64Fixed16_16Scale;
     if ((loopLen) && ((obj->loopEnabled != 0) || (obj->playOnce == 0))) {
         loopEndRaw = obj->loopStart + loopLen;
         loopEnd = (f64) loopEndRaw;
         if (loopEndRaw < 0) {
-            loopEnd += D_80064D48;
+            loopEnd += f64U32BiasLoop;
         }
         if (truncToU32Float(obj->pos) <= loopEnd) {
             loopLenB = obj->loopLen;
@@ -63,7 +63,7 @@ void advanceLoopPosition(LoopPos *obj, s32 frames) {
             loopEndRawB += loopLenB;
             loopEndF = (f64) loopEndRawB;
             if (0 > loopEndRawB) {
-                loopEndF += D_80064D50;
+                loopEndF += f64Pow2_32LoopFix;
             }
             pos = obj->pos;
             newPos = pos + step;
@@ -74,7 +74,7 @@ void advanceLoopPosition(LoopPos *obj, s32 frames) {
                 loopLenF = (f64) loopLenB;
                 step = step - (loopEndF - pos);
                 if (loopLenB < 0) {
-                    loopLenF += D_80064D58;
+                    loopLenF += f64U32BiasLoopLen;
                 }
                 wrapCount = truncToU32Float(step / loopLenF);
                 loopLenC = obj->loopLen;
@@ -86,7 +86,7 @@ void advanceLoopPosition(LoopPos *obj, s32 frames) {
                 startRaw = obj->loopStart;
                 startF = (f64) startRaw;
                 if (startRaw < 0) {
-                    startF += D_80064D68;
+                    startF += f64Pow2_32StartFix;
                 }
                 obj->pos = (f64) (startF + step);
                 return;
@@ -112,4 +112,3 @@ block_19:
     }
     obj->pos = nextPos;
 }
-

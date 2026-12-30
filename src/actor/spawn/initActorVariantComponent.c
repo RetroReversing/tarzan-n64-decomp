@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,7 +15,7 @@ void attachToOwner(void *);
 void *initTaggedComponent(s32, void *);
 void updateMirroredComponent(void *, s32);
 extern s32 assetBlockBase;
-extern void *pendingActorList;
+extern void *pendingActorListHead;
 extern M2C_UNK func_8024665C_code_80240000_112060;
 extern M2C_UNK updateActorContactAndCull;
 extern M2C_UNK updateTimedEnemyActor;
@@ -69,10 +69,9 @@ void initActorVariantComponent(void *actor) {
         M2C_FIELD(owner, u16 *, 0xE) = (u16)(M2C_FIELD(owner, u16 *, 0xE) | 0x200);
         M2C_FIELD(actor, s16 *, 0x48) = 0;
         updateMirroredComponent(actor, 0);
-        addToListHead(&pendingActorList, actor);
+        addToListHead(&pendingActorListHead, actor);
     }
     if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
         freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* adapted from similar verified C in tryEnterMode23 in TARZAN (matched), with its names changed by decompdecomp */
 extern u16 playerMode;
 extern s32 playerTagCooldown;
@@ -18,4 +18,3 @@ extern void (*D_8023C918)(void);
     }
     return 0;
 }
-

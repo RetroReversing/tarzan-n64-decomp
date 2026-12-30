@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
 extern u16 targetMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern void *playerAnimScript;
 extern u16 prevPlayerMode;
 extern void (*D_8023C970)(void);
@@ -23,7 +23,7 @@ typedef struct {
     if (playerStatusFlags & 0xF000) {
         return 0;
     }
-    if ((playerInputFlags & 0x800) || !(buttonsPressed & 0x200000)) {
+    if ((playerContactFlags & 0x800) || !(buttonsPressed & 0x200000)) {
         return 0;
     }
     ((Rec_D_80192264 *)playerAnimScript)->m1E &= 0xFEFF;
@@ -53,4 +53,3 @@ typedef struct {
     }
     return 0;
 }
-

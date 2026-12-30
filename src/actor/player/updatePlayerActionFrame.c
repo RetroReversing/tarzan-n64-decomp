@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void updatePlayerTargetFeedback(void);
 void spawnActor(s32, s32, s32, s32, s32);
 s32 advanceAnimScript(void);
@@ -9,7 +9,7 @@ void func_8023232C_code_80232010(void);
 void func_80232B38_code_80232010(void);
 void func_80233730_code_80232010(void);
 extern s32 buttonsHeld;
-extern void *D_800E451C;
+extern void *playerActor;
 extern s32 D_8019218C;
 extern u16 playerMode;
 extern void *playerAnimScript;
@@ -39,11 +39,10 @@ void updatePlayerActionFrame(void) {
         }
         return;
     case 8:
-        if (D_800E451C != NULL) {
-            *(s16 *)((s8 *)D_800E451C + 0x48) = 7;
+        if (playerActor != NULL) {
+            *(s16 *)((s8 *)playerActor + 0x48) = 7;
         }
-        D_800E451C = NULL;
+        playerActor = NULL;
         break;
     }
 }
-

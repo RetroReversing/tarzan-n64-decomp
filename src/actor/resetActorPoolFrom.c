@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void buildFreeActorList(void);
 extern s32 actorPool;
 extern u16 actorPoolCount;
@@ -27,4 +27,3 @@ void resetActorPoolFrom(void) {
     }
     buildFreeActorList();
 }
-

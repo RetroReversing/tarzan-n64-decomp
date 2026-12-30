@@ -80,7 +80,7 @@ extern s8 playerSideFlag;
 extern UnkStruct21C8 *playerNode;
 extern UnkStruct21E0 *playerAnchorNode;
 extern UnkStruct2264 *playerAnimScript;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHitSoundHandle;
 extern UnkStruct42 *D_801922B8;
 extern s32 D_80192310;
 
@@ -171,10 +171,10 @@ extern s32 D_80192310;
                     playSfxAt(playerAnimScript->cmds[playerAnimScript->idx].param, NULL, NULL);
                     break;
                 case 0x800B:
-                    playSfxAt(playerAnimScript->cmds[playerAnimScript->idx].param, &hitSoundEmitterSlot, playerNode->unk14);
+                    playSfxAt(playerAnimScript->cmds[playerAnimScript->idx].param, &playerHitSoundHandle, playerNode->unk14);
                     break;
                 case 0x800C:
-                    releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+                    releaseSoundEmitterSlot(&playerHitSoundHandle);
                     break;
                 case 0x800E:
                     playerNode->unk75 = ~playerNode->unk75;

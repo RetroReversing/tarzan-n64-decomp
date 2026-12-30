@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102DD0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,19 +22,18 @@ s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-void updateActorOnTrack(s8 *arg0) {
-    void *temp_s0;
+/* Steps an actor along its track, flips its direction flags when stepping reports code 7, steers its motion, and frees it once it leaves the play area. */ void updateActorOnTrack(s8 *actor) {
+    void *track;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        if (stepActorTrack(arg0) == 7) {
-            M2C_FIELD(temp_s0, u8 *, 0x75) = (u8) ~M2C_FIELD(temp_s0, u8 *, 0x75);
-            M2C_FIELD(temp_s0, u16 *, 0xA2) = (u16) (M2C_FIELD(temp_s0, u16 *, 0xA2) ^ 0x800);
+    track = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (track != NULL) {
+        if (stepActorTrack(actor) == 7) {
+            M2C_FIELD(track, u8 *, 0x75) = (u8) ~M2C_FIELD(track, u8 *, 0x75);
+            M2C_FIELD(track, u16 *, 0xA2) = (u16) (M2C_FIELD(track, u16 *, 0xA2) ^ 0x800);
         }
-        steerActorMotion(arg0, 0);
+        steerActorMotion(actor, 0);
     }
-    if (isActorOutOfBounds(arg0) != 0) {
-        freeActor(arg0);
+    if (isActorOutOfBounds(actor) != 0) {
+        freeActor(actor);
     }
 }
-

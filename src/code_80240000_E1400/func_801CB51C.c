@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -94,7 +94,7 @@ extern SinCos angleCosTable[];
 extern s32 assetBlockBase;
 extern s32 cameraState;
 extern u8 *playerNode;
-extern Actor *trackedActor;
+extern Actor *cameraTrackedActor;
 
 void func_801CB51C(Actor *arg0) {
     Comp10 *comp;
@@ -105,21 +105,21 @@ void func_801CB51C(Actor *arg0) {
     if (comp != NULL) {
         switch (comp->state) {
         case 0:
-            if (trackedActor != NULL) {
+            if (cameraTrackedActor != NULL) {
                 pos.x = arg0->body->pos.x;
                 pos.y = arg0->body->pos.y;
                 pos.z = arg0->body->pos.z + 0x3E8;
                 if (func_80168A40_code_8015C000(&pos, (Vec3 *)(playerNode + 0x14)) != 0) {
                     comp->state = 2;
-                    comp->unk70->pos = trackedActor->body->pos;
+                    comp->unk70->pos = cameraTrackedActor->body->pos;
                     comp->unk70->flagsE |= 0x8000;
                 }
             }
             break;
         case 2: {
             s32 dx, dy, dz;
-            if (trackedActor != NULL) {
-                func_80168254_code_8015C000(&trackedActor->body->pos, &comp->unk74, (u8 *)comp + 0x10, &comp->unk70->pos);
+            if (cameraTrackedActor != NULL) {
+                func_80168254_code_8015C000(&cameraTrackedActor->body->pos, &comp->unk74, (u8 *)comp + 0x10, &comp->unk70->pos);
             }
             dx = comp->unk70->pos.x - comp->unk74.x;
             dy = comp->unk70->pos.y - comp->unk74.y;
@@ -318,4 +318,3 @@ void func_801CB51C(Actor *arg0) {
         freeActor(arg0);
     }
 }
-

@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "common_code_801E38B8_103144.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,21 +25,21 @@ extern void *activeActorList;
 extern s32 assetBlockBase;
 extern M2C_UNK updateSprayTargetAlt;
 
-void finishActorSpawn(void *arg0) {
-    void *temp_s1;
+/* Finishes spawning an actor: points its component at the asset block, attaches it, adds the actor to the active list, and frees the actor if its state flag is set. */
+void finishActorSpawn(void *actor) {
+    void *component;
 
-    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s1 != NULL) {
-        M2C_FIELD(temp_s1, s32 *, 0x10) = (s32) (assetBlockBase + 0x3234);
-        attachToOwner(temp_s1);
-        M2C_FIELD(temp_s1, s16 *, 0xA6) = 1;
-        initTaggedComponent((s32) arg0, (unsigned char *)(&updateSprayTargetAlt) + 0xC0);
-        addToListHead(&activeActorList, arg0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = 1;
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBlockBase + 0x3234);
+        attachToOwner(component);
+        M2C_FIELD(component, s16 *, 0xA6) = 1;
+        initTaggedComponent((s32) actor, (unsigned char *)(&updateSprayTargetAlt) + 0xC0);
+        addToListHead(&activeActorList, actor);
+        M2C_FIELD(actor, s32 *, 0x4C) = 1;
+        M2C_FIELD(actor, s32 *, 0x50) = 0;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 queueFileLoadForEntry(s32, void *, void *);
 s32 queueIdleEntryLoad(void *);
 s32 findFreeBlock(s32, s32);
@@ -8,7 +8,7 @@ s32 attachFileLoadRequest(s32, void *);
 s32 calcObjectLoadSize(void);
 s32 initAssetObject(void *, s32);
 s32 initSpriteBatch(void *);
-extern s32 D_800867A4;
+extern s32 quadBlockHeapHead;
 extern void attachObjectLoadRequest(void);
 
 /* Advances an object's load: if the heap can take the staged size, frees the staging block and marks obj as pending (-1). Otherwise it sets up the load record, starts the load callback, and stores the returned handle in obj+8. */ void updateObjectLoad(s32 block, void *obj) {
@@ -17,7 +17,7 @@ extern void attachObjectLoadRequest(void);
     s32 pendingId;
 
     pendingId = -1;
-    heapCfg = &D_800867A4;
+    heapCfg = &quadBlockHeapHead;
     if (findFreeBlock((calcObjectLoadSize() + 3) >> 2, *heapCfg) == 0) {
         heapFreeBlock(block, heapCfg - 1);
         *(s32 *)((u8 *)obj + 8) = pendingId;
@@ -30,4 +30,3 @@ extern void attachObjectLoadRequest(void);
         *(s32 *)((u8 *)obj + 8) = queueFileLoadForEntry(*(s32 *)obj, &attachObjectLoadRequest, obj);
     }
 }
-

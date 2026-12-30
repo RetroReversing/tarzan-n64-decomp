@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioVoiceSetup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -7,7 +7,7 @@
 #endif
 
 extern f64 twoPow32;
-extern s32 audioVoices;
+extern s32 audioVoiceBase;
 
 /* Resets audio voice record voiceId and copies the sample descriptor (start, cursor, end, loop) into it; resetGain requests a gain reset. */
 void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
@@ -23,7 +23,7 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
     void *flagsRecord;
     s32 voiceByteOff;
 
-    voice = (void *)(audioVoices + ((voiceId & 0xFFFF) * 0x68));
+    voice = (void *)(audioVoiceBase + ((voiceId & 0xFFFF) * 0x68));
     M2C_FIELD(voice, s16 *, 4) = 0x1000;
     M2C_FIELD(voice, s8 *, 0) = 0;
     M2C_FIELD(voice, s16 *, 2) = 0;
@@ -37,7 +37,7 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
     M2C_FIELD(voice, s16 *, 0x44) = 0;
     M2C_FIELD(voice, s16 *, 0x46) = 0;
     if (resetGain & 0xFF) {
-        s32 base = audioVoices;
+        s32 base = audioVoiceBase;
         gainRecord = (void *)((voiceId * 0x68) + base);
         M2C_FIELD(gainRecord, s16 *, 0x20) = 0;
         M2C_FIELD(gainRecord, s16 *, 0x22) = 0;
@@ -45,7 +45,7 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
         M2C_FIELD(gainRecord, s16 *, 0x28) = 0x14;
     }
     {
-        s32 base = audioVoices;
+        s32 base = audioVoiceBase;
         voiceByteOff = voiceId * 0x68;
         descVoice = (void *)(voiceByteOff + base);
     }
@@ -63,16 +63,15 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
     M2C_FIELD(descVoice, s32 *, 0x34) = (s32) M2C_FIELD(desc, s32 *, 0x10);
     M2C_FIELD(descVoice, s32 *, 0x38) = (s32) M2C_FIELD(desc, s32 *, 0x14);
     M2C_FIELD(descVoice, u8 *, 0x5D) = (u8) M2C_FIELD(desc, u8 *, 0x18);
-    loopVoice = (void *)(voiceByteOff + audioVoices);
+    loopVoice = (void *)(voiceByteOff + audioVoiceBase);
     loopLength = M2C_FIELD(loopVoice, s32 *, 0x38);
     if ((loopLength == 0) || (loopRemain = M2C_FIELD(loopVoice, s32 *, 0x30) - (M2C_FIELD(loopVoice, s32 *, 0x34) + loopLength), M2C_FIELD(loopVoice, u32 *, 0x3C) = loopRemain, ((loopRemain < 0xAU) != 0))) {
         M2C_FIELD(loopVoice, u32 *, 0x3C) = 0U;
     }
     if ((M2C_FIELD(desc, s32 *, 4) & 0xF0000000) != 0x80000000) {
-        s32 base = audioVoices;
+        s32 base = audioVoiceBase;
         s32 offset = voiceId * 0x68;
         flagsRecord = (void *)(offset + base);
         M2C_FIELD(flagsRecord, u16 *, 2) = (u16) (M2C_FIELD(flagsRecord, u16 *, 2) | 1);
     }
 }
-

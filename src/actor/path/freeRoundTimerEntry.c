@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ M2C_UNK freeEntryById(M2C_UNK);                     /* extern */
 /* Frees the round timer entry (id 0x1017) when a timed round ends or an actor state machine resets. */ void freeRoundTimerEntry(void) {
     freeEntryById(0x1017);
 }
-

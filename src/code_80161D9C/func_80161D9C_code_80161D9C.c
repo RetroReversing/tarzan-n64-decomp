@@ -4,22 +4,22 @@ u32 Rand_Range(u32);
 s32 drawHighScoreTable(void);
 void fadeOutDialogScene(s32 *);
 s32 func_80026D50(s32);
-void func_8016274C_code_8016274C(s32);
+void startSceneFadeOut(s32);
 void *playSfxAt(s32, void **, void *);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 void startScreenFade(u16, s16);
-void func_801613B4_code_801613B4(u8 *);
-void func_80161454_code_80161454(u8 *);
+void setSelectedBonusEntry(u8 *);
+void resetBonusProgressRecord(u8 *);
 
 extern s32 animSceneEntry;
 extern s32 D_80166EE4[];
 extern s32 D_80166EEC[];
 extern s32 D_801677A0;
 extern s32 D_801677A4;
-extern s32 D_8016DC38;
+extern s32 screenFadeState;
 extern s32 D_80171ED8;
 extern s32 D_80172140;
-extern s32 D_80174748;
+extern s32 sceneFadeTimer;
 extern void *activeViewDesc;
 extern u16 screenFadeFlags;
 extern s16 screenFadeTimer;
@@ -44,7 +44,7 @@ void func_80161D9C_code_80161D9C(s32 arg0) {
     if (arg0 != 0) {
         D_801677A0 = 0;
         if (D_80171ED8 != 0) {
-            func_80161454_code_80161454(sp20);
+            resetBonusProgressRecord(sp20);
             src = sp20;
             dst = tarzanAFileBuf + 2;
             do {
@@ -86,7 +86,7 @@ mode = D_80171ED8 ? (D_801677A4 ? 2 : 1) : 0; state = func_80026D50(mode);
                 D_801677A4 = 0;
             } else {
                 D_801677A0 = 1;
-                func_8016274C_code_8016274C(0);
+                startSceneFadeOut(0);
             }
             break;
         case 0x65:
@@ -98,17 +98,17 @@ mode = D_80171ED8 ? (D_801677A4 ? 2 : 1) : 0; state = func_80026D50(mode);
                     *d++ = *s++;
                 } while ((u32)d < (u32)(spA0 + 0x80));
             }
-            func_801613B4_code_801613B4(spA0);
+            setSelectedBonusEntry(spA0);
             startScreenFade(2, 0x80);
             fadeOutDialogScene(&animSceneEntry);
-            D_8016DC38 = 1;
-            D_80174748 = 0x82;
+            screenFadeState = 1;
+            sceneFadeTimer = 0x82;
             playSfxAt(D_80166EEC[Rand_Range(3)], NULL, NULL);
             D_80172140 = 0x28;
             break;
         case 0x66:
             D_801677A0 = 3;
-            func_8016274C_code_8016274C(0);
+            startSceneFadeOut(0);
             break;
         case 0x6E:
             D_801677A4 = 1;

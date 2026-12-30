@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { u8 used; u8 name[17]; char code[5]; } PakEntry;
 
 s32 decodePakName(u8 *arg0, u8 *arg1, s32 arg2);
@@ -16,11 +16,11 @@ extern s8 pakSlot;
 extern s8 pakProbeFailed;
 extern s32 D_80069A40;
 extern s32 D_80069A44;
-extern s32 D_80069A48;
-extern s8 D_80069A4C;
+extern s32 pakFreeBytes;
+extern s8 pakFreeBlocks;
 extern char D_80069A50[];
-extern u8 D_80069A54[];
-extern u8 D_80069A58[];
+extern u8 sPakNoteGameId[];
+extern u8 sPakNoteCompanyCode[];
 extern u8 D_80069A5E[];
 extern PakEntry pakEntries[];
 extern char uniqueCode[];
@@ -64,7 +64,7 @@ s32 updatePakIndex(void) {
             if (pakResult != 0) {
                 pakIndexState = 7;
             } else {
-                queuePakCommand(4, (s32)((pakSlot * 0x68) + pakSlotInfo), (s32)&D_80069A48, 0, 0, 0, 0, 0);
+                queuePakCommand(4, (s32)((pakSlot * 0x68) + pakSlotInfo), (s32)&pakFreeBytes, 0, 0, 0, 0, 0);
                 pakIndexState = 3;
             }
         }
@@ -114,8 +114,8 @@ s32 updatePakIndex(void) {
                     do {
                         for (i = 0; i < 16; i++) {
                             if (pakEntries[i].used != 0 &&
-                                *(u32 *)(D_80069A54 + (i << 5)) == 0x4E544145 &&
-                                *(u16 *)(D_80069A58 + (i << 5)) == 0x3532 &&
+                                *(u32 *)(sPakNoteGameId + (i << 5)) == 0x4E544145 &&
+                                *(u16 *)(sPakNoteCompanyCode + (i << 5)) == 0x3532 &&
                                 stringCompare(pakEntries[i].code, uniqueCode) == 0) {
                                 break;
                             }
@@ -131,7 +131,7 @@ s32 updatePakIndex(void) {
         }
         break;
     case 6:
-        D_80069A4C = D_80069A48 / 256;
+        pakFreeBlocks = pakFreeBytes / 256;
         pakIndexState = 0;
         done = 1;
         break;
@@ -148,4 +148,3 @@ s32 updatePakIndex(void) {
 
     return done;
 }
-

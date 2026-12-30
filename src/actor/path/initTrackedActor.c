@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void *initTaggedComponent(void *a, void *b);
 s32 freeActor(void *a);
 void stepActorTrack(void *a);
-extern char D_8005B140[];
+extern char gEffectMotionTemplate[];
 extern u16 D_80173770[];
-extern char D_80173858[];
+extern char effectTagDesc[];
 
 typedef struct {
     char pad0[0x4];
@@ -66,12 +66,12 @@ void initTrackedActor(Obj *actor) {
 
     track = actor->m38;
     if (track != NULL) {
-        track->m10 = D_8005B140;
+        track->m10 = gEffectMotionTemplate;
         track->mA6 = 3;
         actor->m38->mE |= 0x1000;
         actor->m48 = 1;
         actor->m4A = 0;
-        component = initTaggedComponent(actor, D_80173858);
+        component = initTaggedComponent(actor, effectTagDesc);
         if (component != NULL) {
             component->m16 = __builtin_abs(track->m14) % 24;
             stepActorTrack(actor);

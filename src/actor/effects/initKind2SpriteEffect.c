@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #define FLD(p, T, off) (*(T *)((unsigned char *)(p) + (off)))
 
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 void func_8000BEA4(void *);
 s32 func_8000E9FC(void *, void *);
 void func_8000EBA4(s32, s32);
@@ -25,7 +25,7 @@ void *__repair_phase_v1;
 
     FLD(actor, short, 0x3E) = 0x280;
     FLD(FLD(actor, void *, 0x38), short, 0xA6) = 0;
-    effect = func_8000B464(actor, 0xC8, 0x10000000);
+    effect = spawnComponent(actor, 0xC8, 0x10000000);
     if (effect != NULL) {
         FLD(effect, s32, 0x54) = 0;
         __repair_phase_storage.pointer = FLD(actor, void *, 0x38);
@@ -52,4 +52,3 @@ void *__repair_phase_v1;
     }
     func_8000B3E8(D_8009ED00, actor);
 }
-

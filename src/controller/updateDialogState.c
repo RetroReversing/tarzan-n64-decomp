@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern unsigned char D_800DD224;
 s32 startScreenFade();
 s32 fadeOutDialogScene();
 s32 resetRumbleState();
 s32 resetPlayerAndHud();
-extern s32 D_8009E7F0;
+extern s32 screenFadeStageCount;
 extern u16 screenFadeFlags;
 extern s16 screenFadeTimer;
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern char hudRowState[];
-extern u16 D_800DD22C;
+extern u16 dialogInputFlags;
 extern u16 dialHoldFlags;
 extern u8 coinCount;
 extern char animSceneEntry[];
@@ -28,7 +28,7 @@ extern s32 dialHoldTimer;
         }
         return;
     case 8:
-        if (D_800DD22C & 0x8000) {
+        if (dialogInputFlags & 0x8000) {
             fadeOutDialogScene(animSceneEntry);
             resetRumbleState();
             startScreenFade(2, 0xB4);
@@ -38,25 +38,25 @@ extern s32 dialHoldTimer;
         }
         break;
     case 10:
-        if ((screenFadeTimer == 0) && (D_8009E7F0 >= 4)) {
-            if ((D_800DD22C & 0x8002) == 0x8002) {
+        if ((screenFadeTimer == 0) && (screenFadeStageCount >= 4)) {
+            if ((dialogInputFlags & 0x8002) == 0x8002) {
                 goto block_25;
             }
-            if ((D_800DD22C & 0x8001) == 0x8001) {
+            if ((dialogInputFlags & 0x8001) == 0x8001) {
                 goto block_19;
             }
-            if (!(D_800DD21C & 0x100)) {
+            if (!(gCheatFlags & 0x100)) {
                 newCoinCount = coinCount - 1;
                 coinCount = newCoinCount;
                 if ((s8) newCoinCount < 0) {
-                    D_800DD22C = 0x8080;
+                    dialogInputFlags = 0x8080;
                 }
             }
-            if ((D_800DD22C & 0x8001) != 0x8001) {
+            if ((dialogInputFlags & 0x8001) != 0x8001) {
                 goto set_1e;
             }
 block_19:
-            if (D_800DD21C & 2) {
+            if (gCheatFlags & 2) {
                 D_800DD224 = (u8) (D_800DD224 | 0xF);
             }
 block_25:
@@ -74,7 +74,7 @@ set_1e:
             return;
         }
         {
-            u16 *pressedFlags = &D_800DD22C;
+            u16 *pressedFlags = &dialogInputFlags;
 
             if ((*pressedFlags & 0x8080) == 0x8080) {
                 dialHoldFlags |= 0x10;
@@ -88,4 +88,3 @@ set_1e:
         break;
     }
 }
-

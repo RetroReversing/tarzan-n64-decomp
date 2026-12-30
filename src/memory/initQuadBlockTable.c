@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 *allocQuadBlock();
 extern s32 quadBlockCursor;
 extern s32 quadBlockFreeCount;
 extern s32 *quadBlockTable;
 extern char quadBlockHeap[];
-extern s32 D_800A5A58;
+extern s32 quadBlockSweepIndex;
 extern u32 quadBlockCount;
 
 /* Sets the quad block count to 0x400, allocates a zeroed pointer table for it, and resets the cursors. */ void initQuadBlockTable(void) {
@@ -30,6 +30,5 @@ extern u32 quadBlockCount;
     }
     quadBlockCursor = 0;
     quadBlockFreeCount = 0;
-    D_800A5A58 = 0;
+    quadBlockSweepIndex = 0;
 }
-

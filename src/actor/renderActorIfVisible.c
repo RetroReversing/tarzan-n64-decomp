@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,21 +25,21 @@ M2C_UNK func_80015CC0(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 isBoundingBoxVisible(void *);    /* extern */
 RetStruct *transformActorToView(void *, void *);     /* extern */
 extern s16 depthBias;
-extern s16 D_8005B4DA;
+extern s16 actorDrawGate;
 extern M2C_UNK D_8005B4E4;
-extern s32 D_8005B4F8;
-extern s32 D_8005B4FC;
-extern s32 D_8005B500;
-extern volatile s32 D_80065360;
-extern s32 D_80065364;
-extern s32 D_80065368;
-extern s16 D_80065370;
-extern s16 D_80065372;
-extern s16 D_80065374;
+extern s32 actorViewPosX;
+extern s32 visibilityViewOffsetY;
+extern s32 actorCamRelZ;
+extern volatile s32 actorCamOffsetX;
+extern s32 actorCamOffsetY;
+extern s32 renderActorCamRelZ;
+extern s16 actorCamOffsetXS16;
+extern s16 actorCamOffsetYS16;
+extern s16 renderActorCamRelZS16;
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ;
-extern Vec3 lastActorPosX;
+extern s32 camTargetSlots;
+extern Vec3 lastActorPos;
 extern void *lastViewMatrix;
 
 /* Draws an actor's render entry if its bounding box is on screen: first computes the actor's offset from the camera target,
@@ -50,29 +50,29 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
 
     if (M2C_FIELD(entry, u16 *, 0xA) & 1) {
         s32 dx;
-        D_80065370 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
-        D_80065372 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
-        D_80065374 = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
-        D_80065360 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
-        dx = D_80065360;
-        D_80065364 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
-        D_80065368 = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
+        actorCamOffsetXS16 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
+        actorCamOffsetYS16 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
+        renderActorCamRelZS16 = M2C_FIELD(actor, s32 *, 0x28) - camTargetSlots;
+        actorCamOffsetX = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
+        dx = actorCamOffsetX;
+        actorCamOffsetY = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
+        renderActorCamRelZ = M2C_FIELD(actor, s32 *, 0x28) - camTargetSlots;
         lastViewMatrix = (s8 *)cam + 0x68;
-        D_8005B4F8 = ((M2C_FIELD(cam, s16 *, 0x68) * dx) + (M2C_FIELD(cam, s16 *, 0x6A) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x6C) * D_80065368)) >> 0xC;
-        D_8005B4FC = ((M2C_FIELD(cam, s16 *, 0x6E) * dx) + (M2C_FIELD(cam, s16 *, 0x70) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x72) * D_80065368)) >> 0xC;
-        D_8005B500 = ((M2C_FIELD(cam, s16 *, 0x74) * dx) + (M2C_FIELD(cam, s16 *, 0x76) * D_80065364) + (M2C_FIELD(cam, s16 *, 0x78) * D_80065368)) >> 0xC;
-        D_8005B4F8 += M2C_FIELD(cam, s32 *, 0x7C);
-        D_8005B4FC += M2C_FIELD(cam, s32 *, 0x80);
-        D_8005B500 += M2C_FIELD(cam, s32 *, 0x84);
+        actorViewPosX = ((M2C_FIELD(cam, s16 *, 0x68) * dx) + (M2C_FIELD(cam, s16 *, 0x6A) * actorCamOffsetY) + (M2C_FIELD(cam, s16 *, 0x6C) * renderActorCamRelZ)) >> 0xC;
+        visibilityViewOffsetY = ((M2C_FIELD(cam, s16 *, 0x6E) * dx) + (M2C_FIELD(cam, s16 *, 0x70) * actorCamOffsetY) + (M2C_FIELD(cam, s16 *, 0x72) * renderActorCamRelZ)) >> 0xC;
+        actorCamRelZ = ((M2C_FIELD(cam, s16 *, 0x74) * dx) + (M2C_FIELD(cam, s16 *, 0x76) * actorCamOffsetY) + (M2C_FIELD(cam, s16 *, 0x78) * renderActorCamRelZ)) >> 0xC;
+        actorViewPosX += M2C_FIELD(cam, s32 *, 0x7C);
+        visibilityViewOffsetY += M2C_FIELD(cam, s32 *, 0x80);
+        actorCamRelZ += M2C_FIELD(cam, s32 *, 0x84);
         viewRec = (RetStruct *)&D_8005B4E4;
     } else {
         viewRec = transformActorToView(actor, cam);
     }
     lastViewMatrix = viewRec;
-    lastActorPosX = viewRec->pos;
+    lastActorPos = viewRec->pos;
     depthBias = 0;
     visible = isBoundingBoxVisible((s8 *)entry + (M2C_FIELD(entry, s32 *, 0xC) + 0xC));
-    if ((visible != 0) && (D_8005B4DA < 0)) {
+    if ((visible != 0) && (actorDrawGate < 0)) {
         if (visible & 6) {
             if (M2C_FIELD(entry, u16 *, 8) == 2) {
                 func_80015314(entry, 0x800);
@@ -88,4 +88,3 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
         }
     }
 }
-

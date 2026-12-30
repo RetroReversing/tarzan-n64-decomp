@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
 extern void *playerAnchorNode;
@@ -29,7 +29,7 @@ extern void (*D_8023C870)(void);
         return 1;
     }
     if (buttonsHeld & 0x400) {
-        if ((*(s32 *)((s8 *)playerAnchorNode + 0xC) - playerTimerStart) < (playerTimerLimit - 0xB0)) {
+        if ((*(s32 *)((s8 *)playerAnchorNode + 0xC) - playerGrabBaseY) < (playerTimerLimit - 0xB0)) {
             prevPlayerMode = playerMode;
             playerMode = 0x26;
             D_8023C868();
@@ -38,4 +38,3 @@ extern void (*D_8023C870)(void);
     }
     return 0;
 }
-

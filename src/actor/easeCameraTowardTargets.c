@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ[];
+extern s32 camTargetSlots[];
 extern s16 camPitch;
 extern s16 camYaw;
 extern s16 D_800866A4;
@@ -21,22 +21,21 @@ s32 angleDelta(s32, s32);
 
     deltaA = (targetA - camTargetPosX) >> 2;
     deltaB = (targetB - camTargetPosY) >> 2;
-    deltaSlot0 = (targetSlot0 - camTargetPosZ[0]) >> 2;
-    deltaSlot1 = (targetSlot1 - camTargetPosZ[1]) >> 2;
-    deltaSlot2 = (targetSlot2 - camTargetPosZ[2]) >> 2;
-    deltaSlot3 = (targetSlot3 - camTargetPosZ[3]) >> 2;
+    deltaSlot0 = (targetSlot0 - camTargetSlots[0]) >> 2;
+    deltaSlot1 = (targetSlot1 - camTargetSlots[1]) >> 2;
+    deltaSlot2 = (targetSlot2 - camTargetSlots[2]) >> 2;
+    deltaSlot3 = (targetSlot3 - camTargetSlots[3]) >> 2;
     deltaPitch = angleDelta(camPitch, targetPitch) >> 2;
     deltaYaw = angleDelta(camYaw, targetYaw) >> 2;
     deltaRoll = angleDelta(D_800866A4, targetRoll) >> 2;
     camTargetPosX += deltaA;
     camTargetPosY += deltaB;
-    camTargetPosZ[0] += deltaSlot0;
-    camTargetPosZ[1] += deltaSlot1;
-    camTargetPosZ[2] += deltaSlot2;
-    camTargetPosZ[3] += deltaSlot3;
+    camTargetSlots[0] += deltaSlot0;
+    camTargetSlots[1] += deltaSlot1;
+    camTargetSlots[2] += deltaSlot2;
+    camTargetSlots[3] += deltaSlot3;
     camPitch = (s16) ((u16) camPitch + deltaPitch);
     camYaw = (s16) ((u16) camYaw + deltaYaw);
     D_800866A4 = (s16) ((u16) D_800866A4 + deltaRoll);
     return deltaA | deltaB | deltaSlot0 | deltaSlot1 | deltaSlot2 | deltaSlot3 | deltaPitch | deltaYaw | deltaRoll;
 }
-

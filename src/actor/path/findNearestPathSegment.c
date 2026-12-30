@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct { s32 x, y, z, w; } Vec4;
 typedef struct { s32 x, y, z; char padC[0x10]; } PathNode;
 typedef struct { char pad0[0xC]; char *mC; s32 m10; s32 m14; Vec4 m18; } PathFollower;
@@ -38,4 +38,3 @@ s32 findNearestPathSegment(PathFollower *follower, void *point) {
     follower->m10 = bestDist;
     return bestIndex;
 }
-

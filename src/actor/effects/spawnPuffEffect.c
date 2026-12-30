@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ typedef struct {
 
 s32 Rand_Range(s32);
 s32 func_8000B3E8();
-void *func_8000B464();
+void *spawnComponent();
 s32 func_8000BEA4();
 s32 func_8000E9FC();
 extern s32 assetBlockBase;
@@ -39,7 +39,7 @@ void spawnPuffEffect(void *owner) {
     void *ownerPos;
 
     M2C_FIELD(M2C_FIELD(owner, void **, 0x38), s32 *, 0x6C) = -0x40;
-    effect = func_8000B464(owner, 0x4C, 0x10000000);
+    effect = spawnComponent(owner, 0x4C, 0x10000000);
     if (effect != NULL) {
         ownerComp = M2C_FIELD(owner, void **, 0x38);
         if (ownerComp != NULL) {

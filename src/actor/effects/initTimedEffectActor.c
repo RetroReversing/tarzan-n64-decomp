@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct { s32 x, y, z; } Vec3;
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 s32 Rand_Range();
 s32 func_8000A7A0();
-void *func_8000B464();
+void *spawnComponent();
 s32 func_8000E9FC();
 s32 func_8000EBA4();
 extern s32 D_800E18A4;
-extern char debrisTemplate[];
+extern char componentTemplate[];
 
 /* Sets up a timed effect actor: initialises its component timers and random start angle, spawns an effect child, and plays two effects from the component's position. */ void initTimedEffectActor(void *arg0) {
     s32 effectId;
@@ -29,7 +29,7 @@ extern char debrisTemplate[];
     void *component;
     void *componentAgain;
 
-    effect = func_8000B464(arg0, (void *)0x38, 0x10000000);
+    effect = spawnComponent(arg0, (void *)0x38, 0x10000000);
     if (effect != NULL) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0x10) = (s32)(D_800E18A4 + 0x2A30);
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s16 *, 0xA6) = 0;
@@ -40,7 +40,7 @@ extern char debrisTemplate[];
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s32 *, 0xB0) = 0x1F40;
         M2C_FIELD(effect, s32 *, 0x10) = 0;
         *(Vec3 *)((s8 *)effect + 0x18) = *(Vec3 *)((s8 *)M2C_FIELD(arg0, void **, 0x38) + 0x14);
-        effectId = func_8000E9FC(arg0, debrisTemplate);
+        effectId = func_8000E9FC(arg0, componentTemplate);
         M2C_FIELD(effect, s32 *, 0x10) = effectId;
         if (effectId != 0) {
             variant = Rand_Range(3);
@@ -62,4 +62,3 @@ extern char debrisTemplate[];
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s16 *, 0xA6) = 0;
     }
 }
-

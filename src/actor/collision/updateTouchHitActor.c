@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F0124.h"
+
 /* identical to updateHitActor (matched), with its names changed by decompdecomp */
 /* identical to updateActorContactAndCull (matched), with its names changed by decompdecomp */
 s32 freeActor(void *);
@@ -8,7 +8,7 @@ s32 checkActorHitBoxes();
 s32 recordHitScore(void *, s32);
 s32 isTouchingPlayer(s32);
 extern s32 contactActor;
-/* If the actor has a target, tests the target against the player and records a hit of 4 and sets contactActor on contact; frees the actor when its component is outside the bounds box. */ void updateTouchHitActor(void *actor)
+/* Per-frame update for a touch-hit actor: if it has a target, tests the target against the player and, on contact, records a hit of 4 and sets contactActor; frees the actor once its component is outside the bounds. */ /* If the actor has a target, tests the target against the player and records a hit of 4 and sets contactActor on contact; frees the actor when its component is outside the bounds box. */ void updateTouchHitActor(void *actor)
 {
   s32 target;
   target = *((s32 *) (((char *) actor) + 0x38));
@@ -26,4 +26,3 @@ extern s32 contactActor;
  do { freeActor(actor); } while (0);
   }
 }
-

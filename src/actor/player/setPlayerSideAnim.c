@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 /* adapted from similar verified C in func_800C4860 in HOT WHEELS TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -34,4 +34,3 @@ extern u8 playerSideFlag;
       setPlayerAnimState(86);
     }
 }
-

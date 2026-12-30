@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800958F8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,8 +23,8 @@ s32 clearRingVoiceFlags();
 s32 clearSoundLists();
 s32 resetAudioResourceTables();
 extern s8 sceneGroupsReady;
-extern s8 D_80086170;
-extern s8 D_8008637C;
+extern s8 audioMaxVoiceCount;
+extern s8 audioMaxVoicesA;
 extern s8 voiceCheckActive;
 extern u8 ringVoiceCount;
 
@@ -38,8 +38,8 @@ extern u8 ringVoiceCount;
     } else {
         ringVoiceCount = 0x20;
     }
-    D_8008637C = arg3;
-    D_80086170 = arg2;
+    audioMaxVoicesA = arg3;
+    audioMaxVoiceCount = arg2;
     result = initAudioOutput(&memCursor, ringVoiceCount, arg4, arg5);
     if (result == 0) {
         __repair_arg0 = memCursor;
@@ -54,4 +54,3 @@ extern u8 ringVoiceCount;
     }
     return result;
 }
-

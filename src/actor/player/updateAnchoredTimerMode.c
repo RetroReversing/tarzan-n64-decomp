@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 advanceAnimScript(void);
 void func_802334C0_code_80232018_B42F8(void);
 void updateActorMotion(s32);
 extern s32 buttonsHeld;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerMode;
 extern void *playerAnchorNode;
 extern s32 playerTimerLimit;
@@ -21,7 +21,7 @@ extern void (*playerModeCallback)(void);
     updateActorMotion(1);
     if (advanceAnimScript() == 8) {
         anchorNode = playerAnchorNode;
-        startTime = playerTimerStart;
+        startTime = playerGrabBaseY;
         elapsed = *((s32 *)(((s8 *)anchorNode) + 0xC)) + 0x70;
         limit = playerTimerLimit;
         *((s32 *)(((s8 *)anchorNode) + 0xC)) = elapsed;
@@ -37,4 +37,3 @@ extern void (*playerModeCallback)(void);
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 angleCosTable[];
 
 // Builds a 3x3 rotation matrix (12-bit fixed point, 4096 = 1.0) from three

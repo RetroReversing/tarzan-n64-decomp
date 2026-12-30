@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { u16 f0; u8 pad[6]; } Slot_800F1AB2;
 extern Slot_800F1AB2 rumbleSlots[];
 extern s8 currentRumbleSlot;
@@ -13,4 +13,3 @@ extern s8 currentRumbleSlot;
     }
     return -((slotFlags & 0x4000) == 0) | 1;
 }
-

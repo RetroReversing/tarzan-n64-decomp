@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 w[4];
 } Sub16;
@@ -32,7 +32,7 @@ typedef struct {
 } MenuInfo;
 
 extern s32 assetBlockBase;
-extern MenuInfo *hudMenuInfoPtr;
+extern MenuInfo *hudActiveMenuInfo;
 extern s16 D_801736E4[6];
 extern s32 hudScrollSteps;
 extern MenuInfo hudMenuInfo;
@@ -50,7 +50,7 @@ extern MenuList hudMenuList;
 void initHudMenuList(void) {
     s32 entryIndex;
 
-    hudMenuInfoPtr = &hudMenuInfo;
+    hudActiveMenuInfo = &hudMenuInfo;
     D_801912DA = 0x121;
     D_80191320 = 0x10000;
     D_80191324 = 0x5000;
@@ -62,13 +62,13 @@ void initHudMenuList(void) {
     D_801912DC = assetBlockBase + 0x6C;
 
     for (entryIndex = 0; entryIndex < 6; entryIndex++) {
-        hudMenuList.entries[entryIndex].unk4 = hudMenuInfoPtr->unk10;
+        hudMenuList.entries[entryIndex].unk4 = hudActiveMenuInfo->unk10;
         hudMenuList.entries[entryIndex].unk2 = 0x8521;
         hudMenuList.entries[entryIndex].unk8 = D_801736E4[entryIndex];
         hudMenuList.entries[entryIndex].unkC = 0;
         hudMenuList.entries[entryIndex].unk10 = 0;
-        hudMenuList.entries[entryIndex].unk14 = hudMenuInfoPtr->unk20;
-        hudMenuList.entries[entryIndex].unk24 = hudMenuInfoPtr->unk30;
+        hudMenuList.entries[entryIndex].unk14 = hudActiveMenuInfo->unk20;
+        hudMenuList.entries[entryIndex].unk24 = hudActiveMenuInfo->unk30;
     }
 
     hudMenuList.entries[0].unk0 = 0x2005;

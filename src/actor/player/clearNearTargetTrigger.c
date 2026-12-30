@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_122398.h"
+
 /* identical to resetSparkEffect (matched), with its names changed by decompdecomp */
 /* identical to func_801138E4_packed_overlay_EE2870 in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008748 in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -29,4 +29,3 @@ extern s32 nearTargetTriggered;
     nearTargetTriggered = 0;
     resetSidestepState();
 }
-

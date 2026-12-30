@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E37AC.h"
+
 typedef struct G_ G_;
 struct G_ { char p[0xC]; u16 mC; u16 mE; s32 m10; G_ *m14; s32 m18; s32 m1C; char p2[0x86]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; };
 typedef struct { char p[0x38]; G_ *m38; } O_;
@@ -17,13 +17,13 @@ extern s32 hudRowState[];
 typedef struct { s32 x; s32 y; s32 z; s32 pad[6]; } T_;
 extern T_ D_8024701C[];
 extern s32 assetBlockBase;
-extern O_ *trackedActor;
+extern O_ *cameraTrackedActor;
 extern s32 *D_80246FCC;
 extern char D_802473A0[];
 extern V4_ D_8024743C[];
 void func_8000E9FC(O_ *, void *);
 void func_8000EC54(O_ *);
-void *func_8000B464(O_ *, s32, s32);
+void *spawnComponent(O_ *, s32, s32);
 void *attachActorDataBlock(O_ *, s32);
 void *allocEffectElements(O_ *, s32, s32);
 s32 Rand_Range(s32);
@@ -53,12 +53,12 @@ typedef struct { char c[28]; } E28_;
     actor->m38->m10 = assetBlockBase + 0x1008;
     actor->m38->mB4 = 1;
     actor->m38->mA8 = 0x1800;
-    trackedActor = actor;
+    cameraTrackedActor = actor;
     actor->m38->mAC = 0x1800;
     actor->m38->mB0 = 0x1800;
     func_8000E9FC(actor, D_802473A0);
     func_8000EC54(actor);
-    p = func_8000B464(actor, 0x148, 0x10000000);
+    p = spawnComponent(actor, 0x148, 0x10000000);
     D_80246FCC = p;
     if (p != NULL) {
         p[6] = 0x25;
@@ -94,7 +94,7 @@ typedef struct { char c[28]; } E28_;
         }
     }
     if (func_8000B9E8(actor, 0x40000000) == NULL) {
-        func_8000B464(actor, 0x38, 0x40000000);
+        spawnComponent(actor, 0x38, 0x40000000);
     }
     D_80246FCC[0xE4 / 4] = a;
     findNearestPathSegment((char *) D_80246FCC + 0xD8, &actor->m38->m14);
@@ -109,4 +109,3 @@ typedef struct { char c[28]; } E28_;
         pathComp[0xD] = 0;
     }
 }
-

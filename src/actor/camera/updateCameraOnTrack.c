@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E179C.h"
+
 /* fitted from the matched look-alike updateTrackCameraTarget (93% similar) by autopilot */
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char pad0[0xC]; void *mC; char pad10[4]; Vec3 pos; } Node;
@@ -97,4 +97,3 @@ D_80246FDC = 0;
         D_80246FAC = 0;
     }
 }
-

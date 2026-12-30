@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -42,7 +42,7 @@ typedef struct {
 } Outer;
 
 extern u8 *assetBlockBase;
-extern UnkObj *raceTimerHud;
+extern UnkObj *raceTimerHudObj;
 extern u32 bcdRaceTimer;
 extern u16 raceTimerFlags;
 extern s32 D_80173604[4];
@@ -54,7 +54,7 @@ extern Vec3i D_8019213C;
     s32 i;
     s32 digitValue;
 
-    if (raceTimerHud == NULL) {
+    if (raceTimerHudObj == NULL) {
         return;
     }
     if (timeBcd == 0xFFFF) {
@@ -64,31 +64,31 @@ extern Vec3i D_8019213C;
         flags = raceTimerFlags;
     }
     bcdRaceTimer = timeBcd << 8;
-    raceTimerHud->f0C = 0x2019;
-    raceTimerHud->f38 = &D_80190758;
+    raceTimerHudObj->f0C = 0x2019;
+    raceTimerHudObj->f38 = &D_80190758;
     raceTimerFlags = flags;
-    raceTimerHud->f0E = 0x100;
-    raceTimerHud->f10 = (s32)(assetBlockBase + 0x6C);
+    raceTimerHudObj->f0E = 0x100;
+    raceTimerHudObj->f10 = (s32)(assetBlockBase + 0x6C);
     if (!(flags & 2)) {
-        raceTimerHud->f0E = 0x8100;
+        raceTimerHudObj->f0E = 0x8100;
     } else {
-        raceTimerHud->f0E = 0x100;
+        raceTimerHudObj->f0E = 0x100;
     }
-    raceTimerHud->f14 = D_8019213C;
+    raceTimerHudObj->f14 = D_8019213C;
     raceTimerDrawList.count = 4;
     for (i = 0; i < 4; i++) {
         digitValue = timeBcd & 0xF;
         if (digitValue >= 10) {
             digitValue = 0;
         }
-        raceTimerDrawList.entries[i].f04 = raceTimerHud->f10;
+        raceTimerDrawList.entries[i].f04 = raceTimerHudObj->f10;
         raceTimerDrawList.entries[i].f00 = digitValue + 0x200F;
-        raceTimerDrawList.entries[i].f02 = raceTimerHud->f0E & 0x7FFF;
+        raceTimerDrawList.entries[i].f02 = raceTimerHudObj->f0E & 0x7FFF;
         timeBcd >>= 4;
         raceTimerDrawList.entries[i].f08 = D_80173604[i];
         raceTimerDrawList.entries[i].f0C = 0;
         raceTimerDrawList.entries[i].f10 = 0;
-        raceTimerDrawList.entries[i].f14 = raceTimerHud->f20;
+        raceTimerDrawList.entries[i].f14 = raceTimerHudObj->f20;
     }
     digitValue = 4;
     if (raceTimerFlags & 4) {
@@ -98,4 +98,3 @@ extern Vec3i D_8019213C;
         raceTimerDrawList.entries[i].f02 |= 0x8000;
     }
 }
-

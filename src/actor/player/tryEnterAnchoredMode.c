@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 tryAnchorStep(void);
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -17,4 +17,3 @@ extern void (*playerModeChangeCallback)(void);
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F0198.h"
+
 /* adapted from similar verified C in activateActorEntryAlt in TARZAN (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -41,7 +41,7 @@ typedef struct {
     s32 mB4;
 } Rec_func_801F9F80_temp_a0;
 
-/* Same as activateActorEntry but sets the attached block's mode to 0x2013; resets the actor's counter, adds it to the active list, and frees it if its flag is set. */ void activateActorForCameraAlt(void *actor) {
+/* Activates a camera-linked actor: sets its attached block's mode to 0x2013 and its counter to 1, points its +0x10 at the camera state, clears the actor's +0x4A counter, adds it to the active list, and frees it if its +0x44 flag is set. */ /* Same as activateActorEntry but sets the attached block's mode to 0x2013; resets the actor's counter, adds it to the active list, and frees it if its flag is set. */ void activateActorForCameraAlt(void *actor) {
     void *attachedBlock;
 
     attachedBlock = (((Rec_func_801F9F80_arg0 *) actor)->m38);
@@ -56,4 +56,3 @@ typedef struct {
         func_8000AD60(actor);
     }
 }
-

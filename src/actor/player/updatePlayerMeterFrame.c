@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern s32 func_802331C4_code_80232018_B42F8(void);
 extern s32 advanceAnimScript(void);
 extern void func_802357E0_code_80232018_B42F8(void);
@@ -12,7 +12,7 @@ extern s32 buttonsHeld;
 extern u16 meterNeedleAngle;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 
 typedef struct {
     u8 pad[0xA4];
@@ -47,10 +47,9 @@ extern NodeA4 *playerNode;
         func_80235EF8_code_80232018_B42F8();
     }
     updateActorMotion(1);
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         prevPlayerMode = playerMode;
         playerMode = 0x27;
         D_8023C990();
     }
 }
-

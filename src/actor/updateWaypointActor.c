@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern u32 Rand_Range(u32);
 extern s32 freeActor(void *);
 extern s32 isActorOutOfBounds(void *);
@@ -97,4 +97,3 @@ typedef struct {
         freeActor(arg0);
     }
 }
-

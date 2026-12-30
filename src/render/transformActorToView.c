@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_local_source_296352743785.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -13,12 +13,12 @@ typedef struct {
 
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ;
+extern s32 camTargetSlots;
 extern RetStruct actorMatrix;
 extern s32 actorViewX;
 extern s32 actorViewY;
 extern s32 actorViewZ;
-extern Vec3 lastActorPosX;
+extern Vec3 lastActorPos;
 extern void *lastViewMatrix;
 void matrixMultiply(void *, void *, void *);
 
@@ -36,7 +36,7 @@ RetStruct *transformActorToView(void *actor, void *view) {
 
     (*(s32 *)((u8 *)actor + 0x40)) = (*(s32 *)((u8 *)actor + 0x20)) - camTargetPosX;
     (*(s32 *)((u8 *)actor + 0x44)) = (*(s32 *)((u8 *)actor + 0x24)) - camTargetPosY;
-    (*(s32 *)((u8 *)actor + 0x48)) = (*(s32 *)((u8 *)actor + 0x28)) - camTargetPosZ;
+    (*(s32 *)((u8 *)actor + 0x48)) = (*(s32 *)((u8 *)actor + 0x28)) - camTargetSlots;
     m = (s16 *)((u8 *)view + 0x68);
     matrixMultiply(m, (u8 *)actor + 0x2C, &actorMatrix);
     dx = *(s32 *)((u8 *)actor + 0x40);
@@ -53,7 +53,6 @@ RetStruct *transformActorToView(void *actor, void *view) {
     actorViewY = vy + *(s32 *)((u8 *)view + 0x80);
     actorViewZ = vz + *(s32 *)((u8 *)view + 0x84);
     lastViewMatrix = &actorMatrix;
-    do { lastActorPosX = actorMatrix.pos; } while (0);
+    do { lastActorPos = actorMatrix.pos; } while (0);
     return &actorMatrix;
 }
-

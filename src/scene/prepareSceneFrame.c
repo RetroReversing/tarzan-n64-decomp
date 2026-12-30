@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,13 +18,13 @@ M2C_UNK tickCameraFrame();                            /* extern */
 M2C_UNK resetCameraViewport();                            /* extern */
 M2C_UNK noopSceneEndHook();                            /* extern */
 M2C_UNK drawSceneObjectsPass();                            /* extern */
-extern u16 D_800DD232;
+extern u16 activeObjectSlotSel;
 
-/* Per-frame scene prep: resets the camera viewport, ticks the camera when D_800DD232 is set,
+/* Per-frame scene prep: resets the camera viewport, ticks the camera when activeObjectSlotSel is set,
  * then runs the scene draw pass and the trailing hook. */
 void prepareSceneFrame(void) {
     resetCameraViewport();
-    if (D_800DD232 != 0) {
+    if (activeObjectSlotSel != 0) {
         tickCameraFrame();
     }
     drawSceneObjectsPass();

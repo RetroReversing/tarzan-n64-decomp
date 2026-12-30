@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct Obj {
     s32 flags;
     u8 pad04[8];
@@ -35,7 +35,7 @@ void freeActorBlockChain(Obj *);
 extern Obj *freeActorHead;
 extern Obj *lastHitSource;
 extern Obj *activeActorHead;
-extern Obj *D_800E451C;
+extern Obj *playerActor;
 
 /* Frees an actor back to the free pool. Refuses (returns 0) while its parent is locked. Unlinks
  * it from its parent and the active chain, releases its child nodes, then pushes it onto
@@ -54,8 +54,8 @@ s32 freeActor(Obj *arg0) {
     if (arg0->callbackFlags & 4) {
         arg0->onFree(arg0);
     }
-    if (D_800E451C == arg0) {
-        D_800E451C = NULL;
+    if (playerActor == arg0) {
+        playerActor = NULL;
     }
     if (lastHitSource == arg0) {
         lastHitSource = NULL;

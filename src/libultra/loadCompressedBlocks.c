@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 start;
     s32 end;
@@ -21,7 +21,7 @@ void syncGfxTask(s32);
 void osWritebackDCacheAll(void);
 
 extern Pool quadBlockHeap;
-extern char D_800A5AA0[];
+extern char sCompressedHeaderBuf[];
 extern char D_801CE000[];
 
 /* Loads blockCount 2 KB blocks of a compressed file from ROM into dest, decompressing when needed; uses a scratch buffer when the cache can't hold it. */ s32 loadCompressedBlocks(FileEntry *entry, s32 firstBlock, void *dest, s32 blockCount) {
@@ -43,9 +43,9 @@ extern char D_801CE000[];
     }
 
     romAddr = entry->start;
-    dmaCopyFromRom(D_800A5AA0, romAddr, 0x10);
+    dmaCopyFromRom(sCompressedHeaderBuf, romAddr, 0x10);
     rawSize = blockCount << 11;
-    decompressedSize = getDecompressedSize(D_800A5AA0);
+    decompressedSize = getDecompressedSize(sCompressedHeaderBuf);
     if (decompressedSize <= 0) {
         do { dmaCopyFromRom(dest, romAddr + (firstBlock << 11), rawSize); } while (0);
         return 0;
@@ -102,4 +102,3 @@ extern char D_801CE000[];
     osWritebackDCacheAll();
     return 0;
 }
-

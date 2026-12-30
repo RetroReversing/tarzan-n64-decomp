@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -76,4 +76,3 @@ void updateTaggedActorSpawn(void *actor) {
         addToListHead(&activeActorList, actor);
     }
 }
-

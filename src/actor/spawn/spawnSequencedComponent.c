@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "common_code_801E38B8_0FEBCC.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,20 +24,20 @@ s16 stepActorTrack(void *); /* matched callee */
 extern s32 assetBlockBase;
 extern M2C_UNK initEnemyActorWithList;
 
-void spawnSequencedComponent(void *arg0) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Attaches a sequenced component to the actor, starts its sequence at index 1, steps the actor's track, and resets the actor's component fields. */
+void spawnSequencedComponent(void *actor) {
+    void *component;
+    void *sequence;
 
-    temp_v0 = spawnComponent(arg0, 0x1C, 0x10000000);
-    if (temp_v0 != NULL) {
-        temp_v0_2 = initTaggedComponent((s32) arg0, (unsigned char *)(&initEnemyActorWithList) + 0x60);
-        M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_2;
-        setSequenceIndex(temp_v0_2, 1);
-        stepActorTrack(arg0);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x6C) = -0x40;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 0;
+    component = spawnComponent(actor, 0x1C, 0x10000000);
+    if (component != NULL) {
+        sequence = initTaggedComponent((s32) actor, (unsigned char *)(&initEnemyActorWithList) + 0x60);
+        M2C_FIELD(component, M2C_UNK **, 0x18) = sequence;
+        setSequenceIndex(sequence, 1);
+        stepActorTrack(actor);
+        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
+        M2C_FIELD(component, s32 *, 0xC) = 0;
+        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x6C) = -0x40;
+        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s16 *, 0xA6) = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct Block {
     struct Block *prev;
     struct Block *next;
@@ -22,7 +22,7 @@ typedef struct Owner {
     u16 flags;
 } Owner;
 
-extern Block *D_800E3234;
+extern Block *ownedHeapFreeStart;
 
 /* Allocates a block from the free list for an owner, splitting off the unused tail when it is big enough, and links a new node at the end of the owner's list; sets the owner's out-of-memory flag and returns NULL when nothing fits. */ void *allocOwnedBlock(Owner *ownerList, s32 requestSize, s32 nodeType, Node *reuseNode) {
     Block *freeCursor;
@@ -35,7 +35,7 @@ extern Block *D_800E3234;
     Node *lastNode;
     Node *newNode;
 
-    freeCursor = D_800E3234;
+    freeCursor = ownedHeapFreeStart;
     alignedSize = (requestSize + 3) & ~3;
     totalSize = (requestSize + 0x1B) & ~3;
     mask = ~3;
@@ -109,4 +109,3 @@ extern Block *D_800E3234;
     ownerList->flags |= 1;
     return NULL;
 }
-

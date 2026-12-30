@@ -7,7 +7,7 @@ typedef s32 M2C_UNK;
 #endif
 
 s32 drawDebugEntryList(void);
-void func_80163A6C_code_80163A6C(void);
+void endCurrentMenuScreen(void);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 
 extern s8 bonusTickCounter;
@@ -196,7 +196,7 @@ void func_8015E3E4_code_8015E3E4(void) {
     case 41:
         break;
     default:
-        func_80163A6C_code_80163A6C();
+        endCurrentMenuScreen();
         break;
     }
 }

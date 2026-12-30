@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 playSfxAt(s32, s32, s32);
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s32 shotTypeIndex;
 extern s32 compassObj;
 extern s32 dialOverrideFrames;
@@ -12,7 +12,7 @@ extern s32 D_80190830;
 extern u16 shotCounts[];
 extern s16 dialValueA;
 extern s16 dialValueB;
-extern s16 dialValueC;
+extern s16 pickupCountC;
 extern s32 anchorHoldMask;
 extern u16 collectedFlags;
 extern s16 dialTargetValue;
@@ -24,15 +24,15 @@ extern s32 D_801922CC;
     s32 *cooldownFlags;
 
     if (compassObj != 0) {
-        if (D_800DD21C & 0x200) {
+        if (gCheatFlags & 0x200) {
             anchorHoldMask = 0x10000;
             D_801922CC = 0;
         } else {
             anchorHoldMask = 0;
             D_801922CC = 0x20000;
         }
-        if (D_800DD21C & 0x400) {
-            dialValueC = 0x63;
+        if (gCheatFlags & 0x400) {
+            pickupCountC = 0x63;
             dialValueB = 0x63;
             dialValueA = 0x63;
             collectedFlags |= 0x10;

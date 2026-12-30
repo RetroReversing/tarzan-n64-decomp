@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1026F4.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,20 +27,20 @@ extern s32 assetBlockBase;
 extern void *cameraFollowList;
 extern M2C_UNK updateEnemyBehaviorState;
 
-void linkChildAndQueueActor(s32 *arg0) {
-    void *temp_s0;
+/* Links an actor's child (if any) to the asset block and attaches it, queues the actor on the camera follow list, and frees it if its flag at +0x44 is set. */
+void linkChildAndQueueActor(s32 *actor) {
+    void *child;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x31C8);
-        attachToOwner(temp_s0);
-        initTaggedComponent((s32) arg0, &updateEnemyBehaviorState);
-        allocActorFromTemplate(arg0);
-        M2C_FIELD(temp_s0, s32 *, 0x6C) = -0x14;
+    child = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (child != NULL) {
+        M2C_FIELD(child, s32 *, 0x10) = (s32) (assetBlockBase + 0x31C8);
+        attachToOwner(child);
+        initTaggedComponent((s32) actor, &updateEnemyBehaviorState);
+        allocActorFromTemplate(actor);
+        M2C_FIELD(child, s32 *, 0x6C) = -0x14;
     }
-    addToListHead(&cameraFollowList, arg0);
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    addToListHead(&cameraFollowList, actor);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

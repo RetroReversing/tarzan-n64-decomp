@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 extern s16 D_801921B8;
 extern u16 D_801921BC;
 extern u16 D_801922C0;
@@ -25,4 +25,3 @@ static inline void change_state(s32 arg0) {
     change_state(4);
     D_801921B8 = 7;
 }
-

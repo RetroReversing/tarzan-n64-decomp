@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern s32 D_8008A780;
 s32 func_8000AD60(void *);
 
@@ -45,4 +45,3 @@ typedef struct {
         func_8000AD60(actor);
     }
 }
-

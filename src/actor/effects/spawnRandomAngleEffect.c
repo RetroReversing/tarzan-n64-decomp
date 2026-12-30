@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 Rand_Range();
-void *func_8000B464();
+void *spawnComponent();
 extern s32 D_800E18A4;
 
 /* Spawns an effect with a random angle, copying the owner's parent slot and placing it at the asset block's sprite data. */ void spawnRandomAngleEffect(void *arg0) {
     void *effect;
     void *owner;
 
-    effect = func_8000B464(arg0, 0x20, 0x10000000);
+    effect = spawnComponent(arg0, 0x20, 0x10000000);
     if (effect != NULL) {
         owner = M2C_FIELD(arg0, void **, 0x34);
         if (owner != NULL) {
@@ -37,4 +37,3 @@ extern s32 D_800E18A4;
         M2C_FIELD(effect, s32 *, 0xC) = 0;
     }
 }
-

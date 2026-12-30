@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11D10C.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,21 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8016DF24_code_8015C000();              /* extern */
-extern s32 D_802459D4;
+M2C_UNK advanceAnimScript();              /* extern */
+extern s32 defaultPlayerAnimData;
 extern s16 playerAnimId;
 extern void *playerAnimScript;
 extern void *playerMeter;
 
-void initPlayerEventAnim(void) {
+/* Resets the player to the default event animation: sets the animation id and script data, clears the script timer and index to -1, advances the script once, then resets the meter's values. */ void initPlayerEventAnim(void) {
     playerAnimId = 0;
-    M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_802459D4;
+    M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) defaultPlayerAnimData;
     M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
     M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-    func_8016DF24_code_8015C000();
+    advanceAnimScript();
     M2C_FIELD(playerMeter, s32 *, 0x24) = 3;
     M2C_FIELD(playerMeter, s32 *, 0x28) = 2;
     M2C_FIELD(playerMeter, s32 *, 0x14) = 0x40;
     M2C_FIELD(playerMeter, s32 *, 0x18) = 0x40;
 }
-

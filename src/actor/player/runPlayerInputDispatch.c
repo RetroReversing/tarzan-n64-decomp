@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern s32 advanceAnimScript(void);
 extern s32 func_8023234C_code_80232018_B42F8(void);
 extern s32 func_802328B4_code_80232018_B42F8(void);
@@ -17,10 +17,10 @@ extern u16 targetButtonMask;
 extern void *playerMeter;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
 extern u16 prevPlayerMode;
@@ -46,7 +46,7 @@ static __inline__ s32 helper_1(void) {
 
 static __inline__ s32 helper_2(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevPlayerMode = playerMode;
             playerMode = 0x30;
             D_8023C9D8();
@@ -113,10 +113,9 @@ static __inline__ s32 helper_2(void) {
     }
     updateActorMotion(1);
     func_80232F9C_code_80232018_B42F8();
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         prevPlayerMode = playerMode;
         playerMode = 2;
         D_8023C868();
     }
 }
-

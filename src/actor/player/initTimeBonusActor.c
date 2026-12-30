@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 freeActor(void *);
 void freeActorWithLinkedFlag(void *);
 extern s32 assetBlockBase;

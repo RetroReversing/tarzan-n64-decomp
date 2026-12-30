@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 insertSortedKeyEntry();
 static inline char *findChunkById(void *chunkBase, u16 id) {
     char *c = (char *)chunkBase + *(s32 *)((char *)chunkBase + 12);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F036C.h"
+
 /* identical to updateSprayTarget (matched), with its names changed by decompdecomp */
 void playSfxAt(s32, s32, s32);
 void spawnActor(s32, s32, s32, s32, s32);

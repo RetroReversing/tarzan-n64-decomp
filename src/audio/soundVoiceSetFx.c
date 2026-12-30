@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 soundResolveHandle(u32);
 extern s32 voiceStoreParam(s32, s32, u8, s32);
 extern s32 voiceNextHandle, voiceFlags, D_800DD2F8;
-extern u8 D_800DD2E3, D_800DD2ED;
+extern u8 D_800DD2E3, voiceSlotIds;
 
 /* Sets the effect parameter on every voice in the chain of voices playing the given sound
  * handle. Returns 0 if at least one voice was updated, or -1 if none matched. */
@@ -20,7 +20,7 @@ again:
         if (*(s32 *)((s8 *)&D_800DD2F8 + voiceOffset) != voiceHandle) goto done;
         {
             if (*(s32 *)((s8 *)&voiceFlags + voiceOffset) & 2) {
-                voiceStoreParam(0x83, voiceIndex, *(&D_800DD2ED + voiceOffset), fxParam & 0xff);
+                voiceStoreParam(0x83, voiceIndex, *(&voiceSlotIds + voiceOffset), fxParam & 0xff);
             } else {
                 voiceStoreParam(0x83, voiceIndex, *(&D_800DD2E3 + (voiceHandle & 0xff) * 0x1a0), fxParam & 0xff);
             }
@@ -32,4 +32,3 @@ again:
 done:
     return status;
 }
-

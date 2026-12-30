@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -30,16 +30,16 @@ extern M2C_UNK dialogStepTable;
 extern M2C_UNK dialogClipTable;
 extern M2C_UNK viewportDialog;
 extern M2C_UNK viewportDefault;
-extern void *D_80060224;
+extern void *dialogSceneObj;
 extern M2C_UNK viewportAlt;
-extern s32 D_800DD1F0;
-extern s16 D_800DD22C;
+extern s32 dialogVoiceSuppressed;
+extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
 extern u8 dmaReplyQueue[];
 extern u8 followPathAt[];
 extern s32 hudRowState;
 extern s8 probeMode;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 
 /* Starts a dialog scene: when bonusTickCounter selects a step entry, copies its probe mode and
  * row state, resets the render and view state, picks the viewport, then plays the step's dialog
@@ -60,22 +60,22 @@ void setupDialogScene(void) {
             hudRowState = 0;
         }
     }
-    D_800DD22C = 0;
+    dialogInputFlags = 0;
     func_8015CBB4_code_8015CBB4();
     resetRenderBuffers(followPathAt + 0x2A8, dmaReplyQueue + 0x18);
     resetViewGlobals();
     noopViewHook();
     viewport = &viewportDefault;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         viewport = &viewportAlt;
     }
     setActiveViewport(viewport);
     if (step != NULL) {
-        if (D_800DD1F0 == 0) {
+        if (dialogVoiceSuppressed == 0) {
             playDialogClip(M2C_FIELD(step, s32 *, 0xC), 0x2710, 0, 8);
         }
         if (M2C_FIELD(step, s32 *, 8) != -1) {
-            M2C_FIELD(D_80060224, s32 *, 0x54) = 0;
+            M2C_FIELD(dialogSceneObj, s32 *, 0x54) = 0;
             setActiveViewport(&viewportDialog);
             noopDialogClipHook(M2C_FIELD(((unsigned char *)(&dialogClipTable) + ((M2C_FIELD(step, s32 *, 8) & 0xFFFF3FFF) * 4)), s32 *, 0));
         }

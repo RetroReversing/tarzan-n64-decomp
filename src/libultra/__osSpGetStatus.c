@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80066380 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B1680 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007FBC0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -42,4 +42,3 @@
 /* Returns nonzero while the RSP DMA is busy, full or has IO busy set (bits 2-4 of SP_STATUS). */ s32 __osSpGetStatus(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
-

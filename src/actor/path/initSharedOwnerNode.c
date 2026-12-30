@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11DB5C.h"
+
 typedef struct { char p[0xE]; u16 mE; s32 m10; s32 m14; s32 m18; s32 m1C; char p2[0x4C]; s32 m6C; char p3[0x36]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; } G_;
 typedef struct { char p[0x38]; G_ *m38; } O_;
 typedef struct { char p[0xC]; s32 mC; s32 m10; s32 m14; s32 m18; char p2[4]; s32 m20; s32 m24; char p3[8]; s32 m30; s32 m34; } S_;
@@ -15,7 +15,7 @@ extern T_ * volatile D_8008A7A8;
 void func_8000E9FC(void *, void *);
 void func_80001530(s32, void *, void *);
 S_ *func_8000B9E8(void *, s32);
-void func_8000B464(void *, s32, s32);
+void spawnComponent(void *, s32, s32);
 s32 findPathSegmentForPoint(s32, void *);
 void updatePathFollower(void *);
 
@@ -45,7 +45,7 @@ void updatePathFollower(void *);
     ownerSub = owner->m38;
     func_80001530(0xDD, (char *) ownerSub + 0x104, (char *) ownerSub + 0x14);
     if (func_8000B9E8(owner, 0x40000000) == NULL) {
-        func_8000B464(owner, 0x38, 0x40000000);
+        spawnComponent(owner, 0x38, 0x40000000);
     }
     pathAnim = func_8000B9E8(owner, 0x40000000);
     if (pathAnim != NULL) {

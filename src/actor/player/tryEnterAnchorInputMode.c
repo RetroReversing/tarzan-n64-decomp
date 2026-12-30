@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct {
     char pad_0[0xC];
     s32 field_C;
@@ -12,7 +12,7 @@ typedef struct {
 
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerStatusFlags;
 extern AnchorNode *playerAnchorNode;
 extern StateStruct *playerPathNode;
@@ -34,8 +34,8 @@ extern u16 prevPlayerMode;
         return 1;
     }
     if (buttonsHeld & 0x800) {
-        if ((playerAnchorNode->field_C - playerTimerStart) < 0x38) {
-            playerAnchorNode->field_C = playerTimerStart;
+        if ((playerAnchorNode->field_C - playerGrabBaseY) < 0x38) {
+            playerAnchorNode->field_C = playerGrabBaseY;
             if (playerPathNode->field_14 & 0x20) {
                 prevPlayerMode = playerMode;
                 playerMode = 0x2B;
@@ -57,4 +57,3 @@ extern u16 prevPlayerMode;
         return 0;
     }
 }
-

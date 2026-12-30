@@ -1,30 +1,30 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 loadCurrentAnimBlock(s32 *, s32);
-extern s32 D_8005B9C4;
-extern s32 D_8005B9D4;
-extern s32 D_8005B9E4;
-extern s32 D_8005B9F4;
-extern s32 D_8005BA04;
-extern s32 D_8005BA14;
-extern s32 D_8005BA24;
-extern s32 D_8005BA34;
-extern s32 D_8005BA44;
-extern s32 D_8005BA54;
-extern s32 D_8005BA64;
-extern s32 D_8005BA74;
-extern s32 D_8005BA84;
-extern s32 D_8005BA94;
-extern s32 D_8005BAA4;
-extern s32 D_8005BAB4;
-extern s32 D_8005BAC4;
-extern s32 D_8005BAD4;
-extern s32 D_8005BAE4;
-extern s32 D_8005BAF4;
-extern s32 D_8005BB04;
-extern s32 D_8005BB14;
-extern s32 D_8005BB24;
-extern s32 D_8005BB34;
+extern s32 animTable1;
+extern s32 animTable2;
+extern s32 sAnimTableId3;
+extern s32 animTable4;
+extern s32 animTable5;
+extern s32 animTable6A;
+extern s32 animTable6Variant1;
+extern s32 animTable7A;
+extern s32 animTable7B;
+extern s32 animTable8;
+extern s32 animTable9;
+extern s32 animTable10;
+extern s32 animTable17;
+extern s32 animTable11;
+extern s32 animTable12;
+extern s32 animTable13;
+extern s32 animTable14;
+extern s32 animTable15;
+extern s32 animTable16;
+extern s32 animTable19;
+extern s32 animTable18;
+extern s32 animTable20;
+extern s32 animTableDefaultVariant0;
+extern s32 animTableDefaultVariant1;
 extern s32 *currentAnimTable;
 extern s32 animSceneEntry;
 extern s32 animTableId;
@@ -36,78 +36,78 @@ void setAnimTable(s32 arg0) {
     animTableVariant = arg0;
     switch (animTableId) {
     case 1:
-        currentAnimTable = &D_8005B9C4;
+        currentAnimTable = &animTable1;
         break;
     case 2:
-        currentAnimTable = &D_8005B9D4;
+        currentAnimTable = &animTable2;
         break;
     case 3:
-        currentAnimTable = &D_8005B9E4;
+        currentAnimTable = &sAnimTableId3;
         break;
     case 4:
-        currentAnimTable = &D_8005B9F4;
+        currentAnimTable = &animTable4;
         break;
     case 5:
-        currentAnimTable = &D_8005BA04;
+        currentAnimTable = &animTable5;
         break;
     case 6:
         if (arg0 == 0) {
-            currentAnimTable = &D_8005BA14;
+            currentAnimTable = &animTable6A;
         } else {
-            currentAnimTable = &D_8005BA24;
+            currentAnimTable = &animTable6Variant1;
         }
         break;
     case 7:
         if (arg0 == 0) {
-            currentAnimTable = &D_8005BA34;
+            currentAnimTable = &animTable7A;
         } else {
-            currentAnimTable = &D_8005BA44;
+            currentAnimTable = &animTable7B;
         }
         break;
     case 8:
-        currentAnimTable = &D_8005BA54;
+        currentAnimTable = &animTable8;
         break;
     case 9:
-        currentAnimTable = &D_8005BA64;
+        currentAnimTable = &animTable9;
         break;
     case 10:
-        currentAnimTable = &D_8005BA74;
+        currentAnimTable = &animTable10;
         break;
     case 17:
-        currentAnimTable = &D_8005BA84;
+        currentAnimTable = &animTable17;
         break;
     case 11:
-        currentAnimTable = &D_8005BA94;
+        currentAnimTable = &animTable11;
         break;
     case 12:
-        currentAnimTable = &D_8005BAA4;
+        currentAnimTable = &animTable12;
         break;
     case 13:
-        currentAnimTable = &D_8005BAB4;
+        currentAnimTable = &animTable13;
         break;
     case 14:
-        currentAnimTable = &D_8005BAC4;
+        currentAnimTable = &animTable14;
         break;
     case 15:
-        currentAnimTable = &D_8005BAD4;
+        currentAnimTable = &animTable15;
         break;
     case 16:
-        currentAnimTable = &D_8005BAE4;
+        currentAnimTable = &animTable16;
         break;
     case 19:
-        currentAnimTable = &D_8005BAF4;
+        currentAnimTable = &animTable19;
         break;
     case 18:
-        currentAnimTable = &D_8005BB04;
+        currentAnimTable = &animTable18;
         break;
     case 20:
-        currentAnimTable = &D_8005BB14;
+        currentAnimTable = &animTable20;
         break;
     default:
         if (arg0 == 0) {
-            currentAnimTable = &D_8005BB24;
+            currentAnimTable = &animTableDefaultVariant0;
         } else {
-            currentAnimTable = &D_8005BB34;
+            currentAnimTable = &animTableDefaultVariant1;
         }
         break;
     }

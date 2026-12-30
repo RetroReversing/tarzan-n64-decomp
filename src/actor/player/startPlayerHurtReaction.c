@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 targetMode;
 extern u16 playerInvulnTimer;
@@ -13,7 +13,7 @@ extern void (*playerModeChangedHook)(void);
 
 /* If the player is hurt, switch to the hurt or target-specific mode, run its callback and return 1; otherwise return 0. */ s32 startPlayerHurtReaction(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevPlayerMode = playerMode;
             playerMode = 0x2E;
             playerModeChangedHook();
@@ -40,4 +40,3 @@ extern void (*playerModeChangedHook)(void);
     }
     return 0;
 }
-

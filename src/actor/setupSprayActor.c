@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 Rand_Range(s32);
 void freeActor(void *);
 void freeActorWithLinkedFlag(void *);

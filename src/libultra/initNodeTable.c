@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct KeyVal {
     s32 key;
     s32 val;
@@ -30,12 +30,12 @@ void *allocQuadBlock(s32, void *);
 void noopNodePoolInit(void);
 extern Node *freeNodePool;
 extern s32 tmemLoadTable;
-extern s32 D_80060584;
-extern s32 D_80060588;
+extern s32 sActivePoolBucket;
+extern s32 poolExhaustedBucketList;
 extern Node *poolFreeListHead;
-extern Node *D_80060590;
+extern Node *nodeTableInitArgs;
 extern u8 quadBlockHeap[];
-extern Node *D_800FE56C;
+extern Node *nodePoolBase;
 
 /* Sets up the node pool and the hash buckets from initArgs: links the free nodes, clears the bucket heads, then inserts each entry of the init list into its bucket. */ void initNodeTable(Arg *initArgs) {
     Entry *entry;
@@ -48,9 +48,9 @@ extern Node *D_800FE56C;
     s32 clearOffset;
     s32 nodeCount;
 
-    D_80060590 = (Node *) initArgs;
+    nodeTableInitArgs = (Node *) initArgs;
     entry = initArgs->m0;
-    D_800FE56C = allocQuadBlock(initArgs->mC * 0x1C, quadBlockHeap);
+    nodePoolBase = allocQuadBlock(initArgs->mC * 0x1C, quadBlockHeap);
     poolWalk = initArgs->m4;
     poolCount = initArgs->m8 - 2;
     poolFreeListHead = poolWalk;
@@ -62,10 +62,10 @@ extern Node *D_800FE56C;
             poolCount -= 1;
         } while (poolCount != -1);
     }
-    node = D_800FE56C;
+    node = nodePoolBase;
     poolWalk->m8 = NULL;
-    D_80060584 = 0;
-    D_80060588 = 0;
+    sActivePoolBucket = 0;
+    poolExhaustedBucketList = 0;
     nodeCount = initArgs->mC - 2;
     freeNodePool = node;
     if (nodeCount != -1) {
@@ -102,4 +102,3 @@ extern Node *D_800FE56C;
     }
     noopNodePoolInit();
 }
-

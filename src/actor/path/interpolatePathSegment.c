@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Value at a distance along a path segment: linear interpolation from the segment start value to its
  * end value over the segment's distance span. Segments flagged 0x2000 or with zero span hold the start value. */
 s32 interpolatePathSegment(s32 distance, void *segment) {
@@ -21,4 +21,3 @@ s32 interpolatePathSegment(s32 distance, void *segment) {
     }
     return *(s32 *)((u8 *)segment + 4);
 }
-

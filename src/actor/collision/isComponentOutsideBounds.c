@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void *findComponentByTag();
-extern s32 boundsMinX;
+extern s32 cullBoundsMinX;
 extern s32 boundsMinZ;
 extern s32 boundsMaxX;
 extern s32 boundsMaxZ;
@@ -13,7 +13,7 @@ extern s32 boundsMaxZ;
     result = 0;
     component = findComponentByTag(owner, 0x200);
     if (component != 0) {
-        if (component[3] < boundsMinX) {
+        if (component[3] < cullBoundsMinX) {
             return 1;
         }
         if (boundsMaxX < component[3]) {
@@ -28,4 +28,3 @@ extern s32 boundsMaxZ;
     }
     return 0;
 }
-

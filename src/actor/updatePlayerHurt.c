@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -20,13 +20,13 @@ extern s32 playSfxAt(s32, s32, s32);
 extern s32 startPadRumble(s32, u16, u8);
 extern u32 frameCounter;
 extern Struct_8009ED04 *lastHitSource;
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s8 probeMode;
 extern Struct_8018FAC0 D_8018FAC0[];
 extern u16 playerStatusFlags;
 extern u16 playerHurtDamage;
 extern u16 playerHurtType;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s16 playerHealth;
 extern Struct_801921E0 *playerAnchorNode;
 extern s32 playerHurtActive;
@@ -51,7 +51,7 @@ extern u16 playerFlashTimer;
         playerAnchorNode->unk2 |= 0x8000;
     }
 
-    if (playerStateFlags & 0x400) {
+    if (playerHitFlags & 0x400) {
         switch (playerHurtType) {
         case 1:
             playSfxAt(0x18D, 0, 0);
@@ -67,7 +67,7 @@ extern u16 playerFlashTimer;
         return;
     }
 
-    if ((D_800DD21C & 0x80000004) == 0x80000004) {
+    if ((gCheatFlags & 0x80000004) == 0x80000004) {
         playerHurtDamage = 0;
     }
 
@@ -76,19 +76,19 @@ extern u16 playerFlashTimer;
         if (lastHitSource != NULL) {
             lastHitSource->unk42 |= 0x2000;
         }
-        if (((D_80192288 != lastHitSource) || (D_80192288 == NULL)) && !(playerStateFlags & 0xA00)) {
+        if (((D_80192288 != lastHitSource) || (D_80192288 == NULL)) && !(playerHitFlags & 0xA00)) {
             s32 effectIdx;
-            if (playerStateFlags & 0x100) {
+            if (playerHitFlags & 0x100) {
                 effectIdx = 1;
             } else {
-                effectIdx = playerStateFlags & 0xF;
+                effectIdx = playerHitFlags & 0xF;
             }
             startPadRumble(0, D_8018FAC0[effectIdx].unk0, D_8018FAC0[effectIdx].unk3);
         }
         if (playerInvulnTimer == 0) {
             playerHealth -= playerHurtDamage;
             if (playerHealth < 0) {
-                if ((D_800DD21C & 0x80000008) == 0x80000008) {
+                if ((gCheatFlags & 0x80000008) == 0x80000008) {
                     playerHealth = 0;
                     return;
                 }
@@ -117,4 +117,3 @@ extern u16 playerFlashTimer;
         }
     }
 }
-

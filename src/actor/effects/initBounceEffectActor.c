@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 extern unsigned short bonusCount;
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 void *func_8000E9FC(void *, void *, void *);
 s32 func_8000EC54(void *);
 void updateBounceComponent(void *);
-extern char D_8005B140[];
-extern char D_800DD22E[];
+extern char gEffectMotionTemplate[];
+extern char bonusCountLimit[];
 extern s32 D_800DD254;
-extern char D_80173858[];
+extern char effectTagDesc[];
 extern s32 D_80190608;
 
 /* Initializes a bouncing effect actor: sets its motion state and spawns its tagged effect component, then bumps the effect counters. */ void initBounceEffectActor(void *arg0) {
@@ -18,15 +18,15 @@ extern s32 D_80190608;
     s32 prevTimer;
 
     motion = *(char **)((char *)arg0 + 0x38);
-    *(char **)(motion + 0x10) = D_8005B140;
+    *(char **)(motion + 0x10) = gEffectMotionTemplate;
     *(s32 *)(motion + 0x6C) = -0x80;
     *(u16 *)(motion + 0xE) |= 0x1000;
-    fxComp = func_8000E9FC(arg0, D_80173858, motion);
+    fxComp = func_8000E9FC(arg0, effectTagDesc, motion);
     if (fxComp != NULL) {
         *(s16 *)((char *)fxComp + 0x16) = 0;
         func_8000EC54(arg0);
     }
-    effComp = func_8000B464(arg0, 0x60, 0x20000000);
+    effComp = spawnComponent(arg0, 0x60, 0x20000000);
     if (effComp != NULL) {
         *(s32 *)((char *)effComp + 0xC) = 3;
         *(s32 *)((char *)effComp + 0x18) = 0x50;
@@ -51,4 +51,3 @@ extern s32 D_80190608;
         bonusCount++;
     }
 }
-

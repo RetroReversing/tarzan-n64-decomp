@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8000B464();
+void *spawnComponent();
 extern s32 D_800E18A4;
 
 /* Spawns a component for the actor and sets up its effect child, choosing the effect code from the parent's record flag and pointing the child at the asset block. */ void initActorEffectComponent(void *actor) {
@@ -23,7 +23,7 @@ extern s32 D_800E18A4;
     void *component;
     void *parent;
 
-    component = func_8000B464(actor, 0x14, 0x10000000);
+    component = spawnComponent(actor, 0x14, 0x10000000);
     if (component != NULL) {
         parent = M2C_FIELD(actor, void **, 0x34);
         if (parent != NULL) {
@@ -43,4 +43,3 @@ extern s32 D_800E18A4;
         M2C_FIELD(component, s32 *, 0xC) = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8000B464();
+void *spawnComponent();
 extern s32 D_800E18A4;
 
 /**
@@ -24,7 +24,7 @@ void spawnTaggedChild(void *owner) {
     void *newComponent;
     void *child;
 
-    newComponent = func_8000B464(owner, 0x1C, 0x10000000);
+    newComponent = spawnComponent(owner, 0x1C, 0x10000000);
     if (newComponent != NULL) {
         M2C_FIELD(M2C_FIELD(owner, void **, 0x38), s32 *, 0x10) = (s32) (D_800E18A4 + 0x2370);
         M2C_FIELD(M2C_FIELD(owner, void **, 0x38), s16 *, 0xC) = 0x2013;
@@ -37,4 +37,3 @@ void spawnTaggedChild(void *owner) {
         M2C_FIELD(M2C_FIELD(owner, void **, 0x38), s32 *, 0x30) = 0;
     }
 }
-

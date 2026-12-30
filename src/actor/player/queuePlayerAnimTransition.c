@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -14,7 +14,7 @@ extern AnimScriptLocal *playerAnimScript;
 extern s32 func_80238664_code_80232010;
 extern u8 updateTaggedPlayerFrame[];
 
-/* Picks the next player animation from the current one, sets the script's callback and resets its timers, then advances the animation script. */ void queuePlayerAnimTransition(void) {
+/* Picks the next player animation from the current one, sets the anim script's callback and resets its timers, then advances the animation script. */ /* Picks the next player animation from the current one, sets the script's callback and resets its timers, then advances the animation script. */ void queuePlayerAnimTransition(void) {
     switch (playerAnimId) {
         case 0x34:
         case 0x35:
@@ -39,4 +39,3 @@ extern u8 updateTaggedPlayerFrame[];
     }
     advanceAnimScript();
 }
-

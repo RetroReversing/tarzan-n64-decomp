@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u16 color;
     u8 pad[0x142];
@@ -14,4 +14,3 @@ void func_801651EC_code_801651EC(s32 arg0) {
         D_8016B8CE[arg0 + 0x18].color = 0x8521;
     }
 }
-

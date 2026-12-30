@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 s32 lerpTrackValue(s32, void *);
 s32 moveTrackFollower(s32, s32, void *);
@@ -27,14 +27,14 @@ typedef struct Ent {
 } Ent;
 
 extern s32 *trackPathTable[];
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerHurtType;
 extern Hdr *playerNode;
 extern s32 D_801921CC;
 extern s32 D_801921E4;
 extern Ent *D_801921F4;
 extern Ent *D_80192228;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern s32 playerTimerLimit;
 extern Ent *D_8019228C;
 extern s32 D_801922AC;
@@ -79,7 +79,7 @@ void updatePlayerGrabTarget(void) {
         }
         D_8019228C = playerNode->m114;
         if (D_8019228C != NULL) {
-            playerFlag2 |= isPlayerFacingContact();
+            playerHurtReactionPending |= isPlayerFacingContact();
             if (D_8019228C->m14 & 0x8000) {
                 D_801922AC = D_8019228C->m18;
                 D_801921F4 = (Ent *)((u8 *)&trackPathTable[0][D_801922AC + 1] + trackPathTable[0][D_801922AC + 1] + (D_8019228C->m1A * 0x1C + 0x30));
@@ -94,12 +94,12 @@ void updatePlayerGrabTarget(void) {
                     baseY = D_8019228C->m4;
                     D_80192228 = targetEnt;
                     D_801921CC = targetIdx;
-                    playerTimerStart = baseY;
+                    playerGrabBaseY = baseY;
                     playerTimerLimit = ((D_801921F4->m4 - baseY - reach - (D_8019231C * 2)) / D_8019231C) * D_8019231C;
                 } else if (D_801921F4->m14 & 0x80) {
                     baseY = D_801921F4->m4;
                     D_80192228 = D_801921F4;
-                    playerTimerStart = baseY;
+                    playerGrabBaseY = baseY;
                     D_801921CC = D_801922AC;
                     playerTimerLimit = ((D_8019228C->m4 - baseY - reach - (D_8019231C * 2)) / D_8019231C) * D_8019231C;
                 } else {
@@ -110,4 +110,3 @@ void updatePlayerGrabTarget(void) {
         }
     }
 }
-

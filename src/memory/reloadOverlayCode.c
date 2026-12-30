@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct CacheEnt {
     s32 a;
     s32 b;
@@ -35,4 +35,3 @@ extern CacheEnt overlayLoadTable[];
     osInvalICache((void *)0x80240000, codeSize);
     dmaCopyFromRom((void *)0x80240000, overlayLoadTable[*modeIdx].a, codeSize);
 }
-

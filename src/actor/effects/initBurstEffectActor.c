@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA098.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,40 +18,40 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 Rand_Range(u32); /* matched callee */
-void * spawnComponent(void *, s32, s32); /* matched callee */
+u32 Rand_Range(u32);
+void * spawnComponent(void *, s32, s32);
 extern s32 assetBlockBase;
 
-void initBurstEffectActor(void *arg0) {
-    u32 temp_s0;
-    u32 temp_s0_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
+/* Starts a burst effect on an enemy. Adds a small effect node and sets the owner's component to its effect values. Adds a particle node whose x and y velocities are random values in the range (-0x1000, 0x1000). */
+void initBurstEffectActor(SpawnedEnemy *owner) {
+    u32 xRand;
+    u32 yRand;
+    EffectNodeSmall *effectNode;
+    BurstParticleNode *particleNode;
+    SpawnComponent *component;
 
-    temp_v0 = spawnComponent(arg0, 0x4C, 0x10000000);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x14AC);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x2003;
-        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-        M2C_FIELD(temp_v1, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1, u16 *, 0xE) | 0xC21);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 3;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB4) = 0;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x30) = 0xFFF;
+    effectNode = spawnComponent(owner, 0x4C, 0x10000000);
+    if (effectNode != NULL) {
+        effectNode->unkC = 0;
+        effectNode->unk10 = 0;
+        owner->component->unk10 = (s32) (assetBlockBase + 0x14AC);
+        owner->component->unkC = 0x2003;
+        component = owner->component;
+        component->unkE = (u16) (component->unkE | 0xC21);
+        owner->component->unkA6 = 3;
+        owner->component->unkB4 = 0;
+        owner->component->unk30 = 0xFFF;
     }
-    temp_v0_2 = spawnComponent(arg0, 0x60, 0x20000000);
-    if (temp_v0_2 != NULL) {
-        M2C_FIELD(temp_v0_2, s32 *, 0xC) = 4;
-        M2C_FIELD(temp_v0_2, s32 *, 0x14) = 0x40;
-        M2C_FIELD(temp_v0_2, s32 *, 0x10) = 0;
-        M2C_FIELD(temp_v0_2, s32 *, 0x28) = 0;
-        M2C_FIELD(temp_v0_2, s32 *, 0x2C) = 1;
-        temp_s0 = Rand_Range(0x1000U);
-        M2C_FIELD(temp_v0_2, s32 *, 0x30) = (s32) (Rand_Range(0x1000U) - temp_s0);
-        temp_s0_2 = Rand_Range(0x1000U);
-        M2C_FIELD(temp_v0_2, s32 *, 0x34) = (s32) (Rand_Range(0x1000U) - temp_s0_2);
+    particleNode = spawnComponent(owner, 0x60, 0x20000000);
+    if (particleNode != NULL) {
+        particleNode->unkC = 4;
+        particleNode->unk14 = 0x40;
+        particleNode->unk10 = 0;
+        particleNode->unk28 = 0;
+        particleNode->unk2C = 1;
+        xRand = Rand_Range(0x1000U);
+        particleNode->unk30 = (s32) (Rand_Range(0x1000U) - xRand);
+        yRand = Rand_Range(0x1000U);
+        particleNode->unk34 = (s32) (Rand_Range(0x1000U) - yRand);
     }
 }
-

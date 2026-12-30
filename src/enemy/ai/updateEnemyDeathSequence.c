@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s16 sin;
     s16 cos;
@@ -83,7 +83,7 @@ Actor *spawnActor(s32, s32, s32, u16, u16);
 
 extern s16 angleSinTable[];
 extern s16 angleCosTable[];
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s32 assetBlockBase;
 extern s16 D_80192278;
 extern s32 D_8024D678;
@@ -232,12 +232,12 @@ void updateEnemyDeathSequence(Actor *actor) {
                 i++;
             } while (i < 4);
             if (deathComp->unk78 == 1 && D_8024D67C == 0) {
-                { s32 *p = &D_800DD21C; *p &= ~4; }
+                { s32 *p = &gCheatFlags; *p &= ~4; }
                 recordHitScore(0, 0x200);
                 D_80192278 = 0xA;
             }
             if (deathComp->unk78 == 0 && D_8024D684 == 0) {
-                { s32 *p = &D_800DD21C; *p &= ~4; }
+                { s32 *p = &gCheatFlags; *p &= ~4; }
                 recordHitScore(0, 0x200);
                 D_80192278 = 0xA;
             }
@@ -250,4 +250,3 @@ void updateEnemyDeathSequence(Actor *actor) {
         freeActor(actor);
     }
 }
-

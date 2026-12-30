@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 osCreateMesgQueue();
 extern s32 osRecvMesg();
 extern s32 osSendMesg();
 s32 dmaStartNextEntry(void);
 extern s8 dmaQueueActive;
-extern s32 D_80088BE0;
-extern s32 D_8009ED08;
+extern s32 sDmaDoneMesgQueue;
+extern s32 dmaReplyMsgBuf;
 extern s32 vineList;
 extern s32 dmaReplyQueue;
 
@@ -14,13 +14,13 @@ extern s32 dmaReplyQueue;
     s8 *busyFlag;
     s8 *busyFlagPtr;
 
-    osCreateMesgQueue(&dmaReplyQueue, &D_8009ED08, 8);
-    osCreateMesgQueue(&D_80088BE0, &vineList, 1);
+    osCreateMesgQueue(&dmaReplyQueue, &dmaReplyMsgBuf, 8);
+    osCreateMesgQueue(&sDmaDoneMesgQueue, &vineList, 1);
     busyFlagPtr = &dmaQueueActive;
     *busyFlagPtr = 0;
     busyFlag = busyFlagPtr;
 loop_1:
-    osRecvMesg(&D_80088BE0, 0, 1);
+    osRecvMesg(&sDmaDoneMesgQueue, 0, 1);
     if (dmaStartNextEntry() & 0xFF) {
         goto loop_1;
     }

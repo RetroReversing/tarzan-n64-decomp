@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11F934.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,24 +22,23 @@ void * spawnComponent(void *, s32, s32); /* matched callee */
 M2C_UNK func_80169EA8_code_8015C000(void *);        /* extern */
 extern s32 assetBlockBase;
 
-void spawnGroundedChild(void *arg0) {
-    void *temp_v0;
-    void *temp_v1;
+/* Spawns a 0x70-byte child component on the owner and sets its type and defaults. It then probes the ground under the owner and places the child 0x40 below the owner's component height. */ void spawnGroundedChild(void *ownerActor) {
+    void *childActor;
+    void *ownerComponent;
 
-    temp_v0 = spawnComponent(arg0, 0x70, 0x10000000);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x57C);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200F;
-        M2C_FIELD(temp_v0, s32 *, 0x1C) = 3;
-        M2C_FIELD(temp_v0, s32 *, 0x3C) = 1;
-        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x50) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x54) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
-        M2C_FIELD(temp_v0, s32 *, 0x28) = -0x18;
-        func_80169EA8_code_8015C000(M2C_FIELD(arg0, M2C_UNK **, 0x38));
-        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-        M2C_FIELD(temp_v0, s32 *, 0x34) = (s32) ((M2C_FIELD(temp_v1, s32 *, 0x18) - M2C_FIELD(temp_v1, s32 *, 0x58)) - 0x40);
+    childActor = spawnComponent(ownerActor, 0x70, 0x10000000);
+    if (childActor != NULL) {
+        M2C_FIELD(M2C_FIELD(ownerActor, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x57C);
+        M2C_FIELD(M2C_FIELD(ownerActor, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200F;
+        M2C_FIELD(childActor, s32 *, 0x1C) = 3;
+        M2C_FIELD(childActor, s32 *, 0x3C) = 1;
+        M2C_FIELD(childActor, s32 *, 0xC) = 0;
+        M2C_FIELD(childActor, s32 *, 0x50) = 0;
+        M2C_FIELD(childActor, s32 *, 0x54) = 0;
+        M2C_FIELD(childActor, s32 *, 0x20) = 0;
+        M2C_FIELD(childActor, s32 *, 0x28) = -0x18;
+        func_80169EA8_code_8015C000(M2C_FIELD(ownerActor, M2C_UNK **, 0x38));
+        ownerComponent = M2C_FIELD(ownerActor, M2C_UNK **, 0x38);
+        M2C_FIELD(childActor, s32 *, 0x34) = (s32) ((M2C_FIELD(ownerComponent, s32 *, 0x18) - M2C_FIELD(ownerComponent, s32 *, 0x58)) - 0x40);
     }
 }
-

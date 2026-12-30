@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern s32 advanceAnimScript();
 extern void clearPlayerHurtFlag(void);
 extern void setPlayerEventStep(s16);
@@ -36,4 +36,3 @@ extern s16 D_8024A28E;
         D_8024A28E = 0;
     }
 }
-

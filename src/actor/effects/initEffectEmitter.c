@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 Rand_Range();
 s32 func_8000613C();
-void *func_8000B464();
+void *spawnComponent();
 s32 func_8000BEA4();
 s32 func_8000E9FC();
 extern s32 D_800E18A4;
@@ -29,7 +29,7 @@ extern char D_8024E78C[];
     void *record;
     void *component;
 
-    effect = func_8000B464(owner, 0x24, 0x10000000);
+    effect = spawnComponent(owner, 0x24, 0x10000000);
     if (effect != NULL) {
         record = M2C_FIELD(owner, void **, 0x34);
         if (record != NULL) {
@@ -80,4 +80,3 @@ extern char D_8024E78C[];
         M2C_FIELD(M2C_FIELD(owner, void **, 0x38), s16 *, 0xA6) = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern void getPosAlongAngles(void *, void *, s32 *, s32 *);
 extern void setAnimTable(s32);
 extern s32 camTargetPosX[];
@@ -42,4 +42,3 @@ void snapshotCameraTarget(void) {
     *(Pair *)dstPos = *(Pair *)srcPos;
     getPosAlongAngles(D_80190528, (u8 *)D_80190528 + 0x24, (s32 *)srcPos, (s32 *)dstPos);
 }
-

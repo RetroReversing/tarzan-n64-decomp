@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern u16 prevPlayerMode;
 extern void (*D_8023C898)(void);
 
@@ -11,7 +11,7 @@ extern void (*D_8023C898)(void);
 s32 tryEnterHeldButtonMode(void) {
     u16 previousMode;
 
-    if ((playerStatusFlags & 0xF000) || (playerInputFlags & 0x800) || !(buttonsHeld & 0x100000)) {
+    if ((playerStatusFlags & 0xF000) || (playerContactFlags & 0x800) || !(buttonsHeld & 0x100000)) {
         return 0;
     }
     previousMode = playerMode;

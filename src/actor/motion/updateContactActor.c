@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern void func_8000AD60(void *);
 extern void steerActorMotion(void *, s32);
 extern void func_80163F64(void *);
@@ -39,4 +39,3 @@ void updateContactActor(void *actor)
     }
   }
 }
-

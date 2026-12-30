@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void steerPlayerTowardContact(void);
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
 extern u16 prevPlayerMode;
@@ -20,7 +20,7 @@ extern void (*D_8023C8E8)(void);
  * when the reaction took over the player. */
 s32 tryHurtReaction(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             if (targetMode == 5) {
                 prevPlayerMode = playerMode;
                 playerMode = 0x12;
@@ -50,7 +50,7 @@ s32 tryHurtReaction(void) {
             D_8023C790();
             return 1;
         }
-        playerFlag2 = 1;
+        playerHurtReactionPending = 1;
         steerPlayerTowardContact();
     }
     return 0;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8000B464();
+void *spawnComponent();
 extern s32 D_8008A780;
 
 /* Sets up a child actor's body from its parent's state (sprite variant 0x2000 or 0x2001), then spawns its component and clears the component's +0xC field. */ void initChildActorState(void *actor) {
@@ -36,9 +36,8 @@ extern s32 D_8008A780;
             M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s16 *, 0xC) = 0x2001;
         }
     }
-    component = func_8000B464(actor, 0x1C, 0x10000000);
+    component = spawnComponent(actor, 0x1C, 0x10000000);
     if (component != NULL) {
         M2C_FIELD(component, s32 *, 0xC) = 0;
     }
 }
-

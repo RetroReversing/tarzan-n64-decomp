@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 advanceAnimScript(void);
 extern s32 func_8023232C_code_80232010(void);
 extern s32 func_80232A20_code_80232010(void);
@@ -18,13 +18,13 @@ extern u16 targetButtonMask;
 extern void *playerMeter;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s16 playerAnimId;
 extern s32 D_801921D0;
 extern s32 playerHurtActive;
 extern u16 targetMode;
-extern u16 playerInputFlags;
-extern s32 playerFlag2;
+extern u16 playerContactFlags;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern u16 pendingPlayerMode;
 extern s16 playerFlashTimer;
@@ -52,7 +52,7 @@ static __inline__ s32 helper_1(s32 state) {
     if (playerStatusFlags & 0xF000) {
         return 0;
     }
-    if (playerInputFlags & 0x800) {
+    if (playerContactFlags & 0x800) {
         return 0;
     }
     if (buttonsPressed & 0x200000) {
@@ -87,7 +87,7 @@ static __inline__ s32 helper_2(void) {
 
 static __inline__ s32 helper_3(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevPlayerMode = playerMode;
             playerMode = 0x2E;
             playerModeChangedHook();
@@ -166,10 +166,9 @@ static __inline__ s32 helper_3(void) {
         func_8023232C_code_80232010();
     }
     func_801AAB70_inline();
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         prevPlayerMode = playerMode;
         playerMode = 2;
         D_8023C748();
     }
 }
-

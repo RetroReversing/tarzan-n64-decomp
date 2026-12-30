@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 void addToListHead(void **, void *);
 void *spawnComponent(s32, s32, s32);
 void attachToOwner(void *);
@@ -7,7 +7,7 @@ s32 initTaggedComponent(void *, s32 *);
 void setSequenceIndex(s32, s32);
 extern s32 assetBlockBase;
 extern void *activeSpriteList;
-extern void *kind0SpriteActor;
+extern void *spriteActorKind0;
 extern void *kind1SpriteActor;
 extern void *kind2SpriteActor;
 extern s32 spriteComponentTemplate;
@@ -29,7 +29,7 @@ void initSpriteActor(u8 *actor) {
             *(s32 *)((u8 *)comp + 0x58) = 2;
             *(s32 *)((u8 *)comp + 0x54) = 0;
             body = *(void **)(actor + 0x38);
-            kind0SpriteActor = actor;
+            spriteActorKind0 = actor;
             *(s32 *)((u8 *)body + 0x10) = (s32)(assetBlockBase + 0x165C);
         }
         if (*(s32 *)((u8 *)ownerRecord + 4) == 1) {
@@ -65,4 +65,3 @@ void initSpriteActor(u8 *actor) {
     }
     addToListHead(&activeSpriteList, actor);
 }
-

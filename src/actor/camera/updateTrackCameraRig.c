@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 angleDelta(s32, s32); /* matched callee */
 s32 arcTan2(s32, s32); /* matched callee */
 void *findComponentByTag(void *, s32); /* matched callee */
@@ -7,7 +7,7 @@ s32 sampleTrackPathAtTime(s32, s32, s32); /* matched callee */
 void func_80168750_code_8015C000(void *);
 void func_801690AC_code_8015C000(void *, s32);
 void func_80169CE0_code_8015C000(void *, s32, s32, void *, s32);
-void func_80240F44_code_80240000_E1400(void);
+void updateCameraTargetFromPlayer(void);
 
 extern s32 cameraTrackActive;
 extern s32 cameraTrackReset;
@@ -105,7 +105,6 @@ void updateTrackCameraRig(void) {
         if (cameraTrackCooldown > 0) {
             cameraTrackCooldown--;
         }
-        func_80240F44_code_80240000_E1400();
+        updateCameraTargetFromPlayer();
     }
 }
-

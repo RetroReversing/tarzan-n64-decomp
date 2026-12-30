@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 extern void updateActorMotion(s32);
 extern s32 advanceAnimScript(void);
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerMode;
 extern void *playerAnchorNode;
 extern u16 prevPlayerMode;
@@ -23,7 +23,7 @@ void updatePlayerAnchorFall(void) {
     if (advanceAnimScript() == 8) {
         p = playerAnchorNode;
         y = *((s32 *)((s8 *)p + 0xC));
-        landY = playerTimerStart;
+        landY = playerGrabBaseY;
         y = y - 0xA0;
         *((s32 *)((s8 *)p + 0xC)) = y;
         if ((y - landY) < 0x50) {
@@ -38,4 +38,3 @@ void updatePlayerAnchorFall(void) {
         prevPlayerMode = playerMode; playerMode = 0x19; updatePlayerAnimCue[0xC/4]();
     }
 }
-

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 clearBonusEntries(s32);
 extern s32 currentAnimIndex;
-extern s32 D_800DD248;
+extern s32 controlSchemeIndex;
 extern s32 timeBonusTier;
 extern u8 D_800DD250[];
 extern s8 bonusTickCounter;
@@ -21,7 +21,7 @@ extern s32 D_800E3220;
     timeBonusTier = 1;
     currentAnimIndex = 2;
     bonusTickCounter = -1;
-    D_800DD248 = 0;
+    controlSchemeIndex = 0;
     do {
         count += 1;
         *flag &= 0x81;
@@ -29,4 +29,3 @@ extern s32 D_800E3220;
     } while (count < 0x16);
     clearBonusEntries(count);
 }
-

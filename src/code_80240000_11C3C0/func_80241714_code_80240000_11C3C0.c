@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 z;
@@ -46,4 +46,3 @@ void func_80241714_code_80240000_11C3C0(void) {
     target->x += offsetX >> 12;
     target->z += offsetZ >> 12;
 }
-

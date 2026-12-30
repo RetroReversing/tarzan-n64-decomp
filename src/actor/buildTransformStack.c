@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
 } Rot3;
@@ -43,9 +43,9 @@ typedef struct {
     Mat unk68[1];
 } GlobalBlock;
 
-extern GlobalBlock transformState;
+extern GlobalBlock boneTransformState;
 extern Mat *lastViewMatrix;
-extern Vec3 lastActorPosX;
+extern Vec3 lastActorPos;
 
 s32 func_80015CC0(s32, s32, s32, s32);
 void angleToRotMatrix(s16 *, Rot3 *);
@@ -64,7 +64,7 @@ static inline void apply_mat(Mat *m, s16 *sv, Vec3 *out) {
 
 /* Walks the transform script for one object tree and builds its matrix stack: each node
  * either reads packed angles from the script or uses a stored rotation, pushes or pops the
- * stack, and writes the result into lastActorPosX and the node's transform. */
+ * stack, and writes the result into lastActorPos and the node's transform. */
 void buildTransformStack(void) {
     struct {
         s16 ang[3];
@@ -80,82 +80,81 @@ void buildTransformStack(void) {
 
     maxDepth = 0;
     while (1) {
-        flags = transformState.unk8->flags;
+        flags = boneTransformState.unk8->flags;
         if (flags & 4) {
-            work.v[0] = (*transformState.unk0 << 21) >> 21;
-            work.v[1] = (*transformState.unk0 << 10) >> 21;
-            work.v[2] = (*transformState.unk0) >> 22;
-            transformState.unk0++;
+            work.v[0] = (*boneTransformState.unk0 << 21) >> 21;
+            work.v[1] = (*boneTransformState.unk0 << 10) >> 21;
+            work.v[2] = (*boneTransformState.unk0) >> 22;
+            boneTransformState.unk0++;
         } else {
-            work.v[0] = transformState.unk8->x;
-            work.v[1] = transformState.unk8->y;
-            work.v[2] = transformState.unk8->z;
+            work.v[0] = boneTransformState.unk8->x;
+            work.v[1] = boneTransformState.unk8->y;
+            work.v[2] = boneTransformState.unk8->z;
         }
         work.sv[0] = work.v[0];
         work.sv[1] = work.v[1];
         work.sv[2] = work.v[2];
-        apply_mat(transformState.unk64, work.sv, &transformState.unk64[1].t);
+        apply_mat(boneTransformState.unk64, work.sv, &boneTransformState.unk64[1].t);
 
-        if (transformState.unk42 != 0) {
-            transformState.unk42--;
-            if (transformState.unk42 != 0) {
+        if (boneTransformState.unk42 != 0) {
+            boneTransformState.unk42--;
+            if (boneTransformState.unk42 != 0) {
                 flags |= 0x20;
             } else {
-                angleToRotMatrix(transformState.unk24, &work.rot);
+                angleToRotMatrix(boneTransformState.unk24, &work.rot);
             }
         } else {
-            if (*transformState.unk0 == 0) {
+            if (*boneTransformState.unk0 == 0) {
                 flags |= 0x20;
             } else {
-                work.ang[0] = (*transformState.unk0 << 21) >> 20;
-                work.ang[1] = ((*transformState.unk0 << 10) >> 21) << 1;
-                work.ang[2] = ((*transformState.unk0) >> 22) << 2;
+                work.ang[0] = (*boneTransformState.unk0 << 21) >> 20;
+                work.ang[1] = ((*boneTransformState.unk0 << 10) >> 21) << 1;
+                work.ang[2] = ((*boneTransformState.unk0) >> 22) << 2;
                 angleToRotMatrix(work.ang, &work.rot);
             }
         }
 
         if (flags & 0x10) {
-            transformState.unk64->t.x += transformState.unk64[1].t.x;
-            transformState.unk64->t.y += transformState.unk64[1].t.y;
-            transformState.unk64->t.z += transformState.unk64[1].t.z;
+            boneTransformState.unk64->t.x += boneTransformState.unk64[1].t.x;
+            boneTransformState.unk64->t.y += boneTransformState.unk64[1].t.y;
+            boneTransformState.unk64->t.z += boneTransformState.unk64[1].t.z;
             if (!(flags & 0x20)) {
-                matrixMultiply(transformState.unk64, &work.rot, transformState.unk64);
-                lastViewMatrix = transformState.unk64;
+                matrixMultiply(boneTransformState.unk64, &work.rot, boneTransformState.unk64);
+                lastViewMatrix = boneTransformState.unk64;
             }
-            lastActorPosX = transformState.unk64->t;
-            transformState.unk64->unk20 = func_80015CC0((s32)((u8 *)transformState.unk8 + (transformState.unk8->unk4 + 4)), transformState.unk64->unk20, 0x80000000, 0);
+            lastActorPos = boneTransformState.unk64->t;
+            boneTransformState.unk64->unk20 = func_80015CC0((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
             if (flags & 8) {
-                if (transformState.unk64 > transformState.unk68) {
-                    transformState.unk64--;
+                if (boneTransformState.unk64 > boneTransformState.unk68) {
+                    boneTransformState.unk64--;
                 } else {
                     return;
                 }
             }
         } else {
-            transformState.unk64[1].t.x += transformState.unk64->t.x;
-            transformState.unk64[1].t.y += transformState.unk64->t.y;
-            transformState.unk64[1].t.z += transformState.unk64->t.z;
+            boneTransformState.unk64[1].t.x += boneTransformState.unk64->t.x;
+            boneTransformState.unk64[1].t.y += boneTransformState.unk64->t.y;
+            boneTransformState.unk64[1].t.z += boneTransformState.unk64->t.z;
             if (!(flags & 0x20)) {
-                matrixMultiply(transformState.unk64, &work.rot, transformState.unk64 + 1);
-                lastViewMatrix = transformState.unk64 + 1;
+                matrixMultiply(boneTransformState.unk64, &work.rot, boneTransformState.unk64 + 1);
+                lastViewMatrix = boneTransformState.unk64 + 1;
             }
-            lastActorPosX = transformState.unk64[1].t;
-            transformState.unk64[1].unk20 = func_80015CC0((s32)((u8 *)transformState.unk8 + (transformState.unk8->unk4 + 4)), transformState.unk64->unk20, 0x80000000, 0);
+            lastActorPos = boneTransformState.unk64[1].t;
+            boneTransformState.unk64[1].unk20 = func_80015CC0((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
             if (!(flags & 8)) {
                 if (flags & 0x20) {
-                    *(Rot3A *)&transformState.unk64[1].m = *(Rot3A *)&transformState.unk64[0].m;
+                    *(Rot3A *)&boneTransformState.unk64[1].m = *(Rot3A *)&boneTransformState.unk64[0].m;
                 }
-                transformState.unk64++;
-                depth = transformState.unk64 - transformState.unk68;
+                boneTransformState.unk64++;
+                depth = boneTransformState.unk64 - boneTransformState.unk68;
                 if (maxDepth < depth) {
                     maxDepth = depth;
                 }
             }
         }
-        if (transformState.unk42 == 0) {
-            transformState.unk0++;
+        if (boneTransformState.unk42 == 0) {
+            boneTransformState.unk0++;
         }
-        transformState.unk8++;
+        boneTransformState.unk8++;
     }
 }
-

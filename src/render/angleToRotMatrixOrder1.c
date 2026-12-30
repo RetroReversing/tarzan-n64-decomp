@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 angleCosTable[];
 
 /* Builds a 3x3 rotation matrix from s16 Euler angles, using the sin/cos table and applying the Z rotation last. */ void angleToRotMatrixOrder1(s16 *angles, s16 *matrix) {
@@ -40,4 +40,3 @@ extern s32 angleCosTable[];
     matrix[6] = (nsin1 * cos2 + matrix[7] * sin2) >> 12;
     matrix[7] = (nsin1 * nsin2 + matrix[7] * cos2) >> 12;
 }
-

@@ -1,34 +1,35 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-typedef struct { char p[0x14]; s32 m14, m18, m1C; } G_;
-typedef struct { char p[0x38]; G_ *m38; } O_;
-typedef struct { char p[0x30]; s32 m30, m34; } V_;
-typedef struct { char p[0xC]; void *mC; char q[4]; s32 m14; } A_;
+#include "common_code_801C0380_0DA198.h"
+
+typedef struct { char pad0[0x14]; s32 posX, posY, posZ; } BouncePosition;
+typedef struct { char pad0[0x38]; BouncePosition *position; } BounceOwner;
+typedef struct { char pad0[0x30]; s32 velX, velY; } BounceVelocity;
+typedef struct { char pad0[0xC]; void *linkedActor; char pad1[0x4]; s32 unk14; } BounceLink;
 void *findComponentByTag(void *, s32);
 s32 updateBounceDrop(void *);
 void *spawnActor(s32, s32, s32, s32, s32);
 void freeActorWithLinkedFlag(void *);
-/* Moves the owner by its tagged velocity; when the bounce drop finishes, spawns actor 0x7C at its position, links it, and frees the owner. */ void handleBounceLanding(O_ *owner) {
-    V_ *velocity = findComponentByTag(owner, 0x20000000);
-    void *spawned;
-    A_ *comp;
+
+/* Moves the owner by its tagged velocity. When the bounce drop finishes, spawns actor 0x7C at its position, links it to the owner and to the new actor, and frees the owner. */
+void handleBounceLanding(BounceOwner *owner) {
+    BounceVelocity *velocity = findComponentByTag(owner, 0x20000000);
+    void *spawnedActor;
+    BounceLink *linkComp;
     if (velocity != NULL) {
-        owner->m38->m14 -= (velocity->m30 * 10) >> 12;
-        owner->m38->m1C -= (velocity->m34 * 10) >> 12;
+        owner->position->posX -= (velocity->velX * 10) >> 12;
+        owner->position->posZ -= (velocity->velY * 10) >> 12;
         if (updateBounceDrop(owner) != 0) {
-            spawned = spawnActor(owner->m38->m14, owner->m38->m18, owner->m38->m1C, 0x7C, 0x11);
-            if (spawned != NULL) {
-                comp = findComponentByTag(owner, 0x10000000);
-                if (comp != NULL) {
-                    comp->mC = spawned;
+            spawnedActor = spawnActor(owner->position->posX, owner->position->posY, owner->position->posZ, 0x7C, 0x11);
+            if (spawnedActor != NULL) {
+                linkComp = findComponentByTag(owner, 0x10000000);
+                if (linkComp != NULL) {
+                    linkComp->linkedActor = spawnedActor;
                 }
-                comp = findComponentByTag(spawned, 0x10000000);
-                if (comp != NULL) {
-                    comp->m14 = 0x2800;
+                linkComp = findComponentByTag(spawnedActor, 0x10000000);
+                if (linkComp != NULL) {
+                    linkComp->unk14 = 0x2800;
                 }
                 freeActorWithLinkedFlag(owner);
             }
         }
     }
 }
-

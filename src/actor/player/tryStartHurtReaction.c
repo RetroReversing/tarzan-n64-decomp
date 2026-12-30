@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 targetMode;
 extern u16 playerInvulnTimer;
@@ -14,7 +14,7 @@ extern void (*D_8023C9D8)(void);
 /* If the player is hurt, saves the current mode, switches to the hurt mode picked from targetMode and runs its handler. Returns 1 when a hurt reaction started. */
 s32 tryStartHurtReaction(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevPlayerMode = playerMode;
             playerMode = 0x30;
             D_8023C9D8();
@@ -41,4 +41,3 @@ s32 tryStartHurtReaction(void) {
     }
     return 0;
 }
-

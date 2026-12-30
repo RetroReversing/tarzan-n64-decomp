@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80163754_code_80163754(void); /* matched callee */
-void func_80163878_code_80163878(s32); /* matched callee */
+void requestMenuScreen(s32); /* matched callee */
 void loadAssetObjectFromRecord(void *); /* matched callee */
 void releaseSlotObject(s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-M2C_UNK func_80162FC0_code_80162FC0();              /* extern */
+M2C_UNK loadSlotScreenAssets();              /* extern */
 M2C_UNK presentFrameIfChanged(M2C_UNK, M2C_UNK);    /* extern */
 extern u8 slotMenuConfirmed;
 extern s32 selectedSlot;
@@ -48,7 +48,7 @@ extern Slot D_801685AC[];
             releaseSlotObject((s32) &D_801685AC[selectedSlot]);
             releaseSlotObject((s32) &D_80168588);
             selectedSlot = -1;
-            func_80163878_code_80163878((s32) ((unsigned char *)(&stepPathFollower) + 0xD4));
+            requestMenuScreen((s32) ((unsigned char *)(&stepPathFollower) + 0xD4));
         }
     } else {
         if ((!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) && (inputSlotRaw & inputSlotMask & 0x200)) {
@@ -75,9 +75,8 @@ extern Slot D_801685AC[];
             startScreenFade(2U, 0x200);
             presentFrameIfChanged(0, 1);
             loadAssetObjectFromRecord((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C);
-            func_80162FC0_code_80162FC0();
+            loadSlotScreenAssets();
             func_80163754_code_80163754();
         }
     }
 }
-

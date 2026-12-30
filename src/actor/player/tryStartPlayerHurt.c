@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 playSfxAt(s32, s32, s32);
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerNode;
 extern s32 playerHurtActive;
 extern u16 playerInvulnTimer;
@@ -24,8 +24,8 @@ static inline void set_mode(s8 mode) {
  * state 0x2000 the hit only plays the hurt sound and starts the invulnerability flash, and returns 0. */
 s32 tryStartPlayerHurt(void) {
     if (playerHurtActive != 0) {
-        if (!(playerStateFlags & 0x200)) {
-            if (playerStateFlags & 0x2000) {
+        if (!(playerHitFlags & 0x200)) {
+            if (playerHitFlags & 0x2000) {
                 if (playerInvulnTimer == 0) {
                     playSfxAt(0x1B6, 0, playerNode + 0x14);
                     playerInvulnTimer = 0x3C;

@@ -69,7 +69,7 @@ Actor *spawnActor(s32, s32, s32, u16, u16);
 void noopPlayerFrameHandler(s32);
 
 extern s32 trackPathTable;
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern PlayerMeter *playerMeter;
 extern u16 playerStatusFlags;
 extern TrackMeta *playerEventSource;
@@ -118,7 +118,7 @@ void func_8024062C_code_80240008(Actor *arg0, ActorComp *arg1) {
     }
 
     step = stepActorTrack(arg0);
-    if ((D_800DD21C < 0) && (D_800DD21C & 0x4000)) {
+    if ((gCheatFlags < 0) && (gCheatFlags & 0x4000)) {
         freeActor(arg0);
         return;
     }

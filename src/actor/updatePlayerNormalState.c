@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 s32 advanceAnimScript(void);
 void updateActorMotion(s32);
 s32 tryAnchorStep(void);
@@ -19,8 +19,8 @@ extern u16 playerStatusFlags;
 extern u16 playerMode;
 extern s32 D_801921D0;
 extern u16 targetMode;
-extern u16 playerInputFlags;
-extern s32 playerFlag2;
+extern u16 playerContactFlags;
+extern s32 playerHurtReactionPending;
 extern u16 prevPlayerMode;
 extern void (*D_8023C760)(void);
 extern void (*playerIdleEnterHook)(void);
@@ -41,7 +41,7 @@ extern void (*D_8023C970)(void);
     }
     if (playerStatusFlags & 0xF000) {
         handled = 0;
-    } else if (playerInputFlags & 0x800) {
+    } else if (playerContactFlags & 0x800) {
         handled = 0;
     } else if (buttonsPressed & 0x200000) {
         switch (targetMode) {
@@ -107,10 +107,9 @@ extern void (*D_8023C970)(void);
         playerMode = 7;
         playerIdleEnterHook();
     }
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         prevPlayerMode = playerMode;
         playerMode = 0x43;
         D_8023C950();
     }
 }
-

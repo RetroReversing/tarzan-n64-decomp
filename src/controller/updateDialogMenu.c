@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void requestDialogClose(void);
 void playSfxAt(s32, s32, s32);
 void stopAnimSceneSfx(void);
@@ -10,8 +10,8 @@ void runOptionsMenuMode(s32);
 
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 D_800DD1F0;
-extern s32 D_800DD21C;
+extern s32 dialogVoiceSuppressed;
+extern s32 gCheatFlags;
 extern u16 dialHoldFlags;
 extern s32 dialMenuIndex;
 extern s32 D_80173E64;
@@ -27,7 +27,7 @@ s32 updateDialogMenu(void) {
     if ((dialHoldFlags != 0) && (playerFlashTimer != 0)) {
         *(u16 *)((u8 *)playerAnchorNode + 2) |= 0x8000;
     }
-    if (D_800DD1F0 != 0) {
+    if (dialogVoiceSuppressed != 0) {
         return 1;
     }
     if (((dialHoldFlags & 0x100) != 0) ^ ((dialHoldFlags & 0x1) != 0)) {
@@ -54,7 +54,7 @@ s32 updateDialogMenu(void) {
         }
     }
     maxIndex = 1;
-    if ((D_800DD21C < 0) && (D_800DD21C & 0x10000)) {
+    if ((gCheatFlags < 0) && (gCheatFlags & 0x10000)) {
         maxIndex = 2;
     }
     {
@@ -167,4 +167,3 @@ s32 updateDialogMenu(void) {
     }
     return closed;
 }
-

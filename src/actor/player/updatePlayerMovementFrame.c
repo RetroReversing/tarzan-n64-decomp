@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern u16 playerMode;
 extern u16 prevPlayerMode;
 extern s32 playerMeterState;
@@ -7,7 +7,7 @@ extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
 extern void (*D_8023C978)(void);
 extern void (*onPlayerSnapped)(void);
-extern u8 *D_800E451C;
+extern u8 *playerActor;
 
 typedef struct {
     u8 pad_0[0xA8];
@@ -76,11 +76,10 @@ void spawnActor(s32, s32, s32, s32, s32);
             spawnActor(0, 0, 0, 0x10, 0x11);
             break;
         case 8:
-            if (D_800E451C != NULL) {
-                *(s16 *)(D_800E451C + 0x48) = 7;
+            if (playerActor != NULL) {
+                *(s16 *)(playerActor + 0x48) = 7;
             }
-            D_800E451C = NULL;
+            playerActor = NULL;
             break;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct MemBlock { u16 flags; s32 size; u32 unk[2]; } MemBlock;
 extern MemBlock *heapFirstBlock;
 /* Frees the block at ptr in the heap: clears its used bit, then merges it with a free neighbour before and/or after it. */

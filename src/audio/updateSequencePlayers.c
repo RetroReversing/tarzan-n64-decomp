@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003F2C0 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023F0F0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateSequencePlayers in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -17,7 +17,7 @@ extern char sSoundEntities[];
 extern u8 sndPlayerSlots;
 extern char sSoundSlotInUse[];
 extern u8 D_8006C5E8[];
-extern u32 D_800735E4;
+extern u32 sndCurPlayerIdx;
 extern u8 sndVoiceMode;
 extern s8 sndNoteFlag;
 extern void *sndSeqPlayer;
@@ -71,7 +71,7 @@ typedef struct
     {
       if (((u8 *) &sndPlayerSlots)[playerIdx * 0xFF8] != 0)
       {
-        sndSeqPlayer = playerIdx * 0xFF8 + sSoundEntities; D_800735E4 = playerIdx; tickScale = getSequencePlayerFlagBit(D_8006C5E8[playerIdx * 0xFF8]); player = sndSeqPlayer; playing = *((s32 *) (((char *) player) + 0xF68)); sndNoteFlag = tickScale;
+        sndSeqPlayer = playerIdx * 0xFF8 + sSoundEntities; sndCurPlayerIdx = playerIdx; tickScale = getSequencePlayerFlagBit(D_8006C5E8[playerIdx * 0xFF8]); player = sndSeqPlayer; playing = *((s32 *) (((char *) player) + 0xF68)); sndNoteFlag = tickScale;
         if (playing != 0)
         {
           while ((*((u32 *) (((char *) (*((void **) (((char *) player) + 0xF6C)))) + 0))) != (-1U))
@@ -145,5 +145,3 @@ typedef struct
     while (8U > playerIdx);
   }
 }
-
-

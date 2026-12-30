@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* its saved C fitted to the target by autopilot */
 void D_8024ACA4();
 /* fitted from the matched look-alike updateTrackCamera (87% similar) by autopilot */
@@ -121,5 +121,3 @@ if (((*(int *) ((char *) &D_80086458 + 0x0)) & 0x400) != 0) {
 }
     
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800DD248;
+extern s32 controlSchemeIndex;
 
 void func_80163564_code_80163564(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (D_800DD248 % 3);
+    M2C_FIELD(arg0, s32 *, 0x24) = (s32) (controlSchemeIndex % 3);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E67A8.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -47,7 +47,7 @@ void steerActorMotion(char *, s32);
 s16 stepActorTrack(void *);
 s32 isWithinQuarterTurn(Vec3i *, Vec3i *);
 s32 rampAndMoveActor(void *, void *, s32);
-s32 func_80240B58_code_80240000_E1400(Actor *, s32, ActorBody *);
+s32 triggerPlayerHitReaction(Actor *, s32, ActorBody *);
 
 extern ActorBody *playerNode;
 extern u16 playerStatusFlags;
@@ -90,7 +90,7 @@ extern s32 *trackPathTable;
                 if (checkSegmentPairCollision((s32)playerNode, 0x200, (s32)arg0->body, 0x200, (s32)&outcode, (s32)&pushOut) != 0) {
                     playerNode->pos.x += pushOut.x;
                     playerNode->pos.z += pushOut.z;
-                    func_80240B58_code_80240000_E1400(arg0, 2, playerNode);
+                    triggerPlayerHitReaction(arg0, 2, playerNode);
                 }
             }
             break;
@@ -112,7 +112,7 @@ extern s32 *trackPathTable;
                 if (checkSegmentPairCollision((s32)playerNode, 0x200, (s32)arg0->body, 0x200, (s32)&outcode, (s32)&pushOut) != 0) {
                     playerNode->pos.x += pushOut.x;
                     playerNode->pos.z += pushOut.z;
-                    func_80240B58_code_80240000_E1400(arg0, 2, playerNode);
+                    triggerPlayerHitReaction(arg0, 2, playerNode);
                 }
             }
             break;
@@ -129,7 +129,7 @@ extern s32 *trackPathTable;
                 if (checkSegmentPairCollision((s32)playerNode, 0x200, (s32)arg0->body, 0x200, (s32)&outcode, (s32)&pushOut) != 0) {
                     playerNode->pos.x += pushOut.x;
                     playerNode->pos.z += pushOut.z;
-                    func_80240B58_code_80240000_E1400(arg0, 2, playerNode);
+                    triggerPlayerHitReaction(arg0, 2, playerNode);
                 }
                 entry = (s32 *)((arg0->body->pathIdx * 4) + (s32)trackPathTable);
                 if (dist >= (*(s32 *)((u8 *)entry + entry[1] + 8) - 0x200)) {
@@ -144,4 +144,3 @@ extern s32 *trackPathTable;
         freeActor(arg0);
     }
 }
-

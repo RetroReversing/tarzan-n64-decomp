@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102E80.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,31 +22,31 @@ s32 freeActor(void *); /* matched callee */
 void actorUpdateTransform(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
-/* Counts down a timed spawner: when its timer is spent it spawns an effect actor at its target, nudges the effect's position, then reloads the timer with a random 20-49 frames. Frees the actor once it leaves the bounds. */ void updateTimedSpawnerActor(void *arg0) {
-    s32 *spawned;
-    s32 timer;
+/* Counts down a timed spawner: when its timer runs out it spawns an effect actor at its owner, nudges the effect's position, then reloads the timer with a random 20-49 frames. Frees the spawner once it leaves the bounds. */ /* Counts down a timed spawner: when its timer is spent it spawns an effect actor at its target, nudges the effect's position, then reloads the timer with a random 20-49 frames. Frees the actor once it leaves the bounds. */ void updateTimedSpawnerActor(void *spawner) {
+    s32 *spawnedActor;
+    s32 spawnTimer;
     s32 nextTimer;
     void *spawnedBody;
-    void *target;
+    void *owner;
 
-    target = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (target != NULL)
+    owner = M2C_FIELD(spawner, M2C_UNK **, 0x38);
+    if (owner != NULL)
     {
-        timer = M2C_FIELD(arg0, s32 *, 0x4C);
-        if (timer != 0)
+        spawnTimer = M2C_FIELD(spawner, s32 *, 0x4C);
+        if (spawnTimer != 0)
         {
-          nextTimer = timer - 1;
+          nextTimer = spawnTimer - 1;
         }
         else
         {
-            spawned = spawnActor(M2C_FIELD(target, s32 *, 0x14), M2C_FIELD(target, s32 *, 0x18), M2C_FIELD(target, s32 *, 0x1C), 0xE9U, 0x11U);
-            if (spawned != NULL)
+            spawnedActor = spawnActor(M2C_FIELD(owner, s32 *, 0x14), M2C_FIELD(owner, s32 *, 0x18), M2C_FIELD(owner, s32 *, 0x1C), 0xE9U, 0x11U);
+            if (spawnedActor != NULL)
             {
-                spawnedBody = M2C_FIELD(spawned, M2C_UNK **, 0x38);
+                spawnedBody = M2C_FIELD(spawnedActor, M2C_UNK **, 0x38);
                 if (spawnedBody != NULL)
                 {
                     M2C_FIELD(spawnedBody, s32 *, 0x10C) = 0x32;
-                    M2C_FIELD(spawnedBody, s32 *, 0x110) = (s32) M2C_FIELD(target, s32 *, 0x110);
+                    M2C_FIELD(spawnedBody, s32 *, 0x110) = (s32) M2C_FIELD(owner, s32 *, 0x110);
                     M2C_FIELD(spawnedBody, s32 *, 0x108) = 1;
                     actorUpdateTransform(spawnedBody);
                     M2C_FIELD(spawnedBody, s32 *, 0x14) = (s32) (M2C_FIELD(spawnedBody, s32 *, 0x14) + M2C_FIELD(spawnedBody, s32 *, 0x54));
@@ -56,11 +56,10 @@ s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
             }
             nextTimer = Rand_Range(0x1EU) + 0x14;
         }
-        M2C_FIELD(arg0, s32 *, 0x4C) = nextTimer;
+        M2C_FIELD(spawner, s32 *, 0x4C) = nextTimer;
     }
-    if (isActorOutOfBounds(arg0) != 0)
+    if (isActorOutOfBounds(spawner) != 0)
     {
-        freeActor(arg0);
+        freeActor(spawner);
     }
 }
-

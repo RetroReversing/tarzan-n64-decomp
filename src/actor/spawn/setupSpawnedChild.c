@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_7508ebbfbdfe1f652bd3.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DDD38.h"
+
 /* identical to activateActorWithChild (matched), with its names changed by decompdecomp */
 /* identical to activateActorWithChildAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -50,7 +50,7 @@ typedef struct {
     s16 m140;
 } Rec_func_801FCC94_temp_s0;
 
-/* Sets up the actor's child object, attaches it to the actor's owner, and adds the actor to the active list. */ void setupSpawnedChild(void *actor) {
+/* Sets up the actor's child object, attaches it to the actor's owner, and adds the actor to the active list. */ /* Sets up the actor's child object, attaches it to the actor's owner, and adds the actor to the active list. */ void setupSpawnedChild(void *actor) {
     void *child;
 
     child = (((Rec_func_801FCC94_arg0 *) actor)->m38);
@@ -68,4 +68,3 @@ typedef struct {
     }
     func_8000B3E8(&enemyList, actor);
 }
-

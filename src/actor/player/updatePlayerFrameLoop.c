@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -21,11 +21,11 @@ typedef void (*ModeFn)(void);
 void startPadRumble(s32, s32, s8);
 void func_80169EA8_code_8015C000(void *);
 void recordHitScore(s32, s32);
-void func_8016DF24_code_8015C000(void);
+void advanceAnimScript(void);
 s32 func_80171928_code_8015C000(void);
 void func_80232E48_code_80232008(void);
 void func_80232F64_code_80232008(void);
-void func_80232FC0_code_80232008(void);
+void pushPlayerAnchorAlongHeading(void);
 
 extern s32 playerHoldMode;
 extern HolderObj *func_802447D8_code_80240000_101A70;
@@ -121,9 +121,8 @@ static inline s32 checkHurtOrGround(void) {
             playerNode->pos = func_802447D8_code_80240000_101A70->unk38->pos;
         }
     } else {
-        func_8016DF24_code_8015C000();
+        advanceAnimScript();
     }
     func_80232F64_code_80232008();
-    func_80232FC0_code_80232008();
+    pushPlayerAnchorAlongHeading();
 }
-

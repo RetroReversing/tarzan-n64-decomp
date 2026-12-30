@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK updateSoundSlotLocked(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
-extern u8 D_8005B9C0[];
+extern u8 animSoundVolTable[];
 extern void *currentAnimTable;
 extern s32 currentAnimIndex;
 extern s32 animSceneEntry;
@@ -27,7 +27,6 @@ extern s32 animSceneEntry;
 /* Sets the current animation index; when a scene entry is active, re-sends its sound at a volume scaled from the anim table. */ void setAnimIndexAndRefreshSound(s32 animIndex) {
     currentAnimIndex = animIndex;
     if (animSceneEntry >= 0) {
-        updateSoundSlotLocked(((s32) (*(D_8005B9C0 + animIndex) * M2C_FIELD(currentAnimTable, u16 *, 0xC)) >> 7) & 0xFF, 0x320, animSceneEntry, 0);
+        updateSoundSlotLocked(((s32) (*(animSoundVolTable + animIndex) * M2C_FIELD(currentAnimTable, u16 *, 0xC)) >> 7) & 0xFF, 0x320, animSceneEntry, 0);
     }
 }
-

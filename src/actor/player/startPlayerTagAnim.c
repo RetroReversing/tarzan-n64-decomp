@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void *findComponentByTag(s32, s32);
 void startPlayerAnim(s32);
 extern u8 playerSideFlag;
@@ -39,4 +39,3 @@ extern s32 playerTaggedActor;
     playerAnimTicks = 0;
     playerTagCooldown = 0xA;
 }
-

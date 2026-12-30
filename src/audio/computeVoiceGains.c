@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern f32 D_80061360[], D_80061364[], D_80061564[];
+#include "common_main.h"
+
+extern f32 voiceVolumeGainCurve[], voiceVolumeCurve[], panGainCurve[];
 
 /* Computes left/right gains for one voice from its volume and pan, plus the gains of its effect send from fxVolume and fxPan. Results are written as s16. */
 void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 fxPan, s16 *fxLeftGain, u32 fxVolume, s16 *fxRightGain) {
@@ -13,11 +13,11 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     }
     tableIndex = volume >> 16;
     frac = (f32)(volume & 0xffff) * 0.000015258789f;
-    volumeGain = (1.0f - frac) * D_80061360[tableIndex] + frac * D_80061364[tableIndex];
+    volumeGain = (1.0f - frac) * voiceVolumeGainCurve[tableIndex] + frac * voiceVolumeCurve[tableIndex];
 
     tableIndex = fxPan >> 22;
     frac = (f32)(fxPan & 0x3fffff) * 0.00000023841858f;
-    panCurve = (1.0f - frac) * D_80061564[tableIndex] + frac * D_80061564[tableIndex + 1];
+    panCurve = (1.0f - frac) * panGainCurve[tableIndex] + frac * panGainCurve[tableIndex + 1];
     *fxLeftGain = (s32)(volumeGain * panCurve * 23195.76f);
 
     fxPan = 0x800000 - fxPan;
@@ -26,7 +26,7 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     }
     tableIndex = fxPan >> 22;
     frac = (f32)(fxPan & 0x3fffff) * 0.00000023841858f;
-    scaledGain = volumeGain * ((1.0f - frac) * D_80061564[tableIndex] + frac * D_80061564[tableIndex + 1]);
+    scaledGain = volumeGain * ((1.0f - frac) * panGainCurve[tableIndex] + frac * panGainCurve[tableIndex + 1]);
 
     if (pan == 0x800000) {
         *leftGain = (s32)(scaledGain * 23195.76f);
@@ -35,7 +35,7 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     } else {
         tableIndex = pan >> 22;
         frac = (f32)(pan & 0x3fffff) * 0.00000023841858f;
-        panCurve = ((1.0f - frac) * D_80061564[tableIndex] + frac * D_80061564[tableIndex + 1]);
+        panCurve = ((1.0f - frac) * panGainCurve[tableIndex] + frac * panGainCurve[tableIndex + 1]);
         *leftGain = (s32)(scaledGain * panCurve * 32767.0f);
 
         pan = 0x800000 - pan;
@@ -44,7 +44,7 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
         }
         tableIndex = pan >> 22;
         frac = (f32)(pan & 0x3fffff) * 0.00000023841858f;
-        panCurve = ((1.0f - frac) * D_80061564[tableIndex] + frac * D_80061564[tableIndex + 1]);
+        panCurve = ((1.0f - frac) * panGainCurve[tableIndex] + frac * panGainCurve[tableIndex + 1]);
         *rightGain = (s32)(scaledGain * panCurve * 32767.0f);
     }
 
@@ -53,7 +53,6 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     }
     tableIndex = fxVolume >> 16;
     frac = (f32)(fxVolume & 0xffff) * 0.000015258789f;
-    volumeGain = (1.0f - frac) * D_80061360[tableIndex] + frac * D_80061364[tableIndex];
+    volumeGain = (1.0f - frac) * voiceVolumeGainCurve[tableIndex] + frac * voiceVolumeCurve[tableIndex];
     *fxRightGain = (s32)(volumeGain * 23195.76f);
 }
-

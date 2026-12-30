@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -89,10 +89,10 @@ extern s16 viewportX;
 extern s16 viewportY;
 extern s16 viewportW;
 extern s16 viewportH;
-extern s32 D_8005FCF0;
-extern s32 D_8005FD38;
-extern s32 D_8005FD90;
-extern s32 D_8005FDE8;
+extern s32 rdpStateSetupDl;
+extern s32 layerRdpStateDL;
+extern s32 rdpStateHiResDL;
+extern s32 bandRdpStateDL;
 extern s32 frameCounter;
 extern s16 colorBandTop;
 extern s32 D_800894EC;
@@ -208,14 +208,14 @@ void func_8001D6B4(Layer *layer, Vec2i *offset) {
     }
     if (isHiRes) {
         if (layer->flags & 1) {
-            PKT(gfx, 0xDE000000, &D_8005FD38);
+            PKT(gfx, 0xDE000000, &layerRdpStateDL);
         } else {
-            PKT(gfx, 0xDE000000, &D_8005FD90);
+            PKT(gfx, 0xDE000000, &rdpStateHiResDL);
         }
         scale = 4.0f;
         dsdx = 0x1000;
     } else {
-        PKT(gfx, 0xDE000000, &D_8005FCF0);
+        PKT(gfx, 0xDE000000, &rdpStateSetupDl);
         { s32 _d = viewportWidth.w; scale = ((f32)screenWidth / (f32)_d) * 4.0f; }
         dsdx = (s32)(4096.0f / scale);
     }
@@ -396,7 +396,6 @@ void func_8001D6B4(Layer *layer, Vec2i *offset) {
     }
 
     colorBandTop = maxY;
-    PKT(gfx, 0xDE010000, &D_8005FDE8);
+    PKT(gfx, 0xDE010000, &bandRdpStateDL);
     gfxWritePtr = gfx;
 }
-

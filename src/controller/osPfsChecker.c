@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osPfsChecker in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80055000 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -206,4 +206,3 @@ extern void bzero(void *, int);
 
     return 0;
 }
-

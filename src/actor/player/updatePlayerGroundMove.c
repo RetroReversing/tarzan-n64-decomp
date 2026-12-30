@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 advanceAnimScript(void);
 void releaseSoundEmitterSlot(s32 *);
 s32 tryAnchorStep(void);
@@ -21,8 +21,8 @@ extern s32 playerSpeedScale;
 extern u16 playerAnimId;
 extern s32 D_8019223C;
 extern s32 D_80192244;
-extern s32 playerFlag2;
-extern s32 hitSoundEmitterSlot;
+extern s32 playerHurtReactionPending;
+extern s32 playerHitSoundHandle;
 extern s32 playerSpeed;
 extern void (*D_8023C868)(void);
 extern void (*D_8023C8C8)(void);
@@ -221,10 +221,9 @@ static __inline__ s32 check_state_10(void) {
     updateActorMotion(1);
     if (tryAnchorStep() == 0) {
         SET_STATE(0x11, D_8023C8E0);
-        releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+        releaseSoundEmitterSlot(&playerHitSoundHandle);
     }
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         SET_STATE(0x2, D_8023C868);
     }
 }
-

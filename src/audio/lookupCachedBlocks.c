@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct CacheBlock
 {
   struct CacheBlock *prev;
@@ -23,13 +23,13 @@ typedef struct CacheLoadEntry
   s32 data;
 } CacheLoadEntry;
 s32 func_80060F10();
-extern CacheBlock *D_8008334C;
-extern CacheBlock *D_80083350;
-extern CacheBlock *audioBufferListHead;
+extern CacheBlock *audioCacheLruTail;
+extern CacheBlock *audioCacheMruHead;
+extern CacheBlock *audioFreeBlockHead;
 extern CacheLoadEntry *audioBufferPtr;
-extern u16 D_800A5510;
-extern s32 D_800A65A4;
-extern s32 D_800A65B0;
+extern u16 audioCacheEntryCount;
+extern s32 audioCacheLogCursor;
+extern s32 audioLogPos;
 /* Looks up an address range in the 0x600-byte block LRU cache, loading missing blocks; outputs up to two (data, length) pieces ordered by address. */
 void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
 {
@@ -47,7 +47,7 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
   u32 blockStart;
   s32 tmpList;
 
-  block = D_80083350;
+  block = audioCacheMruHead;
   endAddr = addr + length;
   minAddr = addr - 0x600;
   pieceCount = 0;
@@ -67,25 +67,25 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
             alignPad = blockSize - blockLen;
           else
             alignPad = ((alignPad - (blockAddr + blockLen)) + 0xFF) & ~0xFF;
-          D_800A65B0 += 0xC;
-          D_800A65A4 = func_80060F10(D_800A65A4, D_800A65B0);
-          audioBufferPtr[D_800A5510].addr = block->addr + block->len;
-          audioBufferPtr[D_800A5510].length = alignPad;
-          audioBufferPtr[D_800A5510].data = block->data + block->len;
-          D_800A5510++;
+          audioLogPos += 0xC;
+          audioCacheLogCursor = func_80060F10(audioCacheLogCursor, audioLogPos);
+          audioBufferPtr[audioCacheEntryCount].addr = block->addr + block->len;
+          audioBufferPtr[audioCacheEntryCount].length = alignPad;
+          audioBufferPtr[audioCacheEntryCount].data = block->data + block->len;
+          audioCacheEntryCount++;
           block->len += alignPad;
         }
-        if (block != D_80083350)
+        if (block != audioCacheMruHead)
         {
           if (block->prev != NULL)
             block->prev->next = block->next;
           if (block->next != NULL)
             block->next->prev = block->prev;
           else
-            D_8008334C = block->prev;
-          D_80083350->prev = block;
-          block->next = D_80083350;
-          D_80083350 = block;
+            audioCacheLruTail = block->prev;
+          audioCacheMruHead->prev = block;
+          block->next = audioCacheMruHead;
+          audioCacheMruHead = block;
           block->prev = NULL;
         }
         blockStart = block->addr;
@@ -129,42 +129,42 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
     alignPad = (addr - tag) % 0x600;
     do
     {
-      if (audioBufferListHead != NULL)
+      if (audioFreeBlockHead != NULL)
       {
-        freeBlock = audioBufferListHead;
-        audioBufferListHead = freeBlock->prev;
-        if (audioBufferListHead != NULL)
-          audioBufferListHead->next = NULL;
-        if (D_80083350 == NULL)
+        freeBlock = audioFreeBlockHead;
+        audioFreeBlockHead = freeBlock->prev;
+        if (audioFreeBlockHead != NULL)
+          audioFreeBlockHead->next = NULL;
+        if (audioCacheMruHead == NULL)
         {
-          freeBlock->prev = D_8008334C;
-          if (D_8008334C != NULL)
-            D_8008334C->next = freeBlock;
-          D_8008334C = freeBlock;
+          freeBlock->prev = audioCacheLruTail;
+          if (audioCacheLruTail != NULL)
+            audioCacheLruTail->next = freeBlock;
+          audioCacheLruTail = freeBlock;
         }
         else
         {
           freeBlock->prev = NULL;
-          freeBlock->next = D_80083350;
-          D_80083350->prev = freeBlock;
+          freeBlock->next = audioCacheMruHead;
+          audioCacheMruHead->prev = freeBlock;
         }
-        D_80083350 = freeBlock;
+        audioCacheMruHead = freeBlock;
         block = freeBlock;
       }
       else
       {
         CacheBlock *head;
         CacheBlock *prev;
-        freeBlock = D_8008334C;
+        freeBlock = audioCacheLruTail;
         freeBlock->prev->next = NULL;
         prev = freeBlock->prev;
-        head = D_80083350;
+        head = audioCacheMruHead;
         block = freeBlock;
-        D_80083350 = block;
+        audioCacheMruHead = block;
         head->prev = block;
         block->next = head;
         block->prev = NULL;
-        D_8008334C = prev;
+        audioCacheLruTail = prev;
       }
       block->addr = addr - alignPad;
       block->tag = tag;
@@ -173,12 +173,12 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
         u32 n;
         u32 m;
         block->len = 0x600;
-        D_800A65B0 += 0xC;
-        D_800A65A4 = func_80060F10(D_800A65A4, D_800A65B0);
-        audioBufferPtr[D_800A5510].addr = block->addr;
-        audioBufferPtr[D_800A5510].length = 0x600;
-        audioBufferPtr[D_800A5510].data = block->data;
-        D_800A5510++;
+        audioLogPos += 0xC;
+        audioCacheLogCursor = func_80060F10(audioCacheLogCursor, audioLogPos);
+        audioBufferPtr[audioCacheEntryCount].addr = block->addr;
+        audioBufferPtr[audioCacheEntryCount].length = 0x600;
+        audioBufferPtr[audioCacheEntryCount].data = block->data;
+        audioCacheEntryCount++;
         pieces[0][(u16) pieceCount] = block->data + alignPad;
         pieces[2][(u16) pieceCount] = block->addr + alignPad;
         pieces[1][(u16) pieceCount] = 0x600 - alignPad;
@@ -191,15 +191,15 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
       else
       {
         block->len = (length + alignPad + 0xFF) & ~0xFF;
-        D_800A65B0 += 0xC;
-        tmpList = func_80060F10(D_800A65A4, D_800A65B0);
-        audioBufferPtr[D_800A5510].addr = block->addr;
-        audioBufferPtr[D_800A5510].length = block->len;
-        audioBufferPtr[D_800A5510].data = block->data;
-        D_800A65A4 = tmpList;
+        audioLogPos += 0xC;
+        tmpList = func_80060F10(audioCacheLogCursor, audioLogPos);
+        audioBufferPtr[audioCacheEntryCount].addr = block->addr;
+        audioBufferPtr[audioCacheEntryCount].length = block->len;
+        audioBufferPtr[audioCacheEntryCount].data = block->data;
+        audioCacheLogCursor = tmpList;
         pieces[0][(u16) pieceCount] = block->data + alignPad;
         pieces[2][(u16) pieceCount] = block->addr + alignPad;
-        D_800A5510++;
+        audioCacheEntryCount++;
         pieces[1][(u16) pieceCount] = length;
         length = 0;
         pieceCount++;
@@ -228,4 +228,3 @@ void lookupCachedBlocks(CacheLookupResult *out, u32 addr, s32 length, s32 tag)
   out->len0 = pieces[1][1];
   out->len1 = pieces[1][0];
 }
-

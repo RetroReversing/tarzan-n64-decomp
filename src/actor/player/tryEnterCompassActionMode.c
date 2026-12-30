@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
 extern s32 compassObj;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern u16 prevPlayerMode;
 extern void (*D_8023C880)(void);
 
@@ -15,7 +15,7 @@ s32 tryEnterCompassActionMode(void) {
     u16 prevMode;
 
     if (!(playerStatusFlags & 0xF000)) {
-        if (!(playerInputFlags & 0x800)) {
+        if (!(playerContactFlags & 0x800)) {
             if ((compassObj != 0) && (buttonsHeld & 0x800000)) {
                 prevMode = playerMode;
                 playerMode = 0x29;
@@ -29,4 +29,3 @@ s32 tryEnterCompassActionMode(void) {
     }
     return 0;
 }
-

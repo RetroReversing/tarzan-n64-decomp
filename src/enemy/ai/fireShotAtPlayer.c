@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E4340.h"
+
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char p[0xC]; s16 objType; char p1[2]; s32 dataPtr; Vec3 pos; char p2[0x86]; s16 mA6; } ShotObject;
 typedef struct { char p[0x38]; ShotObject *object; } Shooter;
@@ -9,7 +9,7 @@ typedef struct { s16 sin; s16 cos; } SinCos;
 extern PlayerNode *playerNode;
 extern SinCos angleCosTable[];
 extern s32 assetBlockBase;
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 /* Fires a shot from the shooter's object toward the player, leading the shot by the player's facing angle. */
 /* Fires a shot from the shooter's object toward the player, leading the shot by the player's facing angle. */ void fireShotAtPlayer(Shooter *shooter) {
     Projectile *projectile;
@@ -21,7 +21,7 @@ void *func_8000B464(void *, s32, s32);
     s32 leadX, leadZ;
     int pad[2];
     shooter->object->mA6 = 0;
-    projectile = func_8000B464(shooter, 0x1E8, 0x10000000);
+    projectile = spawnComponent(shooter, 0x1E8, 0x10000000);
     if (projectile != NULL) {
         player = playerNode;
         facingAngle = player->facing & 0xFFF;
@@ -53,4 +53,3 @@ void *func_8000B464(void *, s32, s32);
         projectile->pos = shooter->object->pos;
     }
 }
-

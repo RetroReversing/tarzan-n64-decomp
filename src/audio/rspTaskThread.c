@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u8 type;
     u8 pad[3];
@@ -11,7 +11,7 @@ typedef struct {
 #define RSP_YIELD_NONE 0
 #define RSP_YIELD_PREEMPTED 1
 #define RSP_YIELD_PENDING 2
-extern unsigned char rspTaskDoneNotify;
+extern unsigned char rspTaskDoneNotifyFlag;
 extern unsigned char rspYieldState;
 s32 osSpTaskLoad();
 s32 setRspSignal0();
@@ -21,8 +21,8 @@ s32 osSendMesg();
 s32 osSetEventMesg();
 s32 osSpTaskStartGo();
 u32 osSpTaskYielded();
-extern u8 rspEventMsg[];
-extern s32 rspPendingTask;
+extern u8 rspEventMsgBuf[];
+extern s32 rspPendingTaskId;
 extern s32 rspPreemptTask;
 extern s32 rspCurrentTask;
 extern u8 rspYieldRequested;
@@ -43,14 +43,14 @@ void rspTaskThread(void) {
     u32 yieldResult;
     s32 msgType;
 
-    eventMsgPtr = rspEventMsg;
-    (*rspEventMsg) = RSP_MSG_TASK_DONE;
+    eventMsgPtr = rspEventMsgBuf;
+    (*rspEventMsgBuf) = RSP_MSG_TASK_DONE;
     osCreateMesgQueue(rspEventQueue, rspEventQueueBuf, 8);
     osSetEventMesg(4, rspEventQueue, eventMsgPtr);
     osCreateMesgQueue(rspTaskDoneQueue, rspTaskDoneQueueBuf, 1);
     osCreateMesgQueue(rspYieldQueue, rspYieldQueueBuf, 1);
-    rspPendingTask = 0;
-    rspTaskDoneNotify = 0U;
+    rspPendingTaskId = 0;
+    rspTaskDoneNotifyFlag = 0U;
     rspPreemptTask = 0;
     rspYieldRequested = 0;
     rspBusy = 0;
@@ -61,13 +61,13 @@ void rspTaskThread(void) {
         case RSP_MSG_START_TASK:
             if ((rspBusy == 0) && (rspYieldRequested == 0)) {
                 task = ((RspMsg *)msg)->task;
-                rspTaskDoneNotify = 1U;
+                rspTaskDoneNotifyFlag = 1U;
                 rspBusy = 1;
                 rspCurrentTask = task;
                 osSpTaskLoad(task);
                 osSpTaskStartGo(rspCurrentTask);
             } else {
-                rspPendingTask = ((RspMsg *)msg)->task;
+                rspPendingTaskId = ((RspMsg *)msg)->task;
             }
             continue;
         case RSP_MSG_PREEMPT_TASK:
@@ -112,8 +112,8 @@ void rspTaskThread(void) {
             continue;
         }
         if (rspYieldState == 0) {
-            if (rspTaskDoneNotify != 0) {
-                rspTaskDoneNotify = 0U;
+            if (rspTaskDoneNotifyFlag != 0) {
+                rspTaskDoneNotifyFlag = 0U;
                 osSendMesg(rspTaskDoneQueue, 0, 0);
             }
             if (rspYieldRequested != 0) {
@@ -125,18 +125,17 @@ void rspTaskThread(void) {
             osSendMesg(rspYieldQueue, 0, 0);
             rspYieldState = 0U;
         }
-        pendingTask = rspPendingTask;
+        pendingTask = rspPendingTaskId;
         if (pendingTask == 0) {
             rspBusy = 0;
             continue;
         }
         rspCurrentTask = pendingTask;
-        rspPendingTask = 0;
+        rspPendingTaskId = 0;
         osSpTaskLoad(pendingTask);
         osSpTaskStartGo(rspCurrentTask);
-        rspTaskDoneNotify = 1U;
+        rspTaskDoneNotifyFlag = 1U;
         continue;
         break;
     }
 }
-

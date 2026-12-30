@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void *soundEmitterFree;
-extern void *soundEmitterActive;
+extern void *soundEmitterActiveHead;
 
 /* Unlinks an emitter from the active list (fixing its neighbours, or the list head) and pushes it onto the free list. */ void freeSoundEmitter(s32 *emitter) {
     void **freeList;
@@ -15,10 +15,9 @@ extern void *soundEmitterActive;
     if (neighbor != NULL) {
         neighbor[6] = emitter[6];
     } else {
-        soundEmitterActive = (void *)emitter[6];
+        soundEmitterActiveHead = (void *)emitter[6];
     }
     freeList = &soundEmitterFree;
     emitter[6] = (s32)*freeList;
     *freeList = emitter;
 }
-

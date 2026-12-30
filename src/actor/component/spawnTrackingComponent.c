@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11FA40.h"
+
 void *spawnComponent(void *, s32, s32);
 void *findComponentByTag(void *, s32);
 s32 encodeObjectRef(void *);
@@ -16,27 +16,27 @@ typedef struct { char pad0[0xC]; s32 mC; Vec pos; } Ret;
  * new component takes that target's position, and the target's command id is adjusted when
  * it is in one of the two ranges handled below. */
 void spawnTrackingComponent(void *owner) {
-    Ret *comp;
-    Item *target;
+    Ret *trackingComp;
+    Item *targetComp;
     Vec *pos;
     s32 cmdId;
 
-    comp = spawnComponent(owner, 0x1C, 0x10000000);
-    if (comp != 0) {
-        comp->mC = 0;
-        target = findComponentByTag(owner, 0x200);
-        if (target != 0) {
-            comp->mC = 0;
-            comp->pos = target->m18->pos;
-            pos = &comp->pos;
-            cmdId = encodeObjectRef(target->m18);
+    trackingComp = spawnComponent(owner, 0x1C, 0x10000000);
+    if (trackingComp != 0) {
+        trackingComp->mC = 0;
+        targetComp = findComponentByTag(owner, 0x200);
+        if (targetComp != 0) {
+            trackingComp->mC = 0;
+            trackingComp->pos = targetComp->m18->pos;
+            pos = &trackingComp->pos;
+            cmdId = encodeObjectRef(targetComp->m18);
             if ((u32)(cmdId - 0x200F) < 2) {
-                func_8001A114(target->m18, 0x200A);
+                func_8001A114(targetComp->m18, 0x200A);
             }
             if ((u32)(cmdId - 0x2008) < 2) {
-                func_8001A114(target->m18, 0x2007);
+                func_8001A114(targetComp->m18, 0x2007);
             }
-            findEntryAndTransformOffset(target->m18, 1, pos);
+            findEntryAndTransformOffset(targetComp->m18, 1, pos);
             addToListHead(cameraFollowList, owner);
         }
     }

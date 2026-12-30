@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1021C8.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct { s32 w[0x51]; } Blk324;
 typedef struct Obj {
@@ -45,27 +45,26 @@ typedef struct {
     s16 mA6;
 } Rec_initTimedEnemyChild_temp_v0;
 
-void initTimedEnemyChild(Obj *arg0) {
-    Obj *temp_s1;
-    void *temp_v0;
+/* Sets up the timed enemy's child: marks it, attaches it to the enemy, sets the enemy's timer (48 frames of 0x30 and a random 5-14 count), plays sound 5 at the child, and attaches a data block with type 0x2011 for the child. */ void initTimedEnemyChild(Obj *arg0) {
+    Obj *child;
+    void *dataBlock;
 
-    temp_s1 = arg0->unk38;
-    if (temp_s1 != NULL) {
-        (((Rec_initTimedEnemyChild_temp_s1 *) temp_s1)->mA6) = 1;
-        temp_s1->pad0C[1] = assetBlockBase + 0x3084;
-        attachToOwner(temp_s1);
+    child = arg0->unk38;
+    if (child != NULL) {
+        (((Rec_initTimedEnemyChild_temp_s1 *) child)->mA6) = 1;
+        child->pad0C[1] = assetBlockBase + 0x3084;
+        attachToOwner(child);
         (((Rec_initTimedEnemyChild_arg0 *) arg0)->m48) = 1;
         (((Rec_initTimedEnemyChild_arg0 *) arg0)->m4C) = 0x30;
         (((Rec_initTimedEnemyChild_arg0 *) arg0)->m50) = (s32) (Rand_Range(0xAU) + 5);
         initTaggedComponent((s32) arg0, (unsigned char *)(&updateTimedEnemyActor) + 0x34);
-        playSfxAt(5, (Obj *)((unsigned char *)(s8 *)temp_s1 + 0x104), (Obj *)((unsigned char *)(s8 *)temp_s1 + 0x14));
-        (((Rec_initTimedEnemyChild_temp_s1 *) temp_s1)->m74) = 0;
-        temp_v0 = attachActorDataBlock(arg0, 2);
-        if (temp_v0 != NULL) {
-            (((Rec_initTimedEnemyChild_temp_v0 *) temp_v0)->mA6) = 2;
-            (((Rec_initTimedEnemyChild_temp_v0 *) temp_v0)->mC) = 0x2011;
-            (((Rec_initTimedEnemyChild_temp_v0 *) temp_v0)->m10) = (s32) (assetBlockBase + 0x3084);
+        playSfxAt(5, (Obj *)((unsigned char *)(s8 *)child + 0x104), (Obj *)((unsigned char *)(s8 *)child + 0x14));
+        (((Rec_initTimedEnemyChild_temp_s1 *) child)->m74) = 0;
+        dataBlock = attachActorDataBlock(arg0, 2);
+        if (dataBlock != NULL) {
+            (((Rec_initTimedEnemyChild_temp_v0 *) dataBlock)->mA6) = 2;
+            (((Rec_initTimedEnemyChild_temp_v0 *) dataBlock)->mC) = 0x2011;
+            (((Rec_initTimedEnemyChild_temp_v0 *) dataBlock)->m10) = (s32) (assetBlockBase + 0x3084);
         }
     }
 }
-

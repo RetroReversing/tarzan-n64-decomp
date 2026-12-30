@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern s32 assetBlockBase;
 extern u8 updateSprayActor[];
 void attachToOwner(void *);
@@ -30,4 +30,3 @@ void freeActor(void *);
         freeActor(actor);
     }
 }
-

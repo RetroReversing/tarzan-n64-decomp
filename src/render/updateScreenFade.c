@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743455.h"
+
 void resetScreenFade(void);
-extern s32 D_80086700;
-extern s32 D_8009E7F0;
-extern u16 screenFadeRate;
+extern s32 cameraFadeBlendLevel;
+extern s32 screenFadeStageCount;
+extern u16 screenFadeSpeed;
 extern u16 screenFadeFlags;
 extern s16 screenFadeTimer;
-extern s32 D_800FE620;
+extern s32 cameraFadeBlendLevelMirror;
 
 /* Advances the screen fade: while the fade-enable flag (0x8000) is set, ramps screenFadeTimer
  * up to 0x1000 for a fade-in or down to zero for a fade-out, then holds full-scale values. */
@@ -19,24 +19,23 @@ void updateScreenFade(void) {
     if (fadeActive) {
         if (screenFadeFlags & 3) {
             if (screenFadeFlags & 1) {
-                fadeTimer += screenFadeRate;
+                fadeTimer += screenFadeSpeed;
                 if (fadeTimer >= 0x1000) {
                     resetScreenFade();
                 }
             } else {
-                fadeTimer = fadeTimer - screenFadeRate;
+                fadeTimer = fadeTimer - screenFadeSpeed;
                 fadeTimer = fadeTimer & ((s32) ~fadeTimer >> 0x1F);
             }
         }
-        D_80086700 = 0x1000;
-        D_800FE620 = 0x1000;
+        cameraFadeBlendLevel = 0x1000;
+        cameraFadeBlendLevelMirror = 0x1000;
         screenFadeTimer = fadeTimer;
     } else {
-        D_80086700 = 0x1000;
-        D_800FE620 = 0x1000;
+        cameraFadeBlendLevel = 0x1000;
+        cameraFadeBlendLevelMirror = 0x1000;
     }
     if (screenFadeTimer == 0) {
-        D_8009E7F0 += 1;
+        screenFadeStageCount += 1;
     }
 }
-

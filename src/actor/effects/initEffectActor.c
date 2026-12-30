@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102B24.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,19 +25,18 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 extern M2C_UNK activateActorForCameraAlt;
 extern s32 assetBlockBase;
 
-void initEffectActor(void *arg0) {
-    void *temp_s0;
+/* Sets up the effect actor's child: binds it to the asset block, attaches it to the owner, starts an SFX on it, and frees the actor if flagged. */ void initEffectActor(void *actor) {
+    void *child;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x3084);
-        attachToOwner(temp_s0);
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        initTaggedComponent((s32) arg0, (unsigned char *)(&activateActorForCameraAlt) + 0x18);
-        playSfxAt(6, (unsigned char *)(temp_s0) + 0x104, (unsigned char *)(temp_s0) + 0x14);
+    child = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (child != NULL) {
+        M2C_FIELD(child, s32 *, 0x10) = (s32) (assetBlockBase + 0x3084);
+        attachToOwner(child);
+        M2C_FIELD(child, s16 *, 0xA6) = 1;
+        initTaggedComponent((s32) actor, (unsigned char *)(&activateActorForCameraAlt) + 0x18);
+        playSfxAt(6, (unsigned char *)(child) + 0x104, (unsigned char *)(child) + 0x14);
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

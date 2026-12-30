@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DB4D8.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,11 +24,11 @@ s32 getFloorDistance(void *); /* matched callee */
 void updateLinkedObjectMotion(char *, s32); /* matched callee */
 M2C_UNK func_8000EC54(s8 *);                        /* extern */
 
-/* Advances an actor along its path track while its tag component is idle, and frees it once it passes the end of the current track segment. */ void updateTrackPathActor(s8 *actor) {
+/* Advances an actor along its path track while its tag component is idle, and frees it once it passes the end of the current track segment. */ /* Advances an actor along its path track while its tag component is idle, and frees it once it passes the end of the current track segment. */ void updateTrackPathActor(s8 *actor) {
     s32 prevPathPos;
     void *temp_a0;
     void *tagComponent;
-    void *temp_v0_2;
+    void *trackEntry;
 
     tagComponent = func_8000B9E8(actor, 0x10000000);
     if ((tagComponent != NULL) && (M2C_FIELD(tagComponent, s32 *, 0xC) == 0)) {
@@ -36,8 +36,8 @@ M2C_UNK func_8000EC54(s8 *);                        /* extern */
         func_8000EC54(actor);
         updateLinkedObjectMotion(actor, 0x10);
         M2C_FIELD(M2C_FIELD(actor, s32 **, 0x38), s32 *, 0x18) += getFloorDistance(M2C_FIELD(actor, M2C_UNK **, 0x38));
-        temp_v0_2 = (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x110) * 4) + D_8008A7A8;
-        if (prevPathPos >= (M2C_FIELD((temp_v0_2 + M2C_FIELD(temp_v0_2, s32 *, 4)), s32 *, 8) - 0x200)) {
+        trackEntry = (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x110) * 4) + D_8008A7A8;
+        if (prevPathPos >= (M2C_FIELD((trackEntry + M2C_FIELD(trackEntry, s32 *, 4)), s32 *, 8) - 0x200)) {
             func_8000AEF8(actor);
         }
     }

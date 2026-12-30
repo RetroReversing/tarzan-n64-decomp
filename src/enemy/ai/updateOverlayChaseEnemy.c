@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,7 +26,7 @@ s32 isActorOutOfBounds(void *); /* matched callee */
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-s32 func_8016806C_code_8015C000(void *, void *);    /* extern */
+s32 stepArcBounce(void *, void *);    /* extern */
 M2C_UNK func_8016AAB0_code_8015C000(void *, M2C_UNK); /* extern */
 M2C_UNK recordHitScore(void *, M2C_UNK, void *); /* extern */
 extern s32 D_80236744;
@@ -182,7 +182,7 @@ void updateOverlayChaseEnemy(void *actor) {
             break;
         case 4:
             stepActorTrack(actor);
-            if (func_8016806C_code_8015C000(M2C_FIELD(actor, M2C_UNK **, 0x38), (unsigned char *)(temp_v0) + 0x1C) != 0) {
+            if (stepArcBounce(M2C_FIELD(actor, M2C_UNK **, 0x38), (unsigned char *)(temp_v0) + 0x1C) != 0) {
                 freeActorWithLinkedFlag(actor);
             }
             break;
@@ -192,4 +192,3 @@ void updateOverlayChaseEnemy(void *actor) {
         freeActor(actor);
     }
 }
-

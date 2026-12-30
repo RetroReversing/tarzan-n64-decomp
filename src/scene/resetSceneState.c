@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,22 +16,21 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initAnimSceneEntry();                            /* extern */
 M2C_UNK memsetBytes(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK transformState;
-extern s32 startupConfigVariant;
-extern M2C_UNK D_800DD1F0;
-extern s32 D_800DD23C;
+extern M2C_UNK boneTransformState;
+extern s32 displayConfigVariant;
+extern M2C_UNK dialogVoiceSuppressed;
+extern s32 selectedBonusEntry;
 extern s32 D_800DD240;
 extern s32 currentAnimIndex;
 extern s32 animSceneEntry;
 
 /* Clears the two scene state blocks, sets their default values, and resets the active scene entry and startup config variant. */ void resetSceneState(void) {
-    memsetBytes(&D_800DD1F0, 0, 0x94);
-    memsetBytes(&transformState, 0, 0x11C);
+    memsetBytes(&dialogVoiceSuppressed, 0, 0x94);
+    memsetBytes(&boneTransformState, 0, 0x11C);
     currentAnimIndex = 2;
-    D_800DD23C = 1;
+    selectedBonusEntry = 1;
     D_800DD240 = 0;
     animSceneEntry = -1;
     initAnimSceneEntry();
-    startupConfigVariant = 0;
+    displayConfigVariant = 0;
 }
-

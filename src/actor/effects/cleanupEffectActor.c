@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_103C08.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,23 +25,23 @@ void setSequenceIndex(void *, s32); /* matched callee */
 extern s32 assetBlockBase;
 extern M2C_UNK initEffectEmitter;
 
-void cleanupEffectActor(void *arg0) {
-    void *temp_s0;
-    void *temp_v0;
+/* Winds down an effect actor: if it has a child, binds the child to the asset block, attaches it, and starts its emitter at sequence index 1; clears the actor's +0x48 field, and frees the actor if its flag at +0x44 is set. */
+void cleanupEffectActor(void *actor) {
+    void *child;
+    void *emitter;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x30F0);
-        attachToOwner(temp_s0);
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        temp_v0 = initTaggedComponent((s32) arg0, (unsigned char *)(&initEffectEmitter) + 0x38);
-        if (temp_v0 != NULL) {
-            setSequenceIndex(temp_v0, 1);
+    child = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (child != NULL) {
+        M2C_FIELD(child, s32 *, 0x10) = (s32) (assetBlockBase + 0x30F0);
+        attachToOwner(child);
+        M2C_FIELD(child, s16 *, 0xA6) = 1;
+        emitter = initTaggedComponent((s32) actor, (unsigned char *)(&initEffectEmitter) + 0x38);
+        if (emitter != NULL) {
+            setSequenceIndex(emitter, 1);
         }
-        M2C_FIELD(arg0, s16 *, 0x48) = 0;
+        M2C_FIELD(actor, s16 *, 0x48) = 0;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern void updateMovingObject(s32, s32, void *);
 
 /* Advances the owner's moving child by one step: moves it along its velocity, then sets its two angle fields from the stored heading, reversing direction when its flag at +0x75 is set. */ void advanceMovingChild(void *owner, s32 speed) {
@@ -40,4 +40,3 @@ extern void updateMovingObject(s32, s32, void *);
         }
     }
 }
-

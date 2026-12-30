@@ -31,7 +31,7 @@ extern s32 dialOverrideValue;
 extern s32 pickupSfxCooldown;
 extern u16 dialValueA;
 extern u16 dialValueB;
-extern u16 dialValueC;
+extern u16 pickupCountC;
 extern u16 playerHurtType;
 extern s32 playerNode;
 extern u16 pickupRange;
@@ -85,7 +85,7 @@ void updatePickupActor(Obj *actor) {
                 dialOverrideFrames = 0x3C;
                 collectedFlags |= 4;
                 {
-                    u16 *p = &dialValueC;
+                    u16 *p = &pickupCountC;
                     *p += 5;
                 }
                 if (pickupSfxCooldown == 0) {

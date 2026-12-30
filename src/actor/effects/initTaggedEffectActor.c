@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 s32 func_8000B3E8();
-void *func_8000B464();
+void *spawnComponent();
 s32 func_8000BEA4();
 s32 func_8000E9FC();
 extern char D_8009ED00[];
@@ -12,7 +12,7 @@ typedef struct { s32 x, y, z; } Vec3;
 {
   char *comp;
   *((s32 *) (((char *) owner) + 0x28)) |= 0x200;
-  comp = func_8000B464(owner, 0x64, 0x10000000);
+  comp = spawnComponent(owner, 0x64, 0x10000000);
   if (comp != NULL)
   {
     *((s32 *) ((*((char **) (((char *) owner) + 0x38))) + 0x10)) = D_800E18A4 + 0x2C4C;
@@ -37,4 +37,3 @@ typedef struct { s32 x, y, z; } Vec3;
   }
   func_8000B3E8(D_8009ED00, owner);
 }
-

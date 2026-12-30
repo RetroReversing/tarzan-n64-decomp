@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,13 +17,12 @@ M2C_UNK releaseSoundEmitterSlot(M2C_UNK *);                   /* extern */
 M2C_UNK startPadRumble(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK recordHitScore(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK startPlayerAnim(M2C_UNK);                     /* extern */
-extern M2C_UNK hitSoundEmitterSlot;
+extern M2C_UNK playerHitSoundHandle;
 
 /* Starts the player's hit animation 0x2B, releases the hit sound emitter, records a hit score of 6 and rumbles controller pak 0. */
 void startPlayerHitFeedback(void) {
     startPlayerAnim(0x2B);
-    releaseSoundEmitterSlot(&hitSoundEmitterSlot);
+    releaseSoundEmitterSlot(&playerHitSoundHandle);
     recordHitScore(0, 6);
     startPadRumble(0, 2, 0x10);
 }
-

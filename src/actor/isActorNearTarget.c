@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -18,7 +18,7 @@ typedef struct {
 } ActorRef;
 
 extern ActorRef *playerNode;
-extern s32 targetFlags;
+extern s32 targetActorFlags;
 extern s32 targetPos;
 extern s32 targetPosY;
 extern s32 targetPosZ;
@@ -47,7 +47,7 @@ s32 isActorNearTarget(ActorRef *actor, s32 range, s32 height, s32 axis) {
     if (height != 0) {
         height += 0xE0;
     }
-    if (!(targetFlags & 0x800)) {
+    if (!(targetActorFlags & 0x800)) {
         height /= 2;
     }
 
@@ -107,4 +107,3 @@ block_res:
 
     return 0;
 }
-

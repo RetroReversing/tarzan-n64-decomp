@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EA9D8.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -51,26 +51,25 @@ typedef struct {
     s16 m140;
 } Rec_initTimedDebrisActor_temp_s0;
 
-void initTimedDebrisActor(void *arg0) {
-    void *temp_s0;
-    void *temp_v0;
+/* Copies a value from the owner component, sets up the debris component, registers the actor in the active list and gives it a random lifetime. */ void initTimedDebrisActor(void *actor) {
+    void *debrisComp;
+    void *ownerComp;
 
-    temp_v0 = (((Rec_initTimedDebrisActor_arg0 *) arg0)->m34);
-    if (temp_v0 != NULL) {
-        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m4A) = (s16) M2C_FIELD((((Rec_initTimedDebrisActor_temp_v0 *) temp_v0)->m10), s32 *, 4);
+    ownerComp = (((Rec_initTimedDebrisActor_arg0 *) actor)->m34);
+    if (ownerComp != NULL) {
+        (((Rec_initTimedDebrisActor_arg0 *) actor)->m4A) = (s16) M2C_FIELD((((Rec_initTimedDebrisActor_temp_v0 *) ownerComp)->m10), s32 *, 4);
     }
-    temp_s0 = (((Rec_initTimedDebrisActor_arg0 *) arg0)->m38);
-    if (temp_s0 != NULL) {
-        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m10) = (s32) (assetBlockBase + 0x1B00);
-        attachToOwner(temp_s0);
-        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->mA6) = 1;
-        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m140) = 0x130;
-        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m75) = 0xFF;
-        addToListHead((void **) &activeActorList, arg0);
-        initTaggedComponent((s32) arg0, (unsigned char *)(&updateBouncingDebris) + 0x78);
-        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m48) = 0;
-        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x32U) + 0x14);
-        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m50) = 0;
+    debrisComp = (((Rec_initTimedDebrisActor_arg0 *) actor)->m38);
+    if (debrisComp != NULL) {
+        (((Rec_initTimedDebrisActor_temp_s0 *) debrisComp)->m10) = (s32) (assetBlockBase + 0x1B00);
+        attachToOwner(debrisComp);
+        (((Rec_initTimedDebrisActor_temp_s0 *) debrisComp)->mA6) = 1;
+        (((Rec_initTimedDebrisActor_temp_s0 *) debrisComp)->m140) = 0x130;
+        (((Rec_initTimedDebrisActor_temp_s0 *) debrisComp)->m75) = 0xFF;
+        addToListHead((void **) &activeActorList, actor);
+        initTaggedComponent((s32) actor, (unsigned char *)(&updateBouncingDebris) + 0x78);
+        (((Rec_initTimedDebrisActor_arg0 *) actor)->m48) = 0;
+        (((Rec_initTimedDebrisActor_arg0 *) actor)->m4C) = (s32) (Rand_Range(0x32U) + 0x14);
+        (((Rec_initTimedDebrisActor_arg0 *) actor)->m50) = 0;
     }
 }
-

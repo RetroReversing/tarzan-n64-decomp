@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 u32 Rand_Range(u32);
 void *spawnComponent(void *, s32, s32);
 void *findComponentByTag(void *, s32);
@@ -86,4 +86,3 @@ void spawnOwnerBurstRing(OwnerActor *owner) {
         }
     }
 }
-

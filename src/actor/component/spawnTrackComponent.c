@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8000B464();
+void *spawnComponent();
 extern s32 D_800E18A4;
 
 /* Spawns a 0x7C-byte component for an actor and, if that succeeds, points the actor's track owner at the asset block and sets its track fields to their starting values. */ void spawnTrackComponent(void *actor) {
     void *component;
 
-    component = func_8000B464(actor, 0x7C, 0x10000000);
+    component = spawnComponent(actor, 0x7C, 0x10000000);
     if (component != NULL) {
         M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s32 *, 0x10) = (s32) (D_800E18A4 + 0x57C);
         M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s16 *, 0xC) = 0x200F;
@@ -32,4 +32,3 @@ extern s32 D_800E18A4;
         M2C_FIELD(component, s32 *, 0x78) = 0;
     }
 }
-

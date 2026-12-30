@@ -1,43 +1,35 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s32 assetBlockBase;
-u32 Rand_Range(u32 range);
-void attachToOwner(void *node);
-void * initTaggedComponent(s32 owner, void *desc);
-extern char D_802489E8[];
+#include "common_code_801C0380_0ED6B4.h"
 
 typedef struct {
     char pad0[0x38];
-    void *m38;
+    SpawnComponent *child;
     char pad3C[0xC];
-    s16 m48;
+    s16 state;
     char pad4A[0x2];
-    s32 m4C;
-    s32 m50;
-} Rec_initActorIdleTimer_arg0;
-typedef struct {
-    char pad0[0x10];
-    s32 m10;
-    char pad14[0x92];
-    s16 mA6;
-    char padA8[0x98];
-    s16 m140;
-} Rec_initActorIdleTimer_temp_a0;
+    s32 waitLeft;
+    s32 bobIndex;
+} IdleTimerActor;
 
-void initActorIdleTimer(void *arg0) {
-    void *temp_a0;
+extern s32 assetBlockBase;
+extern char D_802489E8[];
+u32 Rand_Range(u32 range);
+void attachToOwner(void *node);
+void *initTaggedComponent(s32 owner, void *desc);
 
-    temp_a0 = (((Rec_initActorIdleTimer_arg0 *) arg0)->m38);
-    if (temp_a0 != NULL) {
-        (((Rec_initActorIdleTimer_temp_a0 *) temp_a0)->mA6) = 1;
-        (((Rec_initActorIdleTimer_temp_a0 *) temp_a0)->m140) = 0;
-        (((Rec_initActorIdleTimer_temp_a0 *) temp_a0)->m10) = (s32) (assetBlockBase + 0x654);
-        attachToOwner(temp_a0);
-        initTaggedComponent((s32) arg0, D_802489E8);
-        (((Rec_initActorIdleTimer_arg0 *) arg0)->m48) = 0;
-        (((Rec_initActorIdleTimer_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x32U) + 0xA);
-        (((Rec_initActorIdleTimer_arg0 *) arg0)->m50) = 0;
+/* Sets up an actor's child component the same way as initAttachedChildActor, then resets the actor's state and gives it a random idle wait before it moves. */
+void initActorIdleTimer(void *actor) {
+    IdleTimerActor *self = (IdleTimerActor *) actor;
+    SpawnComponent *child;
+
+    child = self->child;
+    if (child != NULL) {
+        child->unkA6 = 1;
+        child->unk140 = 0;
+        child->unk10 = (s32) (assetBlockBase + 0x654);
+        attachToOwner(child);
+        initTaggedComponent((s32) actor, D_802489E8);
+        self->state = 0;
+        self->waitLeft = (s32) (Rand_Range(0x32U) + 0xA);
+        self->bobIndex = 0;
     }
 }
-

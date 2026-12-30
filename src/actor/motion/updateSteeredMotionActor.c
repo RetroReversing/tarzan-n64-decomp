@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1029C0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,17 +23,16 @@ void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 extern void *playerMeter;
 
-void updateSteeredMotionActor(s8 *arg0) {
-    void *temp_s0;
+/* Steps an actor's track and steering each frame, advances its component's position, and frees the actor when its linked flag is set. */ void updateSteeredMotionActor(s8 *actor) {
+    void *component;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        stepActorTrack(arg0);
-        steerActorMotion(arg0, M2C_FIELD(playerMeter, s32 *, 0x10) + 0x32);
-        M2C_FIELD(temp_s0, s32 *, 0x18) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x18) + M2C_FIELD(temp_s0, s32 *, 0x58));
-        if (M2C_FIELD(temp_s0, s32 *, 0x13C) & 2) {
-            freeActorWithLinkedFlag(arg0);
+    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        stepActorTrack(actor);
+        steerActorMotion(actor, M2C_FIELD(playerMeter, s32 *, 0x10) + 0x32);
+        M2C_FIELD(component, s32 *, 0x18) = (s32) (M2C_FIELD(component, s32 *, 0x18) + M2C_FIELD(component, s32 *, 0x58));
+        if (M2C_FIELD(component, s32 *, 0x13C) & 2) {
+            freeActorWithLinkedFlag(actor);
         }
     }
 }
-

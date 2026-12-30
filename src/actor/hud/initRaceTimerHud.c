@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *raceTimerHud;
+extern M2C_UNK *raceTimerHudObj;
 extern s32 bcdRaceTimer;
 extern s16 raceTimerFlags;
 extern M2C_UNK D_80190F00;
@@ -24,7 +24,7 @@ extern s32 D_80192140;
 extern s32 D_80192144;
 
 /* Resets the race timer HUD: points it at its display block, zeroes the BCD timer and flags, stores three setup values, and sets the timer state to 0x63. */ void initRaceTimerHud(s32 setupValue0, s32 setupValue1, s32 setupValue2) {
-    raceTimerHud = &D_80190F00;
+    raceTimerHudObj = &D_80190F00;
     bcdRaceTimer = 0;
     raceTimerFlags = 0;
     D_8019213C = setupValue0;
@@ -32,4 +32,3 @@ extern s32 D_80192144;
     D_80192144 = setupValue2;
     D_80192138 = 0x63;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8008A5B0;
+extern s32 actorTypeLimit;
 extern void *D_800E18A0;
 extern M2C_UNK objectUpdateCtx;
 extern M2C_UNK updatePathMover;
@@ -26,6 +26,5 @@ extern M2C_UNK updatePathMover;
 void func_8015C028_code_8015C028(void) {
     D_800E18A0 = (unsigned char *)(&updatePathMover) + 0x48;
     M2C_FIELD(&objectUpdateCtx, s32 *, 4) = 0;
-    D_8008A5B0 = 4;
+    actorTypeLimit = 4;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     char pad0[0xC];
     s32 mC;
@@ -14,7 +14,7 @@ s32 func_80171AA4(void);
 
 extern s32 D_8019218C;
 extern u16 D_801921BC;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern Rec_D_801921E0 *playerAnchorNode;
 extern s32 playerHurtActive;
 extern u16 playerInvulnTimer;
@@ -30,7 +30,7 @@ extern void (*D_802384E4)(void);
         updatePlayerTargetFeedback();
         func_80171AA4();
         if (playerHurtActive != 0) {
-            if (!(playerStateFlags & 0x2000)) {
+            if (!(playerHitFlags & 0x2000)) {
                 if (D_801921BC != 8) {
                     s32 state = 8;
                     D_801922C0 = D_801921BC;
@@ -61,4 +61,3 @@ extern void (*D_802384E4)(void);
         func_8016DF24();
     }
 }
-

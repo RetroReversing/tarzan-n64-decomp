@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct Meter {
     u8 pad0[0x10];
     s32 unk10;
@@ -43,7 +43,7 @@ extern u16 prevPlayerMode;
 /* Clears the button latches for the A and toggle buttons, resets the player
    meter, and when the previous mode was not 2 or 3 also restarts animation 0x21.
    Then sets the meter fields and the node's 0xA0 value. */
-void resetPlayerAfterModeExit(void) {
+/* Resets player input latches, the player meter and node state when leaving a player mode. Restarts animation 0x21 unless the previous mode was 2 or 3. */ void resetPlayerAfterModeExit(void) {
     if (buttonsPressed & 0x200000) {
         buttonLatchFlags &= ~0x200000;
     }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80049550 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainModulation in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainModulation in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -12,7 +12,7 @@ extern char voiceNextHandle[];
 extern char voiceFlags[];
 extern char voiceHandles[];
 extern unsigned char D_800DD2E3[];
-extern unsigned char D_800DD2ED[];
+extern unsigned char voiceSlotIds[];
 
 /* Walks the linked voices of a sound handle and sets the 14-bit modulation controller (MSB ctrl 1, LSB ctrl 0x21) on each; returns 0 if applied, -1 otherwise. */ /* Walks the linked voices of a sound handle and sets the 14-bit modulation controller (MSB ctrl 1, LSB ctrl 0x21) on each; returns 0 if applied, -1 otherwise. */ s32 setVoiceChainModulation(s32 soundHandle, s32 modValue) {
     s32 result = -1;
@@ -31,8 +31,8 @@ extern unsigned char D_800DD2ED[];
                     goto done;
                 }
                 if (*((s32 *)(voiceFlags + voiceOffset)) & 2) {
-                    voiceStoreParam(1, (u8)voiceIndex, D_800DD2ED[voiceOffset], ((u32)(modValue & 0xffff)) >> 7);
-                    voiceStoreParam(0x21, (u8)voiceIndex, D_800DD2ED[voiceOffset], modValue & 0x7f);
+                    voiceStoreParam(1, (u8)voiceIndex, voiceSlotIds[voiceOffset], ((u32)(modValue & 0xffff)) >> 7);
+                    voiceStoreParam(0x21, (u8)voiceIndex, voiceSlotIds[voiceOffset], modValue & 0x7f);
                 } else {
                     voiceStoreParam(1, (u8)voiceIndex, D_800DD2E3[voiceOffset], ((u32)(modValue & 0xffff)) >> 7);
                     voiceStoreParam(0x21, (u8)voiceIndex, D_800DD2E3[voiceOffset], modValue & 0x7f);
@@ -47,4 +47,3 @@ extern unsigned char D_800DD2ED[];
     }
     return result;
 }
-

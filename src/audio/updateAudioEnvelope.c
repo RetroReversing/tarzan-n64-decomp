@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct AudioEnvelope {
     u8 pad0;
     u8 disabled;
@@ -17,7 +17,7 @@ typedef struct AudioEnvelope {
 } AudioEnvelope;
 
 extern f64 u32ToF64Bias;
-extern u32 audioRateScale;
+extern u32 audioOutputRateScale;
 
 /* Advances an audio envelope's fade by ticks: it starts a new ramp from its peak when
  * the step counter elapses, and stores the current level in the envelope. Once a
@@ -31,7 +31,7 @@ void updateAudioEnvelope(void *envData, s32 ticks, s8 *outVolume) {
     s32 timerNow;
     u8 stateNow;
 
-    ticks = (((u32)((u16)ticks * 0x7D00) / audioRateScale) << 11);
+    ticks = (((u32)((u16)ticks * 0x7D00) / audioOutputRateScale) << 11);
     if ((env->disabled == 0) && (env->state5C != 3)) {
         env->state5C = 3U;
         env->startLevel54 = 0.0f;
@@ -83,4 +83,3 @@ block_18:
         env->level4C = __repair_store_1;
     }
 }
-

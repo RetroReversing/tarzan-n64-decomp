@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void clearInputSlots(void);
 void func_8015CB90_code_8015CB90(void);
 void initSlotHandles(void *);
@@ -13,16 +13,16 @@ void selectAnimTableForId(s32);
 void setActiveViewport(void *);
 void setScreenBlack(s32);
 void func_8015CC40_code_8015CC40(void);
-void func_801637AC_code_801637AC(void);
+void initStageScreenState(void);
 void initStageState(void);
 void noopDialogHook(void);
 
 extern s32 dialogStepTable;
-extern u8 D_8005A15C;
+extern u8 stageFirstEntryDone;
 extern s32 viewportDefault;
 extern s32 viewportAlt;
-extern s32 D_800DD1F0;
-extern u16 D_800DD22C;
+extern s32 dialogVoiceSuppressed;
+extern u16 dialogInputFlags;
 extern s8 bonusTickCounter;
 extern s32 currentMenuScreen;
 extern void *pendingMenuScreen;
@@ -36,7 +36,7 @@ extern s32 D_8016686C;
 extern s32 D_80166948;
 extern s8 probeMode;
 extern s32 spawnTrailEffectAtComponent;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 stepPathFollower;
 extern s32 updatePathSegmentProgress;
 extern s32 updateProbeActor;
@@ -55,14 +55,14 @@ void initStageViewports(void) {
     resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
     func_8015CB90_code_8015CB90();
     initSoundEmitterPool();
-    if ((bonusTickCounter >= 0) && (((LevelEntry *)&dialogStepTable)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
+    if ((bonusTickCounter >= 0) && (((LevelEntry *)&dialogStepTable)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (dialogInputFlags == 0x8001)) {
         selectAnimTableForId(0x14);
     } else {
         selectAnimTableForId(0x15);
     }
     viewport = &viewportDefault;
-    D_800DD1F0 = 0;
-    if (startupConfigVariant == 1) {
+    dialogVoiceSuppressed = 0;
+    if (displayConfigVariant == 1) {
         viewport = &viewportAlt;
     }
     setActiveViewport(viewport);
@@ -80,18 +80,18 @@ void initStageViewports(void) {
     func_8015CC40_code_8015CC40();
     clearInputSlots();
     currentMenuScreen = 0;
-    if (D_8005A15C == 0) {
+    if (stageFirstEntryDone == 0) {
         D_80172140 = 0;
-        D_8005A15C = 1;
+        stageFirstEntryDone = 1;
         loadAssetObjectFromRecord(&D_8016675C);
     } else {
         D_80172140 = 0xF;
     }
-    if ((D_800DD22C & 0x8080) == 0x8080) {
+    if ((dialogInputFlags & 0x8080) == 0x8080) {
         D_80172140 = 0x18;
     }
     if (bonusTickCounter >= 0) {
-        if (D_800DD22C == 0x8001) {
+        if (dialogInputFlags == 0x8001) {
             if (bonusTickCounter & 1) {
                 D_80171EDC = 1;
             } else {
@@ -106,7 +106,7 @@ void initStageViewports(void) {
     }
     probeMode = 0x15;
     pendingMenuScreen = (u8 *)&stepPathFollower + 0xD4;
-    func_801637AC_code_801637AC();
+    initStageScreenState();
     noopDialogHook();
     setScreenBlack(0);
 }

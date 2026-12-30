@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 setPlayerAnimState(s32);
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
@@ -33,4 +33,3 @@ extern void (*D_8023C940)(void);
     *(s32 *)(playerMeter + 0x2C) = 0;
     *(u8 *)(playerMeter + 0xD) = 0;
 }
-

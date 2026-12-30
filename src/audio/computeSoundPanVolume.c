@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -19,7 +19,7 @@ typedef struct {
 
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ;
+extern s32 camTargetSlots;
 struct {
     s32 x;
     s32 y;
@@ -47,7 +47,7 @@ f32 sqrtf(f32);
 
     relPos.x = emitterPos->x - camTargetPosX;
     relPos.y = emitterPos->y - camTargetPosY;
-    relPos.z = emitterPos->z - camTargetPosZ;
+    relPos.z = emitterPos->z - camTargetSlots;
     screenCenterX.x = 0;
     screenCenterX.y = 0;
     screenCenterX.rx = relPos.x;
@@ -96,4 +96,3 @@ f32 sqrtf(f32);
     result.b = pan;
     return result;
 }
-

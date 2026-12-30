@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void startPadRumble(s32, s32, s8);
 void func_80169EA8_code_8015C000(s32);
 void recordHitScore(s32, s32);
-void func_8016DF24_code_8015C000(void);
+void advanceAnimScript(void);
 void func_80171034_code_8015C000(s32);
 s32 func_80171BAC_code_8015C000(void);
 void func_80232E48_code_80232008(void);
 void func_80232F64_code_80232008(void);
-void func_80232FC0_code_80232008(void);
+void pushPlayerAnchorAlongHeading(void);
 
 extern s32 playerHoldMode;
 extern void (*D_80235F44)(void);
@@ -70,7 +70,7 @@ static inline s32 checkHurtOrGround(void) {
 void updatePlayerHitCheck(void) {
     func_80171034_code_8015C000(0);
     func_80232F64_code_80232008();
-    func_80232FC0_code_80232008();
+    pushPlayerAnchorAlongHeading();
     func_80169EA8_code_8015C000(playerNode);
     if (!(playerStatusFlags & 0x2000)) {
         func_80232E48_code_80232008();
@@ -82,6 +82,5 @@ void updatePlayerHitCheck(void) {
             return;
         }
     }
-    func_8016DF24_code_8015C000();
+    advanceAnimScript();
 }
-

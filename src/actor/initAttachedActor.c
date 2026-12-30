@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EBDF0.h"
+
 /* identical to initLinkedActorState (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -51,31 +51,30 @@ typedef struct {
     void *m10;
 } Rec_func_801FFDEC_temp_v1;
 
-/* Sets flag 0x1000 on the actor and initialises its linked actor. Then resets this actor's timers and sets its flag bits from the parent and grandparent flags. */ /* Marks the actor with flag 0x1000, resets its linked actor's state and copies the parent's status bits into this actor's flags. */ void initAttachedActor(void *arg0) {
+/* Marks the actor with flag 0x1000, resets its linked actor's state, and copies the parent's status bits into this actor's flags. */ /* Sets flag 0x1000 on the actor and initialises its linked actor. Then resets this actor's timers and sets its flag bits from the parent and grandparent flags. */ /* Marks the actor with flag 0x1000, resets its linked actor's state and copies the parent's status bits into this actor's flags. */ void initAttachedActor(void *actor) {
     void *linkedActor;
     void *parentActor;
 
-    linkedActor = (((Rec_func_801FFDEC_arg0 *) arg0)->m38);
-    (((Rec_func_801FFDEC_arg0 *) arg0)->m28) = (s32) ((((Rec_func_801FFDEC_arg0 *) arg0)->m28) | 0x1000);
+    linkedActor = (((Rec_func_801FFDEC_arg0 *) actor)->m38);
+    (((Rec_func_801FFDEC_arg0 *) actor)->m28) = (s32) ((((Rec_func_801FFDEC_arg0 *) actor)->m28) | 0x1000);
     if (linkedActor != NULL) {
         (((Rec_func_801FFDEC_temp_a0 *) linkedActor)->mA6) = 1;
         (((Rec_func_801FFDEC_temp_a0 *) linkedActor)->m140) = 0;
         (((Rec_func_801FFDEC_temp_a0 *) linkedActor)->m10) = (s32) (D_800E18A4 + 0xF30);
         func_8000BEA4(linkedActor);
-        func_8000E9FC(arg0, &D_802485AC);
-        parentActor = (((Rec_func_801FFDEC_arg0 *) arg0)->m34);
-        (((Rec_func_801FFDEC_arg0 *) arg0)->m48) = 0;
-        (((Rec_func_801FFDEC_arg0 *) arg0)->m4A) = 0U;
-        (((Rec_func_801FFDEC_arg0 *) arg0)->m3E) = 0x200;
+        func_8000E9FC(actor, &D_802485AC);
+        parentActor = (((Rec_func_801FFDEC_arg0 *) actor)->m34);
+        (((Rec_func_801FFDEC_arg0 *) actor)->m48) = 0;
+        (((Rec_func_801FFDEC_arg0 *) actor)->m4A) = 0U;
+        (((Rec_func_801FFDEC_arg0 *) actor)->m3E) = 0x200;
         if (parentActor != NULL) {
             if (M2C_FIELD((((Rec_func_801FFDEC_temp_v1 *) parentActor)->m10), u16 *, 2) & 0x100) {
-                (((Rec_func_801FFDEC_arg0 *) arg0)->m4A) = (u16) ((((Rec_func_801FFDEC_arg0 *) arg0)->m4A) | 0x80);
+                (((Rec_func_801FFDEC_arg0 *) actor)->m4A) = (u16) ((((Rec_func_801FFDEC_arg0 *) actor)->m4A) | 0x80);
             }
-            if (M2C_FIELD(M2C_FIELD((((Rec_func_801FFDEC_arg0 *) arg0)->m34), M2C_UNK **, 0x10), u16 *, 2) & 0x200) {
-                (((Rec_func_801FFDEC_arg0 *) arg0)->m4A) = (u16) ((((Rec_func_801FFDEC_arg0 *) arg0)->m4A) | 0x100);
+            if (M2C_FIELD(M2C_FIELD((((Rec_func_801FFDEC_arg0 *) actor)->m34), M2C_UNK **, 0x10), u16 *, 2) & 0x200) {
+                (((Rec_func_801FFDEC_arg0 *) actor)->m4A) = (u16) ((((Rec_func_801FFDEC_arg0 *) actor)->m4A) | 0x100);
             }
         }
     }
-    func_8000B3E8(&D_8009ED00, arg0);
+    func_8000B3E8(&D_8009ED00, actor);
 }
-

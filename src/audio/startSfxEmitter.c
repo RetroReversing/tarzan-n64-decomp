@@ -1,60 +1,40 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-typedef struct Obj {
-    s32 flags;
-    u8 pad04[8];
-    struct Obj *next;
-    struct Obj *prev;
-    u8 pad14[6];
-    u16 stateFlags;
-    u8 pad1C[0xC];
-    s32 callbackFlags;
-    void (*onFree)(struct Obj *);
-    u8 pad30[4];
-    struct Obj *parent;
-    struct Obj *childList;
-    u8 pad3C[6];
-    u16 statusFlags;
-} Obj;
-typedef struct Node {
-    u8 pad0[0x34];
-    struct Node *next;
-    u8 pad38[0x28];
-    struct Node *link;
-    s32 pendingA;
-    s32 pendingB;
-} Node;
-extern s32 D_8008A780;
-extern s32 activeActorList;
-void addToListHead(void **listHead, void *node);
-s32 freeActor(Obj *arg0);
-extern s32 D_802499F0;
+#include "common_code_801C0380_0EB130.h"
 
 typedef struct {
     char pad0[0xC];
-    s16 mC;
-    char padE[0x98];
-    s16 mA6;
-} Rec_startSfxEmitter_temp_a0;
+    s16 soundMode;
+    char padE[0x2];
+    s32 prev;
+    char pad14[0x92];
+    s16 active;
+} SfxEmitterChild;
+
 typedef struct {
-    char pad0[0x44];
-    u16 m44;
-} Rec_startSfxEmitter_arg0;
+    char pad0[0x38];
+    SfxEmitterChild *child;
+    char pad3C[0x8];
+    u16 freeWhenDone;
+} SfxEmitterActor;
 
-void startSfxEmitter(Obj *arg0) {
-    Obj *temp_a0;
+extern s32 cameraState;
+extern s32 activeActorList;
+extern s32 D_802499F0;
+void addToListHead(void **listHead, void *node);
+s32 freeActor(void *actor);
 
-    temp_a0 = arg0->childList;
-    if (temp_a0 != NULL) {
-        (((Rec_startSfxEmitter_temp_a0 *) temp_a0)->mC) = 0x200F;
-        (((Rec_startSfxEmitter_temp_a0 *) temp_a0)->mA6) = 1;
-        temp_a0->prev = D_8008A780;
+/* Starts a sound emitter actor: sets its child's sound mode and active flag, links the actor into the active actor list, clears the pending flag and frees the actor if its free flag is set. */
+void startSfxEmitter(void *actor) {
+    SfxEmitterChild *child;
+
+    child = ((SfxEmitterActor *) actor)->child;
+    if (child != NULL) {
+        child->soundMode = 0x200F;
+        child->active = 1;
+        child->prev = cameraState;
     }
-    addToListHead((void **) &activeActorList, arg0);
+    addToListHead((void **) &activeActorList, actor);
     D_802499F0 = 0;
-    if ((((Rec_startSfxEmitter_arg0 *) arg0)->m44) != 0) {
-        freeActor(arg0);
+    if (((SfxEmitterActor *) actor)->freeWhenDone != 0) {
+        freeActor(actor);
     }
 }
-

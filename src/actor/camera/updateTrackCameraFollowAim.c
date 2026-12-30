@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 angleDelta(s32, s32);
 s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
@@ -40,7 +40,7 @@ extern Waypoint *trackWaypointCursor;
 extern Waypoint *trackZMinWaypoint;
 extern Vec3i *arcTanTable_408; /* placeholder */
 extern Vec3i camTargetPosX;
-extern s32 camTargetPosZ[];
+extern s32 camTargetSlots[];
 extern s32 cameraFollowList[];
 extern s32 trackPathTable[];
 extern u8 arcTanTable[];
@@ -129,8 +129,7 @@ void updateTrackCameraFollowAim(void) {
         pitch = -(arcTan2(dy, dist) & 0xFFF);
         cameraAngles.diffZ += angleDelta(cameraAngles.diffZ, diffZ) >> 3;
         cameraAngles.pitch += angleDelta(cameraAngles.pitch, pitch) >> 3;
-        camTargetPosZ[2] = trackBase[1];
+        camTargetSlots[2] = trackBase[1];
         do { camTargetPosX = *(Vec3i *)&trackCamPos; } while (0);
     }
 }
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 queuePakCommand();
-extern u8 D_80060EC4;
+extern u8 rumblePakStateBytes;
 extern char pakSlotInfo[];
 extern s8 firstPakErrorSlot;
 extern s8 pakSlot;
@@ -15,24 +15,24 @@ extern u8 rumblePakReady[];
 /* Rumble Pak probe step, one call per frame: clears the current slot's state, queues the pak probe and maps the result onto the probe state machine. Returns 1 when the probe is finished. */ s32 rumblePakProbeStep(void) {
     s32 ret = 0;
 
-    switch (D_80060EC4) {
+    switch (rumblePakStateBytes) {
         case 0:
             pakProbeFailed = 0;
             pakDetected[pakSlot] = 0;
             rumblePakReady[pakSlot] = 0;
             rumblePakFound = 0;
             queuePakCommand(0xC, &pakSlotInfo[pakSlot * 0x68], pakSlot, 0, 0, 0, 0, 0);
-            D_80060EC4 = 1;
+            rumblePakStateBytes = 1;
             break;
         case 1:
             if (pakCommand == 0) {
                 if (pakResult != 0) {
                     queuePakCommand(7, &pakSlotInfo[pakSlot * 0x68], pakSlot, 0, 0, 0, 0, 0);
-                    D_80060EC4 = 2;
+                    rumblePakStateBytes = 2;
                 } else {
                     rumblePakReady[pakSlot] = 1;
                     rumblePakFound = 1;
-                    D_80060EC4 = 3;
+                    rumblePakStateBytes = 3;
                 }
             }
             break;
@@ -44,24 +44,23 @@ if (pakResult == 0) {
     case 2:
         pakDetected[pakSlot] = 1;
         pakProbeFailed = 1;
-        D_80060EC4 = 0;
+        rumblePakStateBytes = 0;
         break;
     case 0xA:
         pakDetected[pakSlot] = 1;
         if (firstPakErrorSlot < 0) {
             firstPakErrorSlot = pakSlot;
         }
-        D_80060EC4 = 3;
+        rumblePakStateBytes = 3;
         break;
 }
-                D_80060EC4 = 3;
+                rumblePakStateBytes = 3;
             }
             break;
         case 3:
-            D_80060EC4 = 0;
+            rumblePakStateBytes = 0;
             ret = 1;
             break;
     }
     return ret;
 }
-

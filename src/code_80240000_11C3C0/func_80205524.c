@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -86,7 +86,7 @@ s32 isActorOutOfBounds(void *);
 void mtxMulVec3(void *, void *, void *);
 MyActor *spawnActor(s32, s32, s32, u16, u16);
 void startPadRumble(s32, s32, s8);
-s32 func_8016806C_code_8015C000(void *, void *);
+s32 stepArcBounce(void *, void *);
 s32 func_80169DEC_code_8015C000(void *, void *, s32);
 
 extern MyCamAngles cameraAngles;
@@ -164,7 +164,7 @@ void func_80205524(MyActor *arg0) {
         case 2:
             for (i = 0; i < 4; i++) {
                 if (comp->children[i] != NULL) {
-                    if (func_8016806C_code_8015C000(comp->children[i], (u8 *) &comp->arcs[i]) != 0) {
+                    if (stepArcBounce(comp->children[i], (u8 *) &comp->arcs[i]) != 0) {
                         comp->children[i]->rotY += Rand_Range(0x20);
                         if (comp->hitCount[i]++ < 2) {
                             cameraAngles.unk28 = 8;
@@ -234,4 +234,3 @@ void func_80205524(MyActor *arg0) {
         freeActor(arg0);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11F7B8.h"
+
 void *findComponentByTag(void *, s32);
 s32 freeActor(void *);
 s32 getFloorDistance(void *);
@@ -80,4 +80,3 @@ void updateTrackActorReveal(Actor *actor) {
         freeActor(actor);
     }
 }
-

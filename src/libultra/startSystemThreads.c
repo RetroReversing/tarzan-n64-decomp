@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ M2C_UNK startDmaThread();                            /* extern */
 M2C_UNK installSystemVtable(M2C_UNK *);                   /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8005B944;
+extern M2C_UNK systemVtableDefaults;
 extern M2C_UNK viThread;
 extern M2C_UNK rspThread;
 extern M2C_UNK activeActorHead;
@@ -30,10 +30,9 @@ extern M2C_UNK rspTaskThread;
 /* Boot-time setup: initialises the heap over 0x80100000, starts the DMA thread, then creates and starts the VI retrace thread (priority 8) and the RSP task thread (priority 7). */ void startSystemThreads(void) {
     initHeapRegion(0x80100000, 0x5C000);
     startDmaThread();
-    installSystemVtable(&D_8005B944);
+    installSystemVtable(&systemVtableDefaults);
     osCreateThread(&viThread, 8, &viRetraceThread, 0, &tvNotPal, 0x75);
     osStartThread(&viThread);
     osCreateThread(&rspThread, 7, &rspTaskThread, 0, &activeActorHead, 0x7A);
     osStartThread(&rspThread);
 }
-

@@ -18,7 +18,7 @@ extern s32 playerMoveDir;
 extern u16 playerAnimId;
 extern s32 playerNode;
 extern s32 D_8019223C;
-extern s32 hitSoundEmitterSlot[];
+extern s32 playerHitSoundHandle[];
 extern s32 D_8023CDB0;
 
 /* Picks the next attack animation in the player's combo chain, resets the combo meter, and plays the swing sound when no sound is already playing. */ void advancePlayerCombo(void) {
@@ -96,8 +96,8 @@ extern s32 D_8023CDB0;
     playerMeter->f18 = 8;
     playerMeter->f20 = 0;
     playerMeter->f2C = 0;
-    if (hitSoundEmitterSlot[0] == 0) {
-        playSfxAt(0x1B0, hitSoundEmitterSlot, playerNode + 0x14);
+    if (playerHitSoundHandle[0] == 0) {
+        playSfxAt(0x1B0, playerHitSoundHandle, playerNode + 0x14);
     }
     D_8023CDB0 = -1;
 }

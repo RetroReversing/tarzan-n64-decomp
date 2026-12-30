@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E5EA0.h"
+
 typedef struct {
     u8 pad0[0xE];
     u16 flags;
@@ -58,7 +58,7 @@ Actor *spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 s32 stepArcBounce(ActorBody *, void *); /* extern */
 extern s32 assetBlockBase;
 extern ActorBody *playerNode;
-extern Actor *trackedActor;
+extern Actor *cameraTrackedActor;
 
 /* State machine for a set of breakaway parts: once the player passes the tracked actor the parts are released and flagged, then they bounce, spin and spawn a follow-up effect after three bounces. */
 void updateBreakawayParts(Actor *actor) {
@@ -78,7 +78,7 @@ void updateBreakawayParts(Actor *actor) {
                     playerNode->x += pushOut.x;
                     playerNode->z += pushOut.z;
                 }
-                if ((trackedActor != NULL) && (actor->body->z >= (trackedActor->body->z - 0x27C))) {
+                if ((cameraTrackedActor != NULL) && (actor->body->z >= (cameraTrackedActor->body->z - 0x27C))) {
                     comp->state = 0xC;
                 }
                 break;

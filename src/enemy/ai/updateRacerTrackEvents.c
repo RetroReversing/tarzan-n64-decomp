@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 s32 func_80240BCC_code_80240000(void *, s32);
@@ -7,7 +7,7 @@ s32 func_80240F10_code_80240000(void *, void *, void *, void *);
 s32 func_80241154_code_80240000(void *);
 s32 func_80241208_code_80240000(void *);
 
-extern s16 checkpointTimer;
+extern s16 checkpointCamPhase;
 extern s16 D_8024A240;
 extern s16 D_8024A242;
 extern u16 D_8024A244;
@@ -28,8 +28,8 @@ extern s32 D_8024A280;
     *(s32 *)((s8 *)racer + 0x18) = D_8024A280;
     trackEvent = stepActorTrack(actor);
     if (trackEvent != 0) {
-        if (checkpointTimer == 1) {
-            checkpointTimer = 2;
+        if (checkpointCamPhase == 1) {
+            checkpointCamPhase = 2;
         }
         switch (trackEvent) {
         case 0x63:
@@ -76,4 +76,3 @@ extern s32 D_8024A280;
     func_80241208_code_80240000(actor);
     func_80241154_code_80240000(racer);
 }
-

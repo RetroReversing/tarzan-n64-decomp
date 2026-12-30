@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void buildFreeActorList(void);
 extern s32 *actorListHead;
 extern s32 *actorPool;
@@ -9,7 +9,7 @@ extern s32 activeActorList;
 extern char D_800A6B00[];
 extern char scriptCmdHandlers[];
 extern s32 *activeActorHead;
-extern s32 D_800E451C;
+extern s32 playerActor;
 
 typedef struct { s32 w[4]; } Blk4;
 
@@ -22,7 +22,7 @@ typedef struct { s32 w[4]; } Blk4;
     poolBase = actorPool;
     activeActorList = 0;
     cameraFollowList = 0;
-    D_800E451C = 0;
+    playerActor = 0;
     activeActorHead = poolBase;
     actorListHead = poolBase;
     templatePtr = (char *)&defaultActorTemplate;
@@ -42,4 +42,3 @@ typedef struct { s32 w[4]; } Blk4;
         tableOffset += 8;
     } while (tableOffset < 0x80);
 }
-

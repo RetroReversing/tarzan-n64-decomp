@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #define FLD(p, T, off) (*(T *)((char *)(p) + (off)))
 
-void *func_8000B464(void *, int, int);
+void *spawnComponent(void *, int, int);
 void func_8000BEA4(void *);
 void *func_8000E9FC(void *, void *);
 int getFloorDistance(void *);
@@ -20,7 +20,7 @@ extern char D_8024E8F0[];
     FLD(FLD(actor, void *, 0x38), short, 0xA6) = 0;
     freeEntryById(0x5D);
     freeEntryById(0x26);
-    component = func_8000B464(actor, 0x28, 0x10000000);
+    component = spawnComponent(actor, 0x28, 0x10000000);
     if (component != NULL) {
         FLD(FLD(actor, void *, 0x38), int, 0x10) = D_800E18A4 + 0x25F8;
         func_8000BEA4(FLD(actor, void *, 0x38));
@@ -39,4 +39,3 @@ extern char D_8024E8F0[];
         }
     }
 }
-

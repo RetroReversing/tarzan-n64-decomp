@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s16 screenFadeFlags;
 extern s16 screenFadeTimer;
 extern s32 screenWidth;
-extern char D_80060338[];
+extern char screenFadeSetupDl[];
 extern s32 screenHeight;
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 #ifndef _SHIFTL
@@ -41,11 +41,9 @@ extern Gfx *gfxWritePtr;
         if (fadeAlpha >= 0x100) {
             fadeAlpha = 0xFF;
         }
-        gSPDisplayList(gfxWritePtr++, D_80060338);
+        gSPDisplayList(gfxWritePtr++, screenFadeSetupDl);
         gDPSetPrimColor(gfxWritePtr++, 0, 0, 0, 0, 0, fadeAlpha);
         gRawWords(gfxWritePtr++, 0xED000000, (((s32) ((f32) screenWidth * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) screenHeight * 4.0f) & 0xFFF));
         gSPTextureRectangle(gfxWritePtr++, 0, 0, (screenWidth - 1) * 4, (screenHeight - 1) * 4, 0, 0, 0, 1, 1);
     }
 }
-
-

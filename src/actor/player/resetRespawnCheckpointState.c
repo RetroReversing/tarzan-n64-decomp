@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ M2C_UNK resetHudLayoutDefaults();                            /* extern */
 M2C_UNK clearCheckpointEntries();                            /* extern */
 extern u16 playerHurtTimer;
 extern u16 prevPlayerHurtTimer;
-extern s16 checkpointTimer;
+extern s16 checkpointCamPhase;
 extern s16 D_8024A240;
 extern s16 D_8024A242;
 extern s16 D_8024A244;
@@ -32,7 +32,7 @@ extern s16 playerEventLocked;
     clearCheckpointEntries();
     hurtTimerSaved = playerHurtTimer;
     playerHurtTimer = 0x10;
-    checkpointTimer = 0;
+    checkpointCamPhase = 0;
     prevPlayerHurtTimer = hurtTimerSaved;
     setAnimTable(1);
     D_8024A240 = 0;
@@ -42,4 +42,3 @@ extern s16 playerEventLocked;
     resetHudLayoutDefaults();
     playerEventLocked = 0;
 }
-

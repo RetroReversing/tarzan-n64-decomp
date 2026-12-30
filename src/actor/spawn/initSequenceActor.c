@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
-extern void *func_8000B464(void *, s32, s32);
+#include "common_code_80240000_1285A0.h"
+
+extern void *spawnComponent(void *, s32, s32);
 extern s32 func_8000E9FC(void *, char *);
 extern void func_8000EBA4(s32, s32);
 extern void func_8000EC54(void *);
@@ -17,7 +17,7 @@ void initSequenceActor(void *actor) {
     s32 sequence;
     void *record;
 
-    record = func_8000B464(actor, 0x10, 0x20000000);
+    record = spawnComponent(actor, 0x10, 0x20000000);
     if (record != NULL) {
         *(s32 *) ((char *) ((void **) ((char *) actor + 0x38))[0] + 0x10) = assetBlockBase + 0x2370;
         *(s32 *) ((char *) ((void **) ((char *) actor + 0x38))[0] + 0xB4) = 1;
@@ -31,4 +31,3 @@ void initSequenceActor(void *actor) {
         }
     }
 }
-

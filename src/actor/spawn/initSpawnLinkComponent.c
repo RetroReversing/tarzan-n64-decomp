@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "common_code_801E38B8_0FFA04.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -37,8 +36,8 @@ extern s32 updateEnemyPatrolAlt2;
 
 typedef struct {
     char pad0[0x38];
-    void *m38;
-} Rec_initSpawnLinkComponent_arg0;
+    void *childComp;
+} ActorChildSlot;
 typedef struct {
     char pad0[0xC];
     s32 mC;
@@ -53,26 +52,26 @@ typedef struct {
     char pad4C[0x10];
     s32 m5C;
     s32 m60;
-} Rec_initSpawnLinkComponent_temp_v0;
+} LinkComponent;
 
-void initSpawnLinkComponent(void *arg0) {
-    void *temp_v0;
+/* Spawns a 0x7C-byte link component for the actor, points its tag at the asset block, attaches it to the actor's child slot and sets its sequence index and timers. */
+void initSpawnLinkComponent(void *actor) {
+    void *linkComp;
 
-    temp_v0 = spawnComponent(arg0, 0x7C, 0x10000000);
-    if (temp_v0 != NULL) {
-        M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m10) = initTaggedComponent((s32) arg0, (unsigned char *)(&updateEnemyPatrolAlt2) + 8);
-        attachToOwner((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38));
-        setSequenceIndex((((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m10), 0);
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->mC) = 3;
-        M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), s16 *, 0xA6) = 1;
-        M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), u8 *, 0x75) = 0xFF;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m28) = 3;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m48) = 0;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m2C) = 0;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m5C) = 0;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m60) = 0;
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m40) = (s32) (M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), s32 *, 0x18) + 0x800);
+    linkComp = spawnComponent(actor, 0x7C, 0x10000000);
+    if (linkComp != NULL) {
+        M2C_FIELD((((ActorChildSlot *) actor)->childComp), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
+        (((LinkComponent *) linkComp)->m10) = initTaggedComponent((s32) actor, (unsigned char *)(&updateEnemyPatrolAlt2) + 8);
+        attachToOwner((((ActorChildSlot *) actor)->childComp));
+        setSequenceIndex((((LinkComponent *) linkComp)->m10), 0);
+        (((LinkComponent *) linkComp)->mC) = 3;
+        M2C_FIELD((((ActorChildSlot *) actor)->childComp), s16 *, 0xA6) = 1;
+        M2C_FIELD((((ActorChildSlot *) actor)->childComp), u8 *, 0x75) = 0xFF;
+        (((LinkComponent *) linkComp)->m28) = 3;
+        (((LinkComponent *) linkComp)->m48) = 0;
+        (((LinkComponent *) linkComp)->m2C) = 0;
+        (((LinkComponent *) linkComp)->m5C) = 0;
+        (((LinkComponent *) linkComp)->m60) = 0;
+        (((LinkComponent *) linkComp)->m40) = (s32) (M2C_FIELD((((ActorChildSlot *) actor)->childComp), s32 *, 0x18) + 0x800);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 extern void *findComponentByTag(void *, s32);
 extern s16 stepActorTrack(void *);
 extern s32 *spawnActor(s32, s32, s32, u16, u16);
@@ -52,4 +52,3 @@ void updateActorTrackEffects(void *actor) {
         break;
     }
 }
-

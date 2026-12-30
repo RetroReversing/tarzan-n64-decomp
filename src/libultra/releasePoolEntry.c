@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,8 +20,8 @@ extern f32 m2c_fbits;
 
 void releasePoolNode(void *); /* matched callee */
 extern void *freeNodePool;
-extern void *D_80060584;
-extern void *D_80060588;
+extern void *sActivePoolBucket;
+extern void *poolExhaustedBucketList;
 extern void *poolFreeListHead;
 
 typedef struct {
@@ -87,18 +87,18 @@ void releasePoolEntry(void *entry) {
         if (prev != NULL) {
             (((Rec_func_80023378_temp_v1 *) prev)->m8) = (void *) (((Rec_func_80023378_temp_a1 *) batch)->m8);
         } else {
-            D_80060588 = (((Rec_func_80023378_temp_a1 *) batch)->m8);
+            poolExhaustedBucketList = (((Rec_func_80023378_temp_a1 *) batch)->m8);
         }
         tmp2 = (((Rec_func_80023378_temp_a1 *) batch)->m8);
         if (tmp2 != NULL) {
             (((Rec_func_80023378_temp_v1_2 *) tmp2)->mC) = (void *) (((Rec_func_80023378_temp_a1 *) batch)->mC);
         }
-        (((Rec_func_80023378_temp_a1 *) batch)->m8) = (void *) D_80060584;
-        if (D_80060584 != NULL) {
-            (((Rec_func_80023378_D_80060584 *) D_80060584)->mC) = batch;
+        (((Rec_func_80023378_temp_a1 *) batch)->m8) = (void *) sActivePoolBucket;
+        if (sActivePoolBucket != NULL) {
+            (((Rec_func_80023378_D_80060584 *) sActivePoolBucket)->mC) = batch;
         }
         (((Rec_func_80023378_temp_a1 *) batch)->mC) = NULL;
-        D_80060584 = batch;
+        sActivePoolBucket = batch;
     }
     batchCount = (((Rec_func_80023378_temp_a1 *) batch)->m18) + 1;
     (((Rec_func_80023378_temp_a1 *) batch)->m18) = batchCount;
@@ -115,7 +115,7 @@ void releasePoolEntry(void *entry) {
         if (tmp3 != NULL) {
             (((Rec_func_80023378_temp_v1_3 *) tmp3)->m8) = (void *) (((Rec_func_80023378_temp_a1 *) batch)->m8);
         } else {
-            D_80060584 = (((Rec_func_80023378_temp_a1 *) batch)->m8);
+            sActivePoolBucket = (((Rec_func_80023378_temp_a1 *) batch)->m8);
         }
         tmp4 = (((Rec_func_80023378_temp_a1 *) batch)->m8);
         if (tmp4 != NULL) {

@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 actorPool;
 extern s32 defaultActorTemplate;
-extern s32 D_8008A5B0;
+extern s32 actorTypeLimit;
 extern s32 D_800E18A0;
 extern s32 *activeActorHead;
 s32 *attachActorDataBlock(s32 *, s32, s32 *);
@@ -21,7 +21,7 @@ typedef struct { s32 w[4]; } __repair_words4;
     s32 *dataBlock;
     s32 typeOffset;
 
-    if (typeId != 0 && typeId < D_8008A5B0) {
+    if (typeId != 0 && typeId < actorTypeLimit) {
         templateSrc = (s32 *)&defaultActorTemplate;
         templateEnd = templateSrc + 0x14;
         actor = (s32 *)(actorPool + slot * 0x54);
@@ -55,4 +55,3 @@ typedef struct { s32 w[4]; } __repair_words4;
     }
     return actor;
 }
-

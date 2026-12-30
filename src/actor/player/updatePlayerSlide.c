@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void tryPlayerHurtFlash(void);
 extern void updateActorMotion(s32);
 extern s32 advanceAnimScript(void);
 extern s32 buttonsHeld;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerMode;
 extern void *playerAnchorNode;
 extern s32 playerTimerLimit;
@@ -21,7 +21,7 @@ extern void (*D_8023C858)(void);
     updateActorMotion(1);
     if (advanceAnimScript() == 8) {
         anchor = playerAnchorNode;
-        slideBase = playerTimerStart;
+        slideBase = playerGrabBaseY;
         newPos = *((s32 *)(((s8 *)anchor) + 0xC)) + 0xB0;
         slideLimit = playerTimerLimit;
         *((s32 *)(((s8 *)anchor) + 0xC)) = newPos;
@@ -40,4 +40,3 @@ extern void (*D_8023C858)(void);
         }
     }
 }
-

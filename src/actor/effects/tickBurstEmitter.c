@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA34C.h"
+
 /* Burst emitter tick: while flag 0x10 is set, spawns the flash, glow and particle effects at the
  * tagged component's position. The countdown then either finishes the burst (ring effect, rumble,
  * unlink) or plays a random hit sound. Clears the flag and frees the actor once it is off-screen. */
@@ -164,4 +164,3 @@ block_34:
         freeActor(emitter);
     }
 }
-

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s16 arcTan2(s32, s32);
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ;
+extern s32 camTargetSlots;
 
 /* Places the camera at the camera target plus X/Z offsets, then sets its yaw and pitch to look at the target point. */ void aimCameraAtPoint(unsigned char *cam, s32 *target, s32 offsetX, s32 offsetZ) {
     s32 targetPos[3];
@@ -14,7 +14,7 @@ extern s32 camTargetPosZ;
 
     *(s32 *)cam = cam[3] | (((camTargetPosX >> 8) + offsetX) << 8);
     *(s32 *)(cam + 4) = cam[7] | ((camTargetPosY >> 8) << 8);
-    *(s32 *)(cam + 8) = cam[11] | (((camTargetPosZ >> 8) + offsetZ) << 8);
+    *(s32 *)(cam + 8) = cam[11] | (((camTargetSlots >> 8) + offsetZ) << 8);
     targetPos[0] = target[0] >> 8;
     targetPos[1] = target[1] >> 8;
     targetPos[2] = target[2] >> 8;
@@ -25,4 +25,3 @@ extern s32 camTargetPosZ;
     *(s16 *)(cam + 0x52) = yaw;
     *(s16 *)(cam + 0x50) = pitch;
 }
-

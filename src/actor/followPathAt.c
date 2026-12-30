@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     /* 0x00 */ s32 x;
     /* 0x04 */ s32 y;
@@ -107,4 +107,3 @@ s32 followPathAt(Obj *obj, Vec3 *outPos, s32 pathIdx, s32 timeIn, s32 modeIn) {
     }
     return time;
 }
-

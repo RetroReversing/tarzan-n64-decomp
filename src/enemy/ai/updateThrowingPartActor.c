@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_local_source_296352746283.h"
 
 typedef struct {
     s32 x, y, z;
@@ -57,13 +56,13 @@ void * playSfxAt(s32, void **, void *);
 Actor * spawnActor(s32, s32, s32, u16, u16);
 void startPadRumble(s32, s32, s8);
 s16 stepActorTrack(void *);
-s32 func_8016806C_code_8015C000(void *, void *);
+s32 stepArcBounce(void *, void *);
 s32 recordHitScore(void *, s32);
 extern s32 cameraAngles[];
 extern s32 arcHeightTable[];
 extern s32 assetBlockBase;
 extern ActorBody *playerNode;
-extern Actor *trackedActor;
+extern Actor *cameraTrackedActor;
 
 /* Runs a boss part that arcs toward the tracked actor, explodes with a rumble and spawns a burst, then keeps six orbiting items spinning around it while the track plays. */ void updateThrowingPartActor(Actor *arg0) {
     Comp *comp;
@@ -83,8 +82,8 @@ extern Actor *trackedActor;
         part = comp->part;
         switch (state) {
         case 7:
-            if (trackedActor != NULL) {
-                a1 = trackedActor->body;
+            if (cameraTrackedActor != NULL) {
+                a1 = cameraTrackedActor->body;
                 a2 = arg0->body;
                 { s32 maxDist = 0x03170400;
                 
@@ -98,8 +97,8 @@ extern Actor *trackedActor;
                     dx -= 0x80; comp->stepX = dx / comp->duration;
                     comp->stepZ = dz / comp->duration;
                     comp->stepY = (dy - 0x300) / comp->duration;
-                    comp->baseY = trackedActor->body->y;
-                    v0_2 = trackedActor->body;
+                    comp->baseY = cameraTrackedActor->body->y;
+                    v0_2 = cameraTrackedActor->body;
                     *(Vec3i *)&part->x = *(Vec3i *)&v0_2->x;
                     part->anim = 0x2027;
                     part->animData = assetBlockBase + 0x2E68;
@@ -167,7 +166,7 @@ extern Actor *trackedActor;
                         }
                         }
                         if (*(s32 *)(var_s0 + 0x28C) < 5) {
-                            if (func_8016806C_code_8015C000(*(ActorBody **)(var_s1 + 0x34), (u8 *)comp + var_s3) != 0) {
+                            if (stepArcBounce(*(ActorBody **)(var_s1 + 0x34), (u8 *)comp + var_s3) != 0) {
                                 *(s32 *)(var_s0 + 0x290) >>= 1;
                                 *(s32 *)(var_s0 + 0x28C) += 1;
                             }
@@ -190,4 +189,3 @@ extern Actor *trackedActor;
         freeActor(arg0);
     }
 }
-

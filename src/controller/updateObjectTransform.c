@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
     s16 pad;
@@ -20,12 +20,12 @@ void matrixMultiply(s16 *, s16 *, s16 *);
 void scaleMatrixRows(s16 *, void *);
 void applyScreenPosAndDepth(void *);
 extern s16 D_8005B4E4;
-extern s16 D_8005B4E6;
+extern s16 objScaleMatrix_m01;
 extern s16 D_8005B4E8;
 extern s16 D_8005B4EA;
-extern s16 D_8005B4EC;
+extern s16 objDrawParamY;
 extern s16 D_8005B4EE;
-extern s16 D_8005B4F0;
+extern s16 objScaleMatrix_m20;
 extern s16 D_8005B4F2;
 extern s16 D_8005B4F4;
 extern s16 *lastViewMatrix;
@@ -100,15 +100,14 @@ extern s16 *lastViewMatrix;
         M2C_FIELD(obj, s32 *, 0x80) = offsetY;
     }
     D_8005B4E4 = M2C_FIELD(obj, s32 *, 0x58);
-    D_8005B4E6 = 0;
+    objScaleMatrix_m01 = 0;
     D_8005B4E8 = 0;
     D_8005B4EA = 0;
-    D_8005B4EC = (s16) M2C_FIELD(obj, s32 *, 0x5C);
+    objDrawParamY = (s16) M2C_FIELD(obj, s32 *, 0x5C);
     D_8005B4EE = 0;
-    D_8005B4F0 = 0;
+    objScaleMatrix_m20 = 0;
     D_8005B4F2 = 0;
     D_8005B4F4 = (s16) M2C_FIELD(obj, s32 *, 0x60);
 
     applyScreenPosAndDepth(obj);
 }
-

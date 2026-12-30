@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* identical to func_80003CE8 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B7BC0 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80020964 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
@@ -30,4 +30,3 @@ M2C_UNK resetViewGlobals();                            /* extern */
     resetViewGlobals();
     noopViewHook();
 }
-

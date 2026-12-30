@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad[0x8];
     s32 unk8;
@@ -53,10 +53,10 @@ void attachFileLoadForSlot(s32);
 
 extern s32 D_8005B110;
 extern ObjA780 *cameraState;
-extern Obj1F8 *D_800DD1F8;
-extern Elem24 *D_800DD200;
+extern Obj1F8 *gStageObjectDef;
+extern Elem24 *stageObjectRowTable;
 extern s32 hudRowState;
-extern u16 D_800DD232;
+extern u16 activeObjectSlotSel;
 extern u8 *assetBlockBase;
 extern Entry40C0 objectSlotTable[];
 extern Entry7798 resourceEntryTable[];
@@ -74,10 +74,10 @@ extern Entry7798 resourceEntryTable[];
 
     freeSoundEmitterList();
     D_8005B110 = 1;
-    if (D_800DD232 == 0x8000) {
+    if (activeObjectSlotSel == 0x8000) {
         selected = cameraState;
     } else {
-        selected = assetBlockBase + (D_800DD232 * 0x6C);
+        selected = assetBlockBase + (activeObjectSlotSel * 0x6C);
     }
     slot = (Entry7798 *)cameraState;
     if (((ObjA780 *)slot)->unkC->unk24 != 0) {
@@ -96,7 +96,7 @@ extern Entry7798 resourceEntryTable[];
         found = 0;
         slotBase = slot->base + 0x34;
         if (*(s32 *)(slotBase + slot->idx * 8) != 0) {
-            listPtr = D_800DD1F8->list;
+            listPtr = gStageObjectDef->list;
             {
                 listId = *listPtr;
                 if ((s16)listId >= 0) {
@@ -111,7 +111,7 @@ extern Entry7798 resourceEntryTable[];
                     }
                 }
             }
-            listPtr = D_800DD200[hudRowState].list;
+            listPtr = stageObjectRowTable[hudRowState].list;
             {
                 listId = *listPtr;
                 if ((s16)listId >= 0) {
@@ -135,7 +135,7 @@ extern Entry7798 resourceEntryTable[];
         entry = &objectSlotTable[id];
         found = 0;
         if (entry != selected && entry->unkC != 0) {
-            listPtr = D_800DD1F8->list;
+            listPtr = gStageObjectDef->list;
             while ((listId = *listPtr, (s16)listId >= 0)) {
                 if (!(listId & 0x5000) && entry == &objectSlotTable[(s16)listId]) {
                     found = 1;
@@ -143,7 +143,7 @@ extern Entry7798 resourceEntryTable[];
                 }
                 listPtr++;
             }
-            listPtr = D_800DD200[hudRowState].list;
+            listPtr = stageObjectRowTable[hudRowState].list;
             while ((listId = *listPtr, (s16)listId >= 0)) {
                 if (!(listId & 0x5000) && entry == &objectSlotTable[(s16)listId]) {
                     found = 1;
@@ -156,7 +156,7 @@ extern Entry7798 resourceEntryTable[];
             }
         }
     }
-    listPtr = D_800DD1F8->list;
+    listPtr = gStageObjectDef->list;
     while (*listPtr >= 0) {
         if ((*listPtr & 0x4000) != 0) {
             unloadObjectSlot((u16)*listPtr++);
@@ -164,7 +164,7 @@ extern Entry7798 resourceEntryTable[];
             loadObjectSlot((u16)*listPtr++);
         }
     }
-    listPtr = D_800DD200[hudRowState].list;
+    listPtr = stageObjectRowTable[hudRowState].list;
     while (*listPtr >= 0) {
         if ((*listPtr & 0x4000) != 0) {
             unloadObjectSlot((u16)*listPtr++);
@@ -174,4 +174,3 @@ extern Entry7798 resourceEntryTable[];
     }
     applyPendingAnimTable();
 }
-

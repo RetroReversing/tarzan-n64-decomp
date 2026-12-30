@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern void startPlayerAnim(s32);
 extern u8 playerSideFlag;
 
@@ -10,4 +10,3 @@ extern u8 playerSideFlag;
         startPlayerAnim(86);
     }
 }
-

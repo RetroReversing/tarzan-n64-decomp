@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* fitted from the matched look-alike func_801D58E4 in Command&Conquer (85% similar) by autopilot */
 /* fitted from the matched look-alike func_801D61F8 (90% similar) by autopilot */
 /* fitted from the matched look-alike drawMenuTextRecords in BRUNSWICKBOWLING (87% similar) by autopilot */
@@ -32,4 +32,3 @@ void func_8015FC30_code_8015FC30(s32 flag) {
     queueIdleLoadAndDrain(&D_80166950);
     resetTextStateFont3(&D_80166950);
 }
-

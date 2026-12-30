@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to startVoiceParamRamp in GAUNTLET LEGENDS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800E2B0C in NBA SHOWTIME (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startVoiceParamRamp in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
@@ -98,4 +98,3 @@ u8 *lookupRefEntryData(u16);
   voice->f84 = (s32) (targetLevel - startValue) / rampTicks;
   return 0;
 }
-

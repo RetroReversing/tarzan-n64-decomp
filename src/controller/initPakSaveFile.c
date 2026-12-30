@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,7 +13,7 @@ M2C_UNK encodePakName(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK debugPrintf(M2C_UNK *, s32);
 M2C_UNK sprintf(M2C_UNK *, M2C_UNK *, s32);
 s8 *strchr(M2C_UNK *, M2C_UNK);
-extern M2C_UNK s_Warning_increase_save_8006474C;
+extern M2C_UNK sPakSaveSizeWarning;
 extern s32 pakSaveSize;
 extern s32 pakSaveData;
 extern M2C_UNK saveTitle;
@@ -35,7 +35,7 @@ extern s8 needUniqueCode;
     paddedSize = (roundedSize >> 8) << 8;
     pakSaveSize = paddedSize;
     if (paddedSize != size) {
-        debugPrintf(&s_Warning_increase_save_8006474C, paddedSize - size);
+        debugPrintf(&sPakSaveSizeWarning, paddedSize - size);
         for (;;) {}
     }
     sizeForBlocks = pakSaveSize;
@@ -53,4 +53,3 @@ extern s8 needUniqueCode;
     encodePakName(pakName, &saveTitle, 0x10);
     decodePakName(&saveTitle, pakName, 0x10);
 }
-

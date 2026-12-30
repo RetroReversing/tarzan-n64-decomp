@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union {
     struct {
         u32 w0;
@@ -48,8 +48,8 @@ typedef struct {
 } Sprite;
 
 extern s32 textUseScreenWidth;
-extern Gfx D_8005FC70[];
-extern Gfx D_8005FCB0[];
+extern Gfx fontGlyphDlNormal[];
+extern Gfx fontGlyphDlAlt[];
 extern s32 activeViewDesc;
 extern Struct86718 *drawEntryWritePtr;
 extern s32 screenHeight;
@@ -105,10 +105,10 @@ u8 drawFontGlyph(Sprite *glyph, s32 pos, s32 unused2, s32 colorFlags) {
 
     if ((lrx >= 0) && ((ulx > (screenWidth * 4)) | (lry < 0)) == 0 && (uly <= (screenHeight * 4))) {
         if (colorFlags < 0) {
-            dl = D_8005FCB0;
+            dl = fontGlyphDlAlt;
             entryFlags = 8;
         } else {
-            dl = D_8005FC70;
+            dl = fontGlyphDlNormal;
             entryFlags = 0xA;
         }
 
@@ -278,4 +278,3 @@ u8 drawFontGlyph(Sprite *glyph, s32 pos, s32 unused2, s32 colorFlags) {
 
     return glyph->unk10;
 }
-

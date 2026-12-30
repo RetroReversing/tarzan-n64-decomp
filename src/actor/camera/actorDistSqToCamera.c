@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,4 +28,3 @@ extern void *cameraActor;
     dz = M2C_FIELD(actorPos, s32 *, 0x1C) - M2C_FIELD(cameraPos, s32 *, 0x1C);
     return (dx * dx) + (dz * dz);
 }
-

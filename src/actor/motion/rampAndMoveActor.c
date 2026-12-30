@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 z;
@@ -40,4 +40,3 @@ void rampAndMoveActor(MovingActor *actor, SpeedRamp *ramp, s32 holdPosition)
         actor->z -= dz >> 12;
     }
 }
-

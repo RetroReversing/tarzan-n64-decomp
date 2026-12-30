@@ -1827,4 +1827,43 @@ segments:
   symbol_name_format_no_rom: $VRAM_code_80240008_137A88
 - type: bin
   start: 1298656
+- name: code_80240000_13E820
+  type: code
+  start: 1304608
+  vram: 2149842944
+  subsegments:
+  - - 1304608
+    - c
+    - code_80240000_13E820
+  exclusive_ram_id: inferred_slot_CA5E0
+  symbol_name_format: $VRAM_code_80240000_13E820
+  symbol_name_format_no_rom: $VRAM_code_80240000_13E820
+- type: bin
+  start: 1320468
+- name: code_80240000_142EF0
+  type: code
+  start: 1322736
+  vram: 2149842944
+  subsegments:
+  - - 1322736
+    - c
+    - code_80240000_142EF0
+  exclusive_ram_id: inferred_slot_CA5E0
+  symbol_name_format: $VRAM_code_80240000_142EF0
+  symbol_name_format_no_rom: $VRAM_code_80240000_142EF0
+- type: bin
+  start: 1348792
+- name: code_80240000_149D50
+  type: code
+  start: 1350992
+  vram: 2149842944
+  subsegments:
+  - - 1350992
+    - c
+    - code_80240000_149D50
+  exclusive_ram_id: inferred_slot_CA5E0
+  symbol_name_format: $VRAM_code_80240000_149D50
+  symbol_name_format_no_rom: $VRAM_code_80240000_149D50
+- type: bin
+  start: 1355592
 - - 16777216

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 pakManagerState;
 s32 isRumbleSlotReady();
 s8 getRumbleSlotPakState();
@@ -9,26 +9,26 @@ s32 isPakEntryValid();
 s32 pollPakChecksum();
 s32 scanControllerPaks();
 s32 queuePakCommand();
-extern u8 D_80060ECC;
-extern u8 D_8006977C;
-extern s32 D_80069780;
-extern s32 D_80069784;
+extern u8 pakFirstScanDone;
+extern u8 pakWaitNextState;
+extern s32 pakManagerWaitTimer;
+extern s32 pakScratchIndex;
 extern char pakSlotInfo[];
 extern s8 pakSlot;
 extern s32 pakSaveSize;
 extern s32 D_80069A40;
 extern s32 D_80069A44;
-extern s32 D_80069A48;
+extern s32 pakFreeBytes;
 extern u8 startButtonHeld;
-extern s8 D_80069DF8;
+extern s8 rumblePakRetryFlag;
 extern s8 rumblePakFound;
 extern s8 contInitStatus;
 extern s32 pakTimeout;
 extern s32 pakResult;
 extern u8 pakCommand;
-extern char D_80089280[];
-extern s8 D_800A5518;
-extern u8 D_800A6BF0;
+extern char sPakSlotPresent[];
+extern s8 pakSaveDoneFlag;
+extern u8 sPakSlotPresentCopy;
 
 /* Pak manager state machine, run each frame: copies the pak header, then walks the
  * pak through its checks (index, format, reads) and returns a status code for the
@@ -51,24 +51,24 @@ s32 updatePakManager(void) {
         break;
     case 1:
         if (scanControllerPaks() & 0xFF) {
-            for (D_80069784 = 0; D_80069784 < 4; D_80069784++) {
-                (&D_800A6BF0)[D_80069784] = D_80089280[D_80069784];
+            for (pakScratchIndex = 0; pakScratchIndex < 4; pakScratchIndex++) {
+                (&sPakSlotPresentCopy)[pakScratchIndex] = sPakSlotPresent[pakScratchIndex];
             }
-            if (D_800A6BF0 == 0) {
+            if (sPakSlotPresentCopy == 0) {
                 pakManagerState = 2;
             } else if (pakSaveSize == 0) {
                 pakManagerState = 3;
             } else if (pakSlot >= 0) {
                 pakManagerState = 14;
-            } else if (D_80060ECC != 0) {
+            } else if (pakFirstScanDone != 0) {
                 pakTimeout = 0x1C20;
                 pakManagerState = 3;
             } else {
                 ret = 1;
                 pakTimeout = 0x1C20;
-                D_80060ECC = ret;
+                pakFirstScanDone = ret;
                 pakManagerState = 4;
-                D_8006977C = 0;
+                pakWaitNextState = 0;
             }
         }
         break;
@@ -82,14 +82,14 @@ s32 updatePakManager(void) {
         pakManagerState = 16;
         break;
     case 16:
-        D_80069DF8 = 1;
+        rumblePakRetryFlag = 1;
         pakManagerState = 0;
         ret = 100;
         break;
     case 4:
         ret = 1;
         if ((isRumbleSlotReady() & 0xFF) || (pakTimeout <= 0)) {
-            pakManagerState = D_8006977C;
+            pakManagerState = pakWaitNextState;
         }
         break;
     case 5:
@@ -124,12 +124,12 @@ s32 updatePakManager(void) {
         break;
     case 9:
         count = 0;
-        if ((D_80069A44 >= D_80069A40) || (D_80069A48 < pakSaveSize)) {
+        if ((D_80069A44 >= D_80069A40) || (pakFreeBytes < pakSaveSize)) {
             for (i = 0; i < 16; i++) {
                 count += isPakEntryValid(i) != 0;
             }
             if (count == 0) {
-                D_80069780 = 200;
+                pakManagerWaitTimer = 200;
                 pakManagerState = 20;
             } else {
                 pakManagerState = 3;
@@ -141,7 +141,7 @@ s32 updatePakManager(void) {
     case 20:
         ret = 4;
         temp_v0_2 = getRumbleSlotPakState();
-        D_80069784 = temp_v0_2;
+        pakScratchIndex = temp_v0_2;
         if (temp_v0_2 >= 0) {
             if (temp_v0_2 == 1) {
                 pakManagerState = 3;
@@ -196,7 +196,7 @@ s32 updatePakManager(void) {
     case 13:
         if (pollPakChecksum() & 0xFF) {
             if (pakResult == 0) {
-                D_800A5518 = 1;
+                pakSaveDoneFlag = 1;
             }
             pakManagerState = 9;
         }
@@ -207,4 +207,3 @@ s32 updatePakManager(void) {
     pakTimeout--;
     return ret;
 }
-

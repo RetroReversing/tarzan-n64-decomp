@@ -1,16 +1,16 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void osCreateMesgQueue(void *, s32, s32);
 s32 osSetEventMesg(s32, void *, s32);
 
-extern s32 D_80047740;
+extern s32 rspUcodeImage;
 extern s32 func_80047740;
-extern s32 D_80063230;
+extern s32 gfxRspUcodeData;
 extern s32 gfxDoneMsgQueue;
 extern s32 gfxYieldBuf;
 extern s32 gfxDoneMsgBuf;
-extern s32 D_800E4540;
-extern s32 D_800FE4C0;
+extern s32 gfxOutputBuf;
+extern s32 gfxOutputBuffEnd;
 extern s32 func_80047670;
 
 typedef struct {
@@ -46,17 +46,16 @@ void initGfxTaskQueue(void) {
         gfxTasks[taskIndex].flags = 0;
         gfxTasks[taskIndex].ucode_boot = &func_80047670;
         gfxTasks[taskIndex].ucode_boot_size = (u32) &func_80047740 - (u32) &func_80047670;
-        gfxTasks[taskIndex].ucode = &D_80047740;
-        gfxTasks[taskIndex].ucode_data = &D_80063230;
+        gfxTasks[taskIndex].ucode = &rspUcodeImage;
+        gfxTasks[taskIndex].ucode_data = &gfxRspUcodeData;
         gfxTasks[taskIndex].ucode_size = 0x1000;
         gfxTasks[taskIndex].ucode_data_size = 0x800;
         gfxTasks[taskIndex].dram_stack = 0;
         gfxTasks[taskIndex].dram_stack_size = 0;
-        gfxTasks[taskIndex].output_buff = &D_800E4540;
-        gfxTasks[taskIndex].output_buff_size = &D_800FE4C0;
+        gfxTasks[taskIndex].output_buff = &gfxOutputBuf;
+        gfxTasks[taskIndex].output_buff_size = &gfxOutputBuffEnd;
         gfxTasks[taskIndex].yield_data_ptr = &gfxYieldBuf;
         gfxTasks[taskIndex].yield_data_size = 0xC00;
         gfxTasks[taskIndex].data_size = 0;
     }
 }
-

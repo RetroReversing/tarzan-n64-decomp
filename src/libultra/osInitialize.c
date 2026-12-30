@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osInitialize in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 words[4]; } ExceptionPreamble;
 #define MMIO32(address) (*(volatile u32 *)(address))
@@ -21,10 +21,10 @@ extern void func_800430A0(void);
 extern ExceptionPreamble D_80000000;
 extern s32 osTvType, D_8000030C;
 extern u8 D_8000031C[];
-extern u64 D_80063000;
+extern u64 osClockRate;
 extern s32 osViClock, D_800E20D0;
-extern u8 D_8008672C, D_8008672D, D_8008672E, D_8008672F, D_80086730;
-extern u8 D_800A622C, D_800A622D, D_800A622E, D_800A622F, D_800A6230;
+extern u8 cartBusTimingBackupMarker, cartDom2Latency, sCartDom2PageSize, cartDom2Release, D_80086730;
+extern u8 sCartBusTimingValid, sCartDom1LatencyBackup, cartDom1PageTiming, sCartDom1ReleaseBackup, cartDom1PulseTiming;
 
 /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ /* Boots the libultra system: sets up the PI/SI/RI hardware, copies the exception vectors, and reads the cart timing and TV type. */ void osInitialize(void)
 {
@@ -55,20 +55,20 @@ extern u8 D_800A622C, D_800A622D, D_800A622E, D_800A622F, D_800A6230;
     dom2Pulse = MMIO32(0xA4600028);
     dom2Page = MMIO32(0xA460002C);
     dom2Release = MMIO32(0xA4600030);
-    D_800A622C = 7;
-    D_8008672C = 7;
-    D_800A622D = dom1Latency;
-    D_800A6230 = dom1Pulse;
-    D_800A622E = dom1Page;
-    D_800A622F = dom1Release;
-    D_8008672D = dom2Latency;
+    sCartBusTimingValid = 7;
+    cartBusTimingBackupMarker = 7;
+    sCartDom1LatencyBackup = dom1Latency;
+    cartDom1PulseTiming = dom1Pulse;
+    cartDom1PageTiming = dom1Page;
+    sCartDom1ReleaseBackup = dom1Release;
+    cartDom2Latency = dom2Latency;
     D_80086730 = dom2Pulse;
-    D_8008672E = dom2Page;
-    D_8008672F = dom2Release;
+    sCartDom2PageSize = dom2Page;
+    cartDom2Release = dom2Release;
     func_80045340();
     func_800452E0();
 
-    D_80063000 = func_80047610(D_80063000 * 3, 4);
+    osClockRate = func_80047610(osClockRate * 3, 4);
     if (D_8000030C == 0) {
         bzero(D_8000031C, 0x40);
     }
@@ -86,4 +86,3 @@ extern u8 D_800A622C, D_800A622D, D_800A622E, D_800A622F, D_800A6230;
     MMIO32(0xA4500010) = 0x3FFF;
     MMIO32(0xA4500014) = 0xF;
 }
-

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
-extern u16 D_800DD22E;
+#include "common_code_8015C000.h"
+
+extern u16 bonusCountLimit;
 extern u16 bonusCount;
 extern u16 dialHoldFlags;
 extern s32 timeBonusTier;
@@ -20,7 +20,7 @@ extern s16 D_80190DF8;
 extern u16 D_80190DFA;
 extern s16 D_80190E20;
 extern u16 D_80190E22;
-extern u16 hudAnimFrame;
+extern u16 scoreHudAnimFrame;
 extern s32 D_80192168;
 extern u32 nextCoinScore;
 
@@ -49,8 +49,8 @@ void updateScoreHud(void) {
         collectCoin();
     }
     if (D_801905F4 != NULL) {
-        if (!(bonusTickCounter & 1) && (bonusCount >= D_800DD22E)) {
-            bonusCount = D_800DD22E;
+        if (!(bonusTickCounter & 1) && (bonusCount >= bonusCountLimit)) {
+            bonusCount = bonusCountLimit;
             if (D_80192168 == 0) {
                 hudTimer = 0xA0;
                 D_80192168 = 1;
@@ -67,10 +67,10 @@ void updateScoreHud(void) {
             } else {
                 D_801905F4->unk18 = 0;
             }
-            if (hudAnimFrame != 0) {
-                hudAnimFrame++;
-                if (hudAnimFrame >= 0x18) {
-                    hudAnimFrame = 0;
+            if (scoreHudAnimFrame != 0) {
+                scoreHudAnimFrame++;
+                if (scoreHudAnimFrame >= 0x18) {
+                    scoreHudAnimFrame = 0;
                 }
             }
         } else {
@@ -88,12 +88,12 @@ void updateScoreHud(void) {
                 }
                 hudTimer--;
             }
-            hudAnimFrame++;
-            if (hudAnimFrame >= 0x18) {
-                hudAnimFrame = 0;
+            scoreHudAnimFrame++;
+            if (scoreHudAnimFrame >= 0x18) {
+                scoreHudAnimFrame = 0;
             }
         }
-        D_801905F4->unkC = hudAnimFrame + 0x2000;
+        D_801905F4->unkC = scoreHudAnimFrame + 0x2000;
         if (D_80192168 != 0) {
             D_80190DA8 = 0x200F;
             D_80190DD0 = 0x200F;
@@ -127,7 +127,7 @@ void updateScoreHud(void) {
             }
         }
         if (tallySprite != NULL) {
-            tallySprite->unkC = hudAnimFrame + 0x2000;
+            tallySprite->unkC = scoreHudAnimFrame + 0x2000;
             switch (scoreTallyState) {
             case 1:
                 tallySprite->unk18 = 0;
@@ -187,4 +187,3 @@ void updateScoreHud(void) {
         }
     }
 }
-

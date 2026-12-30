@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 steerPlayerTowardContact(void); /* matched callee */
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
 extern u16 prevPlayerMode;
@@ -16,7 +16,7 @@ extern void (*D_8023850C)(void);
     u16 prevMode;
 
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevMode = playerMode;
             playerMode = 8;
             prevPlayerMode = prevMode;
@@ -28,7 +28,7 @@ extern void (*D_8023850C)(void);
             return 1;
         }
         if (playerInvulnTimer != 0) {
-            playerFlag2 = 1;
+            playerHurtReactionPending = 1;
             steerPlayerTowardContact();
         } else {
             steerPlayerTowardContact();
@@ -41,4 +41,3 @@ extern void (*D_8023850C)(void);
     }
     return 0;
 }
-

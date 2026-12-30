@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 freeChannelHead;
-extern u8 D_80086170;
-extern u8 D_8008637C;
+extern u8 audioMaxVoiceCount;
+extern u8 audioMaxVoicesA;
 typedef struct { u8 previous; u8 next; u16 used; } SlotLinks;
 typedef struct { u16 index; u16 pad; } IndexLink;
 extern SlotLinks voiceSlotLinks[];
@@ -13,10 +13,10 @@ extern u8 activeVoiceCountA;
 extern u8 activeVoiceCountB;
 extern char voiceFlags[];
 extern char D_800DD2C0[];
-extern char D_800DD2C6[];
-extern u8 D_800DD2E4[];
-extern char D_800DD352[];
-extern u8 D_800DD355[];
+extern char voiceMinStealPriority[];
+extern u8 voiceInPoolAFlags[];
+extern char voiceRecSoundId[];
+extern u8 voiceInUseFlags[];
 extern u8 freeChannelTail;
 extern u8 voiceCheckActive;
 extern SlotLinks channelRecs[];
@@ -52,13 +52,13 @@ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
   if (keepFlag & 0xFF)
   {
     used = activeVoiceCountA;
-    limit = D_8008637C;
+    limit = audioMaxVoicesA;
     below = used < limit;
   }
   else
   {
     used = activeVoiceCountB;
-    limit = D_80086170;
+    limit = audioMaxVoiceCount;
     below = used < limit;
   }
   do
@@ -86,12 +86,12 @@ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_800DD355 + off) == 0)
+              if (*(voiceInUseFlags + off) == 0)
               {
-                if (*((u16 *) (D_800DD352 + off)) == (soundId & 0xFFFF))
+                if (*((u16 *) (voiceRecSoundId + off)) == (soundId & 0xFFFF))
                 {
                   count += 1;
-                  if ((strict == 0) || (*(D_800DD2E4 + off) == (keepFlag & 0xFF)))
+                  if ((strict == 0) || (*(voiceInPoolAFlags + off) == (keepFlag & 0xFF)))
                   {
                     if (!(*((u32 *) (voiceFlags + off)) & 2))
                     {
@@ -128,9 +128,9 @@ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
           while (idx != 0xFF)
           {
               off = idx * 0x1A0;
-              if (*(D_800DD355 + off) == 0)
+              if (*(voiceInUseFlags + off) == 0)
               {
-                count += *((u16 *) (D_800DD352 + off)) == (soundId & 0xFFFF);
+                count += *((u16 *) (voiceRecSoundId + off)) == (soundId & 0xFFFF);
               }
               idx = voiceSlotLinks[idx].next;
           }
@@ -177,9 +177,9 @@ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
         while (idx != 0xFF)
         {
             t1 = idx * 0x1A0;
-            do { if (*(D_800DD355 + t1) == 0)
+            do { if (*(voiceInUseFlags + t1) == 0)
             {
-              if ((strict == 0) || (*(D_800DD2E4 + t1) == (keepFlag & 0xFF)))
+              if ((strict == 0) || (*(voiceInPoolAFlags + t1) == (keepFlag & 0xFF)))
               {
                 if (!(*((u32 *) (voiceFlags + t1)) & 2))
                 {
@@ -206,7 +206,7 @@ s32 allocVoiceSlot(s32 priority, s32 maxVoices, s32 soundId, s32 keepFlag)
     return -1;
   }
 check:
-  if (((u32) (priority & 0xFF)) < *((u8 *) (D_800DD2C6 + inline_fn(best))))
+  if (((u32) (priority & 0xFF)) < *((u8 *) (voiceMinStealPriority + inline_fn(best))))
   {
     return -1;
   }
@@ -238,7 +238,7 @@ commit:
   }
   else
   {
-    if (*(D_800DD2E4 + inline_fn(best)) != 0)
+    if (*(voiceInPoolAFlags + inline_fn(best)) != 0)
     {
       activeVoiceCountA -= 1;
     }
@@ -260,4 +260,3 @@ commit:
   }
   return -1;
 }
-

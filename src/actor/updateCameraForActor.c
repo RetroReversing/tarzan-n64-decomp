@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -55,7 +55,7 @@ extern Node28 *findPathSegmentAtTime(Track *, s32);
 extern s32 lerpPathSegment(s32, Node28 *, Vec3i *);
 extern void updatePathCameraFromRecord(void *, void *, Vec3i *, CamState *, s32, s32, s32);
 
-extern u8 D_8005A190[];
+extern u8 cameraDefaultSpeed[];
 extern u8 arcTanTable[];
 extern u8 camTargetPosX[];
 extern Struct86670 cameraAngles;
@@ -97,7 +97,7 @@ extern u8 updatePlayerInvulnFlash[];
                           (targetButtonMask & 0x200) ? 1 : -1,
                           D_801921E4 | flags);
         }
-        smoothCameraState(camTargetPosX, &D_80190528, flags == 0 ? D_8005A190 : NULL);
+        smoothCameraState(camTargetPosX, &D_80190528, flags == 0 ? cameraDefaultSpeed : NULL);
         break;
     case 2:
         index = *(s32 *)(actor->unk10C + 0x34);
@@ -128,4 +128,3 @@ extern u8 updatePlayerInvulnFlash[];
     cameraAngles.unk10 = 0;
     cameraAngles.unk14 = *(s32 *)(updatePlayerInvulnFlash + 0x84) & 0xFFF;
 }
-

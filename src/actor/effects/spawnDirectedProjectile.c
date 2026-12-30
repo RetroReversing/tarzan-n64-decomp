@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA7F4.h"
+
 /* its saved C fitted to the target by autopilot */
 typedef struct { s32 x; s32 y; s32 z; } V3;
 typedef struct { char p[0x10]; s32 m10; V3 pos; char p2[0x86]; s16 mA6; } G_;
@@ -11,13 +11,13 @@ typedef struct { s16 a; s16 b; } SC;
 extern SC D_8005BB50[];
 extern s32 assetBlockBase;
 extern char D_802466D0[];
-P_ *func_8000B464(void *, s32, s32);
+P_ *spawnComponent(void *, s32, s32);
 void *func_8000E9FC(void *, void *);
 void func_8000EBA4(void *, s32);
 /* Spawns a projectile at the parent's position, aimed in one of three directions picked by the parent's shot type. */
 /* Spawns a projectile at the shooter's position, aimed in one of three directions picked by the shot type. */ void spawnDirectedProjectile(O_ *shooter) {
     int unused[6];
-    P_ *projectile = func_8000B464(shooter, 0x34, 0x10000000);
+    P_ *projectile = spawnComponent(shooter, 0x34, 0x10000000);
     if (projectile != NULL) {
         projectile->m28 = 0;
         if (shooter->m34 != NULL) {
@@ -51,4 +51,3 @@ void func_8000EBA4(void *, s32);
         }
     }
 }
-

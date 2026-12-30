@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 void *findComponentByTag();
 s16 stepActorTrack();
 s32 updateTrackMotion();
@@ -7,7 +7,7 @@ s32 func_80240B08_code_80240000();
 s32 func_80240BCC_code_80240000();
 extern void *playerNode;
 extern char checkpointPosTable[];
-extern s16 checkpointTimer;
+extern s16 checkpointCamPhase;
 extern void *rivalActor;
 extern s32 raceCountdown;
 extern s16 checkpointFailed;
@@ -36,7 +36,7 @@ extern s16 checkpointIndex;
                 if (*(u8 *)((s8 *)track + 0x75) != 0xFF) {
                     checkpointFailed = 1;
                 }
-                checkpointTimer = 4;
+                checkpointCamPhase = 4;
                 if (checkpointIndex != 2) {
                     func_80240BCC_code_80240000(raceHudObj, 0x13);
                     func_80240B08_code_80240000(9);
@@ -91,4 +91,3 @@ block_16:
         *(s32 *)((s8 *)motionComp + 0xC) = 0x2C;
     }
 }
-

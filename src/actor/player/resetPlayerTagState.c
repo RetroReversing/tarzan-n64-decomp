@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void tryPlayerHurtFlash(void);
 void *findComponentByTag(void *, s32);
 void playSfxAt(s32, s32, s32);
@@ -92,4 +92,3 @@ extern void *playerTaggedActor;
     *(s32 *)(meterState + 0x20) = 0;
     *(s32 *)(meterState + 0x24) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void fadeOutDialogScene(void *);
 void * playSfxAt(s32, void **, void *);
 void startScreenFade(u16, s16);
@@ -47,4 +47,3 @@ void updateDialogChoiceInput(void) {
         }
     }
 }
-

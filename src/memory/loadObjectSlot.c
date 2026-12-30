@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352744675.h"
+
 void queueIdleLoadAndDrain(void *, u32);
 void pumpFileLoadQueues(void *);
 void flushObjectFileLoads(s32, s32, s32);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ M2C_UNK playSfxAt(M2C_UNK, M2C_UNK *, s32);     /* extern */
 M2C_UNK setPlayerAnimState(M2C_UNK);       /* extern */
 extern void *playerMeter;
 extern s32 playerNode;
-extern M2C_UNK hitSoundEmitterSlot;
+extern M2C_UNK playerHitSoundHandle;
 
 typedef struct {
     char pad0[0x10];
@@ -34,6 +34,5 @@ typedef struct {
     setPlayerAnimState(0x1F);
     (((Rec_func_80235194_code_80232010_D_80192188 *) playerMeter)->m10) = 0;
     (((Rec_func_80235194_code_80232010_D_80192188 *) playerMeter)->m14) = 0;
-    playSfxAt(0x1A9, &hitSoundEmitterSlot, playerNode + 0x14);
+    playSfxAt(0x1A9, &playerHitSoundHandle, playerNode + 0x14);
 }
-

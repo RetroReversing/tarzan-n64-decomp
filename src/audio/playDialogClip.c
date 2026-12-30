@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -22,7 +22,7 @@ M2C_UNK waitForViewGfxIfActive();
 extern M2C_UNK dialogClipTable[];
 extern M2C_UNK viewportDefault;
 extern M2C_UNK viewportAlt;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 
 /* Plays a dialog clip from the clip table. Clip codes with the 0x4000 bit open the dialog box with its config; codes with 0x8000 return the clip's result without playing. */ s32 playDialogClip(s32 clipCode, s32 slotId, M2C_UNK arg2, M2C_UNK arg3) {
     M2C_UNK *boxConfig;
@@ -41,7 +41,7 @@ extern s32 startupConfigVariant;
         }
         waitForViewGfxIfActive();
         boxConfig = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             boxConfig = &viewportAlt;
         }
         setActiveViewport(boxConfig);
@@ -56,4 +56,3 @@ extern s32 startupConfigVariant;
 block_9:
     return result;
 }
-

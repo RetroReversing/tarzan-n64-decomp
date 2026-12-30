@@ -10,7 +10,7 @@ s32 stepActorTrack(void *); /* matched callee */
 s32 func_80163F64_code_8015C000(void *); /* extern */
 s32 func_8016644C_code_8015C000(void *, void *, s32); /* extern */
 s32 func_80166568_code_8015C000(void *, void *, s32, s32); /* extern */
-s32 func_80172110_code_8015C000(void *, s32); /* extern */
+s32 isTouchingPlayer(void *, s32); /* extern */
 extern void *playerNode;
 extern s32 trackPathTable;
 
@@ -63,7 +63,7 @@ typedef struct {
         pathEntry = (void *)((track->m110 * 4) + trackPathTable);
         pathPos = track->m10C;
         pathEnd = *(s32 *)((s8 *)(pathEntry + ((PathEntry *)pathEntry)->m4) + 8);
-        if (func_80172110_code_8015C000(track, ((PathEntry *)pathEntry)->m4) != 0) {
+        if (isTouchingPlayer(track, ((PathEntry *)pathEntry)->m4) != 0) {
             hitFlag = 1;
             if (arg0->m48 == 3) {
                 arg0->m4A = 0;

@@ -43,7 +43,7 @@ extern s32 D_80246DC4;
 extern s32 ambientSoundMode;
 extern s32 ambientStartDelay;
 extern s32 * volatile trackPathTable;
-extern u16 D_800DD22C[];
+extern u16 dialogInputFlags[];
 extern u16 playerStatusFlags;
 extern void *playerAnchorNode;
 extern s32 D_80192218;
@@ -221,7 +221,7 @@ void func_80241020_code_80240008(MainActor *arg0, void *arg1) {
         D_80246DC4 -= 1;
         ((Sub18 *)arg1)->y += vy;
         if (D_80246DC4 <= 0) {
-            D_800DD22C[0] |= 0x8001;
+            dialogInputFlags[0] |= 0x8001;
         }
         break;
     }

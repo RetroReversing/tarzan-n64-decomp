@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E6230.h"
+
 void *spawnComponent(void *, s32, s32);
 void *initTaggedComponent(void *, void *);
 void setSequenceIndex(void *, s32);
@@ -11,22 +11,22 @@ typedef struct { char pad0[0xC]; s32 mC; void *m10; } Ret;
 extern Sub *playerNode;
 
 /* Spawns a child component on the actor and sets up its sequence and tuning values. Also marks the player node so it knows the child is active. */
-void initPlayerSpawnChild(Obj *arg0) {
-    Ret *v;
-    void *m;
+/* Spawns a child component on the actor, sets up its sequence and tuning values, and marks the player node as having an active child. */ void initPlayerSpawnChild(Obj *actor) {
+    Ret *child;
+    void *childSeq;
 
-    v = spawnComponent(arg0, 0x14, 0x10000000);
-    if (v != 0) {
-        arg0->m38->m10 = assetBlockBase + 0x2FAC;
-        arg0->m38->mC = 2;
-        m = initTaggedComponent(arg0, D_80247640);
-        v->m10 = m;
-        setSequenceIndex(m, 1);
-        v->mC = 0;
-        arg0->m38->mA6 = 0;
+    child = spawnComponent(actor, 0x14, 0x10000000);
+    if (child != 0) {
+        actor->m38->m10 = assetBlockBase + 0x2FAC;
+        actor->m38->mC = 2;
+        childSeq = initTaggedComponent(actor, D_80247640);
+        child->m10 = childSeq;
+        setSequenceIndex(childSeq, 1);
+        child->mC = 0;
+        actor->m38->mA6 = 0;
         playerNode->mB4 = 1;
-        arg0->m38->mA8 = 0x1800;
-        arg0->m38->mAC = 0x1800;
-        arg0->m38->mB0 = 0x1800;
+        actor->m38->mA8 = 0x1800;
+        actor->m38->mAC = 0x1800;
+        actor->m38->mB0 = 0x1800;
     }
 }

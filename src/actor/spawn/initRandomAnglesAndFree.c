@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1036B0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,27 +20,28 @@ extern f32 m2c_fbits;
 
 u32 Rand_Range(u32); /* matched callee */
 s32 freeActor(void *); /* matched callee */
-extern M2C_UNK D_80247424;
-extern M2C_UNK D_80247444;
+extern M2C_UNK spawnTypeIdTable;
+extern M2C_UNK spawnVariantTable;
 extern s32 cameraState;
 
-void initRandomAnglesAndFree(void *arg0) {
-    s32 temp_v0;
-    void *temp_s0;
+/* Gives a spawned enemy's rotation component random angles and a random type id and variant,
+ * then frees the enemy if it was flagged for removal. */
+void initRandomAnglesAndFree(void *enemy) {
+    s32 tableOffset;
+    void *component;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        M2C_FIELD(temp_s0, s16 *, 0xA0) = Rand_Range(0x1000U);
-        M2C_FIELD(temp_s0, s16 *, 0xA2) = Rand_Range(0x1000U);
-        M2C_FIELD(temp_s0, s16 *, 0xA4) = Rand_Range(0x1000U);
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) cameraState;
-        temp_v0 = Rand_Range(0x10U) * 2;
-        M2C_FIELD(temp_s0, u16 *, 0xC) = (u16) M2C_FIELD(((unsigned char *)(&D_80247424) + temp_v0), u16 *, 0);
-        M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(((unsigned char *)(&D_80247444) + temp_v0), u16 *, 0);
+    component = M2C_FIELD(enemy, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s16 *, 0xA6) = 1;
+        M2C_FIELD(component, s16 *, 0xA0) = Rand_Range(0x1000U);
+        M2C_FIELD(component, s16 *, 0xA2) = Rand_Range(0x1000U);
+        M2C_FIELD(component, s16 *, 0xA4) = Rand_Range(0x1000U);
+        M2C_FIELD(component, s32 *, 0x10) = (s32) cameraState;
+        tableOffset = Rand_Range(0x10U) * 2;
+        M2C_FIELD(component, u16 *, 0xC) = (u16) M2C_FIELD(((unsigned char *)(&spawnTypeIdTable) + tableOffset), u16 *, 0);
+        M2C_FIELD(enemy, s32 *, 0x4C) = (s32) M2C_FIELD(((unsigned char *)(&spawnVariantTable) + tableOffset), u16 *, 0);
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(enemy, u16 *, 0x44) != 0) {
+        freeActor(enemy);
     }
 }
-

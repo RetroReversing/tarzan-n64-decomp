@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 vx;
     s32 vy;
@@ -75,17 +75,17 @@ void angleToRotMatrix(s16 *, MATRIX *);
 void matrixMultiply(MATRIX *, MATRIX *, MATRIX *);
 void scaleMatrixRows(MATRIX *, s32 *);
 
-extern s32 D_8005B120[];
+extern s32 actorMirrorBlendTable[];
 extern volatile u16 viewportX;
 extern volatile u16 viewportY;
 extern volatile u16 viewportW;
 extern volatile u16 viewportH;
-extern s8 D_8005B4D3;
+extern s8 actorBlendModeValue;
 extern volatile s16 depthBias;
 extern volatile s16 depthMax;
 extern MATRIX actorMatrix;
 extern u32 frameCounter;
-extern VECTOR lastActorPosX;
+extern VECTOR lastActorPos;
 extern MATRIX *lastViewMatrix[];
 
 /* Builds the actor's world matrix relative to the camera, stores it in actorMatrix and programs the viewport. */
@@ -109,7 +109,7 @@ MATRIX *actorBuildMatrix(Actor *actor, Camera *camera) {
     out->t.vy += camera->mat.t.vy;
     out->t.vz += camera->mat.t.vz;
 
-    D_8005B4D3 = D_8005B120[(flags & 0xE) >> 1];
+    actorBlendModeValue = actorMirrorBlendTable[(flags & 0xE) >> 1];
 
     if (actor->mode == 3) {
         if (flags & 0x1000) {
@@ -213,7 +213,6 @@ MATRIX *actorBuildMatrix(Actor *actor, Camera *camera) {
         setScreenDepth(camera->screenDepth);
     }
     lastViewMatrix[0] = out;
-    lastActorPosX = out->t;
+    lastActorPos = out->t;
     return out;
 }
-

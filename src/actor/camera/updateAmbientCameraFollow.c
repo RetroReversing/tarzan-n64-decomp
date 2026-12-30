@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240008.h"
+
 typedef struct {
     s32 f0;
     s32 f4;
@@ -131,4 +131,3 @@ extern u16 prevPlayerMode;
             break;
     }
 }
-

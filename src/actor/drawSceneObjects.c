@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -19,9 +19,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 startupConfigVariant;
-extern s32 *hudSecondaryInfoPtr;
-extern char *hudMenuInfoPtr;
+extern s32 displayConfigVariant;
+extern s32 *hudSecondaryObj;
+extern char *hudActiveMenuInfo;
 extern s16 raceTimerFlags;
 extern s32 compassObj;
 extern s32 scoreTallyState;
@@ -29,10 +29,10 @@ extern s32 dialState;
 M2C_UNK drawActorTree(s32 *);                       /* extern */
 M2C_UNK appendTexturedQuadDl(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK noopSceneObjectHook(M2C_UNK *, s32);              /* extern */
-extern M2C_UNK D_80060100;
-extern M2C_UNK D_80060310;
+extern M2C_UNK cameraSettingsTableA;
+extern M2C_UNK cameraConfigAlt;
 extern void *actorListHead;
-extern s32 *raceTimerHud;
+extern s32 *raceTimerHudObj;
 extern s32 *readoutObjA;
 extern M2C_UNK healthBarSegs;
 extern M2C_UNK D_8019085C;
@@ -82,14 +82,14 @@ extern s32 *compassMirrorObj;
                 actor = M2C_FIELD(actor, M2C_UNK **, 0x10);
             } while (actor != NULL);
         }
-        if ((raceTimerHud != NULL) && ((u16) raceTimerFlags & 0x8000)) {
-            drawActorTree(raceTimerHud);
+        if ((raceTimerHudObj != NULL) && ((u16) raceTimerFlags & 0x8000)) {
+            drawActorTree(raceTimerHudObj);
         }
-        if (hudSecondaryInfoPtr != NULL) {
-            drawActorTree(hudSecondaryInfoPtr);
+        if (hudSecondaryObj != NULL) {
+            drawActorTree(hudSecondaryObj);
         }
-        if (hudMenuInfoPtr != NULL) {
-            drawActorTree((s32 *) hudMenuInfoPtr);
+        if (hudActiveMenuInfo != NULL) {
+            drawActorTree((s32 *) hudActiveMenuInfo);
         }
         if (compassObj != 0) {
             drawActorTree((s32 *) compassObj);
@@ -124,9 +124,9 @@ extern s32 *compassMirrorObj;
                     if (temp_v1 & 0x8002) {
                         appendTexturedQuadDl(entry, 0x200);
                     } else {
-                        var_v1 = &D_80060100;
-                        if (startupConfigVariant == altTemplateId) {
-                            var_v1 = &D_80060310;
+                        var_v1 = &cameraSettingsTableA;
+                        if (displayConfigVariant == altTemplateId) {
+                            var_v1 = &cameraConfigAlt;
                         }
                         var_a1 = M2C_FIELD(M2C_FIELD(var_v1, M2C_UNK **, 0x1C), s32 *, 0x28) + 0x200;
                         noopSceneObjectHook(entry, var_a1);
@@ -134,9 +134,9 @@ extern s32 *compassMirrorObj;
                 } else if (temp_v1 & 0x8002) {
                     appendTexturedQuadDl(entry, 0);
                 } else {
-                    var_v1_2 = &D_80060100;
-                    if (startupConfigVariant == altTemplateId) {
-                        var_v1_2 = &D_80060310;
+                    var_v1_2 = &cameraSettingsTableA;
+                    if (displayConfigVariant == altTemplateId) {
+                        var_v1_2 = &cameraConfigAlt;
                     }
                     var_a1 = M2C_FIELD(M2C_FIELD(var_v1_2, M2C_UNK **, 0x1C), s32 *, 0x28);
                     noopSceneObjectHook(entry, var_a1);
@@ -160,9 +160,9 @@ extern s32 *compassMirrorObj;
                         var_s0_4 += 14;
                     }
  else {
-                        var_v1_3 = &D_80060100;
-                        if (startupConfigVariant == altTemplateId) {
-                            var_v1_3 = &D_80060310;
+                        var_v1_3 = &cameraSettingsTableA;
+                        if (displayConfigVariant == altTemplateId) {
+                            var_v1_3 = &cameraConfigAlt;
                         }
                         noopSceneObjectHook(var_s0_4, M2C_FIELD(M2C_FIELD(var_v1_3, M2C_UNK **, 0x1C), s32 *, 0x28));
                         goto block_58;
@@ -178,4 +178,3 @@ block_58:
         }
     }
 }
-

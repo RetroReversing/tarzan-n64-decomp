@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -20,4 +20,3 @@ s32 func_8015EAD4_code_8015EAD4(s32 arg0, s32 arg1) {
     }
     return -1;
 }
-

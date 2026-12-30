@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80007F48 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to viMgrMain in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043EB0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -9,7 +9,7 @@
 /* identical to viMgrMain in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* VI manager thread: waits on the retrace message queue, applies the VI context every frame,
  * posts the vertical-retrace message every few frames, and tracks frame counts. */
-extern u16 D_80084CB0;
+extern u16 sViRetraceCountdown;
 extern u32 __osViIntrCount, __osBaseCounter;
 extern u64 __osCurrentTime;
 void *viGetCurrentContext(void);
@@ -29,9 +29,9 @@ void osSendMesg(s32, s32, s32);
     void *q;
 
     viCtx = arg0;
-    D_80084CB0 = F(viGetCurrentContext(), u16, 2);
-    if (!D_80084CB0) {
-        D_80084CB0 = 1;
+    sViRetraceCountdown = F(viGetCurrentContext(), u16, 2);
+    if (!sViRetraceCountdown) {
+        sViRetraceCountdown = 1;
     }
     firstFrame = 0;
     q = viCtx;
@@ -40,12 +40,12 @@ void osSendMesg(s32, s32, s32);
         switch (*retraceMsg) {
         case 13:
             osViSwapContext();
-            if (--D_80084CB0 == 0) {
+            if (--sViRetraceCountdown == 0) {
                 viCtx = viGetCurrentContext();
                 if (F(viCtx, s32, 16)) {
                     osSendMesg(F(viCtx, s32, 16), F(viCtx, s32, 20), 0);
                 }
-                D_80084CB0 = F(viCtx, u16, 2);
+                sViRetraceCountdown = F(viCtx, u16, 2);
             }
             __osViIntrCount++;
             if (firstFrame) {

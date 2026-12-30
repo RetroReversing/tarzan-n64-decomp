@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -28,7 +28,7 @@ void setCamTargetBounds(Bounds *, s32 *);
 
 extern s32 itemArrayCount;
 extern Bounds itemActiveBounds;
-extern s32 boundsMinX;
+extern s32 cullBoundsMinX;
 extern Callbacks *itemCallbacks;
 extern Item *itemArray;
 
@@ -45,7 +45,7 @@ extern Item *itemArray;
     if (fn1 != NULL) {
         fn1();
     } else {
-        setCamTargetBounds(&itemActiveBounds, &boundsMinX);
+        setCamTargetBounds(&itemActiveBounds, &cullBoundsMinX);
     }
     for (itemIndex = 0; itemIndex < itemArrayCount; itemIndex++, poolItem++) {
         if (!(poolItem->flags & 0x8001)) {
@@ -61,4 +61,3 @@ extern Item *itemArray;
         }
     }
 }
-

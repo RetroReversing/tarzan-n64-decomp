@@ -1,6 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "common_code_801E38B8_102D4C.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,7 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
 typedef struct Obj {
     s32 flags;
     u8 pad04[8];
@@ -59,23 +57,23 @@ typedef struct {
     u16 m44;
 } Rec_finishSimpleEffect_arg0;
 
-void finishSimpleEffect(Obj *arg0) {
-    Obj *temp_a0;
-    Obj *temp_v0;
+/* Finishes a simple effect: if the actor has a component, copies the owner's timer into it, marks it, attaches it to its owner, and sets up its tag; frees the actor when its flag at +0x44 is set. */
+void finishSimpleEffect(Obj *actor) {
+    Obj *component;
+    Obj *owner;
 
-    temp_a0 = arg0->childList;
-    if (temp_a0 != NULL) {
-        temp_v0 = arg0->parent;
-        if (temp_v0 != NULL) {
-            (((Rec_finishSimpleEffect_temp_a0 *) temp_a0)->m6C) = (s32) M2C_FIELD(temp_v0->prev, s32 *, 8);
+    component = actor->childList;
+    if (component != NULL) {
+        owner = actor->parent;
+        if (owner != NULL) {
+            (((Rec_finishSimpleEffect_temp_a0 *) component)->m6C) = (s32) M2C_FIELD(owner->prev, s32 *, 8);
         }
-        (((Rec_finishSimpleEffect_temp_a0 *) temp_a0)->mA6) = 1;
-        temp_a0->prev = assetBlockBase + 0xCA8;
-        attachToOwner(temp_a0);
-        initTaggedComponent((s32) arg0, (unsigned char *)(&setupEffectActor) + 0x24);
+        (((Rec_finishSimpleEffect_temp_a0 *) component)->mA6) = 1;
+        component->prev = assetBlockBase + 0xCA8;
+        attachToOwner(component);
+        initTaggedComponent((s32) actor, (unsigned char *)(&setupEffectActor) + 0x24);
     }
-    if ((((Rec_finishSimpleEffect_arg0 *) arg0)->m44) != 0) {
-        freeActor(arg0);
+    if ((((Rec_finishSimpleEffect_arg0 *) actor)->m44) != 0) {
+        freeActor(actor);
     }
 }
-

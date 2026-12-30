@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 void updateActorMotion(s32);
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerStatusFlags;
 extern s32 *playerAnchorNode;
 extern s32 playerTimerLimit;
@@ -21,14 +21,14 @@ void updatePlayerHoldModes(void) {
     advanceAnimScript();
     if (!(playerStatusFlags & 0xF000)) {
         if (buttonsHeld & 0x800) {
-            if ((playerAnchorNode[3] - playerTimerStart) < 0x50) {
-                playerAnchorNode[3] = playerTimerStart;
+            if ((playerAnchorNode[3] - playerGrabBaseY) < 0x50) {
+                playerAnchorNode[3] = playerGrabBaseY;
                 SET_MODE(0x1D, updatePlayerAnimCue[0xB]);
             } else {
                 SET_MODE(0x1A, updatePlayerAnimCue[0x5]);
             }
         } else if (buttonsHeld & 0x400) {
-            if ((playerAnchorNode[3] - playerTimerStart) < playerTimerLimit) {
+            if ((playerAnchorNode[3] - playerGrabBaseY) < playerTimerLimit) {
                 SET_MODE(0x1B, updatePlayerAnimCue[0x7]);
             } else if (buttonsPressed & 0x200000) {
                 SET_MODE(0x1C, updatePlayerAnimCue[0x9]);
@@ -38,4 +38,3 @@ void updatePlayerHoldModes(void) {
         }
     }
 }
-

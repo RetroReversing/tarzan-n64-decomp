@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80038BA0 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802389D0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stopWorkerThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -21,25 +21,25 @@ M2C_UNK flushWorkerCallback();                            /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, s8 *, M2C_UNK);       /* extern */
 M2C_UNK osYieldThread();                            /* extern */
 extern u8 sceneGroupsReady;
-extern s32 D_80083230;
+extern s32 audioWorkerStack;
 extern M2C_UNK workerMsgQueue;
 extern s32 audioBufferRing;
-extern u16 audioRingCount;
-extern s32 D_800832D0;
+extern u16 audioRingBufferCount;
+extern s32 audioVoicesBlock;
 extern volatile u8 audioBufferReady;
 extern u8 audioTaskPending;
-extern s32 audioMixBufA;
+extern s32 audioMixCmdBufA;
 extern s32 audioMixBufB;
-extern s32 audioStateBlock;
-extern s32 audioStreamChunk;
-extern s32 audioStreamBuf;
+extern s32 audioStateBlockPtr;
+extern s32 audioActiveStream;
+extern s32 audioStreamSampleBuf;
 extern s32 audioSlotArray;
 extern s32 audioSlotBuffers;
 extern s32 audioSampleBuffer;
 extern s32 audioBufferNodes;
-extern volatile u16 D_8008335A;
+extern volatile u16 audioPendingUnits;
 extern M2C_UNK (*audioWorkerCallback)();
-extern M2C_UNK (*D_80085FDC)(M2C_UNK *);
+extern M2C_UNK (*audioSubmitFrameFn)(M2C_UNK *);
 extern M2C_UNK (*audioFreeBuffer)(s32);
 extern s32 audioBufferPtr;
 extern M2C_UNK updateAudioFrame;
@@ -48,23 +48,23 @@ extern M2C_UNK updateAudioFrame;
     u8 quitCode;
 
     if (sceneGroupsReady != 0) {
-        D_8008335A = audioRingCount;
+        audioPendingUnits = audioRingBufferCount;
         do {
 
-        } while ((D_8008335A << 0x10) > 0);
-        D_80085FDC(&updateAudioFrame);
+        } while ((audioPendingUnits << 0x10) > 0);
+        audioSubmitFrameFn(&updateAudioFrame);
         if (audioTaskPending != 0) {
             audioWorkerCallback();
             osYieldThread();
             audioTaskPending = 0;
         }
-        if (audioStreamChunk != 0) {
+        if (audioActiveStream != 0) {
             flushWorkerCallback();
-            audioFreeBuffer(audioStreamChunk);
-            audioStreamChunk = 0;
+            audioFreeBuffer(audioActiveStream);
+            audioActiveStream = 0;
         }
-        if (audioStreamBuf != 0) {
-            audioFreeBuffer(audioStreamBuf);
+        if (audioStreamSampleBuf != 0) {
+            audioFreeBuffer(audioStreamSampleBuf);
         }
         do {
 
@@ -74,14 +74,13 @@ extern M2C_UNK updateAudioFrame;
         audioFreeBuffer(audioSlotArray);
         audioFreeBuffer(audioBufferNodes);
         audioFreeBuffer(audioSampleBuffer);
-        audioFreeBuffer(audioMixBufA);
+        audioFreeBuffer(audioMixCmdBufA);
         audioFreeBuffer(audioMixBufB);
-        audioFreeBuffer(D_800832D0);
-        audioFreeBuffer(audioStateBlock);
+        audioFreeBuffer(audioVoicesBlock);
+        audioFreeBuffer(audioStateBlockPtr);
         quitCode = 0xFF;
         osSendMesg(&workerMsgQueue, &quitCode, 1);
         audioFreeBuffer(audioBufferRing);
-        audioFreeBuffer(D_80083230);
+        audioFreeBuffer(audioWorkerStack);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 func_80002630(u16, s32);
 s32 func_8016DF24(void);
 void func_801701DC(s32);
@@ -24,4 +24,3 @@ void updateMeterNeedle(void) {
     func_8016DF24();
     func_802357E0();
 }
-

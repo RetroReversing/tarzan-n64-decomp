@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DCCE4.h"
+
 /* identical to activateSpawnedEnemyActor (matched), with its names changed by decompdecomp */
 extern char activeActorList[];
 extern char D_80247028[];
@@ -24,9 +24,9 @@ extern f32 m2c_fbits;
 void addToListHead(void **, void *); /* matched callee */
 void attachToOwner(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
-/* Activates a spawned enemy: sets its flag, resets and enables its component bound to the asset block, attaches a tagged component, clears its timers, and links it into the active actor list. */ void initActorWithSubObject(void *enemy) {
+/* Activates a spawned enemy: sets its flag, resets and enables its component bound to the asset block, attaches a tagged component, clears its timers, and links it into the active actor list. */ /* Activates a spawned enemy: sets its flag, resets and enables its component bound to the asset block, attaches a tagged component, clears its timers, and links it into the active actor list. */ void initActorWithSubObject(void *enemy) {
     void *component;
-    void *record;
+    void *spawnRecord;
 
     component = M2C_FIELD(enemy, char **, 0x38);
     M2C_FIELD(enemy, s32 *, 0x28) = (s32) (M2C_FIELD(enemy, s32 *, 0x28) | 0x1000);
@@ -37,10 +37,10 @@ void * initTaggedComponent(s32, void *); /* matched callee */
         M2C_FIELD(component, s32 *, 0x10) = (s32) (blockBase + 0xCA8);
         attachToOwner(component);
         initTaggedComponent((s32) enemy, (void *)D_80247028);
-        record = M2C_FIELD(enemy, char **, 0x34);
+        spawnRecord = M2C_FIELD(enemy, char **, 0x34);
         M2C_FIELD(enemy, s16 *, 0x48) = 0;
         M2C_FIELD(enemy, s16 *, 0x4A) = 0;
-        if ((record != NULL) && (M2C_FIELD(M2C_FIELD(record, char **, 0x10), s32 *, 4) == 1)) {
+        if ((spawnRecord != NULL) && (M2C_FIELD(M2C_FIELD(spawnRecord, char **, 0x10), s32 *, 4) == 1)) {
             M2C_FIELD(enemy, s16 *, 0x4A) = 0x400;
         }
     }

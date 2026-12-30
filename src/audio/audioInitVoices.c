@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioInitVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 a; u8 pad[0x5F]; u8 b60; u8 b61; u8 pad2[6]; } Voice;
 extern u32 (*audioAllocFn)(s32, s32);
-extern Voice *audioVoices, *D_800832D0;
-extern u32 audioMixBufA, audioMixBufB, audioStateBlock;
+extern Voice *audioVoiceBase, *audioVoicesBlock;
+extern u32 audioMixCmdBufA, audioMixBufB, audioStateBlockPtr;
 extern u16 audioVoiceCount, audioFrameCount;
-extern s16 D_80083318, D_8008331A;
-extern u8 D_800832D6;
+extern s16 audioMixCountA, audioMixCountB;
+extern u8 audioBufferCursor;
 extern u8 audioUseAltRate;
 extern int bzero();
 extern int osWritebackDCache();
@@ -20,13 +20,13 @@ void audioInitVoices(u16 voiceCount, u32 sampleRate) {
 
     audioVoiceCount = voiceCount;
     block = (Voice *)audioAllocFn(voiceCount * 0x68, 0);
-    D_800832D0 = block;
-    audioVoices = block;
-    D_800832D6 = 0;
+    audioVoicesBlock = block;
+    audioVoiceBase = block;
+    audioBufferCursor = 0;
     for (voiceIdx = 0; voiceIdx < audioVoiceCount; voiceIdx++) {
-        D_800832D0[voiceIdx].a = 0;
-        D_800832D0[voiceIdx].b61 = 0;
-        D_800832D0[voiceIdx].b60 = 0xff;
+        audioVoicesBlock[voiceIdx].a = 0;
+        audioVoicesBlock[voiceIdx].b61 = 0;
+        audioVoicesBlock[voiceIdx].b60 = 0xff;
     }
     if (audioUseAltRate == 0) {
         frameTime = sampleRate * 0.000125f;
@@ -37,14 +37,13 @@ void audioInitVoices(u16 voiceCount, u32 sampleRate) {
     }
     {
         u32 (**allocFn)(s32, s32) = &audioAllocFn;
-        audioMixBufA = (*allocFn)(audioFrameCount * 0xA10, 0);
+        audioMixCmdBufA = (*allocFn)(audioFrameCount * 0xA10, 0);
         audioMixBufB = (*allocFn)(audioFrameCount * 0xA10, 0);
-        D_8008331A = 0;
-        D_80083318 = 0;
+        audioMixCountB = 0;
+        audioMixCountA = 0;
         block = (Voice *)(*allocFn)(0x298, 0);
     }
-    audioStateBlock = (u32) block;
+    audioStateBlockPtr = (u32) block;
     bzero(block, 0x298);
-    osWritebackDCache(audioStateBlock, 0x298);
+    osWritebackDCache(audioStateBlockPtr, 0x298);
 }
-

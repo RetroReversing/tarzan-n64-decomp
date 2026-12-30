@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80003660 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800683E0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800401D0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -3409,7 +3409,7 @@ typedef	float	Matrix[4][4];
 
 
 
-extern float	D_80065070;
+extern float	libmNanResult;
 
 
 
@@ -3490,9 +3490,8 @@ static const fu	zero = {0x00000000};
     }
 
     if (angle != angle) {
-        return (D_80065070);
+        return (libmNanResult);
     }
 
     return (zero.f);
 }
-

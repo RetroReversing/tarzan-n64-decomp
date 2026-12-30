@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_local_source_296352743529.h"
+
 typedef struct { s32 x, y, z; } Vec3i_t;
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,12 +25,12 @@ s32 intSqrt(s32);
 void *getSubModel();
 extern s32 groundHitFlag;
 extern s32 D_8005B0E4;
-extern s32 D_8005B0E8;
+extern s32 gCollisionTriTestCount;
 extern s32 D_8005B0EC;
-extern s32 D_8005B0F0;
+extern s32 gCollisionFlag0x400Hit;
 extern s32 D_8005B0F4;
 extern s32 D_8005B0F8;
-extern s32 D_8005B0FC;
+extern s32 gCollisionFlag0x200Hit;
 extern s16 *lastViewMatrix;
 
 s32 func_80005188(void *arg0, void *arg1, void *arg2) {
@@ -100,11 +100,11 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
     sp5C--;
     D_8005B0E4 = 0;
     D_8005B0EC = 0;
-    D_8005B0E8 = 0;
-    D_8005B0F0 = 0;
+    gCollisionTriTestCount = 0;
+    gCollisionFlag0x400Hit = 0;
     D_8005B0F4 = 0;
     D_8005B0F8 = 0;
-    D_8005B0FC = 0;
+    gCollisionFlag0x200Hit = 0;
     groundHitFlag = 0;
     if (sp5C != -1) {
         var_t6 = -1;
@@ -156,7 +156,7 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
                                                     }
                                                     temp_v1_2 = sp10[1] + radius;
                                                     if (((temp_v1_2 >= M2C_FIELD(var_s0, s16 *, -0x14)) || (temp_v1_2 >= M2C_FIELD(var_s0, s16 *, -0xC)) || (temp_v1_2 >= M2C_FIELD(var_s0, s16 *, -4))) && ((temp_v1_3 = sp10[1] - radius, ((M2C_FIELD(var_s0, s16 *, -0x14) < temp_v1_3) == 0)) || (M2C_FIELD(var_s0, s16 *, -0xC) >= temp_v1_3) || (M2C_FIELD(var_s0, s16 *, -4) >= temp_v1_3)) && ((temp_v1_4 = sp10[2] + radius, ((temp_v1_4 < M2C_FIELD(var_s0, s16 *, -0x12)) == 0)) || (temp_v1_4 >= M2C_FIELD(var_s0, s16 *, -0xA)) || (temp_v1_4 >= M2C_FIELD(var_s0, s16 *, -2))) && ((temp_v1_5 = sp10[0] - radius, ((*(s16 *)var_s2 < temp_v1_5) == 0)) || (M2C_FIELD(var_s0, s16 *, -0xE) >= temp_v1_5) || (M2C_FIELD(var_s0, s16 *, -6) >= temp_v1_5)) && ((temp_v1_6 = sp10[2] - radius, ((M2C_FIELD(var_s0, s16 *, -0x12) < temp_v1_6) == 0)) || (M2C_FIELD(var_s0, s16 *, -0xA) >= temp_v1_6) || (M2C_FIELD(var_s0, s16 *, -2) >= temp_v1_6)) && ((temp_v1_7 = sp10[0] + radius, ((temp_v1_7 < *(s16 *)var_s2) == 0)) || (temp_v1_7 >= M2C_FIELD(var_s0, s16 *, -0xE)) || (temp_v1_7 >= M2C_FIELD(var_s0, s16 *, -6)))) {
-                                                                                                                                                                    D_8005B0E8 += 1;
+                                                                                                                                                                    gCollisionTriTestCount += 1;
                                                         temp_v0_3 = pointTriDistance(sp10, var_s2);
                                                                                                                                 if (temp_v0_3 <= maxDist) {
                                                             M2C_FIELD(var_s1, s32 *, 4) = 0;
@@ -184,7 +184,7 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
                                                             sp10[2] += temp_v0_5;
                                                             if (M2C_FIELD(var_s0, u16 *, 0) & 0x400) {
                                                                 temp_a1_4 = *(s16 *)var_s2 - temp_a1_3;
-                                                                D_8005B0F0 = 1;
+                                                                gCollisionFlag0x400Hit = 1;
                                                                 if (temp_a1_4 >= 0xB5) {
                                                                     sp6C = 1;
                                                                 }
@@ -193,7 +193,7 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
                                                                 }
                                                             }
                                                             if (M2C_FIELD(var_s0, u16 *, 0) & 0x200) {
-                                                                D_8005B0FC = 1;
+                                                                gCollisionFlag0x200Hit = 1;
                                                             }
                                                         }
                                                     }
@@ -222,7 +222,7 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
         } while (sp5C != var_t6);
 
     }
-    if (D_8005B0F0 != 0) {
+    if (gCollisionFlag0x400Hit != 0) {
         sp44 |= 1;
     }
     if (sp4C <= radius) {
@@ -231,7 +231,7 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
     if (D_8005B0F4 != 0) {
         sp44 |= 4;
     }
-    if (D_8005B0FC != 0) {
+    if (gCollisionFlag0x200Hit != 0) {
         sp44 |= 8;
     }
     if (sp6C != 0) {
@@ -243,4 +243,3 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
     sp4C <<= 16;
     return sp44 | sp4C;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern s8 probeMode;
@@ -20,17 +20,17 @@ s32 initStageObjects();
 s32 startPlayerDialogScene();
 s32 resetViewState();
 extern void *activeViewDesc;
-extern s32 D_80060100;
+extern s32 cameraSettingsTableA;
 extern s32 viewportDialog;
 extern s32 viewportDefault;
 extern s32 viewportAlt;
-extern s32 D_80060310;
+extern s32 cameraConfigAlt;
 extern s32 camTargetPosX;
 extern s32 cameraState;
 extern s32 groupFirstSlot;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 currentViewRecord;
-extern u16 D_800DD232;
+extern u16 activeObjectSlotSel;
 extern s32 D_800FE570;
 extern s32 D_80173CD0;
 
@@ -59,27 +59,27 @@ extern s32 D_80173CD0;
     setActiveViewport(&viewportDialog);
     finishFrame(2);
     camTargetAngle = *(s32 *)*(s32 *)*(s32 *)(modeTable + (*modeBase * 4));
-    camSetV1 = &D_80060100;
-    if (startupConfigVariant == 1) {
-        camSetV1 = &D_80060310;
+    camSetV1 = &cameraSettingsTableA;
+    if (displayConfigVariant == 1) {
+        camSetV1 = &cameraConfigAlt;
     }
     M2C_FIELD(M2C_FIELD(camSetV1, void **, 0x1C), s32 *, 0xC) = camTargetAngle;
     if (*modeBase == 0x14) {
         camSetV0 = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetV0 = &viewportAlt;
         }
         initCameraState(&camTargetPosX, M2C_FIELD(camSetV0, s32 *, 0x1C) + 0x20);
     } else {
-        camSetFallback = &D_80060100;
-        if (startupConfigVariant == 1) {
-            camSetFallback = &D_80060310;
+        camSetFallback = &cameraSettingsTableA;
+        if (displayConfigVariant == 1) {
+            camSetFallback = &cameraConfigAlt;
         }
         initCameraState(&camTargetPosX, M2C_FIELD(camSetFallback, s32 *, 0x1C));
     }
-    camSetA0 = &D_80060100;
-    if (startupConfigVariant == 1) {
-        camSetA0 = &D_80060310;
+    camSetA0 = &cameraSettingsTableA;
+    if (displayConfigVariant == 1) {
+        camSetA0 = &cameraConfigAlt;
     }
     initCameraState(&D_800FE570, M2C_FIELD(camSetA0, s32 *, 0x1C) + 0x20);
     if ((activeViewDesc != NULL) && ((u32) M2C_FIELD(activeViewDesc, u32 *, 0x18) >= 3U)) {
@@ -88,7 +88,7 @@ extern s32 D_80173CD0;
         M2C_FIELD(M2C_FIELD(activeViewDesc, void **, 0x1C), s8 *, 0x5A) = 0;
     }
     initStageObjects();
-    if (D_800DD232 != 0) {
+    if (activeObjectSlotSel != 0) {
         bindEntryListTables(&cameraState);
     }
     resetObjectLists();
@@ -98,16 +98,15 @@ extern s32 D_80173CD0;
     setScreenBlack(0);
     if (probeMode == 0x14) {
         camSetNext = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetNext = &viewportAlt;
         }
     } else {
-        camSetNext = &D_80060100;
-        if (startupConfigVariant == 1) {
-            camSetNext = &D_80060310;
+        camSetNext = &cameraSettingsTableA;
+        if (displayConfigVariant == 1) {
+            camSetNext = &cameraConfigAlt;
         }
     }
     setActiveViewport(camSetNext);
     selectAnimTableForId(probeMode);
 }
-

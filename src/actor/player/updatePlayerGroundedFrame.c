@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 s32 checkPlayerContacts(void);
 void updatePlayerTargetFeedback(void);
@@ -7,7 +7,7 @@ void updatePlayerMeter(s32);
 s32 snapPlayerToFloor(void);
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
@@ -33,7 +33,7 @@ static inline void set_mode(s8 mode) {
     }
     buttonLatchFlags &= 0xFFEFFFFF;
     if (playerHurtActive != 0) {
-        if (!(playerStateFlags & 0x2000)) {
+        if (!(playerHitFlags & 0x2000)) {
             set_mode(8);
         }
         if (playerInvulnTimer == 0) {
@@ -54,4 +54,3 @@ static inline void set_mode(s8 mode) {
         advanceAnimScript();
     }
 }
-

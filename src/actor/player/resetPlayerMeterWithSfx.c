@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +21,7 @@ M2C_UNK playSfxAt(M2C_UNK, M2C_UNK *, s32);     /* extern */
 M2C_UNK func_80233528(M2C_UNK);                     /* extern */
 extern void *playerMeter;
 extern s32 playerNode;
-extern M2C_UNK hitSoundEmitterSlot;
+extern M2C_UNK playerHitSoundHandle;
 
 typedef struct {
     char pad0[0x10];
@@ -34,5 +34,5 @@ void resetPlayerMeterWithSfx(void) {
     func_80233528(0x1D);
     ((PlayerMeterFields *)playerMeter)->unk10 = 0;
     ((PlayerMeterFields *)playerMeter)->unk14 = 0;
-    playSfxAt(0x250, &hitSoundEmitterSlot, playerNode + 0x14);
+    playSfxAt(0x250, &playerHitSoundHandle, playerNode + 0x14);
 }

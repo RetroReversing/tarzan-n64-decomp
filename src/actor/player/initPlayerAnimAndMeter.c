@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E34F4.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8016DF24_code_8015C000(s32);           /* extern */
-extern s32 D_80246FB4;
-extern s32 D_80246FB8;
-extern s32 D_80246FBC;
-extern s32 D_80246FC0;
+M2C_UNK advanceAnimScript(s32);           /* extern */
+extern s32 cameraYawRateAccel;
+extern s32 cameraYawRateTarget;
+extern s32 cameraYawRateDecel;
+extern s32 cameraYawRate;
 extern s32 D_80247400;
 extern s16 playerAnimId;
 extern void *playerAnimScript;
 extern void *playerMeter;
 
-void initPlayerAnimAndMeter(void) {
+/* Resets the player's animation script (starting at animation 3) and the player meter's default values, and clears four player state words. */ void initPlayerAnimAndMeter(void) {
     playerAnimId = 3;
     M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80247400;
     M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
     M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-    func_8016DF24_code_8015C000(D_80247400);
-    D_80246FB4 = 0;
-    D_80246FBC = 0;
-    D_80246FC0 = 0;
-    D_80246FB8 = 0;
+    advanceAnimScript(D_80247400);
+    cameraYawRateAccel = 0;
+    cameraYawRateDecel = 0;
+    cameraYawRate = 0;
+    cameraYawRateTarget = 0;
     M2C_FIELD(playerMeter, s32 *, 0x20) = 0x10;
     M2C_FIELD(playerMeter, s32 *, 0x2C) = 0x80;
     M2C_FIELD(playerMeter, s32 *, 0x24) = 6;
@@ -49,4 +49,3 @@ void initPlayerAnimAndMeter(void) {
     M2C_FIELD(playerMeter, s32 *, 0x3C) = 0;
     M2C_FIELD(playerMeter, s8 *, 0xD) = 1;
 }
-

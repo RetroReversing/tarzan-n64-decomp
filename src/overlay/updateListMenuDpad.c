@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 void * playSfxAt(s32, void **, void *); /* matched callee */
-extern s32 D_8009E7F0;
+extern s32 screenFadeStageCount;
 extern s32 menuIdleFrames;
 extern s32 inputSlotMask;
 extern s32 inputSlotRaw;
@@ -32,7 +32,7 @@ extern s16 screenFadeTimer;
     s32 temp_a0_2;
     s32 pressed;
 
-    if ((!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) && ((screenFadeTimer != 0) || (D_8009E7F0 < 4))) {
+    if ((!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) && ((screenFadeTimer != 0) || (screenFadeStageCount < 4))) {
         pressed = inputSlotRaw & inputSlotMask;
         if (pressed & 0xC00) {
             if (menuIdleFrames > 0) {
@@ -69,4 +69,3 @@ extern s16 screenFadeTimer;
         }
     }
 }
-

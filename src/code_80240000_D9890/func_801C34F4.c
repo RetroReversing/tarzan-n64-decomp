@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DCA04.h"
+
 void *findComponentByTag(void *, s32); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
@@ -30,4 +30,3 @@ void func_801C34F4(void *arg0) {
         freeActor(arg0);
     }
 }
-

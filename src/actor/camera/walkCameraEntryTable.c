@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void *cameraState;
 
 /* Walks the camera entry table at cameraState+0xC while each entry's count field at +0x24 stays at or above the running index; the result is not used. */ void walkCameraEntryTable(void) {
@@ -18,4 +18,3 @@ extern void *cameraState;
         }
     }
 }
-

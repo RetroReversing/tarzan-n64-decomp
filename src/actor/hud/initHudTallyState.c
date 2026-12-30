@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
-extern char D_8005B140[];
-extern s32 startupConfigVariant;
+extern char gEffectMotionTemplate[];
+extern s32 displayConfigVariant;
 extern s32 assetBlockBase;
 extern s32 D_80173614[];
 extern s32 *D_801905F4;
@@ -31,7 +31,7 @@ extern s32 *D_80191E40;
 extern s32 D_80191E84;
 extern s32 D_80191E88;
 extern s32 *tallySprite;
-extern s16 hudAnimFrame;
+extern s16 scoreHudAnimFrame;
 
 /* Initializes the HUD tally sprite state and its per-entry table: sprite positions, flags and timer, with the player-count-dependent values. */ void initHudTallyState(void) {
     s32 i;
@@ -43,12 +43,12 @@ extern s16 hudAnimFrame;
     s32 spriteOffsetY;
 
     D_801905F4 = (s32 *)D_80191CEC;
-    D_80191CFC = (s32 *)D_8005B140;
+    D_80191CFC = (s32 *)gEffectMotionTemplate;
     D_80191CF8 = 0x2000;
     D_80191D24 = (s32 *)D_80190D98;
     D_80191CFA = 0x8121;
     D_80191D40 = 0x1CC00;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         D_80191D44 = 0x2D00;
     } else {
         D_80191D44 = 0x3700;
@@ -77,12 +77,12 @@ extern s16 hudAnimFrame;
     D_80190DF8 = 0x200F;
     hudTimer = 0x78;
     tallySprite = (s32 *)D_80191E30;
-    D_80191E40 = (s32 *)D_8005B140;
+    D_80191E40 = (s32 *)gEffectMotionTemplate;
     D_80191E3C = 0x2000;
     D_80191E3E = 0x100;
-    hudAnimFrame = 0;
+    scoreHudAnimFrame = 0;
     D_80191E84 = 0x1CC00;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         D_80191E88 = 0x2D00;
     } else {
         D_80191E88 = 0x3700;
@@ -91,5 +91,3 @@ extern s16 hudAnimFrame;
     tallySprite[0x1C / 4] = 0;
     tallySprite[0x6C / 4] = -0x3C;
 }
-
-

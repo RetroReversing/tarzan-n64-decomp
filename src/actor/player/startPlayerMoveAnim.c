@@ -14,12 +14,12 @@ extern u16 playerAnimId;
 extern s32 playerNode;
 extern s32 D_8019223C;
 extern B_ *playerAnimScript;
-extern void *hitSoundEmitterSlot;
-extern s32 D_80236738;
+extern void *playerHitSoundHandle;
+extern s32 chargeActive;
 extern s32 D_8023673C;
-extern s32 D_80236740;
+extern s32 chargeFrames;
 void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
-s32 func_8016DF24_code_8015C000(s32);
+s32 advanceAnimScript(s32);
 
 extern s32 D_802365D4;
 extern s32 D_802365F8;
@@ -34,7 +34,7 @@ extern s32 D_80236628;
     playerAnimScript->mC = (anim); \
     playerAnimScript->m14 = -1; \
     playerAnimScript->m16 = -1; \
-    func_8016DF24_code_8015C000(anim)
+    advanceAnimScript(anim)
 
 /* Picks the move animation for the current player mode and resets the meter, sfx state, and hit-sound slot. */ void startPlayerMoveAnim(void) {
     
@@ -77,15 +77,15 @@ extern s32 D_80236628;
     playerMeter->m20 = 0;
     playerMeter->m2C = 0;
     if (!(playerStatusFlags & 0x2000)) {
-        if (D_80236738 != 0) {
+        if (chargeActive != 0) {
             playSfxAt(0xC5, (void **)(playerNode + 0x104), (Vec3i *)(playerNode + 0x14));
         }
-        D_80236740 = 0;
-        D_80236738 = 0;
+        chargeFrames = 0;
+        chargeActive = 0;
     }
     
     {
-        void **emitterSlot = &hitSoundEmitterSlot;
+        void **emitterSlot = &playerHitSoundHandle;
         if (*emitterSlot == 0) {
             playSfxAt(0x1B0, emitterSlot, (Vec3i *)(playerNode + 0x14));
         }

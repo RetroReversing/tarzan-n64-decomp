@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 s32 tryAnchorStep(void);
 s32 updateActorMotion(s32);
@@ -54,4 +54,3 @@ void updatePlayerModeInputs(void) {
         advanceAnimScript();
     }
 }
-

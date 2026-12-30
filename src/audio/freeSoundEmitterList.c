@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,14 +18,14 @@ M2C_UNK freeSoundEmitter(void *);                      /* extern */
 M2C_UNK releaseSoundEmitterSlot(s32);                         /* extern */
 M2C_UNK noopAudioHook();                            /* extern */
 M2C_UNK stopSoundEmitter(void *);                      /* extern */
-extern void *soundEmitterActive;
+extern void *soundEmitterActiveHead;
 
-/* Walks soundEmitterActive and frees every emitter. An emitter with an actor reference releases that actor block; otherwise its sound is stopped and the emitter freed. Then calls the empty noopAudioHook. */ void freeSoundEmitterList(void) {
+/* Walks soundEmitterActiveHead and frees every emitter. An emitter with an actor reference releases that actor block; otherwise its sound is stopped and the emitter freed. Then calls the empty noopAudioHook. */ void freeSoundEmitterList(void) {
     s32 actorRef;
     void *nextEmitter;
     void *emitter;
 
-    emitter = soundEmitterActive;
+    emitter = soundEmitterActiveHead;
     if (emitter != NULL) {
         do {
             actorRef = M2C_FIELD(emitter, s32 *, 0);
@@ -42,4 +42,3 @@ extern void *soundEmitterActive;
     }
     noopAudioHook();
 }
-

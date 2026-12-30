@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 void addToListHead(void **, void *);
 void attachToOwner(void *);
 s32 initTaggedComponent(void *, void *);
@@ -32,4 +32,3 @@ extern char func_80246BB8_code_80240000[];
     }
     addToListHead(&activeActorList, actor);
 }
-

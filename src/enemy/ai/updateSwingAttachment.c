@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 /* identical to updateTurretFire (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 x;
@@ -144,4 +144,3 @@ extern Glob1E0 *playerAnchorNode;
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -16,7 +16,7 @@ extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 cameraAngles[];
 extern s32 buttonLatchFlags;
-extern u8 *D_800E451C;
+extern u8 *playerActor;
 extern s32 playerMeterTimer;
 extern u16 toggleButtonMask;
 extern u16 targetButtonMask;
@@ -25,7 +25,7 @@ extern u16 playerMode;
 extern u16 playerAnimId;
 extern u8 *playerNode;
 extern u16 targetMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern s32 playerMeterState;
 extern s32 playerEventFlags;
 extern s32 meterStep;
@@ -46,10 +46,10 @@ extern void (*D_8023C9E0)(void);
     }
     buttonLatchFlags &= ~0x100000;
 
-    if (D_800E451C != NULL) {
-        *(s16 *)(D_800E451C + 0x48) = 7;
+    if (playerActor != NULL) {
+        *(s16 *)(playerActor + 0x48) = 7;
     }
-    D_800E451C = NULL;
+    playerActor = NULL;
 
     if (playerAnimId == 0x14) {
         cameraAngles[0x28 / 4] = 0x28;
@@ -82,12 +82,12 @@ extern void (*D_8023C9E0)(void);
         playerMode = 0x31;
         D_8023C9E0();
         handled = 1;
-    } else if ((playerInputFlags & 0x200) && (buttonsHeld & 0x200000)) {
+    } else if ((playerContactFlags & 0x200) && (buttonsHeld & 0x200000)) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
         D_8023C9E0();
         handled = 1;
-    } else if (playerInputFlags & 0x100) {
+    } else if (playerContactFlags & 0x100) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
         playerEnterAnchorHook();
@@ -126,4 +126,3 @@ extern void (*D_8023C9E0)(void);
         }
     }
 }
-

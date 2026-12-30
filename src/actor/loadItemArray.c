@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3i;
@@ -73,9 +73,9 @@ extern Struct80086008 defaultDataBlock;
 extern s32 quadBlockHeap;
 typedef struct { s32 count; ItemSrc items[1]; } SrcList;
 extern SrcList *itemSpawnList;
-extern Obj1F8 *D_800DD1F8;
+extern Obj1F8 *gStageObjectDef;
 extern Callbacks *itemCallbacks;
-extern u16 D_800DD22E[];
+extern u16 bonusCountLimit[];
 extern Item *itemArray;
 extern s32 itemArrayCount;
 
@@ -85,7 +85,7 @@ extern s32 itemArrayCount;
 void loadItemArray(void) {
     s32 isNew = 1;
     Struct80086008 spawnState = defaultDataBlock;
-    TableInfo *info = D_800DD1F8->info;
+    TableInfo *info = gStageObjectDef->info;
     u16 *table = info->table;
     s32 tableCount = info->count;
     s32 srcCount;
@@ -97,7 +97,7 @@ void loadItemArray(void) {
     Vec3i tmp;
     u8 *base;
 
-    D_800DD22E[0] = 0;
+    bonusCountLimit[0] = 0;
     spawnState.unk108 = 1;
     srcCount = itemSpawnList->count;
     itemArrayCount = srcCount;
@@ -110,7 +110,7 @@ void loadItemArray(void) {
         if (itemArray != NULL) {
             item = itemArray;
             for (i = 0; i < itemArrayCount; i++, item++) {
-                counter = D_800DD22E;
+                counter = bonusCountLimit;
                 src = &itemSpawnList->items[i];
                 meta = (ItemMeta *)((u8 *)src + ((src->unkC & ~3) + 0xC));
                 item->meta = meta;
@@ -165,4 +165,3 @@ void loadItemArray(void) {
         }
     }
 }
-

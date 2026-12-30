@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s16 arcTanTable[];
 
 /* Returns the angle of (x, y) on a 4096-unit circle, using arcTanTable for the octant lookup. */ s32 arcTan2(s32 y, s32 x) {
@@ -45,4 +45,3 @@ extern s16 arcTanTable[];
         }
     }
 }
-

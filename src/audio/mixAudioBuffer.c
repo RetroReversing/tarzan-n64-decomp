@@ -1,19 +1,19 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to mixAudioBuffer in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80237BEC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to mixAudioBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u8 active; u8 p0[0x5F]; u8 slot; u8 flag; u8 p1[6]; } Rec;
-extern Rec *audioVoices;
+extern Rec *audioVoiceBase;
 extern u16 audioVoiceCount;
 extern u16 audioFrameCount;
 extern s32 audioFrameBase;
 extern u16 *audioFrameIdx;
-extern s32 audioStateBlock;
-extern void *audioStreamChunk;
+extern s32 audioStateBlockPtr;
+extern void *audioActiveStream;
 extern s32 audioStreamPos;
-extern s32 D_800DD140;
-extern s32 D_800DD1A8;
+extern s32 audioCmdWritePosAligned;
+extern s32 audioCmdWritePtr;
 void updateAudioVoice(u8 *, s32, s32);
 
 /* Updates active voices, then finalizes the current audio frame's entry (voice slot mask, stream chunk) and advances to the next frame buffer. */ /* Updates active voices, then finalizes the current audio frame's entry (voice slot mask, stream chunk) and advances to the next frame buffer. */ void mixAudioBuffer(s32 cmdListEnd, u16 sampleCount) {
@@ -39,12 +39,12 @@ void updateAudioVoice(u8 *, s32, s32);
     slotMask = 0;
     if (audioVoiceCount != 0) {
         do {
-            if (audioVoices[voiceIdx & 0xFFFF].flag != 0) {
-                audioVoices[voiceIdx & 0xFFFF].flag = 0;
-                slotMask |= 1 << audioVoices[voiceIdx & 0xFFFF].slot;
+            if (audioVoiceBase[voiceIdx & 0xFFFF].flag != 0) {
+                audioVoiceBase[voiceIdx & 0xFFFF].flag = 0;
+                slotMask |= 1 << audioVoiceBase[voiceIdx & 0xFFFF].slot;
             }
-            if (audioVoices[voiceIdx & 0xFFFF].active != 0) {
-                updateAudioVoice((u8 *)&audioVoices[voiceIdx & 0xFFFF], sampleCount & 0xFFFF, activeVoiceCount & 0xFF);
+            if (audioVoiceBase[voiceIdx & 0xFFFF].active != 0) {
+                updateAudioVoice((u8 *)&audioVoiceBase[voiceIdx & 0xFFFF], sampleCount & 0xFFFF, activeVoiceCount & 0xFF);
                 activeVoiceCount += 1;
             }
             voiceIdx += 1;
@@ -59,13 +59,13 @@ void updateAudioVoice(u8 *, s32, s32);
         lastEntry = frameEntries + ((entryCount - 1) * 0x50);
     }
     *(s32 *)(lastEntry + 0x54) = cmdListEnd;
-    *(s32 *)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 8) = audioStateBlock;
+    *(s32 *)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 8) = audioStateBlockPtr;
     *(s32 *)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 4) = slotMask;
-    *(void **)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 0xC) = audioStreamChunk;
-    if (audioStreamChunk != NULL) {
+    *(void **)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 0xC) = audioActiveStream;
+    if (audioActiveStream != NULL) {
         *(s16 *)(((*audioFrameIdx * 0xA10) + audioFrameBase) + 2) = audioStreamPos / 192;
         nextStreamPos = audioStreamPos + 0xC0;
-        streamEnd = *(s32 *)((u8 *)audioStreamChunk + 4);
+        streamEnd = *(s32 *)((u8 *)audioActiveStream + 4);
         audioStreamPos = nextStreamPos;
         if (nextStreamPos == streamEnd) {
             audioStreamPos = 0;
@@ -74,9 +74,8 @@ void updateAudioVoice(u8 *, s32, s32);
     *audioFrameIdx += 1;
     nextFrameIdx = *audioFrameIdx;
     if (nextFrameIdx < (u16) audioFrameCount) {
-        D_800DD140 = (audioFrameBase + (nextFrameIdx * 0xA10) + 0x10) & ~0xF;
-        D_800DD1A8 = audioFrameBase + (*audioFrameIdx * 0xA10) + 0x10;
+        audioCmdWritePosAligned = (audioFrameBase + (nextFrameIdx * 0xA10) + 0x10) & ~0xF;
+        audioCmdWritePtr = audioFrameBase + (*audioFrameIdx * 0xA10) + 0x10;
         *(u16 *)((*audioFrameIdx * 0xA10) + audioFrameBase) = 0;
     }
 }
-

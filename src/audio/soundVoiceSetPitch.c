@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003B570 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023B3A0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainParam14 in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -9,7 +9,7 @@ extern char voiceNextHandle[];
 extern char voiceFlags[];
 extern char voiceHandles[];
 extern unsigned char D_800DD2E3[];
-extern unsigned char D_800DD2ED[];
+extern unsigned char voiceSlotIds[];
 /* Writes a 14-bit pitch as high and low 7-bit parameters to every voice in a handle chain; returns -1 if the handle is stale or missing. */ /* Writes a 14-bit value as high/low 7-bit parameters to every voice in a handle chain; returns -1 if the handle is stale or missing. */ s32 soundVoiceSetPitch(s32 voiceOffset, s32 pitch)
 {
   s32 status = -1;
@@ -28,8 +28,8 @@ extern unsigned char D_800DD2ED[];
     }
     if ((*((s32 *) (voiceFlags + voiceOffset))) & 2)
     {
-      voiceStoreParam(0x84, voiceIdx, D_800DD2ED[voiceOffset], ((u32)(pitch & 0xffff)) >> 7);
-      voiceStoreParam(0x85, voiceIdx, D_800DD2ED[voiceOffset], pitch & 0x7f);
+      voiceStoreParam(0x84, voiceIdx, voiceSlotIds[voiceOffset], ((u32)(pitch & 0xffff)) >> 7);
+      voiceStoreParam(0x85, voiceIdx, voiceSlotIds[voiceOffset], pitch & 0x7f);
     }
     else
     {
@@ -43,4 +43,3 @@ extern unsigned char D_800DD2ED[];
   }
   return status;
 }
-

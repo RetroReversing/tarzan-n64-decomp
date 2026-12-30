@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 typedef struct {
     u32 w0;
@@ -10,11 +10,11 @@ typedef struct {
 } Gfx2;
 extern u64 frameStartTime;
 extern s32 quadBlockCursor;
-extern Gfx D_80060048;
-extern s32 D_80060100;
-extern s32 D_80060310;
+extern Gfx frameTailDisplayList;
+extern s32 cameraSettingsTableA;
+extern s32 cameraConfigAlt;
 extern s32 screenHeight;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 frameIndex;
 extern s32 screenWidth;
 extern Gfx *gfxWritePtr;
@@ -24,21 +24,21 @@ void appendPerspectiveViewGfx(f32 arg0, f32 arg1);
 void func_8003FC00(void *);
 void func_8003FDC0(void *, f32, f32, f32);
 u64 osGetTime(void);
-extern char D_8005FE98[];
-extern char D_8005FEE8[];
-extern char D_8005FF88[];
-extern char D_8005FFE0[];
+extern char frameViewportSetupDL[];
+extern char frameSetupDl[];
+extern char overlayInitDl[];
+extern char frameCloseDl[];
 extern s32 overlayInitPending;
-extern f64 D_80063E60;
+extern f64 f64U32Bias;
 extern s32 *drawEntryWritePtr;
 extern s32 D_800894EC;
 extern char drawEntries[];
 extern char D_800A65B8[];
-extern Gfx *D_800A6AF8;
+extern Gfx *sFrameEndGfx;
 extern u8 *frameState;
 extern char frameBufferPool[];
-extern s32 D_800DC0B0;
-extern s32 D_800E1838;
+extern s32 texQuadSortCounter;
+extern s32 drawStateKey;
 extern s32 D_800E1854;
 extern char frameDisplayLists[];
 
@@ -96,17 +96,17 @@ typedef struct {
     gfxWritePtr = cmdSetup + 1;
     cmdSetup->words.w0 = 0xDB060000;
     gfxWritePtr = cmdSetup + 2;
-    (((Rec_func_800221D4_temp_a2 *) cmdSetup)->mC) = D_8005FE98;
+    (((Rec_func_800221D4_temp_a2 *) cmdSetup)->mC) = frameViewportSetupDL;
     gfxWritePtr = cmdSetup + 3;
     cmdSetup->words.w1 = 0;
     (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m8) = 0xDE000000;
     (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m10) = 0xDE000000;
-    (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m14) = D_8005FEE8;
+    (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m14) = frameSetupDl;
     if (overlayInitPending != 0) {
         void *overlayData = D_800A65B8;
         overlayInitPending = 0;
         gfxWritePtr = cmdSetup + 4;
-        (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m1C) = D_8005FF88;
+        (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m1C) = overlayInitDl;
         gfxWritePtr = cmdSetup + 5;
         (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m18) = 0xDE000000;
         (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m20) = 0xED000000;
@@ -119,29 +119,27 @@ typedef struct {
     cmdClose->words.w0 = 0xED000000;
     gfxWritePtr = cmdClose + 2;
     (((Rec_func_800221D4_temp_a1 *) cmdClose)->m8) = 0xDE000000;
-    (((Rec_func_800221D4_temp_a1 *) cmdClose)->mC) = D_8005FFE0;
+    (((Rec_func_800221D4_temp_a1 *) cmdClose)->mC) = frameCloseDl;
     cmdClose->words.w1 = (((s32) ((f32) screenWidth * 4.0f) & 0xFFF) << 0xC) | ((s32) ((f32) screenHeight * 4.0f) & 0xFFF);
     setupColorBand(arg0);
-    cameraPtr = &D_80060100;
-    if (startupConfigVariant == 1) {
-        cameraPtr = &D_80060310;
+    cameraPtr = &cameraSettingsTableA;
+    if (displayConfigVariant == 1) {
+        cameraPtr = &cameraConfigAlt;
     }
     cameraHeight = *(s32 *)((s8 *)(((Rec_func_800221D4_var_a0 *) cameraPtr)->m1C) + 0xC);
     cameraHeightF = (f64) cameraHeight;
     if (cameraHeight < 0) {
-        cameraHeightF += D_80063E60;
+        cameraHeightF += f64U32Bias;
     }
     appendPerspectiveViewGfx(50.0f, (f32) cameraHeightF);
     cmdEnd = gfxWritePtr;
     quadBlockCursor = 0;
     D_800894EC = 0;
-    D_800DC0B0 = 0;
-    D_800E1838 = -1;
+    texQuadSortCounter = 0;
+    drawStateKey = -1;
     D_800E1854 = -1;
     gfxWritePtr = cmdEnd + 1;
     cmdEnd->words.w0 = 0xDE010000;
-    D_800A6AF8 = cmdEnd;
-    cmdEnd->words.w1 = (u32) &D_80060048;
+    sFrameEndGfx = cmdEnd;
+    cmdEnd->words.w1 = (u32) &frameTailDisplayList;
 }
-
-

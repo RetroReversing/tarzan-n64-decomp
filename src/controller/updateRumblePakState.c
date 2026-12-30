@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 rumblePakPhase;
 extern u8 D_80069771;
 s32 resetRumbleEntryCount(void);
@@ -10,13 +10,13 @@ s8 getRumbleSlotStatus(void);
 s32 rumblePakProbeStep(void);
 s32 stepRumblePakInit(void);
 s32 queuePakCommand(s32, s32, s32, s32, s32, s32, s32, s32);
-extern s32 D_80060DFC;
-extern s32 D_80060E14;
-extern s32 D_80060E18;
-extern s32 D_80060E24;
-extern s32 D_80060E28;
+extern s32 pakStatusMsgTable;
+extern s32 pakNeedValidPakMsg;
+extern s32 rumblePakMsgLine2;
+extern s32 pakContinueWithoutSavingMsg;
+extern s32 pakUiMsgTable;
 extern char pakSlotInfo[];
-extern s8 D_800699FC;
+extern s8 rumblePakDoneFlag;
 extern s8 pakSlot;
 extern s8 rumblePakFound;
 extern s32 pakResult;
@@ -48,10 +48,10 @@ extern u8 pakCommand;
         case 4:
         case 5:
         case 6:
-            printLogLine(1, D_80060E28);
-            printLogLine(1, D_80060E14);
-            printLogLine(1, D_80060E18);
-            printLogLine(1, D_80060E24);
+            printLogLine(1, pakUiMsgTable);
+            printLogLine(1, pakNeedValidPakMsg);
+            printLogLine(1, rumblePakMsgLine2);
+            printLogLine(1, pakContinueWithoutSavingMsg);
             pakResult = -1;
             rumblePakPhase = 9;
             break;
@@ -97,7 +97,7 @@ extern u8 pakCommand;
                 pakResult = 0;
                 rumblePakPhase = 4;
             } else {
-                printLogLine(1, D_80060DFC);
+                printLogLine(1, pakStatusMsgTable);
                 pakResult = 0;
                 rumblePakPhase = 1;
             }
@@ -128,7 +128,7 @@ extern u8 pakCommand;
                 rumblePakPhase = 0x2F;
             } else {
                 if (pakResult == 2 || pakResult == 0) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 rumblePakPhase = 0x23;
             }
@@ -137,7 +137,7 @@ extern u8 pakCommand;
     case 0x23:
         if (rumblePakProbeStep() & 0xFF) {
             if (rumblePakFound == 0) {
-                if (D_800699FC != 0) {
+                if (rumblePakDoneFlag != 0) {
                     pakResult = 2;
                 }
                 rumblePakPhase = 0;
@@ -152,7 +152,7 @@ extern u8 pakCommand;
                 rumblePakPhase = 3;
             } else {
                 if (pakResult == 2 || pakResult == 0) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 rumblePakPhase = 0x23;
             }
@@ -164,7 +164,7 @@ extern u8 pakCommand;
                 rumblePakPhase = 2;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 rumblePakPhase = 0x23;
             }
@@ -204,7 +204,7 @@ extern u8 pakCommand;
                 rumblePakPhase = 2;
             } else {
                 if (pakResult == 2) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 rumblePakPhase = 0x23;
             }
@@ -217,7 +217,7 @@ extern u8 pakCommand;
                 rumblePakPhase = 0x2F;
             } else {
                 if (pakResult == 2 || pakResult == 0) {
-                    D_800699FC = 1;
+                    rumblePakDoneFlag = 1;
                 }
                 rumblePakPhase = 0x23;
             }
@@ -232,7 +232,7 @@ extern u8 pakCommand;
                     rumblePakPhase = 0x28;
                 } else {
                     if (pakResult == 2 || pakResult == 0) {
-                        D_800699FC = 1;
+                        rumblePakDoneFlag = 1;
                     }
                     rumblePakPhase = 0x23;
                 }
@@ -285,4 +285,3 @@ extern u8 pakCommand;
 
     return progress;
 }
-

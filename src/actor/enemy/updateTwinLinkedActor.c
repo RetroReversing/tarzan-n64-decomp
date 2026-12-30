@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_103480.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -13,7 +13,7 @@ s32 *spawnActor(s32, s32, s32, u16, u16);
 s16 stepActorTrack(void *);
 void func_80241CF0_code_80240000_101A70(s32 *);
 extern s32 *linkedChildA;
-extern s32 *linkedChildB;
+extern s32 *linkedChildActorB;
 
 /* Keeps two linked child actors on the target's left and right probe points: respawns a child when the target's step event fires, and copies the target's angle and state into both children. */ void updateTwinLinkedActor(void *actor) {
     Vec3i leftPos;
@@ -36,22 +36,22 @@ extern s32 *linkedChildB;
                 linkedChildA = NULL;
             }
             if (hasLeftPos != 0) {
-                linkedChildB = spawnActor(leftPos.x, leftPos.y, leftPos.z, 0xF8U, 0x11U);
+                linkedChildActorB = spawnActor(leftPos.x, leftPos.y, leftPos.z, 0xF8U, 0x11U);
             }
             break;
         case 9:
-            if (linkedChildB != NULL) {
-                func_80241CF0_code_80240000_101A70(linkedChildB);
-                freeActor(linkedChildB);
-                linkedChildB = NULL;
+            if (linkedChildActorB != NULL) {
+                func_80241CF0_code_80240000_101A70(linkedChildActorB);
+                freeActor(linkedChildActorB);
+                linkedChildActorB = NULL;
             }
             if (hasRightPos != 0) {
                 linkedChildA = spawnActor(rightPos.x, rightPos.y, rightPos.z, 0xF8U, 0x11U);
             }
             break;
         }
-        if (linkedChildB != NULL) {
-            leftChildBody = *(void **)((s8 *)linkedChildB + 0x38);
+        if (linkedChildActorB != NULL) {
+            leftChildBody = *(void **)((s8 *)linkedChildActorB + 0x38);
             if (leftChildBody != NULL) {
                 if (hasLeftPos != 0) {
                     *(Vec3i *)((s8 *)leftChildBody + 0x14) = leftPos;
@@ -74,8 +74,8 @@ extern s32 *linkedChildB;
         }
     }
     if (isActorOutOfBounds(actor) != 0) {
-        if (linkedChildB != NULL) {
-            freeActor(linkedChildB);
+        if (linkedChildActorB != NULL) {
+            freeActor(linkedChildActorB);
         }
         if (linkedChildA != NULL) {
             freeActor(linkedChildA);
@@ -83,4 +83,3 @@ extern s32 *linkedChildB;
         freeActor(actor);
     }
 }
-

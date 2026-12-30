@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -28,7 +28,7 @@ M2C_UNK func_80233730_code_80232010();              /* extern */
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
-extern void *D_800E451C;
+extern void *playerActor;
 extern u16 playerMode;
 extern void *playerAnimScript;
 extern u16 prevPlayerMode;
@@ -66,10 +66,10 @@ void updatePlayerFrameEvents(void) {
             }
             break;
         case 8:
-            if (D_800E451C != NULL) {
-                M2C_FIELD(D_800E451C, s16 *, 0x48) = 7;
+            if (playerActor != NULL) {
+                M2C_FIELD(playerActor, s16 *, 0x48) = 7;
             }
-            D_800E451C = NULL;
+            playerActor = NULL;
             break;
         }
     }

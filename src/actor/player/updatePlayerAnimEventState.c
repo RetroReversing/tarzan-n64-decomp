@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 spawnActor(s32, s32, s32, s32, s32);
 s32 advanceAnimScript(void);
 s32 updateActorMotion(s32);
@@ -9,7 +9,7 @@ s32 func_8023243C_code_80232018_B42F8(void);
 s32 func_80232644_code_80232018_B42F8(void);
 void func_80233528_code_80232018_B42F8(s32);
 extern s32 buttonsHeld;
-extern void *D_800E451C;
+extern void *playerActor;
 extern u16 playerMode;
 extern u16 playerAnimId;
 extern void *playerAnimScript;
@@ -55,16 +55,15 @@ stop_anim:
                     spawnActor(0, 0, 0, 0x10, 0x11);
                     return;
                 case 8:
-                    if (D_800E451C != NULL) {
-                        *(s16 *)((s8 *)D_800E451C + 0x48) = 7;
+                    if (playerActor != NULL) {
+                        *(s16 *)((s8 *)playerActor + 0x48) = 7;
                     }
                     goto block_29;
                 }
             }
         } else {
 block_29:
-            D_800E451C = NULL;
+            playerActor = NULL;
         }
     }
 }
-

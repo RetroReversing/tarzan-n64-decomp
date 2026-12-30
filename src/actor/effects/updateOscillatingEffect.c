@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 void * playSfxAt(s32, void **, void *);
 extern s16 angleSinTable[];
 extern s16 angleCosTable[];
@@ -24,4 +24,3 @@ extern s16 angleCosTable[];
     }
     *(s32 *)((u8 *)effect + 0x4C) = (*(s32 *)((u8 *)effect + 0x4C) + 0x20) & 0xFFF;
 }
-

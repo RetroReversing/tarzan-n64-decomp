@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct { u16 v; } U16Wrap;
 typedef struct { s32 v; } S32Wrap;
 typedef struct {
@@ -94,7 +94,7 @@ void updateActorMotion(s32);
 s32 tryEnterAnchoredMode(void);
 void startPlayerAnim(s32);
 
-extern s32 D_8005B970;
+extern s32 queuedSfxBlockTimer;
 extern s32 assetBlockBase;
 extern Meter *playerMeter;
 extern u16 playerMode;
@@ -102,7 +102,7 @@ extern u16 playerAnimId;
 extern Actor *D_801921C8;
 extern AnchorNode *playerAnchorNode;
 extern s16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerTargetHeading;
 extern s16 playerInvulnTimer;
 extern u16 playerTurnRate;
@@ -123,7 +123,7 @@ extern s32 D_8023D0DC;
 extern s32 slideFramesX;
 extern s32 slideStepZ;
 extern s32 D_8023D51C;
-extern Actor *slideNextTarget;
+extern Actor *slideTargetActor;
 extern s32 playerAnimEntryIndex;
 extern s32 slideStepY;
 extern s32 D_8023D530;
@@ -161,7 +161,7 @@ void func_8019F278(void) {
         playerMeter->m1C = 0x20;
         playerMeter->m10 = 0x20;
         updateActorMotion(1);
-        if (playerFlag2 != 0) {
+        if (playerHurtReactionPending != 0) {
             prevPlayerMode = playerMode;
             playerMode = 0x3A;
             D_8023CA28();
@@ -179,7 +179,7 @@ void func_8019F278(void) {
             D_8023D530 = D_8023D54C;
             clearQueuedSfx();
         }
-        if ((D_8023D530 > D_8023D53C) && (D_8005B970 <= 0)) {
+        if ((D_8023D530 > D_8023D53C) && (queuedSfxBlockTimer <= 0)) {
             D_8023D530 = D_8023D54C;
         }
         D_8023D530++;
@@ -212,8 +212,8 @@ void func_8019F278(void) {
             playerMeter->m10 = 0;
         }
         updateActorMotion(1);
-        if (playerFlag2 != 0) {
-            src = (Actor *)slideNextTarget->m38;
+        if (playerHurtReactionPending != 0) {
+            src = (Actor *)slideTargetActor->m38;
             playerAnchorNode->pos.x = src->pos.x;
             playerAnchorNode->pos.y = src->pos.y;
             playerAnchorNode->pos.z = src->pos.z;
@@ -284,4 +284,3 @@ void func_8019F278(void) {
         }
     }
 }
-

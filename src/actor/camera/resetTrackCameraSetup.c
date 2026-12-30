@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 m0, m4, m8, mC; u8 *m10, *m14; s32 m18; s32 pad1C[3]; s32 m28, m2C, m30, m34, m38; char pad3C[0x10]; s32 m4C, m50, m54; char pad58[0xC]; s32 m64, m68; } Node;
 typedef struct { char pad0[0xC]; u8 *mC; s32 m10; u8 *m14; s32 m18; char pad1C[0x14]; s32 m30, m34; } Anim;
 typedef struct { s32 m0, m4, m8, mC, m10; } Head;
@@ -18,10 +18,10 @@ void updateCameraOnTrack(void);
 extern s32 cameraTrackActive;
 extern s32 cameraTrackReset;
 extern s32 cameraTrackCooldown;
-extern s32 D_80246FB4;
-extern s32 D_80246FB8;
-extern s32 D_80246FBC;
-extern s32 D_80246FC0;
+extern s32 cameraYawRateAccel;
+extern s32 cameraYawRateTarget;
+extern s32 cameraYawRateDecel;
+extern s32 cameraYawRate;
 extern s32 D_80246FC8;
 extern s32 D_80246FD0;
 extern s32 D_80246FD4;
@@ -58,10 +58,10 @@ extern u8 *cellEntryOffsets[];
     D_80247DB0 = 0;
     *(s16 *)((u8 *)playerNodeBase + 0xA0) = 0;
     *(s16 *)((u8 *)playerNodeBase + 0xA4) = 0;
-    D_80246FB4 = 0;
-    D_80246FB8 = 0;
-    D_80246FBC = 0;
-    D_80246FC0 = 0;
+    cameraYawRateAccel = 0;
+    cameraYawRateTarget = 0;
+    cameraYawRateDecel = 0;
+    cameraYawRate = 0;
     D_80246FD8 = 0;
     D_80247430 = 0;
     D_80246FC8 = 0;
@@ -131,4 +131,3 @@ extern u8 *cellEntryOffsets[];
     updateCameraOnTrack();
     launchObject->mE &= 0x7FFF;
 }
-

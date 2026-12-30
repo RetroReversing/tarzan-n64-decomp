@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,11 +15,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initSlotHandles(M2C_UNK *);                   /* extern */
 M2C_UNK queueIdleLoadAndDrain(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8005B140;
+extern M2C_UNK gEffectMotionTemplate;
 
-/* Resets the slot handle table at D_8005B140, then queues and drains idle file loads. */
+/* Resets the slot handle table at gEffectMotionTemplate, then queues and drains idle file loads. */
 void resetSlotHandlesAndLoads(void) {
-    initSlotHandles(&D_8005B140);
-    queueIdleLoadAndDrain(&D_8005B140);
+    initSlotHandles(&gEffectMotionTemplate);
+    queueIdleLoadAndDrain(&gEffectMotionTemplate);
 }
-

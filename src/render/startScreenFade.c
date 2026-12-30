@@ -1,14 +1,14 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
-extern s32 D_80086700;
+#include "common_main.h"
+
+extern s32 cameraFadeBlendLevel;
 extern s32 D_80086704;
 extern s32 D_80086708;
 extern s32 D_8008670C;
-extern s32 D_8009E7F0;
-extern s16 screenFadeRate;
+extern s32 screenFadeStageCount;
+extern s16 screenFadeSpeed;
 extern s16 screenFadeFlags;
 extern s16 screenFadeTimer;
-extern s32 D_800FE620;
+extern s32 cameraFadeBlendLevelMirror;
 extern s32 D_800FE624;
 extern s32 D_800FE628;
 extern s32 D_800FE62C;
@@ -22,8 +22,8 @@ void startScreenFade(u16 fadeFlags, s16 fadeRate) {
 
     flags = fadeFlags | 0x8000;
     screenFadeFlags = flags;
-    screenFadeRate = fadeRate;
-    D_8009E7F0 = 0;
+    screenFadeSpeed = fadeRate;
+    screenFadeStageCount = 0;
     if ((fadeFlags & 0x10) && (flags & 3)) {
         if (!(flags & 1)) {
             screenFadeTimer = 0x1000;
@@ -37,7 +37,6 @@ void startScreenFade(u16 fadeFlags, s16 fadeRate) {
     D_800FE624 = 0;
     D_800FE628 = 0;
     D_800FE62C = 0;
-    D_80086700 = 0x1000;
-    D_800FE620 = 0x1000;
+    cameraFadeBlendLevel = 0x1000;
+    cameraFadeBlendLevelMirror = 0x1000;
 }
-

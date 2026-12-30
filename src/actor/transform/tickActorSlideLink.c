@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void freeActorWithLinkedFlag(void *);
 extern s32 actorPool;
 extern u16 playerMode;
@@ -10,7 +10,7 @@ extern s32 slideFramesZ;
 extern s32 slideStepX;
 extern s32 slideStepY;
 extern s32 slideStepZ;
-extern s32 slideNextTarget;
+extern s32 slideTargetActor;
 
 typedef struct {
     s32 m0;
@@ -52,7 +52,7 @@ void tickActorSlideLink(void *actor) {
             ((SlidePos *) slide)->z += slideStepZ;
         }
         if (playerMode == 0x39 && slideFramesX == 0 && slideFramesY == 0 && slideFramesZ == 0) {
-            target = slideNextTarget;
+            target = slideTargetActor;
             if (target == 0) {
                 target = actorPool;
             }

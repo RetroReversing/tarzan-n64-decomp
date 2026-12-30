@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_c760ace92d338bffdf99.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to spawnDebrisBurstAlt (matched), with its names changed by decompdecomp */
 extern s32 assetBlockBase;
-extern u8 debrisDescA[];
+extern u8 debrisSpawnDescA[];
 extern u8 debrisDescB[];
 extern u32 Rand_Range(u32);
 extern void *allocFlaggedBlock(void *);
@@ -46,7 +46,7 @@ void spawnDebrisBurst(void *actor) {
             case 1:
             case 3:
                 *(s32 *)((u8 *)trackOwner + 0x10) = assetBlockBase + 0x870;
-                component = initTaggedComponent(actor, debrisDescA);
+                component = initTaggedComponent(actor, debrisSpawnDescA);
                 break;
             }
             if (component != NULL) {
@@ -59,5 +59,3 @@ void spawnDebrisBurst(void *actor) {
         freeActor(actor);
     }
 }
-
-

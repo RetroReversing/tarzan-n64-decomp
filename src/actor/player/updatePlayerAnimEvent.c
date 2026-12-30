@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 trackPathTable[];
 extern s8 *playerNode;
 extern s8 *playerAnchorNode;
@@ -43,4 +43,3 @@ void tryPlayerHurtFlash(void);
         break;
     }
 }
-

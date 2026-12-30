@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
-extern s8 *D_800E451C;
+extern s8 *playerActor;
 extern s32 D_8019218C;
 extern u16 playerMode;
 extern s8 *playerAnchorNode;
@@ -56,12 +56,11 @@ void func_80233730_code_80232010(void);
             }
             break;
         case 8:
-            if (D_800E451C != NULL) {
-                *(s16 *)(D_800E451C + 0x48) = 7;
+            if (playerActor != NULL) {
+                *(s16 *)(playerActor + 0x48) = 7;
             }
-            D_800E451C = NULL;
+            playerActor = NULL;
             break;
         }
     }
 }
-

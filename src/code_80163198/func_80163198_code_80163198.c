@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to resetRumbleEntryCount (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 D_80168280;
@@ -7,4 +7,3 @@ extern s32 D_80168280;
 /* Clears the rumble entry count so the rumble Pak code starts with no entries. */ void func_80163198_code_80163198(void) {
     D_80168280 = 0;
 }
-

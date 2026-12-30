@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008C644 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
-extern s32 audioVoices;
+extern s32 audioVoiceBase;
 /* Clears the active byte of an audio voice record; each voice record is 0x68 bytes. */ void deactivateAudioVoice(s32 voiceIndex) {
-    M2C_FIELD(((voiceIndex * 0x68) + audioVoices), s8 *, 0) = 0;
+    M2C_FIELD(((voiceIndex * 0x68) + audioVoiceBase), s8 *, 0) = 0;
 }

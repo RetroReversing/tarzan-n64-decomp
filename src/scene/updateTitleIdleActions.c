@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,18 +27,18 @@ extern s32 menuIdleFrames;
 extern s32 D_801720F0;
 extern M2C_UNK D_80174750;
 extern s32 D_80174754;
-extern M2C_UNK D_801748A8;
-extern M2C_UNK camTargetPosZ;
+extern M2C_UNK followCameraActor;
+extern M2C_UNK camTargetSlots;
 extern M2C_UNK spawnFollowActor;
 
 /* Per-frame idle chatter for the title screen: pins the camera target Z, occasionally sets a flag and plays a random idle cue after the menu has been idle a while, and toggles D_801720F0 on a random roll once the idle timer passes 0x50. */ void updateTitleIdleActions(void) {
     u32 rollRange;
 
-    M2C_FIELD(&camTargetPosZ, s32 *, 0xC) = 0x280;
+    M2C_FIELD(&camTargetSlots, s32 *, 0xC) = 0x280;
     if (Rand_Range(0x78U) == 0x3C) {
         D_8016B730 = 7;
     }
-    stepTimedScript(&D_80174750, &D_801748A8);
+    stepTimedScript(&D_80174750, &followCameraActor);
     if ((menuIdleFrames >= 0x12D) && (D_80174754 == 0) && (Rand_Range(0xDCU) == 0x64)) {
         func_8015FC14_code_8015FC14(&D_80174750, M2C_FIELD(((unsigned char *)(&D_80168190) + (Rand_Range(5U) * 4)), s32 *, 0));
     }
@@ -57,4 +57,3 @@ extern M2C_UNK spawnFollowActor;
         func_8015FC14_code_8015FC14(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x90));
     }
 }
-

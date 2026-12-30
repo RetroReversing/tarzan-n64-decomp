@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 extern u16 playerMode;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s32 playerHurtActive;
 extern u16 playerInvulnTimer;
 extern s16 playerFlashTimer;
@@ -20,7 +20,7 @@ static inline void set_mode(s8 mode) {
 
 /* Runs one frame of the hurt state: while hurt, enters player mode 8 unless flag 0x2000 is set, and arms the invulnerability and flash timers. Returns 1 while hurt. */ s32 handlePlayerHurtFrame(void) {
     if (playerHurtActive != 0) {
-        if (!(playerStateFlags & 0x2000)) {
+        if (!(playerHitFlags & 0x2000)) {
             set_mode(8);
         }
         if (playerInvulnTimer == 0) {
@@ -31,4 +31,3 @@ static inline void set_mode(s8 mode) {
     }
     return 0;
 }
-

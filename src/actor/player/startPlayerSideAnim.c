@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     u8 pad0[0x75];
     u8 unk75;
@@ -33,4 +33,3 @@ extern s32 updateTaggedPlayerFrame;
     }
     advanceAnimScript();
 }
-

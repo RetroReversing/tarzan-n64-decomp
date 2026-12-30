@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s16 cos;
     s16 sin;
@@ -71,7 +71,7 @@ extern Node *playerNode;
 extern Actor *cameraActor;
 extern s32 assetBlockBase;
 extern AngleEntry angleCosTable[];
-extern s32 kind0SpriteActor;
+extern s32 spriteActorKind0;
 extern s32 kind1SpriteActor;
 extern s32 kind2SpriteActor;
 extern s32 D_8024D678;
@@ -146,7 +146,7 @@ void func_802138A0(Actor *arg0) {
         if (comp->kind == 2) {
             playSfxAt(0x1BC, arg0->node->unk104, &arg0->node->x);
             if (arg0->hp < 0) {
-                kind0SpriteActor = 0;
+                spriteActorKind0 = 0;
                 playSfxAt(0x1C5, NULL, &arg0->node->x);
                 explodeActor(arg0, 0);
                 return;
@@ -299,4 +299,3 @@ end:
         freeActor(arg0);
     }
 }
-

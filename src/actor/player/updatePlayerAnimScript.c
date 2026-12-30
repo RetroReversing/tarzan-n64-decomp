@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     u8 pad0[0x14];
     u8 pos[0xF8];
@@ -18,7 +18,7 @@ extern s32 * volatile trackPathTable;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern s32 updatePlayerTagStateOverlay;
 extern s32 updatePlayerTagReturn;
 extern u16 playerMode;
@@ -39,7 +39,7 @@ void updatePlayerAnimScript(void) {
     }
     switch (advanceAnimScript()) {
     case 7:
-        if (!(playerStatusFlags & 0xF000) && (targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerFlag2 == 0)) {
+        if (!(playerStatusFlags & 0xF000) && (targetMode == 2) && (isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerHurtReactionPending == 0)) {
             u16 prev = playerMode;
             playerMode = 1;
             prevPlayerMode = prev;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad0[0xE];
     u16 f0E;
@@ -17,10 +17,10 @@ typedef struct {
     Entry entries[4];
 } Outer;
 
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s8 timerFrameRate;
-extern u16 D_800DD22C;
-extern UnkObj *raceTimerHud;
+extern u16 dialogInputFlags;
+extern UnkObj *raceTimerHudObj;
 extern u32 bcdRaceTimer;
 extern u16 raceTimerFlags;
 extern Outer raceTimerDrawList;
@@ -36,20 +36,20 @@ void updateTimerHud(void) {
     s32 count;
     s32 digit;
 
-    if (raceTimerHud == NULL) {
+    if (raceTimerHudObj == NULL) {
         return;
     }
     val = bcdRaceTimer >> 8;
     if (raceTimerFlags & 0x100) {
         if (val == 0) {
-            u16 *p = &D_800DD22C;
+            u16 *p = &dialogInputFlags;
             bcdRaceTimer = 0;
             raceTimerFlags = 0x8000;
             *p |= 0x8001;
             playerStatusFlags |= 0x4000;
         }
     }
-    if (!(D_800DD21C & 0x800)) {
+    if (!(gCheatFlags & 0x800)) {
         if (raceTimerFlags & 0x20) {
             u32 raw = bcdRaceTimer;
             u32 r1, r2, t1, t2;
@@ -121,9 +121,9 @@ void updateTimerHud(void) {
         }
     }
     if (raceTimerFlags & 0x10) {
-        raceTimerHud->f0E &= 0x7FFF;
+        raceTimerHudObj->f0E &= 0x7FFF;
         if (!(raceTimerFlags & 2)) {
-            raceTimerHud->f0E |= ((bcdRaceTimer & 0x70) < 0x1D) ? 0x8000 : 0;
+            raceTimerHudObj->f0E |= ((bcdRaceTimer & 0x70) < 0x1D) ? 0x8000 : 0;
         }
     }
     count = 4;

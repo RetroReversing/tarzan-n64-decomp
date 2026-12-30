@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -71,7 +71,7 @@ s16 stepActorTrack(void *);
 s32 func_80168658_code_8015C000(void);
 s32 func_80242240_code_80240000_E1400(void *, Vec3 *);
 
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern s32 D_80246FD8;
 extern s32 (*D_802473EC)(s32);
 extern TableRow D_8024743C[4];
@@ -112,7 +112,7 @@ static inline void setPM(s32 m) { do {} while (0); { s32 (*fn)(s32) = D_802473EC
             partsComp->sub->unkC = actor->sub->unkC;
             partsComp->sub->angle += angleDelta(partsComp->sub->angle, angle) >> 2;
             do {} while (0);
-            if (D_800DD21C & 8) {
+            if (gCheatFlags & 8) {
                 actor->sub->pos.x += dirComp->dx;
                 actor->sub->pos.z = playerNode->pos.z + 0xBB8;
             } else {
@@ -166,4 +166,3 @@ static inline void setPM(s32 m) { do {} while (0); { s32 (*fn)(s32) = D_802473EC
         stepActorTrack(actor);
     }
 }
-

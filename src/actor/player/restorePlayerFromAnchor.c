@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FCFB4.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 getActorSegmentWorldPos(void *, s32, s32);
@@ -65,4 +65,3 @@ extern s8 func_80244240_code_80240000[];
         }
     }
 }
-

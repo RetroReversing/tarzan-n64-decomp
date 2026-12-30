@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
 
 void startPlayerAnim(s32);
 void * playSfxAt(s32, void **, void *);
@@ -7,7 +6,7 @@ extern void *playerMeter;
 extern s32 playerMoveDir;
 extern u16 playerAnimId;
 extern s32 D_8019223C;
-extern void *hitSoundEmitterSlot;
+extern void *playerHitSoundHandle;
 extern s32 D_8023D518;
 extern s32 playerNode;
 
@@ -59,7 +58,7 @@ typedef struct {
     }
 
     {
-        void **emitterSlot = &hitSoundEmitterSlot;
+        void **emitterSlot = &playerHitSoundHandle;
         ((Meter *)playerMeter)->f1C = D_8019223C;
         ((Meter *)playerMeter)->f14 = 0x80;
         ((Meter *)playerMeter)->f18 = 8;
@@ -72,4 +71,3 @@ typedef struct {
     }
 
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* fitted from the matched look-alike resetPlayerAndHud (78% similar) by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadAssetObjectFromRecord();                            /* extern */
-M2C_UNK func_8016303C_code_8016303C();                            /* extern */
+M2C_UNK releaseSceneObjectSlots();                            /* extern */
 M2C_UNK func_80163780_code_80163780();                            /* extern */
-M2C_UNK func_8016303C_code_8016303C();                            /* extern */
+M2C_UNK releaseSceneObjectSlots();                            /* extern */
 extern s8 slotMenuConfirmed;
 extern s32 selectedSlot;
 extern s32 D_8019081C;
@@ -32,7 +32,6 @@ void func_80163D14_code_80163D14(void) {
     loadAssetObjectFromRecord(&D_80168588);
     loadAssetObjectFromRecord(&D_801685AC);
     func_80163780_code_80163780();
-    func_8016303C_code_8016303C();
+    releaseSceneObjectSlots();
     releaseSlotObject(&D_80167710);
 }
-

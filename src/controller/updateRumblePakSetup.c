@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 rumbleSetupState;
 extern u8 rumblePakInitDone;
 extern s32 rumblePakMsg1;
 extern s32 rumblePakMsg2;
-extern s32 rumblePakMsg3;
+extern s32 rumblePakMsgTable;
 extern s32 rumblePakMsg4;
 extern s32 rumblePakMsg5;
 extern u8 prevRumblePakReady[];
 extern u8 rumblePakReady[];
-extern u8 D_80069DF8;
+extern u8 rumblePakRetryFlag;
 
 void resetRumbleEntryCount(void);
 void printLogLine(s32, s32);
@@ -47,7 +47,7 @@ s32 updateRumblePakSetup(s32 rumbleEnabled) {
         if (changed) {
             printLogLine(1, rumblePakMsg1);
             printLogLine(1, rumblePakMsg2);
-            printLogLine(1, rumblePakMsg3);
+            printLogLine(1, rumblePakMsgTable);
             printLogLine(1, rumblePakMsg4);
             printLogLine(1, rumblePakMsg5);
             rumbleSetupState = 2;
@@ -56,10 +56,10 @@ s32 updateRumblePakSetup(s32 rumbleEnabled) {
         }
         break;
     case 2:
-        i = D_80069DF8;
-        D_80069DF8 = 0;
+        i = rumblePakRetryFlag;
+        rumblePakRetryFlag = 0;
         changed = func_80023894();
-        D_80069DF8 = i;
+        rumblePakRetryFlag = i;
         if (changed) {
             rumbleSetupState = 3;
         }

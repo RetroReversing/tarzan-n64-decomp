@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352744575.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,4 +42,3 @@ extern M2C_UNK D_80173A2C;
     initTaggedComponent(actor, &D_80173A2C);
     setActorTrack(actor, 0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102C38.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,19 +25,18 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 extern s32 assetBlockBase;
 extern M2C_UNK initEffectEmitter;
 
-void playEffectActorSfx(void *arg0) {
-    void *temp_s0;
+/* Attaches an effect actor's component to its owner, plays cue 7, and frees the actor if its flag at +0x44 is set. */ void playEffectActorSfx(void *actor) {
+    void *component;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x30F0);
-        attachToOwner(temp_s0);
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        initTaggedComponent((s32) arg0, (unsigned char *)(&initEffectEmitter) + 0x44);
-        playSfxAt(7, (unsigned char *)(temp_s0) + 0x104, (unsigned char *)(temp_s0) + 0x14);
+    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBlockBase + 0x30F0);
+        attachToOwner(component);
+        M2C_FIELD(component, s16 *, 0xA6) = 1;
+        initTaggedComponent((s32) actor, (unsigned char *)(&initEffectEmitter) + 0x44);
+        playSfxAt(7, (unsigned char *)(component) + 0x104, (unsigned char *)(component) + 0x14);
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

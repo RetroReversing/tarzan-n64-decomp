@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -18,7 +18,7 @@ extern s32 playerMeterTimer;
 extern u8 *playerMeter;
 extern u16 playerMode;
 extern u8 *playerNode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern s32 playerEventFlags;
 extern u16 prevPlayerMode;
 extern void (*onPlayerSnapped)(void);
@@ -68,7 +68,7 @@ extern void (*playerModeChangedHook)(void);
         playerMode = 0x2D;
         onPlayerSnapped();
         actionStarted = 1;
-    } else if ((playerInputFlags & 0x200) && (buttonsHeld & 0x200000)) {
+    } else if ((playerContactFlags & 0x200) && (buttonsHeld & 0x200000)) {
         switch (Rand_Range(4)) {
             case 1:
                 playSfxAt(0x185, NULL, (Vec3i *)(playerNode + 0x14));
@@ -88,7 +88,7 @@ extern void (*playerModeChangedHook)(void);
         playerMode = 0x2D;
         onPlayerSnapped();
         actionStarted = 1;
-    } else if (playerInputFlags & 0x100) {
+    } else if (playerContactFlags & 0x100) {
         switch (Rand_Range(4)) {
             case 1:
                 playSfxAt(0x185, NULL, (Vec3i *)(playerNode + 0x14));
@@ -120,4 +120,3 @@ extern void (*playerModeChangedHook)(void);
         *(s32 *)(playerMeter + 0x24) = 0;
     }
 }
-

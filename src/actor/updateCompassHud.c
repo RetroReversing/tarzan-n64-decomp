@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad0[0xE];
     u16 flags;
@@ -50,7 +50,7 @@ extern Entry readoutDigitsB[];
 extern Obj *readoutObjB;
 extern u16 dialValueA;
 extern u16 dialValueB;
-extern u16 dialValueC;
+extern u16 pickupCountC;
 extern Obj *compassMirrorObj;
 extern s16 dialTargetValue;
 extern s32 dialOverrideValue;
@@ -208,11 +208,11 @@ void updateCompassHud(void) {
         angleB -= 0x800;
         valueB = dialValueB;
         angleA += 0x400;
-        valueA = dialValueC;
+        valueA = pickupCountC;
     }
     if (rawAngle >= 0xC01) {
         angleB += 0x400;
-        valueB = dialValueC;
+        valueB = pickupCountC;
     }
 
     if (readoutObjB != NULL) {
@@ -271,4 +271,3 @@ void updateCompassHud(void) {
         }
     }
 }
-

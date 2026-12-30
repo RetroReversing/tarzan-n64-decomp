@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void *heapAllocFreeBlock();
 
 /* Allocates a heap block of size bytes and returns its payload (block + 0x20), or NULL if the heap is full.
@@ -23,4 +23,3 @@ void *allocTrackedBlock(s32 size, void **ownerSlot, s32 heap, s32 tag) {
     *(s16 *)block = tag;
     return payload;
 }
-

@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void clipIndexToFixed(u32 *);
 extern u8 seqPlayerStates, D_8009E809;
 extern s32 D_8009E804;
 extern s32 D_8009E7F4;
-extern s32 D_8009E7F8;
+extern s32 sndVoiceTargetVolume;
 extern s32 seqPlayerFlags;
 extern s32 seqPlayerDataPtrs;
 
@@ -46,7 +46,7 @@ void setSoundVoiceVolume(u8 volume, u16 durationFrames, u8 voiceSel, u8 mode, s3
         tick = durationTicks;
         divisor = (u16)frames;
         sentinel = -1;
-        slot = &D_8009E7F8;
+        slot = &sndVoiceTargetVolume;
         offset = 0;
         do {
             if ((u8) *(&seqPlayerStates + offset) < 2U) {
@@ -72,7 +72,7 @@ void setSoundVoiceVolume(u8 volume, u16 durationFrames, u8 voiceSel, u8 mode, s3
         tick = durationTicks;
         divisor = (u16)frames;
         sentinel = -1;
-        slot2 = &D_8009E7F8;
+        slot2 = &sndVoiceTargetVolume;
         offset2 = 0;
         do {
             if ((u32) (*(&seqPlayerStates + offset2) - 2) < 2U) {
@@ -110,7 +110,7 @@ block_18: {
         tick = durationTicks;
         divisor = (u16)frames;
         sentinel = -1;
-        slot3 = &D_8009E7F8;
+        slot3 = &sndVoiceTargetVolume;
         offset3 = 0;
         do {
             if (*(&seqPlayerStates + offset3) == selected) {
@@ -132,8 +132,8 @@ block_18: {
         s32 previous, current, quotient;
         u32 tick;
         temp_v1 = temp_a2 * 0x28;
-        *((volatile s32 *)((u8 *)&D_8009E7F8 + temp_v1)) = (volume & 0xFF) << 0x10;
-        current = *((volatile s32 *)((u8 *)&D_8009E7F8 + temp_v1));
+        *((volatile s32 *)((u8 *)&sndVoiceTargetVolume + temp_v1)) = (volume & 0xFF) << 0x10;
+        current = *((volatile s32 *)((u8 *)&sndVoiceTargetVolume + temp_v1));
         previous = *((s32 *)((u8 *)&D_8009E7F4 + temp_v1));
         quotient = (current - previous) / temp_s0;
         tick = durationTicks;
@@ -145,4 +145,3 @@ block_18: {
     }
     }
 }
-

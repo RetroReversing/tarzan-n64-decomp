@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-extern s32 lastActorPosX;
+extern s32 lastActorPos;
 extern s32 lastActorPosY;
 extern s32 lastActorPosZ;
 extern void *lastViewMatrix;
@@ -27,7 +27,7 @@ void projectActorToScreen(void) {
     s32 viewY;
     s32 depth;
 
-    viewX = ((s32) (((M2C_FIELD(lastViewMatrix, s16 *, 0) * relPosX) + (M2C_FIELD(lastViewMatrix, s16 *, 2) * relPosY) + (M2C_FIELD(lastViewMatrix, s16 *, 4) * relPosZ)) * 0x10) >> 0x10) + lastActorPosX;
+    viewX = ((s32) (((M2C_FIELD(lastViewMatrix, s16 *, 0) * relPosX) + (M2C_FIELD(lastViewMatrix, s16 *, 2) * relPosY) + (M2C_FIELD(lastViewMatrix, s16 *, 4) * relPosZ)) * 0x10) >> 0x10) + lastActorPos;
     viewPosX = viewX;
     viewY = ((s32) (((M2C_FIELD(lastViewMatrix, s16 *, 6) * relPosX) + (M2C_FIELD(lastViewMatrix, s16 *, 8) * relPosY) + (M2C_FIELD(lastViewMatrix, s16 *, 0xA) * relPosZ)) * 0x10) >> 0x10) + lastActorPosY;
     viewPosY = viewY;
@@ -39,4 +39,3 @@ void projectActorToScreen(void) {
     screenPosX = screenCenterX + ((s32) (viewX * projectionScale) / depth);
     screenPosY = screenCenterY + ((s32) (viewY * projectionScale) / depth);
 }
-

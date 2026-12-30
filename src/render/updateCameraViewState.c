@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743897.h"
+
 typedef struct {
     s32 w[5];
 } Copy20;
@@ -12,12 +12,12 @@ extern void updateObjectTransform(void *);
 extern void setCameraViewMode(s32);
 extern s32 screenFadeLevel;
 extern s32 screenFadeStep;
-extern s32 D_8005B9B8;
+extern s32 lastCameraViewMode;
 extern u8 camTargetPosX[];
-extern Copy20 D_800866B8;
-extern Copy12 D_800866CC;
+extern Copy20 cameraRotSnapshot;
+extern Copy12 cameraLastActorPos;
 extern s32 D_800DD240;
-extern Copy12 lastActorPosX;
+extern Copy12 lastActorPos;
 extern Copy20 *lastViewMatrix;
 
 /* Per-frame camera update: applies a pending mode change, updates the camera target transform, saves the current view matrix and position, and steps screenFadeLevel by screenFadeStep within 0..0xFF. */ void updateCameraViewState(void) {
@@ -27,16 +27,16 @@ extern Copy20 *lastViewMatrix;
     s32 level;
 
     modePtr = &D_800DD240;
-    if (*modePtr != D_8005B9B8) {
+    if (*modePtr != lastCameraViewMode) {
         setCameraViewMode(*modePtr & 0xFF);
-        D_8005B9B8 = *modePtr;
+        lastCameraViewMode = *modePtr;
     }
     updateObjectTransform(camTargetPosX);
     step = screenFadeStep;
     viewPtr = &lastViewMatrix;
     *viewPtr = (Copy20 *)((s8 *)viewPtr - 0x20);
-    **viewPtr = D_800866B8;
-    lastActorPosX = D_800866CC;
+    **viewPtr = cameraRotSnapshot;
+    lastActorPos = cameraLastActorPos;
     if (step != 0) {
         level = screenFadeLevel;
         level += step;
@@ -51,4 +51,3 @@ extern Copy20 *lastViewMatrix;
         }
     }
 }
-

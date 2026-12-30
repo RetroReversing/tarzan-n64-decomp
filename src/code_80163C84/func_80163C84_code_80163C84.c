@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,4 +27,3 @@ extern M2C_UNK updatePathSegmentProgress;
 void func_80163C84_code_80163C84(void) {
     setupEntryViewport(D_80168824 + 4, (s32) ((unsigned char *)(&updatePathSegmentProgress) + 0x58), D_80168828, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
 }
-

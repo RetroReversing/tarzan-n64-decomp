@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003A728 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023A558 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -27,9 +27,9 @@ s32 evalVoiceParamMixAt154(s32 *);
 s32 runVoiceSequence(s32 *);
 s32 sndStopEntity(s32);
 extern s32 sChannelVolume;
-extern u8 D_80089990;
+extern u8 cameraViewMode;
 extern s32 D_8009E7F4;
-extern s32 D_8009E7F8;
+extern s32 sndVoiceTargetVolume;
 extern s32 seqPlayerFlags;
 extern s32 seqPlayerDataPtrs;
 extern s32 D_8009E804;
@@ -38,7 +38,7 @@ extern s32 D_8009E80C;
 extern s32 D_8009E810;
 extern s32 D_8009E814;
 extern s32 D_8009E818;
-extern s32 D_800A5A54;
+extern s32 audioTickStep;
 extern u8 ringVoiceCount;
 extern s32 voicePool;
 /* Per-tick update of all audio voices: advances LFOs and envelopes, computes pitch, volume and pan gains, then steps the global fade slots. */ /* Per-tick update of all audio voices: advances LFOs and envelopes, computes pitch, volume and pan gains, then steps the global fade slots. */ void updateAudioVoices(s32 arg0)
@@ -125,7 +125,7 @@ extern s32 voicePool;
           {
             if ((*((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x16C))) != 0)
             {
-              temp_v1 = (*((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x168))) + D_800A5A54;
+              temp_v1 = (*((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x168))) + audioTickStep;
               *((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x168)) = temp_v1;
               *((s16 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x170)) = fixedSin((((u32) ((temp_v1 % (*((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x16C)))) * 0x10)) / ((u32) ((*((u32 *) (((char *) ((char *) (voice) + var_s2 * 0xC)) + 0x16C))) >> 8))) & 0xFFFF);
             }
@@ -135,7 +135,7 @@ extern s32 voicePool;
           if ((*((s32 *) (((char *) voiceTail) + (-0x9E)))) & 0x4000)
           {
             temp_v0_2 = *((u32 *) (((char *) voiceTail) + (-0x52)));
-            temp_v1_2 = (*((u32 *) (((char *) voiceTail) + (-0x56)))) + D_800A5A54;
+            temp_v1_2 = (*((u32 *) (((char *) voiceTail) + (-0x56)))) + audioTickStep;
             *((u32 *) (((char *) voiceTail) + (-0x56))) = temp_v1_2;
             *((s32 *) (((char *) voiceTail) + (-0x4E))) = (s32) fixedSin((((u32) ((temp_v1_2 % temp_v0_2) * 0x10)) / ((u32) (temp_v0_2 >> 8))) & 0xFFFF);
           }
@@ -222,7 +222,7 @@ extern s32 voicePool;
           temp_a0_3 = *((s32 *) (((char *) voiceTail) + (-0x9A)));
           if (temp_a0_3 != 0)
           {
-            temp_v0_4 = temp_a0_3 - ((*((u16 *) (((char *) voiceTail) + (-0x96)))) * D_800A5A54);
+            temp_v0_4 = temp_a0_3 - ((*((u16 *) (((char *) voiceTail) + (-0x96)))) * audioTickStep);
             *((s32 *) (((char *) voiceTail) + (-0x9A))) = temp_v0_4;
             if (temp_v0_4 < 0)
             {
@@ -249,7 +249,7 @@ extern s32 voicePool;
             {
               var_a0_2 = 0;
             }
-            temp_v0_5 = (*((u32 *) (((char *) voiceTail) + (-0x1A)))) - D_800A5A54;
+            temp_v0_5 = (*((u32 *) (((char *) voiceTail) + (-0x1A)))) - audioTickStep;
             *((s32 *) (((char *) voiceTail) + (-0x8A))) = var_a0_2;
             *((u32 *) (((char *) voiceTail) + (-0x1A))) = temp_v0_5;
             if (temp_v0_5 == 0)
@@ -308,12 +308,12 @@ extern s32 voicePool;
             if (((s32) temp_a0_4) > 0)
             {
               temp_a1_3 = *((u32 *) (((char *) voiceTail) + (-0x2E)));
-              temp_v1_7 = temp_a1_3 + (((s32) (D_800A5A54 * (((s32) (var_s0_2 - temp_a1_3)) >> 8))) / ((s32) temp_a0_4));
+              temp_v1_7 = temp_a1_3 + (((s32) (audioTickStep * (((s32) (var_s0_2 - temp_a1_3)) >> 8))) / ((s32) temp_a0_4));
               *((u32 *) (((char *) voiceTail) + (-0x2E))) = temp_v1_7;
               if (((temp_a1_3 < var_s0_2) && ((*((u32 *) (((char *) voiceTail) + (-0x2E)))) < var_s0_2)) || ((var_s0_2 < temp_a1_3) && (var_s0_2 < (*((u32 *) (((char *) voiceTail) + (-0x2E)))))))
               {
                 var_a2 = *((u32 *) (((char *) voiceTail) + (-0x2E)));
-                *((s32 *) (((char *) voiceTail) + (-0x36))) = (*((s32 *) (((char *) voiceTail) + (-0x36)))) + D_800A5A54;
+                *((s32 *) (((char *) voiceTail) + (-0x36))) = (*((s32 *) (((char *) voiceTail) + (-0x36)))) + audioTickStep;
               }
               else
               {
@@ -359,7 +359,7 @@ extern s32 voicePool;
             {
               var_a0_3 = 0;
             }
-            temp_v0_6 = (*((u32 *) (((char *) voiceTail) + (-0xE)))) - D_800A5A54;
+            temp_v0_6 = (*((u32 *) (((char *) voiceTail) + (-0xE)))) - audioTickStep;
             *((s32 *) (((char *) voiceTail) + (-0x92))) = var_a0_3;
             *((u32 *) (((char *) voiceTail) + (-0xE))) = (u32) temp_v0_6;
             if (temp_v0_6 <= 0)
@@ -386,7 +386,7 @@ extern s32 voicePool;
           {
             var_s0_4 = (var_s0_4 >> 7) * (*((u8 *) (((char *) (&sChannelVolume)) + temp_a0_5)));
           }
-          if (D_80089990 == 0)
+          if (cameraViewMode == 0)
           {
             if (temp_s4 != 0xFF)
             {
@@ -477,17 +477,17 @@ extern s32 voicePool;
         tsh = temp_v1_10 >> 8;
       }
       while (0);
-      temp_v0_7 = (*((s32 *) (((char *) (&D_8009E7F8)) + slotOffset))) - (tsh * (*((s32 *) (((char *) (&seqPlayerFlags)) + slotOffset))));
+      temp_v0_7 = (*((s32 *) (((char *) (&sndVoiceTargetVolume)) + slotOffset))) - (tsh * (*((s32 *) (((char *) (&seqPlayerFlags)) + slotOffset))));
       *((s32 *) (((char *) (&D_8009E7F4)) + slotOffset)) = temp_v0_7;
       if (temp_v0_7 < 0)
       {
         *((s32 *) (((char *) (&D_8009E7F4)) + slotOffset)) = 0;
       }
-      temp_v1_11 = (*((s32 *) (((char *) (&seqPlayerDataPtrs)) + slotOffset))) - D_800A5A54;
+      temp_v1_11 = (*((s32 *) (((char *) (&seqPlayerDataPtrs)) + slotOffset))) - audioTickStep;
       *((s32 *) (((char *) (&seqPlayerDataPtrs)) + slotOffset)) = temp_v1_11;
       if (temp_v1_11 <= 0)
       {
-        temp_v0_7 = *((s32 *) (((char *) (&D_8009E7F8)) + slotOffset));
+        temp_v0_7 = *((s32 *) (((char *) (&sndVoiceTargetVolume)) + slotOffset));
         temp_v1_12 = *((u8 *) (((char *) (&D_8009E809)) + slotOffset));
         *((s32 *) (((char *) (&seqPlayerDataPtrs)) + slotOffset)) = 0;
         *((s32 *) (((char *) (&D_8009E7F4)) + slotOffset)) = temp_v0_7;
@@ -518,7 +518,7 @@ extern s32 voicePool;
       {
         *((s32 *) (((char *) (&D_8009E80C)) + slotOffset)) = 0;
       }
-      temp_v1_14 = (*((s32 *) (((char *) (&D_8009E818)) + slotOffset))) - D_800A5A54;
+      temp_v1_14 = (*((s32 *) (((char *) (&D_8009E818)) + slotOffset))) - audioTickStep;
       *((s32 *) (((char *) (&D_8009E818)) + slotOffset)) = temp_v1_14;
       if (temp_v1_14 <= 0)
       {
@@ -532,5 +532,3 @@ extern s32 voicePool;
   while (voiceIdx < 0x20);
   emptyAudioHookStub();
 }
-
-

@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 struct S { s16 w; }; extern struct S viewportW;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 
 typedef struct {
     s32 pad0[3];
@@ -13,8 +13,8 @@ typedef struct {
     Unk1C *unk1C;
 } UnkTbl;
 
-extern UnkTbl D_80060100;
-extern UnkTbl D_80060310;
+extern UnkTbl cameraSettingsTableA;
+extern UnkTbl cameraConfigAlt;
 
 typedef struct {
     s16 x0;
@@ -46,9 +46,9 @@ extern s32 lastViewMatrix[];
 
     clipMask = 0;
     zMask = 0;
-    viewParams = &D_80060100;
-    if (startupConfigVariant == 1) {
-        viewParams = &D_80060310;
+    viewParams = &cameraSettingsTableA;
+    if (displayConfigVariant == 1) {
+        viewParams = &cameraConfigAlt;
     }
     farZ = viewParams->unk1C->unkC;
     nearZ = 50;
@@ -134,4 +134,3 @@ extern s32 lastViewMatrix[];
     }
     return 0;
 }
-

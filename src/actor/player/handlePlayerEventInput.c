@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern u32 playerEventFlags;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
-extern u16 playerInputFlags;
+extern u16 playerContactFlags;
 extern u32 buttonsHeld;
 extern u8 *playerNode;
 extern void (*D_8023C9D8)(void);
@@ -45,13 +45,13 @@ s32 handlePlayerEventInput(void) {
         D_8023C9E0();
         return 1;
     }
-    if ((playerInputFlags & 0x200) && (buttonsHeld & 0x200000)) {
+    if ((playerContactFlags & 0x200) && (buttonsHeld & 0x200000)) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
         D_8023C9E0();
         return 1;
     }
-    if (playerInputFlags & 0x100) {
+    if (playerContactFlags & 0x100) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
         playerEnterAnchorHook();
@@ -59,4 +59,3 @@ s32 handlePlayerEventInput(void) {
     }
     return 0;
 }
-

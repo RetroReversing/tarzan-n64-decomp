@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #define CLAMP(x, lo, hi) ((x) < (lo) ? (lo) : ((x) > (hi) ? (hi) : (x)))
-extern s32 lastActorPosX;
+extern s32 lastActorPos;
 extern s32 lastActorPosY;
 extern s32 lastActorPosZ;
 extern struct { s16 * value; } lastViewMatrix;
@@ -44,7 +44,7 @@ extern struct { s16 * value; } lastViewMatrix;
         p[3] = 0.0f;
     }
     posVec[2] = (f32) lastActorPosZ;
-    posX = (f32) (lastActorPosX / 2);
+    posX = (f32) (lastActorPos / 2);
     posVec[0] = posX;
     posVec[1] = (f32) (lastActorPosY / 2);
     posVec[3] = 1.0f;
@@ -98,4 +98,3 @@ extern struct { s16 * value; } lastViewMatrix;
     } while (rowOffset < 0x40);
     }
 }
-

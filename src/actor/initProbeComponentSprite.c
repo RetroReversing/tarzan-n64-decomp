@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -47,4 +47,3 @@ void initProbeComponentSprite(s32 actor) {
         M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s32 *, 0x30) = 0xFFF;
     }
 }
-

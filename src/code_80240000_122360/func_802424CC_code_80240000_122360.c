@@ -17,7 +17,7 @@ s16 stepActorTrack(void *); /* matched callee */
 s32 func_80163F64_code_8015C000(s8 *);
 s32 func_80165104_code_8015C000(void *, s32);
 s32 recordHitScore(s8 *, s32);
-s32 func_80172110_code_8015C000(void *);
+s32 isTouchingPlayer(void *);
 
 extern s32 D_80245ADC[];
 extern u16 D_80246240;
@@ -239,7 +239,7 @@ void func_802424CC_code_80240000_122360(s8 *actor) {
                     setSequenceIndex(animCtl, 0);
                     FIELD(aiComp, s32 *, 0xC) = 11;
                 }
-                if (func_80172110_code_8015C000(target) != 0) {
+                if (isTouchingPlayer(target) != 0) {
                     recordHitScore(actor, 8);
                     contactActor = target;
                     FIELD(actor, u16 *, 0x48) = 0;
@@ -282,7 +282,7 @@ void func_802424CC_code_80240000_122360(s8 *actor) {
                         }
                     }
                 }
-                if (func_80172110_code_8015C000(target) != 0) {
+                if (isTouchingPlayer(target) != 0) {
                     recordHitScore(actor, 8);
                     contactActor = target;
                 }
@@ -302,14 +302,14 @@ void func_802424CC_code_80240000_122360(s8 *actor) {
                     FIELD(aiComp, s32 *, 0xC) = 10;
                     skip_11:;
                 }
-                if (func_80172110_code_8015C000(target) != 0) {
+                if (isTouchingPlayer(target) != 0) {
                     recordHitScore(actor, 8);
                     contactActor = target;
                 }
                 break;
             case 9:
                 FIELD(actor, u16 *, 0x48) = 0;
-                if (func_80172110_code_8015C000(target) != 0) {
+                if (isTouchingPlayer(target) != 0) {
                     recordHitScore(actor, 8);
                     contactActor = target;
                 }
@@ -324,7 +324,7 @@ void func_802424CC_code_80240000_122360(s8 *actor) {
                     FIELD(aiComp, s32 *, 0xC) = trackStep;
                     setSequenceIndex(animCtl, 0);
                 }
-                if (func_80172110_code_8015C000(target) != 0) {
+                if (isTouchingPlayer(target) != 0) {
                     recordHitScore(actor, 8);
                     contactActor = target;
                 }

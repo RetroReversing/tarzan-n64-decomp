@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union {
     struct {
         u32 w0;
@@ -62,8 +62,8 @@ s32 appendDrawEntry(Gfx *, char *, s32, s32, s32, s32, s32);
 
 extern Vtx *quadBlockCursor;
 extern s32 quadBlockFreeCount;
-extern char D_8005FE30[];
-extern s32 D_800DC0B0;
+extern char texQuadDl[];
+extern s32 texQuadSortCounter;
 extern s32 projectionScale[];
 extern Gfx *gfxWritePtr;
 
@@ -103,7 +103,7 @@ void appendTexturedQuadDl(Obj *obj, s32 baseTag) {
     quadVerts = (Vtx *)((u8 *)quadBlockCursor + (quadBlockFreeCount << 6));
     if (quadVerts != 0) {
         dl = gfxWritePtr;
-        appendDrawEntry(dl, D_8005FE30, -1, ((baseTag + obj->m34 + (D_800DC0B0++ * 2)) & 0x0FFFFFFF) | 0x20000000, 0, 0, 0);
+        appendDrawEntry(dl, texQuadDl, -1, ((baseTag + obj->m34 + (texQuadSortCounter++ * 2)) & 0x0FFFFFFF) | 0x20000000, 0, 0, 0);
 
         { Gfx *_g = (dl)++;               _g->words.w0 = (0xE7000000);            _g->words.w1 = (0); }
         if (obj->flags & 1) {
@@ -253,4 +253,3 @@ void appendTexturedQuadDl(Obj *obj, s32 baseTag) {
         gfxWritePtr = dl;
     }
 }
-

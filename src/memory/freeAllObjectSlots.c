@@ -1,13 +1,13 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u8 pad[0x6C];
 } Unk;
 
 void freeObjectSlotResources(Unk *);
 extern Unk *cameraState;
-extern s32 D_800DB5E8;
-extern u16 D_800DD232;
+extern s32 sObjectSlotCount;
+extern u16 activeObjectSlotSel;
 extern Unk *assetBlockBase;
 
 /* Frees the resources of object slots from assetBlockBase up to stopSlot, or to the slot count, whichever comes first. */ void freeAllObjectSlots(void) {
@@ -15,12 +15,12 @@ extern Unk *assetBlockBase;
     Unk *slot;
     Unk *stopSlot;
 
-    if (D_800DD232 == 0x8000) {
+    if (activeObjectSlotSel == 0x8000) {
         stopSlot = cameraState;
     } else {
-        stopSlot = assetBlockBase + D_800DD232;
+        stopSlot = assetBlockBase + activeObjectSlotSel;
     }
-    remaining = D_800DB5E8;
+    remaining = sObjectSlotCount;
     slot = assetBlockBase;
     while (--remaining != -1) {
         if (slot != stopSlot) {
@@ -29,4 +29,3 @@ extern Unk *assetBlockBase;
         }
     }
 }
-

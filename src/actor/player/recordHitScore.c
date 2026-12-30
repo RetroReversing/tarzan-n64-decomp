@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern s32 lastHitSource;
 extern s32 timeBonusTier;
 extern u16 hitDamageTable[][3];
 extern s32 D_80192090;
 extern u16 playerHurtDamage;
-extern s16 playerStateFlags;
+extern s16 playerHitFlags;
 extern s16 playerInvulnTimer;
 extern s32 playerMeterState;
 
@@ -25,9 +25,8 @@ void recordHitScore(s32 source, s32 hitFlags) {
         }
         if ((s32)playerHurtDamage < damage) {
             playerHurtDamage = damage;
-            playerStateFlags = hitFlags;
+            playerHitFlags = hitFlags;
             lastHitSource = source;
         }
     }
 }
-

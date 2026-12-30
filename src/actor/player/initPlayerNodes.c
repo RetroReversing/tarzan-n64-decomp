@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11D10C.h"
+
 typedef struct { s32 m0, m4, m8, mC; u8 *m10, *m14; s32 m18; s32 pad1C[3]; s32 m28, m2C, m30, m34, m38; char pad3C[0x10]; s32 m4C, m50, m54; char pad58[0xC]; s32 m64, m68; } Node;
 typedef struct { char pad0[0xC]; u8 *mC; s32 m10; u8 *m14; s32 m18; char pad1C[0x14]; s32 m30, m34; } Anim;
 typedef struct { s32 m0, m4, m8, mC, m10; } Head;
@@ -8,7 +8,7 @@ typedef struct { char pad0[4]; s32 m4; } Cam;
 typedef struct { char pad0[0x10]; s32 m10; } Obj10;
 struct Fl { s32 flags; };
 typedef struct { char pad0[0x2C]; struct Fl *m2C; } G;
-void *func_8000B464(void *, s32, s32);
+void *spawnComponent(void *, s32, s32);
 void *func_8000B9E8(void *, s32);
 void stepPathFollower(void *);
 s32 findPathSegmentForPoint(void *, s32);
@@ -44,7 +44,7 @@ extern Sub *launchObject;
     D_802459E8 = 0;
     D_8008A780->m2C->flags &= ~2;
     if (func_8000B9E8(cameraActor, 0x40000000) == 0) {
-        func_8000B464(cameraActor, 0x38, 0x40000000);
+        spawnComponent(cameraActor, 0x38, 0x40000000);
     }
     cameraAnim = func_8000B9E8(cameraActor, 0x40000000);
     if (cameraAnim != 0) {
@@ -60,7 +60,7 @@ extern Sub *launchObject;
     pathDataA = cellEntryOffsets[1] + (((Head *)D_8008A7A8)->m8 + 8);
     pathDataB = cellEntryOffsets[1] + (((Head *)D_8008A7A8)->mC + 0xC);
     if (func_8000B9E8(cameraActor, 0x10000018) == 0) {
-        func_8000B464(cameraActor, 0x70, 0x10000018);
+        spawnComponent(cameraActor, 0x70, 0x10000018);
     }
     pathNodeA = func_8000B9E8(cameraActor, 0x10000018);
     if (pathNodeA != 0) {
@@ -78,7 +78,7 @@ extern Sub *launchObject;
         findNearestPathSegment(pathNodeA, D_801921C8 + 0x14);
     }
     if (func_8000B9E8(cameraActor, 0x10000019) == 0) {
-        func_8000B464(cameraActor, 0x70, 0x10000019);
+        spawnComponent(cameraActor, 0x70, 0x10000019);
     }
     pathNodeB = func_8000B9E8(cameraActor, 0x10000019);
     if (pathNodeB != 0) {

@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 s32 isPlayerFacingContact(void);
 extern s32 buttonsHeld;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
 extern u16 targetMode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 prevPlayerMode;
 extern void (*D_8023C740)(void);
 extern void (*D_8023C7A0)(void);
@@ -16,7 +16,7 @@ extern void (*D_8023C948)(void);
     if (!(playerStatusFlags & 0xF000)) {
         switch (targetMode) {
         case 1:
-            if ((buttonsHeld & targetButtonMask) && (playerFlag2 == 0)) {
+            if ((buttonsHeld & targetButtonMask) && (playerHurtReactionPending == 0)) {
                 prevPlayerMode = playerMode;
                 playerMode = 0x42;
                 D_8023C948();
@@ -24,7 +24,7 @@ extern void (*D_8023C948)(void);
             }
             break;
         case 2:
-            if ((isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerFlag2 == 0)) {
+            if ((isPlayerFacingContact() == 0) && (buttonsHeld & targetButtonMask) && (playerHurtReactionPending == 0)) {
                 prevPlayerMode = playerMode;
                 playerMode = 1;
                 D_8023C740();
@@ -32,7 +32,7 @@ extern void (*D_8023C948)(void);
             }
             break;
         case 5:
-            if (playerFlag2 == 0) {
+            if (playerHurtReactionPending == 0) {
                 prevPlayerMode = playerMode;
                 playerMode = 13;
                 D_8023C7A0();
@@ -43,4 +43,3 @@ extern void (*D_8023C948)(void);
     }
     return 0;
 }
-

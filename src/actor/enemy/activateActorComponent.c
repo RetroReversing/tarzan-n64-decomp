@@ -1,0 +1,27 @@
+#include "common_code_801C0380_0DAE78.h"
+
+extern char activeActorList[];
+extern s32 assetBlockBase;
+void addToListHead(void **listHead, void *node);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+extern s32 initAndActivateActorCopy;
+
+/* Activates an actor whose owner at +0x38 exists: marks the owner active, sets its state and data pointer, attaches it to the owner, adds the actor to the active list, tags it, and clears its +0x48 and +0x4A fields. */
+void activateActorComponent(void *actor) {
+    void *owner;
+    s32 blockBase;
+
+    owner = *(void **)((char *)actor + 0x38);
+    if (owner != NULL) {
+        blockBase = assetBlockBase;
+        *(s16 *)((char *)owner + 0xA6) = 1;
+        *(s16 *)((char *)owner + 0x140) = 0x100;
+        *(s32 *)((char *)owner + 0x10) = blockBase + 0x1518;
+        attachToOwner(owner);
+        addToListHead((void **)activeActorList, actor);
+        initTaggedComponent((s32)actor, (unsigned char *)(&initAndActivateActorCopy) + 0x50);
+        *(s16 *)((char *)actor + 0x48) = 0;
+        *(s16 *)((char *)actor + 0x4A) = 0;
+    }
+}

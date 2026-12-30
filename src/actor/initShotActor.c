@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3;
@@ -81,7 +81,7 @@ S_Obj *findNearestVineTarget(Vec3 *);
 extern char angleSinTable[];
 extern S_A0 *D_800E18A0;
 extern s32 assetBlockBase;
-extern S_Obj *D_800E451C;
+extern S_Obj *playerActor;
 extern s32 shotTypeIndex;
 extern s32 D_80191F78;
 extern char sActiveEffectList[];
@@ -224,5 +224,5 @@ block_18:
         freeActor(shot);
         return;
     }
-    D_800E451C = shot;
+    playerActor = shot;
 }

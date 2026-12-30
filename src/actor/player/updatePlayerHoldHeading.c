@@ -1,15 +1,15 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 angleDelta(s32, s32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
 void func_80169EA8_code_8015C000(void *);        /* extern */
-s32 func_8016DF24_code_8015C000(void);           /* extern */
+s32 advanceAnimScript(void);           /* extern */
 void func_80171034_code_8015C000(s32);           /* extern */
 void func_80171928_code_8015C000(void);          /* extern */
 void func_80232F64_code_80232008(void);          /* extern */
-void func_80232FC0_code_80232008(void);          /* extern */
-void func_80233B8C_code_80232008(void);          /* extern */
-void func_80233C10_code_80232008(void);          /* extern */
+void pushPlayerAnchorAlongHeading(void);          /* extern */
+void easePlayerSpeedAndAdvanceNode(void);          /* extern */
+void easePlayerMeterValue(void);          /* extern */
 extern u32 playerHoldMode;
 extern void (*D_80235F1C)(void);
 extern void (*D_80235F2C)(void);
@@ -35,8 +35,8 @@ extern u16 prevPlayerMode;
         cond = playerHoldMode;
         *(s16 *)((s8 *)playerNode + 0xA2) += d >> 3;
         if (cond < 2U) {
-            func_80233B8C_code_80232008();
-            func_80233C10_code_80232008();
+            easePlayerSpeedAndAdvanceNode();
+            easePlayerMeterValue();
         }
         if (playerHoldMode == 2) {
             if (buttonsPressed & 0x200000) {
@@ -50,7 +50,7 @@ extern u16 prevPlayerMode;
             }
             if (var_v0 == 0) {
                 func_80232F64_code_80232008();
-                func_80232FC0_code_80232008();
+                pushPlayerAnchorAlongHeading();
                 goto block_9;
             }
         } else {
@@ -67,7 +67,7 @@ block_9:
                 }
                 if (var_v0_2 == 0) {
                     func_80232F64_code_80232008();
-                    func_80232FC0_code_80232008();
+                    pushPlayerAnchorAlongHeading();
                     goto block_16;
                 }
             } else {
@@ -80,7 +80,7 @@ block_16:
         }
     } else {
 block_17:
-        if (func_8016DF24_code_8015C000() != 0) {
+        if (advanceAnimScript() != 0) {
             temp_v0_4 = playerMode;
             playerMode = 1;
             prevPlayerMode = temp_v0_4;
@@ -88,4 +88,3 @@ block_17:
         }
     }
 }
-

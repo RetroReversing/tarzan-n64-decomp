@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0CD328.h"
+
 /* identical to activateSpawnedActor (matched), with its names changed by decompdecomp */
 /* identical to initActiveActorAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -53,9 +53,9 @@ typedef struct {
     void *m10;
 } Rec_func_80246F38_temp_v1;
 
-/* Activates a spawned actor: flags it, sets up its component, links it into the active list, and starts its child handler when its record has one. */ void activateTaggedActor(void *actor) {
+/* Activates a spawned actor: flags it, sets up its component, links it into the active list, and starts its timer block when its spawn record has one. */ /* Activates a spawned actor: flags it, sets up its component, links it into the active list, and starts its child handler when its record has one. */ void activateTaggedActor(void *actor) {
     void *component;
-    void *record;
+    void *spawnRecord;
 
     component = (((Rec_func_80246F38_arg0 *) actor)->m38);
     (((Rec_func_80246F38_arg0 *) actor)->m28) = (s32) ((((Rec_func_80246F38_arg0 *) actor)->m28) | 0x1000);
@@ -66,13 +66,12 @@ typedef struct {
         attachToOwner(component);
         addToListHead(&activeActorList, actor);
         initTaggedComponent(actor, &D_80246B4C);
-        record = (((Rec_func_80246F38_arg0 *) actor)->m34);
+        spawnRecord = (((Rec_func_80246F38_arg0 *) actor)->m34);
         (((Rec_func_80246F38_arg0 *) actor)->m4A) = 0;
         (((Rec_func_80246F38_arg0 *) actor)->m48) = 0;
         (((Rec_func_80246F38_arg0 *) actor)->m3E) = 0x200;
-        if (record != NULL) {
-            setActorTimerBlock(component, M2C_FIELD((((Rec_func_80246F38_temp_v1 *) record)->m10), s32 *, 0x10));
+        if (spawnRecord != NULL) {
+            setActorTimerBlock(component, M2C_FIELD((((Rec_func_80246F38_temp_v1 *) spawnRecord)->m10), s32 *, 0x10));
         }
     }
 }
-

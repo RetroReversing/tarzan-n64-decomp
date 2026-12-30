@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern s32 playerSpeedScale;
 extern s32 playerNode;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerTargetHeading;
 extern s32 playerEventFlags;
 s32 angleDelta();
@@ -96,10 +96,8 @@ typedef struct {
         REC->m40 = followSpeed;
         REC->mA4 = idx;
     }
-    playerFlag2 = REC->m13C & 2;
+    playerHurtReactionPending = REC->m13C & 2;
     updateMovingObject(speed, playerTargetHeading, playerNode, followSpeed);
     ((Rec_D_801921E0 *)playerAnchorNode)->m8 += REC->m54;
     func_802455D4_code_80240000(playerAnchorNode);
 }
-
-

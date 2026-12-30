@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,14 +26,14 @@ M2C_UNK func_8001E930(M2C_UNK);                     /* extern */
 M2C_UNK setActiveViewport(M2C_UNK *);                   /* extern */
 M2C_UNK resetViewGlobals();                            /* extern */
 M2C_UNK noopViewHook();                            /* extern */
-extern M2C_UNK D_8005A154;
+extern M2C_UNK renderBufferTable;
 extern M2C_UNK viewportDefault;
 extern M2C_UNK viewportAlt;
 extern M2C_UNK quadBlockHeap;
 extern M2C_UNK D_800A6B88;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 
-/* Boot-time setup: initialises the core subsystems, plays three startup dialog clips, then passes the startup config to the next init step (the alternate config when startupConfigVariant is 1). */ /* Boot-time setup: initialises the core subsystems, queues the startup dialog clips, then hands the startup config to the next init step (the alternate config when startupConfigVariant is 1). */ void initGameSystems(void) {
+/* Boot-time setup: initialises the core subsystems, plays three startup dialog clips, then passes the startup config to the next init step (the alternate config when displayConfigVariant is 1). */ /* Boot-time setup: initialises the core subsystems, queues the startup dialog clips, then hands the startup config to the next init step (the alternate config when displayConfigVariant is 1). */ void initGameSystems(void) {
     M2C_UNK *startupConfig;
 
     resetSceneState();
@@ -41,7 +41,7 @@ extern s32 startupConfigVariant;
     setScreenBlack(0);
     initHeapBlockRegion(&quadBlockHeap, 0x80250000, 0x1B0000);
     resetSfxState();
-    resetRenderBuffers(&D_8005A154, &D_800A6B88);
+    resetRenderBuffers(&renderBufferTable, &D_800A6B88);
     resetViewGlobals();
     noopViewHook();
     resetRunState();
@@ -49,10 +49,9 @@ extern s32 startupConfigVariant;
     playDialogClip(0x8001, 0x3C, 0, 0xFFFF);
     playDialogClip(0x8010, 0x3C, 0, 0xFFFF);
     startupConfig = &viewportDefault;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         startupConfig = &viewportAlt;
     }
     setActiveViewport(startupConfig);
     func_8001E930(0);
 }
-

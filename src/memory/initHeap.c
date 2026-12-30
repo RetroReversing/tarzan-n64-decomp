@@ -1,12 +1,12 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void *allocQuadBlock(s32, char *);
 extern char quadBlockHeap[];
 extern s32 freeListHead;
-extern void *D_800E322C;
+extern void *heapBlockBase;
 extern s32 D_800E3230;
-extern void *D_800E3234;
-extern s32 D_800E3238;
+extern void *ownedHeapFreeStart;
+extern s32 heapTopHeader;
 extern s32 D_800E323C;
 extern void *heapStart;
 extern void *heapEnd;
@@ -35,10 +35,10 @@ void initHeap(s32 heapBytes) {
     size = (u32)(size - 0x18) >> 2;
     head = &freeListHead;
     *head = 0;
-    D_800E322C = mem;
+    heapBlockBase = mem;
     D_800E3230 = 0;
-    D_800E3234 = mem;
-    D_800E3238 = topHeader;
+    ownedHeapFreeStart = mem;
+    heapTopHeader = topHeader;
     D_800E323C = 0;
     heapStart = mem;
     heapEnd = end;
@@ -54,4 +54,3 @@ void initHeap(s32 heapBytes) {
         size--;
     } while (size != 0);
 }
-

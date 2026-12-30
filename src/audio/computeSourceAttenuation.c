@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in computeSourceAttenuation in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in computeSourceAttenuation in TWINE (matched), with its names changed by decompdecomp */
 typedef struct Worker {

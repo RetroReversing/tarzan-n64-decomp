@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* adapted from similar verified C in tryEnterMode30OnPress in TARZAN (matched), with its names changed by decompdecomp */
 extern s32 buttonsPressed;
 extern u16 targetButtonMask;
@@ -20,4 +20,3 @@ extern void (*D_8023C950)(void);
     D_8023C950();
     return 1;
 }
-

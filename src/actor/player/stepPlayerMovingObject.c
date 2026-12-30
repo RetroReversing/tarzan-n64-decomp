@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct Vec3 {
     s32 x;
     s32 y;
@@ -41,4 +41,3 @@ s32 updateMovingObject(s32, u16, Hdr *);
     playerNode->m108 = playerSavedBlock;
     playerNode->m108.w[0xD] = (playerNode->m108.w[0xD] & ~2) | moveSpeed;
 }
-

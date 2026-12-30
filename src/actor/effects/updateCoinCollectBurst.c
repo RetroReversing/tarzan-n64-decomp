@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 u32 Rand_Range(u32);
 void *func_8000B9E8(void *, s32);
 void startPadRumble(s32, s32, s8);
@@ -198,4 +198,3 @@ void updateCoinCollectBurst(Actor *actor) {
         func_8000AD60(actor);
     }
 }
-

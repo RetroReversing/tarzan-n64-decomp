@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -106,28 +106,28 @@ extern s16 depthBias;
 extern char quadBlockHeap[];
 extern QuadBlock *quadBlockList;
 extern u32 quadBlockCount;
-extern s32 D_800A5A58;
+extern s32 quadBlockSweepIndex;
 extern s32 projectionScale;
 extern Gfx *gfxWritePtr;
 extern ViewMtxPool *viewMtxAddr;
 extern DrawEntry *drawEntryWritePtr;
-extern Holder5B4AC *D_8005B4AC;
-extern s32 D_8005FB50;
-extern s32 D_8005FB70;
-extern s32 D_800E18D0;
+extern Holder5B4AC *gCurrentModelHolder;
+extern s32 drawTagDefault;
+extern s32 drawTagAltPass;
+extern s32 drawOutBuf;
 extern s32 D_800E2050;
-extern s16 D_800E20FE;
+extern s16 drawUCoord;
 extern s16 D_800E2102;
-extern u8 *D_800E1830[];
+extern u8 *drawLastTexAddr[];
 extern u8 *D_800E1834;
-extern s32 D_800E1838[];
-extern u32 D_800E183C[];
-extern s32 D_800E1840;
-extern s32 D_800E1844[];
-extern Gfx *D_800E1848;
-extern u32 D_800E184C[];
-extern s32 D_800E1850;
-extern MatModeRow D_8005B2F0[];
+extern s32 drawStateKey[];
+extern u32 drawCachedPrimColor[];
+extern s32 drawLastCombineMode;
+extern s32 drawCachedRenderMode[];
+extern Gfx *drawLastTlutCmd;
+extern u32 drawCachedTexWrap[];
+extern s32 drawLastTexFmt;
+extern MatModeRow matModeTable[];
 
 void *heapAlloc(s32, void *);
 s32 projectToScreen(s16 *);
@@ -171,7 +171,7 @@ s32 *func_80015CC0(ActorObj *arg0, s32 *arg1, s32 arg2, s32 arg3) {
     u32 primColor;
 
     if (arg1 == NULL) {
-        outEnd = &D_800E18D0;
+        outEnd = &drawOutBuf;
     } else {
         outEnd = (s32 *)((u8 *)arg1 + 0x80);
     }
@@ -184,7 +184,7 @@ s32 *func_80015CC0(ActorObj *arg0, s32 *arg1, s32 arg2, s32 arg3) {
         arg0->modelOff != 0 &&
         arg0->unk8 != 0 &&
         (hdr = (ModelHdr *)((u8 *)&arg0->modelOff + (arg0->modelOff >> 8)))->magic == 0x1F &&
-        (texInfo = (TexInfo *)((u8 *)D_8005B4AC + 0x10), (tp = D_8005B4AC->texPack) != NULL) &&
+        (texInfo = (TexInfo *)((u8 *)gCurrentModelHolder + 0x10), (tp = gCurrentModelHolder->texPack) != NULL) &&
         tp[0] == 5) {
         texOffsets = (u32 *)((u8 *)tp + (tp[5] + 0x14));
         palBase = (u8 *)texOffsets + texOffsets[0];
@@ -227,13 +227,13 @@ s32 *func_80015CC0(ActorObj *arg0, s32 *arg1, s32 arg2, s32 arg3) {
                     i = 0;
                     if (slot < quadBlockCount) {
                         do {
-                            D_800A5A58++;
-                            if ((u32)D_800A5A58 >= quadBlockCount) {
-                                D_800A5A58 = 1;
+                            quadBlockSweepIndex++;
+                            if ((u32)quadBlockSweepIndex >= quadBlockCount) {
+                                quadBlockSweepIndex = 1;
                             }
                             i++;
-                            if (quadBlockTable[D_800A5A58] == 0) {
-                                slot = D_800A5A58;
+                            if (quadBlockTable[quadBlockSweepIndex] == 0) {
+                                slot = quadBlockSweepIndex;
                                 arg0->cacheSlot = slot;
                                 goto found_slot;
                             }
@@ -265,7 +265,7 @@ ready:
                 }
             }
             if (passFlag != 0) {
-                dlTag = &D_8005FB70;
+                dlTag = &drawTagAltPass;
                 arg2 = passFlag << 24;
             } else {
                 if (bFlags & 1) {
@@ -274,7 +274,7 @@ ready:
                 if (flags & 8) {
                     arg2 = 0x50000000;
                 }
-                dlTag = &D_8005FB50;
+                dlTag = &drawTagDefault;
                 depth = depthBias;
                 arg2 |= (((depth / 20) & 0xF) << 24);
             }
@@ -288,22 +288,22 @@ ready:
                 setTransformFromViewMatrix(&viewMtxAddr->mtx[mtxIdx]);
             }
 
-            if (arg2 != D_800E1838[0]) {
-                D_800E1838[0] = arg2;
-                D_800E1830[0] = (u8 *)-1;
+            if (arg2 != drawStateKey[0]) {
+                drawStateKey[0] = arg2;
+                drawLastTexAddr[0] = (u8 *)-1;
                 D_800E1834 = (u8 *)-1;
-                D_800E1840 = -1;
-                D_800E1844[0] = -1;
-                D_800E184C[0] = -1;
-                D_800E1848 = NULL;
-                D_800E183C[0] = 0;
-                D_800E1850 = -2;
+                drawLastCombineMode = -1;
+                drawCachedRenderMode[0] = -1;
+                drawCachedTexWrap[0] = -1;
+                drawLastTlutCmd = NULL;
+                drawCachedPrimColor[0] = 0;
+                drawLastTexFmt = -2;
             }
 
             {
                 DrawEntry *e;
                 {
-                    s16 u = D_800E20FE;
+                    s16 u = drawUCoord;
                     s16 v = D_800E2102;
                     drawEntryWritePtr->dlPtr = gfx;
                     drawEntryWritePtr->srcName = dlTag;
@@ -442,7 +442,7 @@ load_tlut:
                                 {
                                     Gfx *g3 = gfx;
                                     Gfx *g4;
-                                    D_800E1848 = gfx;
+                                    drawLastTlutCmd = gfx;
                                     gfx++;
                                     g4 = gfx++;
                                     g3->w0 = 0xF0000000;
@@ -453,9 +453,9 @@ load_tlut:
                             }
                             D_800E1834 = palAddr;
                         } else {
-                            u32 cur = (D_800E1848->w1 >> 14) & 0x3FF;
+                            u32 cur = (drawLastTlutCmd->w1 >> 14) & 0x3FF;
                             if (cur < halfDiff) {
-                                D_800E1848->w1 = (((halfDiff + 0xF) & 0x3FF) << 14) | 0x06000000;
+                                drawLastTlutCmd->w1 = (((halfDiff + 0xF) & 0x3FF) << 14) | 0x06000000;
                             }
                         }
                     }
@@ -469,13 +469,13 @@ load_tex: {
                     u32 tidx = *cmdPtr++;
                     u32 *te = &texOffsets[tidx];
                     u8 *texAddr = (u8 *)te + (*te >> 8);
-                    if (texAddr != D_800E1830[0]) {
+                    if (texAddr != drawLastTexAddr[0]) {
                         s32 is4bit;
                         TexDesc *td;
                         s32 w, h, lineDiv, lrs, dxt, tmemOff;
                         u32 wrapFlags;
                         s32 notCi4;
-                        D_800E1830[0] = texAddr;
+                        drawLastTexAddr[0] = texAddr;
                         is4bit = ((cmd & 0xF) == 4);
                         td = (TexDesc *)(tidx * 0x3C + (u32)texInfo->texTable);
                         w = td->w << (2 - is4bit);
@@ -523,17 +523,17 @@ load_tex: {
                                 g->w1 = ((((w - 1) << 2) & 0xFFF) << 12) | (((h - 1) << 2) & 0xFFF);
                             }
                         }
-                        if (wrapFlags != D_800E184C[0]) {
+                        if (wrapFlags != drawCachedTexWrap[0]) {
                             Gfx *g = gfx++;
                             g->w0 = ((wrapFlags & 7) << 8) | 0xD7000002;
                             g->w1 = 0x80008000;
-                            D_800E184C[0] = wrapFlags;
+                            drawCachedTexWrap[0] = wrapFlags;
                         }
-                        if (texFmt != D_800E1850) {
+                        if (texFmt != drawLastTexFmt) {
                             Gfx *g = gfx++;
                             g->w0 = 0xE3001001;
                             g->w1 = notCi4 << 15;
-                            D_800E1850 = texFmt;
+                            drawLastTexFmt = texFmt;
                         }
                     } else {
                 case 10: {
@@ -550,8 +550,8 @@ apply_mode: {
                     if (bFlags != 0) {
                         rowIdx |= 8;
                     }
-                    combine = D_8005B2F0[rowIdx].combineMode;
-                    if (D_800E1840 != combine) {
+                    combine = matModeTable[rowIdx].combineMode;
+                    if (drawLastCombineMode != combine) {
                         if (combine == 0) {
                             Gfx *g = gfx++;
                             g->w0 = 0xFC121824;
@@ -569,14 +569,14 @@ apply_mode: {
                             g->w0 = 0xFCFFB9FF;
                             g->w1 = 0xFF71FEFF;
                         }
-                        D_800E1840 = combine;
+                        drawLastCombineMode = combine;
                     }
-                    render = (D_8005B2F0 + rowIdx)->renderMode[passFlag];
-                    if (render != D_800E1844[0]) {
+                    render = (matModeTable + rowIdx)->renderMode[passFlag];
+                    if (render != drawCachedRenderMode[0]) {
                         Gfx *g = gfx++;
                         g->w0 = 0xE200001C;
                         g->w1 = render;
-                        D_800E1844[0] = render;
+                        drawCachedRenderMode[0] = render;
                     }
                     break;
                 }
@@ -594,7 +594,7 @@ apply_mode: {
                     u8 g0 = *cmdPtr++;
                     u8 b = *cmdPtr++;
                     u32 col = (r << 24) | (g0 << 16) | (b << 8) | 0xFF;
-                    if (col != D_800E183C[0]) {
+                    if (col != drawCachedPrimColor[0]) {
                         if ((cmd & 0xF) == 1) {
                             Gfx *g = gfx++;
                             g->w0 = 0xE7000000;
@@ -605,7 +605,7 @@ apply_mode: {
                             g->w0 = 0xFA00FFFF;
                             g->w1 = col;
                         }
-                        D_800E183C[0] = col;
+                        drawCachedPrimColor[0] = col;
                     }
                     goto apply_mode;
                 }
@@ -735,21 +735,19 @@ flush_mid:
         g->w0 = 0xDF000000;
         g->w1 = 0;
     }
-    D_800E1838[0] = (D_800E1838[0] & 0x0FFFFFFF) | 0x40000000;
-    appendDrawEntry(gfx, &D_8005FB50, mtxIdx, D_800E1838[0], D_800E20FE, D_800E2102, depth);
+    drawStateKey[0] = (drawStateKey[0] & 0x0FFFFFFF) | 0x40000000;
+    appendDrawEntry(gfx, &drawTagDefault, mtxIdx, drawStateKey[0], drawUCoord, D_800E2102, depth);
     cullState = 1;
     otherState = 0x40;
     passFlag = 0;
     texFmt = -1;
-    D_800E1850 = -2;
-    D_800E184C[0] = texFmt;
-    D_800E1844[0] = texFmt;
-    D_800E1840 = texFmt;
-    D_800E1830[0] = (u8 *)texFmt;
+    drawLastTexFmt = -2;
+    drawCachedTexWrap[0] = texFmt;
+    drawCachedRenderMode[0] = texFmt;
+    drawLastCombineMode = texFmt;
+    drawLastTexAddr[0] = (u8 *)texFmt;
     D_800E1834 = (u8 *)texFmt;
-    D_800E1848 = NULL;
-    D_800E183C[0] = 0;
+    drawLastTlutCmd = NULL;
+    drawCachedPrimColor[0] = 0;
     goto case0_body;
 }
-
-

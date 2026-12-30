@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8000AD60();
 s32 func_8000B3E8();
-void *func_8000B464();
+void *spawnComponent();
 s32 func_8000BEA4();
 s32 func_8000E9FC();
 s32 func_8000EBA4();
@@ -31,7 +31,7 @@ void initSpriteEffectActor(void *actor) {
     void *comp;
     void *record;
 
-    comp = func_8000B464(actor, 0x24, 0x10000000);
+    comp = spawnComponent(actor, 0x24, 0x10000000);
     if (comp != NULL) {
         M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s16 *, 0xA6) = 0;
         record = M2C_FIELD(actor, void **, 0x34);

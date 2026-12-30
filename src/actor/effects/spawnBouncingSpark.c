@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -8,7 +8,7 @@ typedef struct {
 
 s32 func_80001530();
 s32 Rand_Range();
-void *func_8000B464();
+void *spawnComponent();
 void *attachActorDataBlock();
 s32 func_8016806C();
 extern s32 D_800E18A4;
@@ -22,7 +22,7 @@ void spawnBouncingSpark(void *owner) {
     void *srcComp;
     void *comp;
 
-    effect = func_8000B464(owner, 0x90, 0x10000000);
+    effect = spawnComponent(owner, 0x90, 0x10000000);
     if (effect != NULL) {
         comp = *(void **)((s8 *)owner + 0x38);
         *(u16 *)((s8 *)comp + 0xE) |= 0x1421;

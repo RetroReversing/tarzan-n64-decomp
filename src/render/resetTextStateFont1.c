@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK initFontSystem(M2C_UNK);                     /* extern */
 extern s16 textLineStartX;
 extern s16 textCursor;
-extern s16 D_800892E2;
+extern s16 textLineStart;
 extern s32 D_80089984;
 extern s32 textFontId;
 
 /* Resets the text cursor and line start to zero, loads font 1 and stores the
    caller's value in D_80089984. */
 void resetTextStateFont1(s32 value) {
-    D_800892E2 = 0;
+    textLineStart = 0;
     textCursor = 0;
     textLineStartX = 0;
     initFontSystem(0);

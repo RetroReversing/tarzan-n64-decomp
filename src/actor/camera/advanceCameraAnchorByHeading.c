@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Moves the camera anchor along the player's heading by the player's speed (fixed-point, 12-bit angle). */
 typedef struct {
     s32 x;
@@ -47,4 +47,3 @@ void advanceCameraAnchorByHeading(void) {
     target->x += offsetX >> 12;
     target->z += offsetZ >> 12;
 }
-

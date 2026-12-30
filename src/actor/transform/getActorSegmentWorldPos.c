@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 findActorSegmentRecord(void *, void *, s32);
 void angleToRotMatrixOrder0(s16 *, s16 *);
 void angleToRotMatrixOrder1(s16 *, s16 *);
@@ -63,4 +63,3 @@ void *getActorSegmentWorldPos(char *actor, Vec32 *outPos, s32 segIndex) {
     outPos->z = *(s32 *)(actor + 0x1C) + rotatedOffset.vz;
     return seg;
 }
-

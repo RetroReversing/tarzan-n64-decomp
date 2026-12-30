@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 playerTimerStart;
+extern s32 playerGrabBaseY;
 extern u16 playerStatusFlags;
 extern s32 *playerAnchorNode;
 extern s32 playerTimerLimit;
@@ -43,8 +43,8 @@ extern PlayerMeter *playerMeter;
 static inline s32 tryHoldModeSwitch(void) {
     if (!(playerStatusFlags & 0xF000)) {
         if (buttonsHeld & 0x800) {
-            if ((playerAnchorNode[3] - playerTimerStart) < 0x50) {
-                playerAnchorNode[3] = playerTimerStart;
+            if ((playerAnchorNode[3] - playerGrabBaseY) < 0x50) {
+                playerAnchorNode[3] = playerGrabBaseY;
                 SET_MODE(0x1D, updatePlayerAnimCue[0xB]);
                 return 1;
             } else {
@@ -52,7 +52,7 @@ static inline s32 tryHoldModeSwitch(void) {
                 return 1;
             }
         } else if (buttonsHeld & 0x400) {
-            if ((playerAnchorNode[3] - playerTimerStart) < playerTimerLimit) {
+            if ((playerAnchorNode[3] - playerGrabBaseY) < playerTimerLimit) {
                 SET_MODE(0x1B, updatePlayerAnimCue[0x7]);
                 return 1;
             } else if (buttonsPressed & 0x200000) {
@@ -92,4 +92,3 @@ void updatePlayerSideIdleFrame(void) {
         D_80192310 = 0;
     }
 }
-

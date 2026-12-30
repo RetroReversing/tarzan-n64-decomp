@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern s32 frameCounter;
 extern s32 viewSetupFrame;
-extern s32 D_8005FE78;
+extern s32 quadBlockTickCount;
 extern s32 activeViewDesc;
 extern char quadBlockHeap[];
 extern u64 frameStartTime;
@@ -22,12 +22,12 @@ s32 syncGfxTask();
 s32 swapFrameBuffers();
 u64 osGetTime(void);
 s32 osWritebackDCacheAll();
-extern s32 D_8005B494;
+extern s32 gFrameTimeInFrames;
 extern s32 gfxTaskPending;
-extern Gfx D_80060048;
-extern u64 D_800A5E10;
-extern void *D_800A6AF8;
-extern u64 D_800A6BF8;
+extern Gfx frameTailDisplayList;
+extern u64 frameEndTime;
+extern void *sFrameEndGfx;
+extern u64 sGfxTaskStartTime;
 extern s8 rspBusy;
 extern char gfxTasks[];
 extern void *viewMtxAddr;
@@ -42,8 +42,8 @@ typedef struct {
 } Rec_func_8002251C_D_800FE558;
 
 /* End of frame: closes the display list, submits the RSP task, and updates the frame timing and counters. */ void finishFrame(s32 arg0) {
-    (((Rec_func_8002251C_D_800A6AF8 *) D_800A6AF8)->m0) = 0xDE010000;
-    (((Rec_func_8002251C_D_800A6AF8 *) D_800A6AF8)->m4) = gfxWritePtr;
+    (((Rec_func_8002251C_D_800A6AF8 *) sFrameEndGfx)->m0) = 0xDE010000;
+    (((Rec_func_8002251C_D_800A6AF8 *) sFrameEndGfx)->m4) = gfxWritePtr;
     drawColorBand();
     clearZBufferAndSetFrame();
     flushDrawEntries();
@@ -59,13 +59,13 @@ typedef struct {
         g->words.w1 = 0;
     }
     if ((((Rec_func_8002251C_D_800FE558 *) viewMtxAddr)->m13080) != 0) {
-        (((Rec_func_8002251C_D_800A6AF8 *) D_800A6AF8)->m0) = 0xDE010000;
-        (((Rec_func_8002251C_D_800A6AF8 *) D_800A6AF8)->m4) = &D_80060048;
+        (((Rec_func_8002251C_D_800A6AF8 *) sFrameEndGfx)->m0) = 0xDE010000;
+        (((Rec_func_8002251C_D_800A6AF8 *) sFrameEndGfx)->m4) = &frameTailDisplayList;
     }
     tickTimedNodeList(quadBlockHeap);
-    D_8005FE78 += 1;
-    D_800A5E10 = osGetTime();
-    D_8005B494 = (s32)(D_800A5E10 - frameStartTime) / (s32)(viFrameTicksHi / 0x100);
+    quadBlockTickCount += 1;
+    frameEndTime = osGetTime();
+    gFrameTimeInFrames = (s32)(frameEndTime - frameStartTime) / (s32)(viFrameTicksHi / 0x100);
     syncGfxTask(0);
     osWritebackDCacheAll();
     swapFrameBuffers();
@@ -75,7 +75,7 @@ typedef struct {
     postSpTaskMessage((s32)(((frameIndex ^ 1) << 6) + (s8 *)&gfxTasks));
     rspBusy = 1;
     gfxTaskPending = 1;
-    D_800A6BF8 = osGetTime();
+    sGfxTaskStartTime = osGetTime();
     if (activeViewDesc != 0) {
         if ((u32)frameCounter >= (u32)viewSetupFrame) {
             setScreenBlack(1);
@@ -83,4 +83,3 @@ typedef struct {
         frameCounter += 1;
     }
 }
-

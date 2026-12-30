@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,15 +20,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK updateSoundSlotLocked(s32, M2C_UNK, s32, M2C_UNK);  /* extern */
 extern s32 screenFadeStep;
-extern u8 D_8005B9C0[];
+extern u8 animSoundVolTable[];
 extern void *currentAnimTable;
 extern s32 currentAnimIndex;
 extern s32 animSceneEntry;
 
 /* If a scene entry is set, plays its transition sound with a volume scaled by the current anim table, then starts the screen fade with step 0x10. */ void startSceneTransition(void) {
     if (animSceneEntry >= 0) {
-        updateSoundSlotLocked(((s32) (*(D_8005B9C0 + currentAnimIndex) * M2C_FIELD(currentAnimTable, u16 *, 0xC)) >> 7) & 0xFF, 0xA, animSceneEntry, 0);
+        updateSoundSlotLocked(((s32) (*(animSoundVolTable + currentAnimIndex) * M2C_FIELD(currentAnimTable, u16 *, 0xC)) >> 7) & 0xFF, 0xA, animSceneEntry, 0);
     }
     screenFadeStep = 0x10;
 }
-

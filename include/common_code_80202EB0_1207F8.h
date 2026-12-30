@@ -64,9 +64,14 @@ typedef struct SpawnRecord {
 typedef struct SpawnComponent {
     char pad0[0x10];
     s32 unk10;
-    char pad14[0x92];
+    s32 unk14;
+    char pad18[0x8E];
     s16 unkA6;
-    char padA8[0x98];
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+    s32 unkB4;
+    char padB8[0x88];
     s16 unk140;
 } SpawnComponent;
 
@@ -86,3 +91,22 @@ typedef struct SpawnedEnemy {
     char pad4C[0x4];
     s32 unk50;
 } SpawnedEnemy;
+
+/* Tagged component returned by initTaggedComponent; initScaleEffectActor stores a frame index at 0x16. */
+typedef struct TaggedFx {
+    char pad0[0x16];
+    s16 unk16;
+} TaggedFx;
+
+/* Particle node allocated by spawnComponent (0x60 bytes). */
+typedef struct BurstParticleNode {
+    char pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    char pad18[0x10];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} BurstParticleNode;

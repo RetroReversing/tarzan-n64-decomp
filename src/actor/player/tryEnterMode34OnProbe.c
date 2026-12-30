@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s8 probeMode;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
@@ -18,4 +18,3 @@ extern s32 (*D_8023C8D8)(void);
     }
     return 0;
 }
-

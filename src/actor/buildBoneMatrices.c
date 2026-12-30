@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
 } Rot3;
@@ -39,9 +39,9 @@ typedef struct {
     Mat stack[1];
 } GlobalBlock;
 
-extern GlobalBlock transformState;
+extern GlobalBlock boneTransformState;
 extern Mat *lastViewMatrix;
-extern Vec3 lastActorPosX;
+extern Vec3 lastActorPos;
 
 void angleToRotMatrix(s16 *, Rot3 *);
 void matrixMultiply(Mat *, Rot3 *, Mat *);
@@ -58,7 +58,7 @@ static inline void apply_mat(Mat *m, s32 *v, Vec3 *out) {
     out->z = (m->m[2][0] * x + m->m[2][1] * y + m->m[2][2] * z) >> 12;
 }
 
-/* Walks the bone list of an actor's current animation pose and builds each bone's world matrix on transformState's matrix stack. Flag 4 reads the offset from the packed pose stream, flag 0x10 adds the offset to the current matrix, and flag 8 pops back to the parent. Returns the top matrix, or 0 if a pop goes past the root. */
+/* Walks the bone list of an actor's current animation pose and builds each bone's world matrix on boneTransformState's matrix stack. Flag 4 reads the offset from the packed pose stream, flag 0x10 adds the offset to the current matrix, and flag 8 pops back to the parent. Returns the top matrix, or 0 if a pop goes past the root. */
 Mat *buildBoneMatrices(u8 *actor, s32 lastBone) {
     struct {
         s16 angles[3];
@@ -80,68 +80,67 @@ Mat *buildBoneMatrices(u8 *actor, s32 lastBone) {
         animHdr = (s32 *)(modelData + (*(s32 *)(frameTable + poseIdx * 4 + 8) >> 8));
     }
     boneOffEntry = (s32 *)(modelData + (*(s32 *)(modelData + 4) + 4)) + *animHdr;
-    transformState.node = (Node *)((u8 *)boneOffEntry + *boneOffEntry);
-    transformState.packedPose = (s32 *)((u8 *)animHdr + 0x14);
-    transformState.top = transformState.stack;
+    boneTransformState.node = (Node *)((u8 *)boneOffEntry + *boneOffEntry);
+    boneTransformState.packedPose = (s32 *)((u8 *)animHdr + 0x14);
+    boneTransformState.top = boneTransformState.stack;
 
     do {
-        nodeFlags = transformState.node->flags;
+        nodeFlags = boneTransformState.node->flags;
         if (nodeFlags & 4) {
-            tmp.offset[0] = (s32)(*transformState.packedPose << 21) >> 21;
-            tmp.offset[1] = (s32)(*transformState.packedPose << 10) >> 21;
-            tmp.offset[2] = (s32)(*transformState.packedPose) >> 22;
-            transformState.packedPose++;
+            tmp.offset[0] = (s32)(*boneTransformState.packedPose << 21) >> 21;
+            tmp.offset[1] = (s32)(*boneTransformState.packedPose << 10) >> 21;
+            tmp.offset[2] = (s32)(*boneTransformState.packedPose) >> 22;
+            boneTransformState.packedPose++;
         } else {
-            tmp.offset[0] = transformState.node->x;
-            tmp.offset[1] = transformState.node->y;
-            tmp.offset[2] = transformState.node->z;
+            tmp.offset[0] = boneTransformState.node->x;
+            tmp.offset[1] = boneTransformState.node->y;
+            tmp.offset[2] = boneTransformState.node->z;
         }
-        apply_mat(transformState.top, tmp.offset, &transformState.top[1].t);
+        apply_mat(boneTransformState.top, tmp.offset, &boneTransformState.top[1].t);
         if (nodeFlags & 0x10) {
-            transformState.top->t.x += transformState.top[1].t.x;
-            transformState.top->t.y += transformState.top[1].t.y;
-            transformState.top->t.z += transformState.top[1].t.z;
-            if (*transformState.packedPose != 0) {
-                tmp.angles[0] = (*transformState.packedPose << 21) >> 20;
-                tmp.angles[1] = ((*transformState.packedPose << 10) >> 21) << 1;
-                tmp.angles[2] = ((*transformState.packedPose) >> 22) << 2;
+            boneTransformState.top->t.x += boneTransformState.top[1].t.x;
+            boneTransformState.top->t.y += boneTransformState.top[1].t.y;
+            boneTransformState.top->t.z += boneTransformState.top[1].t.z;
+            if (*boneTransformState.packedPose != 0) {
+                tmp.angles[0] = (*boneTransformState.packedPose << 21) >> 20;
+                tmp.angles[1] = ((*boneTransformState.packedPose << 10) >> 21) << 1;
+                tmp.angles[2] = ((*boneTransformState.packedPose) >> 22) << 2;
                 angleToRotMatrix(tmp.angles, &tmp.rot);
-                matrixMultiply(transformState.top, &tmp.rot, transformState.top);
+                matrixMultiply(boneTransformState.top, &tmp.rot, boneTransformState.top);
             }
-            lastActorPosX = transformState.top->t;
+            lastActorPos = boneTransformState.top->t;
             if (nodeFlags & 8) {
-                if (transformState.top > transformState.stack) {
-                    transformState.top--;
+                if (boneTransformState.top > boneTransformState.stack) {
+                    boneTransformState.top--;
                 } else {
                     return 0;
                 }
             }
         } else {
-            transformState.top[1].t.x += transformState.top->t.x;
-            transformState.top[1].t.y += transformState.top->t.y;
-            transformState.top[1].t.z += transformState.top->t.z;
-            if (*transformState.packedPose == 0) {
-                lastActorPosX = transformState.top[1].t;
+            boneTransformState.top[1].t.x += boneTransformState.top->t.x;
+            boneTransformState.top[1].t.y += boneTransformState.top->t.y;
+            boneTransformState.top[1].t.z += boneTransformState.top->t.z;
+            if (*boneTransformState.packedPose == 0) {
+                lastActorPos = boneTransformState.top[1].t;
                 if (!(nodeFlags & 8)) {
-                    *(Rot3A *)&transformState.top[1].m = *(Rot3A *)&transformState.top[0].m;
-                    transformState.top++;
+                    *(Rot3A *)&boneTransformState.top[1].m = *(Rot3A *)&boneTransformState.top[0].m;
+                    boneTransformState.top++;
                 }
             } else {
-                tmp.angles[0] = (*transformState.packedPose << 21) >> 20;
-                tmp.angles[1] = ((*transformState.packedPose << 10) >> 21) << 1;
-                tmp.angles[2] = ((*transformState.packedPose) >> 22) << 2;
+                tmp.angles[0] = (*boneTransformState.packedPose << 21) >> 20;
+                tmp.angles[1] = ((*boneTransformState.packedPose << 10) >> 21) << 1;
+                tmp.angles[2] = ((*boneTransformState.packedPose) >> 22) << 2;
                 angleToRotMatrix(tmp.angles, &tmp.rot);
-                matrixMultiply(transformState.top, &tmp.rot, transformState.top + 1);
+                matrixMultiply(boneTransformState.top, &tmp.rot, boneTransformState.top + 1);
                 if (!(nodeFlags & 8)) {
-                    transformState.top++;
+                    boneTransformState.top++;
                 }
             }
         }
         lastBone--;
-        transformState.packedPose++;
-        transformState.node++;
+        boneTransformState.packedPose++;
+        boneTransformState.node++;
     } while (lastBone != -1);
 
-    return transformState.top;
+    return boneTransformState.top;
 }
-

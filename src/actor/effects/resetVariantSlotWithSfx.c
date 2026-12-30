@@ -1,20 +1,19 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 extern void playSfxAt(int, int, int);
 extern void resetAmbientSoundTimer(void);
-extern int D_8006032C;
-extern int D_8006011C;
-extern int startupConfigVariant;
+extern int gAltStateBlockPtr;
+extern int startupDataBlockA;
+extern int displayConfigVariant;
 
-/* Plays sfx 0x95, calls resetAmbientSoundTimer, then clears the field at +0x54 of the table entry selected by startupConfigVariant. */ void resetVariantSlotWithSfx(void) {
+/* Plays sfx 0x95, calls resetAmbientSoundTimer, then clears the field at +0x54 of the table entry selected by displayConfigVariant. */ void resetVariantSlotWithSfx(void) {
     char *p;
     playSfxAt(0x95, 0, 0);
     resetAmbientSoundTimer();
-    if (startupConfigVariant == 0) {
-        p = (char *)D_8006011C + 0x40;
+    if (displayConfigVariant == 0) {
+        p = (char *)startupDataBlockA + 0x40;
     } else {
-        p = (char *)D_8006032C + 0x40;
+        p = (char *)gAltStateBlockPtr + 0x40;
     }
     *(int *)(p + 0x14) = 0;
 }
-

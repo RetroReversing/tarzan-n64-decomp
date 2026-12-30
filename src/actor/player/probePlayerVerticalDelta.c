@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 recordHitScore(s32, s32);
 s32 findNearestLinkedNode(s32);
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern u16 playerStatusFlags;
 extern void *playerNode;
 extern void *playerAnchorNode;
@@ -23,7 +23,7 @@ extern s32 D_8019233C;
             }
             if (nearestDelta <= 0) {
                 nearestDelta = 0;
-                if ((D_800DD21C & 0x80000040) != 0x80000040) {
+                if ((gCheatFlags & 0x80000040) != 0x80000040) {
                     if (!(playerStatusFlags & 0xF000)) {
                         recordHitScore(0, 0x600);
                         D_80192278 = 0;
@@ -37,4 +37,3 @@ extern s32 D_8019233C;
     }
     return nearestDelta;
 }
-

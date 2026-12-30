@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E2700.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 extern s16 playerAnimId;
-s32 func_8016DF24_code_8015C000();
+s32 advanceAnimScript();
 extern s32 D_802473FC;
 extern void *playerAnimScript;
 extern void *playerMeter;
@@ -32,17 +32,16 @@ typedef struct {
     s16 m16;
 } Rec_startPlayerAnimScript_playerAnimScript;
 
-void startPlayerAnimScript(void) {
+/* Starts the player's anim 2 script with the meter's flag set, then sets the meter's display values once the script has advanced. */ void startPlayerAnimScript(void) {
     M2C_FIELD(playerMeter, s8 *, 0xD) = 1;
     playerAnimId = 2;
     (((Rec_startPlayerAnimScript_playerAnimScript *) playerAnimScript)->mC) = (s32) D_802473FC;
     (((Rec_startPlayerAnimScript_playerAnimScript *) playerAnimScript)->m14) = -1;
     (((Rec_startPlayerAnimScript_playerAnimScript *) playerAnimScript)->m16) = -1;
-    func_8016DF24_code_8015C000(D_802473FC);
+    advanceAnimScript(D_802473FC);
     M2C_FIELD(playerMeter, u8 *, 0xD) = 0xFF;
     M2C_FIELD(playerMeter, s32 *, 0x20) = 0x4E;
     M2C_FIELD(playerMeter, s32 *, 0x24) = 6;
     M2C_FIELD(playerMeter, s32 *, 0x28) = 5;
     M2C_FIELD(playerMeter, s32 *, 0x2C) = 0x60;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u16 type;
     u8 status;
@@ -9,16 +9,16 @@ typedef struct {
 extern unsigned char pakScanState;
 s32 rumblePakProbeStep(void);
 s32 queuePakCommand();
-extern s32 D_80069778;
+extern s32 firstNonRumblePakSlot;
 extern ContStatus contStatusData[];
 extern s8 firstPakErrorSlot;
 extern s8 pakSlot;
-extern s8 D_800699FF;
-extern s8 D_80069A00;
+extern s8 firstRumblePakSlot;
+extern s8 pakFirstProbeFailed;
 extern s8 pakProbeFailed;
 extern s8 rumblePakFound;
 extern u8 pakCommand;
-extern u8 D_80089280[];
+extern u8 sPakSlotPresent[];
 extern u8 pakDetected[];
 extern u8 rumblePakReady[];
 
@@ -27,25 +27,25 @@ extern u8 rumblePakReady[];
 
     switch (pakScanState) {
         case 0:
-            D_80069A00 = 0;
+            pakFirstProbeFailed = 0;
             queuePakCommand(0xD, 0, 0, 0, 0, 0, 0, 0);
             pakScanState = 1;
             break;
         case 1:
             if (pakCommand == 0) {
-                D_800699FF = -1;
+                firstRumblePakSlot = -1;
                 pakSlot = 0;
-                D_80069778 = -1;
+                firstNonRumblePakSlot = -1;
                 firstPakErrorSlot = -1;
                 pakScanState = 2;
             }
             break;
         case 2:
-            D_80089280[pakSlot] = pakDetected[pakSlot] = rumblePakReady[pakSlot] = 0;
+            sPakSlotPresent[pakSlot] = pakDetected[pakSlot] = rumblePakReady[pakSlot] = 0;
             if (contStatusData[pakSlot].err == 0
                 && (contStatusData[pakSlot].type & 5) == 5
                 && !(contStatusData[pakSlot].status & 4)) {
-                D_80089280[pakSlot] = 1;
+                sPakSlotPresent[pakSlot] = 1;
                 if (contStatusData[pakSlot].status & 1) {
                     pakScanState = 3;
                 } else {
@@ -58,15 +58,15 @@ extern u8 rumblePakReady[];
         case 3:
             if (rumblePakProbeStep() & 0xFF) {
                 if (rumblePakFound == 0) {
-                    if (D_80069778 < 0) {
-                        D_80069778 = pakSlot;
+                    if (firstNonRumblePakSlot < 0) {
+                        firstNonRumblePakSlot = pakSlot;
                         if (pakProbeFailed != 0) {
-                            D_80069A00 = 1;
+                            pakFirstProbeFailed = 1;
                         }
                     }
                 } else {
-                    if (D_800699FF < 0) {
-                        D_800699FF = pakSlot;
+                    if (firstRumblePakSlot < 0) {
+                        firstRumblePakSlot = pakSlot;
                     }
                 }
                 pakScanState = 4;
@@ -79,10 +79,9 @@ extern u8 rumblePakReady[];
             } else {
                 scanDone = 1;
                 pakScanState = 0;
-                pakSlot = D_80069778;
+                pakSlot = firstNonRumblePakSlot;
             }
             break;
     }
     return scanDone;
 }
-

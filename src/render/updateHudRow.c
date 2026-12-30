@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common.h"
+
 void * playSfxAt(s32, void **, void *); /* matched callee */
 void func_80165078_code_80165078(void *, s32); /* extern */
 extern s32 hudRowsDoneMask;

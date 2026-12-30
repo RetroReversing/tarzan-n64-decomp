@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_103898.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,18 +22,17 @@ void * allocActorFromTemplate(s32 *); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 extern s32 cameraState;
 
-void activateActorComponentTemplate(s32 *arg0) {
-    void *temp_s0;
+/* Activates the actor's component: flags it, stores the camera state token, allocates the actor's template block, and frees the actor when its 0x44 flag is set. */ void activateActorComponentTemplate(s32 *actor) {
+    void *component;
 
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
-    if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) cameraState;
-        allocActorFromTemplate(arg0);
-        M2C_FIELD(temp_s0, s8 *, 0x74) = 1;
+    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s16 *, 0xA6) = 1;
+        M2C_FIELD(component, s32 *, 0x10) = (s32) cameraState;
+        allocActorFromTemplate(actor);
+        M2C_FIELD(component, s8 *, 0x74) = 1;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,11 +14,11 @@ extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern u16 targetButtonMask;
 extern u16 playerStatusFlags;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s16 playerAnimId;
 extern void *playerAnchorNode;
 extern s32 playerHurtActive;
-extern s32 playerFlag2;
+extern s32 playerHurtReactionPending;
 extern u16 playerInvulnTimer;
 extern void *playerAnimScript;
 extern s16 playerFlashTimer;
@@ -31,7 +31,7 @@ extern u16 prevPlayerMode;
 
 static inline s32 tryHurt(void) {
     if (playerHurtActive != 0) {
-        if (playerStateFlags & 0x1000) {
+        if (playerHitFlags & 0x1000) {
             prevPlayerMode = playerMode;
             playerMode = 8;
             M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x24)();
@@ -48,7 +48,7 @@ static inline s32 tryHurt(void) {
             M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x5C)();
             return 1;
         }
-        playerFlag2 = 1;
+        playerHurtReactionPending = 1;
         steerPlayerTowardContact();
     }
     return 0;
@@ -120,10 +120,9 @@ static inline s32 tryState5(void) {
         playerMode = 0xA;
         M2C_FIELD(&updatePlayerTagReturn, void (**)(), 0x34)();
     }
-    if (playerFlag2 != 0) {
+    if (playerHurtReactionPending != 0) {
         prevPlayerMode = playerMode;
         playerMode = 0x12;
         M2C_FIELD(&setPlayerSideAnim, void (**)(), 4)();
     }
 }
-

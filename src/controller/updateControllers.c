@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 contMsgQueue[];
 typedef struct {
     u16 button;
@@ -38,7 +38,7 @@ s32 osPfsReadWriteFile();
 s32 osPfsRepairId();
 s32 osRecvMesg();
 
-extern s32 D_80060E70;
+extern s32 pakMsgPtrTable;
 extern u8 eepromAddr;
 extern u8 contStatusData[];
 extern ContPad contPadData[4];
@@ -47,7 +47,7 @@ extern u16 rumbleFramesLeft[4];
 extern u16 rumblePhase[4];
 extern u8 rumblePhaseStep[4];
 extern u16 rumbleElapsed[4];
-extern u16 pakRetryCooldown[4];
+extern u16 rumblePakRetryCooldown[4];
 extern u8 contPollEnabled;
 extern s32 pakHandle;
 extern s32 pakParam0;
@@ -99,8 +99,8 @@ void updateControllers(void) {
             contState[padIndex].pressed = contPadData[padIndex].button & (contState[padIndex].held ^ contPadData[padIndex].button);
             contState[padIndex].held = contPadData[padIndex].button;
             if (rumblePakReady[padIndex] != 0) {
-                if (pakRetryCooldown[padIndex] != 0) {
-                    pakRetryCooldown[padIndex]--;
+                if (rumblePakRetryCooldown[padIndex] != 0) {
+                    rumblePakRetryCooldown[padIndex]--;
                 }
                 if (rumbleFramesLeft[padIndex] == 0) {
                     if (rumbleFlags[padIndex] & 2) {
@@ -110,7 +110,7 @@ void updateControllers(void) {
                     rumbleElapsed[padIndex]++;
                     if (rumbleElapsed[padIndex] >= 600) {
                         rumbleReset(padIndex & 0xFF);
-                        pakRetryCooldown[padIndex] = 60;
+                        rumblePakRetryCooldown[padIndex] = 60;
                     } else {
                         rumbleFramesLeft[padIndex]--;
                         rumblePhase[padIndex] -= rumblePhaseStep[padIndex];
@@ -128,7 +128,7 @@ void updateControllers(void) {
                 }
             }
         }
-        D_80088BF8 = D_80060E70;
+        D_80088BF8 = pakMsgPtrTable;
         switch (pakCommand) {
         case 1:
             osEepromLongRead(contMsgQueue, eepromAddr, pakParam0, pakParam1);
@@ -176,4 +176,3 @@ void updateControllers(void) {
         osContStartReadData(contMsgQueue);
     }
 }
-

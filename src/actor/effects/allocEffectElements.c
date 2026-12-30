@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 w[3];
 } Vec3;
@@ -29,12 +29,12 @@ typedef struct {
     Blk *blk;
 } Node;
 
-extern Elem D_80086014;
+extern Elem effectElemTemplateHead;
 extern Node *findComponentByTag(s32 *actor, s32 tag);
 extern Blk *allocOwnedBlock(s32 *owner, s32 size, s32 flags, s32 unk);
 
 /* Gives an actor its effect element block for count elements, tagged by tag. The block is
-   allocated once per component; every element starts from the default template D_80086014. */
+   allocated once per component; every element starts from the default template effectElemTemplateHead. */
 Blk *allocEffectElements(s32 *actor, s32 tag, s32 count) {
     Node *node;
     Blk *blk;
@@ -56,11 +56,11 @@ Blk *allocEffectElements(s32 *actor, s32 tag, s32 count) {
                     node->blk = blk;
                     elem = blk->elems;
                     for (i = 0; i < (u16)lastIndex + 1; i++, elem++) {
-                        elem->unk0 = D_80086014.unk0;
-                        elem->unk2 = D_80086014.unk2;
-                        elem->unk8 = D_80086014.unk8;
-                        elem->unk4 = D_80086014.unk4;
-                        elem->unk14 = D_80086014.unk14;
+                        elem->unk0 = effectElemTemplateHead.unk0;
+                        elem->unk2 = effectElemTemplateHead.unk2;
+                        elem->unk8 = effectElemTemplateHead.unk8;
+                        elem->unk4 = effectElemTemplateHead.unk4;
+                        elem->unk14 = effectElemTemplateHead.unk14;
                     }
                 }
                 return blk;

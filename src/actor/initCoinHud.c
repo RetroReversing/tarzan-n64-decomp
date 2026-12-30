@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 f0;
     s32 f4;
@@ -17,7 +17,7 @@ typedef struct {
 } HudElem;
 
 extern s32 assetBlockBase;
-extern s32 coinHudX;
+extern s32 coinHudBaseX;
 extern s32 coinGoalReached;
 extern s32 coinMeterAngle;
 extern s32 coinMeterAmp;
@@ -38,7 +38,7 @@ void initCoinHud(void) {
     s32 texBase;
 
     coinMeterActive = 0;
-    coinHudX = 0x1D0;
+    coinHudBaseX = 0x1D0;
     texBase = assetBlockBase + 0x2304;
     for (i = 1; i < 7; i++) {
         healthBarSegs[i + 14].f0 = 0;
@@ -54,14 +54,14 @@ void initCoinHud(void) {
     healthBarSegs[14].f0 = 0;
     healthBarSegs[14].f4 = assetBlockBase + 0x2304;
     healthBarSegs[14].f8 = 0x3056;
-    healthBarSegs[14].fC = coinHudX + 0x50;
+    healthBarSegs[14].fC = coinHudBaseX + 0x50;
     healthBarSegs[14].f10 = 0x10;
     healthBarSegs[14].f12 = 0;
     healthBarSegs[14].fE = 0xB2;
     healthBarSegs[14].f24 = 0x80101010;
 
     healthBarSegs[13].f0 = 0;
-    healthBarSegs[13].fC = coinHudX + 0x38;
+    healthBarSegs[13].fC = coinHudBaseX + 0x38;
     healthBarSegs[13].f4 = assetBlockBase + 0x2304;
     healthBarSegs[13].f8 = 0x3057;
     healthBarSegs[13].f10 = 0x40;
@@ -81,6 +81,5 @@ void initCoinHud(void) {
     coinsNeeded = 0xC;
     coinMeterShown = 0;
     coinGoalReached = 0;
-    coinHudSavedX = coinHudX;
+    coinHudSavedX = coinHudBaseX;
 }
-

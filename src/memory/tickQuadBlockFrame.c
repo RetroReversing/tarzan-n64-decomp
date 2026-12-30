@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,13 +16,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK tickTimedNodeList(M2C_UNK *);                   /* extern */
 M2C_UNK syncGfxTask(M2C_UNK);                     /* extern */
-extern s32 D_8005FE78;
+extern s32 quadBlockTickCount;
 extern M2C_UNK quadBlockHeap;
 
-/* Syncs the graphics task, ticks the quad block heap's timed node list twice, and advances the D_8005FE78 counter by 2. */ void tickQuadBlockFrame(void) {
+/* Syncs the graphics task, ticks the quad block heap's timed node list twice, and advances the quadBlockTickCount counter by 2. */ void tickQuadBlockFrame(void) {
     syncGfxTask(0);
     tickTimedNodeList(&quadBlockHeap);
     tickTimedNodeList(&quadBlockHeap);
-    D_8005FE78 += 2;
+    quadBlockTickCount += 2;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad[0x54];
 } Elem54;
@@ -36,14 +36,14 @@ extern char quadBlockHeap[];
 extern char *actorPool;
 extern u16 actorPoolCount;
 extern ObjA780 cameraState;
-extern s32 D_8009ED30;
+extern s32 stageHeapSize;
 extern char pakDetected[];
 extern s32 D_800DD1F4;
-extern Obj1F8 *D_800DD1F8;
-extern Elem24 *D_800DD200;
+extern Obj1F8 *gStageObjectDef;
+extern Elem24 *stageObjectRowTable;
 extern s32 hudRowState;
-extern s16 D_800DD22C;
-extern u16 D_800DD232;
+extern s16 dialogInputFlags;
+extern u16 activeObjectSlotSel;
 extern s16 dialHoldFlags;
 extern s32 assetBlockBase;
 extern char vineList[];
@@ -59,11 +59,11 @@ extern s32 D_80190654;
 
     reloadOverlayCode();
     initObjectSlots(objectSlotTable, 0x82);
-    D_800DD22C = 0;
+    dialogInputFlags = 0;
     dialHoldFlags = 0;
     D_8005B110 = 1;
     initStageObjectPool(D_801734A8);
-    initHeap(D_8009ED30);
+    initHeap(stageHeapSize);
     resetGlobalState();
     resetHudForMode();
     actorPool = allocQuadBlock(actorPoolCount * 0x54, quadBlockHeap);
@@ -78,10 +78,10 @@ extern s32 D_80190654;
     for (i = 0xF, q = &D_80190654; i >= 0; i--, q--) {
         *q = 0;
     }
-    if (D_800DD232 != 0) {
-        initCollisionGrid(&cameraState, D_800DD232 == 0x8000 ? cameraState.a : assetBlockBase + (D_800DD232 * 0x6C), D_800DD1F4);
+    if (activeObjectSlotSel != 0) {
+        initCollisionGrid(&cameraState, activeObjectSlotSel == 0x8000 ? cameraState.a : assetBlockBase + (activeObjectSlotSel * 0x6C), D_800DD1F4);
     }
-    p = D_800DD1F8->list;
+    p = gStageObjectDef->list;
     while (*p >= 0) {
         if ((*p & 0x4000) != 0) {
             unloadObjectSlot((u16)*p++);
@@ -89,7 +89,7 @@ extern s32 D_80190654;
             loadObjectSlot((u16)*p++);
         }
     }
-    p = D_800DD200[hudRowState].list;
+    p = stageObjectRowTable[hudRowState].list;
     while (*p >= 0) {
         if ((*p & 0x4000) != 0) {
             unloadObjectSlot((u16)*p++);
@@ -98,4 +98,3 @@ extern s32 D_80190654;
         }
     }
 }
-
