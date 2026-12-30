@@ -4,9 +4,9 @@ extern void *findComponentByTag(void *, s32);
 extern void freeActorWithLinkedFlag(s32);
 extern void initSpawnedItemActorCopy9(void *);
 extern s32 Rand_Range(s32);
-extern void func_80243FFC_code_80240008_FCDC8(void);
+extern void updateSwingAttachmentOverlay4(void);
 
-/* Starts or stops the swing attachment on an actor. If the actor's flag 0x8000 is set it frees the linked actor; otherwise it sets up the swing component with a random swing count and hands it to func_80243FFC_code_80240008_FCDC8. */ void func_80243F2C_code_80240008_FCDC8(u8 *actor) {
+/* Starts or stops the swing attachment on an actor. If the actor's flag 0x8000 is set it frees the linked actor; otherwise it sets up the swing component with a random swing count and hands it to updateSwingAttachmentOverlay4. */ void func_80243F2C_code_80240008_FCDC8(u8 *actor) {
     u8 *swingComp;
 
     *(s32 *)(actor + 0x28) |= 4;
@@ -21,7 +21,7 @@ extern void func_80243FFC_code_80240008_FCDC8(void);
         initSpawnedItemActorCopy9(actor);
         swingComp = findComponentByTag(actor, 0x10000000);
         if (swingComp != NULL) {
-            *(void **)(swingComp + 0xC) = func_80243FFC_code_80240008_FCDC8;
+            *(void **)(swingComp + 0xC) = updateSwingAttachmentOverlay4;
             *(s16 *)(swingComp + 0x10) = 0x28;
             *(s16 *)(swingComp + 0x12) = Rand_Range(3) + 1;
             *(s16 *)(swingComp + 0x14) = 0x28;

@@ -81,7 +81,7 @@ extern s32 D_8024D658;
 extern s32 D_8024D664;
 extern s32 D_8024D66C;
 extern s32 D_8024D670;
-extern s32 D_8024D674;
+extern s32 playerNearby;
 extern s32 D_8024D678;
 extern s32 D_8024D67C;
 extern s32 D_8024D680;
@@ -139,7 +139,7 @@ void initCameraPathState(void) {
     D_8024D68C = 0;
     D_8024D684 = 0;
     D_8024D67C = 0;
-    D_8024D674 = 0;
+    playerNearby = 0;
     D_8024D698 = 0;
     setCoinMeterActive(0);
     playerTargetHeading = 0x800;

@@ -8,7 +8,7 @@ void *func_80246344_code_80240000_101A70(void *);   /* extern */
 extern void *activeActorList;
 extern s32 assetBlockBase;
 extern s32 D_80248CCC;
-extern s32 func_80245FCC_code_80240000_E91A0;
+extern s32 tickTrackPathEnemyStateAlt;
 
 typedef struct {
     char pad0[0x10];
@@ -38,7 +38,7 @@ void func_80245EE0_code_80240000_E91A0(SpawnedEnemy *actor) {
             initTaggedComponent((s32) actor, (unsigned char *)(&D_80248CCC) + 0x830);
             child = func_80246344_code_80240000_101A70(actor);
             if (child != NULL) {
-                child->handler = &func_80245FCC_code_80240000_E91A0;
+                child->handler = &tickTrackPathEnemyStateAlt;
                 child->mode = 3;
                 actor->stateTimer = 2;
                 actor->stateParam = 0;

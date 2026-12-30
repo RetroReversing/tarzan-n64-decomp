@@ -37,7 +37,7 @@ void updateMirroredComponent(void *actor, s32 direction);
 s32 func_80163F64_code_8015C000();
 s32 func_8016DB90_code_8015C000();
 s32 func_80172110_code_8015C000();
-extern s32 D_80246258;
+extern s32 wobbleOffset;
 
 typedef struct {
     char pad0[0x10];
@@ -97,7 +97,7 @@ void func_80209490(Obj *arg0) {
     if (temp_s0 != NULL) {
         temp_v0 = findComponentByTag(arg0, 0x800);
         if (temp_v0 != NULL) {
-            temp_a0 = (s32) D_80246258 >> 4;
+            temp_a0 = (s32) wobbleOffset >> 4;
             (((Rec_func_80209490_temp_v0 *) temp_v0)->m14) = temp_a0;
             if (temp_a0 < 0) {
                 var_s3 = -1;
