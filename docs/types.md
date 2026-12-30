@@ -389,11 +389,11 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_type9331` | 8 | 100 bytes | 0 | 1: [initSpawnLinkComponent](../src/actor/spawn/initSpawnLinkComponent.c "[[initSpawnLinkComponent]]") |
 | `S_type9582` | 8 | 52 bytes | 0 | 1: `func_801CB02C` |
 | `S_type9810` | 8 | 88 bytes | 0 | 1: [spawnGroundedChild](../src/actor/spawn/spawnGroundedChild.c "[[spawnGroundedChild]]") |
-| `S_type9840` | 8 | 140 bytes | 0 | 1: `func_801CB51C` |
-| `S_type9848` | 8 | 88 bytes | 0 | 1: `func_801CB51C` |
-| `S_type9849` | 8 | 88 bytes | 0 | 1: `func_801CB51C` |
-| `S_type9859` | 8 | 88 bytes | 0 | 1: `func_801CB51C` |
-| `S_type9860` | 8 | 88 bytes | 0 | 1: `func_801CB51C` |
+| `S_type9840` | 8 | 140 bytes | 0 | 1: [func\_801CB51C](../progress/src/func_801CB51C.c "[[func_801CB51C]]") |
+| `S_type9848` | 8 | 88 bytes | 0 | 1: [func\_801CB51C](../progress/src/func_801CB51C.c "[[func_801CB51C]]") |
+| `S_type9849` | 8 | 88 bytes | 0 | 1: [func\_801CB51C](../progress/src/func_801CB51C.c "[[func_801CB51C]]") |
+| `S_type9859` | 8 | 88 bytes | 0 | 1: [func\_801CB51C](../progress/src/func_801CB51C.c "[[func_801CB51C]]") |
+| `S_type9860` | 8 | 88 bytes | 0 | 1: [func\_801CB51C](../progress/src/func_801CB51C.c "[[func_801CB51C]]") |
 | `S_initEnemyCountGate_arg0` | 8 | 84 bytes | 0 | 1: [initEnemyCountGate](../src/enemy/ai/initEnemyCountGate.c "[[initEnemyCountGate]]") |
 | `S_updateEnemyPresence_arg0` | 8 | 84 bytes | 0 | 1: [updateEnemyPresence](../src/enemy/ai/updateEnemyPresence.c "[[updateEnemyPresence]]") |
 | `S_func_802446FC_code_80240000_CA5E0_arg0` | 8 | 84 bytes | 0 | 1: [func\_802446FC\_code\_80240000\_CA5E0](../progress/src/func_802446FC_code_80240000_CA5E0.c "[[func_802446FC_code_80240000_CA5E0]]") |
