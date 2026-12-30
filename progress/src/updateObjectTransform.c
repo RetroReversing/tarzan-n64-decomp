@@ -17,15 +17,15 @@ void angleToRotMatrixOrder0(void *, void *);
 void matrixMultiply(s16 *, s16 *, s16 *);
 void scaleMatrixRows(s16 *, void *);
 void applyScreenPosAndDepth(void *);
-extern s16 D_8005B4E4;
+extern s16 objScaleMatrix_m00;
 extern s16 objScaleMatrix_m01;
-extern s16 D_8005B4E8;
-extern s16 D_8005B4EA;
+extern s16 objScaleMatrix_m02;
+extern s16 objScaleMatrix_m10;
 extern s16 objDrawParamY;
-extern s16 D_8005B4EE;
+extern s16 objScaleMatrix_m12;
 extern s16 objScaleMatrix_m20;
-extern s16 D_8005B4F2;
-extern s16 D_8005B4F4;
+extern s16 objScaleMatrix_m21;
+extern s16 objScaleMatrix_m22;
 extern s16 *lastViewMatrix;
 
 /* Per-frame transform update: counts down the object's timer, rebuilds its rotation and scale matrix, and moves its position by the velocity turned into world space. */ void updateObjectTransform(void *obj) {
@@ -97,15 +97,15 @@ extern s16 *lastViewMatrix;
         }
         M2C_FIELD(obj, s32 *, 0x80) = offsetY;
     }
-    D_8005B4E4 = M2C_FIELD(obj, s32 *, 0x58);
+    objScaleMatrix_m00 = M2C_FIELD(obj, s32 *, 0x58);
     objScaleMatrix_m01 = 0;
-    D_8005B4E8 = 0;
-    D_8005B4EA = 0;
+    objScaleMatrix_m02 = 0;
+    objScaleMatrix_m10 = 0;
     objDrawParamY = (s16) M2C_FIELD(obj, s32 *, 0x5C);
-    D_8005B4EE = 0;
+    objScaleMatrix_m12 = 0;
     objScaleMatrix_m20 = 0;
-    D_8005B4F2 = 0;
-    D_8005B4F4 = (s16) M2C_FIELD(obj, s32 *, 0x60);
+    objScaleMatrix_m21 = 0;
+    objScaleMatrix_m22 = (s16) M2C_FIELD(obj, s32 *, 0x60);
 
     applyScreenPosAndDepth(obj);
 }

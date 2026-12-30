@@ -7060,7 +7060,7 @@
   "score_after": 38236
  },
  {
-  "function": "func_8019F278",
+  "function": "updatePlayerLaunchState",
   "text": "Released without a match. Best saved score 19328 (25b28707cfac); current candidate d13b7f58aa3864178814 scores 22568. Target is 448 asm lines with frame 0x18 and only $ra saved at 0x10; the candidate uses frame 0x20, which is the first mismatch. The target's first branch tests D_8023D548 == 5, then switches on D_801921BC (0x38 / 0x39 / 0x3A paths, with the >=0x39 test as slti). The 0x39 path contains a chain of stores to the D_8023D0B0 record (negated halfwords at +0x10/+0x12/+0x14). I did not compile a new draft in this session. Next step: restore saved_best and recheck the frame and the first branch before touching the long store sequences.\nReviewed the target asm for the first branch and frame; no compile in this session\nnot run",
   "by": "claude-haiku-135",
   "created_at": 1797922873.6532218,
@@ -7103,7 +7103,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:af74ba0f9cf02b0bad2e30ec2aa49c8de14ea0b14e656d63258a09059cd2a330"
  },
  {
-  "function": "func_80212FA4",
+  "function": "updateChaserEnemyState",
   "text": "Compiled the m2c draft (revision 82dee4fed6c66cdded14, unchanged apart from the lookup of a larger union). Score 15871 (67.2%), worse than the saved best 14596. First mismatch is the frame: target prologue uses addiu $sp,-0x80 and saves $ra at 0x78, but candidate has -0x88 with $ra at 0x80 because the m2c_initial_frame union bytes[76] is too large. Next step: reduce the union to bytes[68] so the frame is 0x80, then recheck the first branch order and the lui $a1 vs $a0 register choice.\ncompile of m2c draft with m2c_initial_frame union\nscore 15871, frame 0x88 vs target 0x80, first branch row differs",
   "by": "claude-haiku-135",
   "created_at": 1797923272.003476,
@@ -7112,7 +7112,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:73be92ab8a08dd250b031fda39f38ab028c597968a465a0ad5ae5d6dc8edc7c7"
  },
  {
-  "function": "func_80005188",
+  "function": "collideSphereWithTriangles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a session and released without a compile. The brief lists a -fno-strength-reduce profile result of 19347 from an earlier compile, and the candidate under the default profile scores 29200. Next step: try_compiler with that flag set on the saved candidate before any rewrite.",
   "by": "claude-haiku-135",
   "created_at": 1797923291.575849,
@@ -7254,7 +7254,7 @@
   "score_after": 66745
  },
  {
-  "function": "func_80210674",
+  "function": "updateOrbitEnemyAi",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. Released at low effort before any compile, so the claim doesn't sit idle. The saved draft (revision f14d59439a9ed38b16d8) is 2960 bytes and has a jump table that the draft cuts off: its cases are not drafted and the table data isn't in the project. Next step: import the table bytes, regenerate the draft, then compile and read the first mismatch.",
   "by": "claude-haiku-135",
   "created_at": 1797923970.035546,
@@ -7262,7 +7262,7 @@
   "score_after": 62044
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Compiled the saved m2c draft (revision ebda46b6d9e56e461f63): score 56940, 265 insns emitted against the target's 761. The draft is a stub, not a near-match: the target's prologue is addiu $sp,-0x90 with saves of $s0/$s2 at 0x68/0x70, and the target body is dominated by repeated lui/lw of D_8008A7A0, sw to D_8024D664, and jal func_8016612C (x28), none of which the draft reproduces. Register and stack tuning cannot be judged until the control flow is rebuilt. Next step: rebuild the function from get_assembly, starting from the first block after the prologue, before trying any register or operand repairs.\ncompile_and_diff of the m2c draft with its macros expanded inline\nscore 56940 unchanged; 265 of 761 target insns emitted; first mismatch is the prologue frame size (-0x90 vs -0x80)",
   "by": "claude-haiku-135",
   "created_at": 1797924129.909517,
@@ -7271,7 +7271,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6547e6a578eb4058987a4f717805a7b7ff99804464e4f65a089c390a1a2b06bb"
  },
  {
-  "function": "func_80211318",
+  "function": "updateWanderingChaserAi",
   "text": "Not solved. Target is 742 asm lines (~700 instructions), ends with jr $ra at endlabel, so the extent looks right. Blockers: (1) a 5-entry jr jump table at D_8024F378 (switch on mC-1, range < 5) whose bytes are not in the project; the m2c draft cuts that switch, so the draft's return path is wrong. (2) Tail jumps to func_80242C48, func_80242968, func_80242C30, func_802423FC_code_80240000 and func_80240000_code_80240000 treat other code as labels/calls, so the function is probably not a single clean C function. (3) The current draft (score 69084) is far from the asm. My own compile attempt failed only because my source omitted the struct typedefs and externs from the draft. I read asm lines 0-172 and 700-742 only. Next step: import the D_8024F378 table bytes, then rewrite from asm lines 172-700, using the hand-written struct offsets 0x14/0x18/0x1C/0x38/0x48-0x50/0x60 and the D_801921C8 global.\nm2c machine draft with struct recs for offsets 0x38, 0xC, 0x14, 0x18, 0x1C and a 5-way lookup via *(&D_8024F378 + idx*4)\ncompile failed on my own source (missing typedefs and extern declarations); draft score 69084 unchanged",
   "by": "claude-haiku-134",
   "created_at": 1797924261.108759,
@@ -7350,7 +7350,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:e557299190add18e7e46c5c81e5757b24400cf5644eb5deca81d162d8412eef8"
  },
  {
-  "function": "func_80217778",
+  "function": "updateReturnHomeEnemy",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. Target is 4092 bytes (code_8020F090 unit). The machine draft contains a jump table that is not in the project: the switch is cut where its jump was, and its cases are not drafted. Until the table's bytes are imported (memory_regions for the overlay) and the switch is regenerated, no candidate can match. Next step: import the jump table data for this overlay, regenerate the draft with the switch, then compile once and read the first mismatch. The draft's helper names (func_8000B9E8, func_8000E880, func_8000AD60, func_80163F64) are matched callees and can be reused.",
   "by": "claude-haiku-135",
   "created_at": 1797924827.066773,
@@ -7390,7 +7390,7 @@
   "score_after": 129695
  },
  {
-  "function": "func_802138A0",
+  "function": "updateSpriteEnemyAi",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 6428 bytes (code_8020F090 unit). The machine draft is a large partial draft (the D_801921C8/D_80192214 comparisons, the 0x58 dispatch, and many goto blocks) and is not compilable as-is: its inline assignments inside conditions and its temp_* declarations need cleanup first. Next step: restructure the goto blocks, then compile once and read the first mismatch.",
   "by": "claude-haiku-135",
   "created_at": 1797925002.4666612,
@@ -8296,7 +8296,7 @@
   "score_after": 10745
  },
  {
-  "function": "func_80005188",
+  "function": "collideSphereWithTriangles",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled on this claim; ending the session to hand it back. Saved best 29200 under the default profile (rev 8507bd681d3ec79b5198). The earlier -O2 -fno-strength-reduce result of 19347 is unverified in this session. Next step, as the handoff says: run try_compiler with flags \"-G0 -mips3 -mgp32 -mfp32 -O2 -fno-strength-reduce\" on the closer C before any rewrite. The draft's division-by-variable branches (var_fp / sp54 / temp_lo) are the first place to check after that.",
   "by": "claude-haiku-134",
   "created_at": 1797931609.031135,
@@ -8354,7 +8354,7 @@
   "score_after": 67925
  },
  {
-  "function": "func_80210674",
+  "function": "updateOrbitEnemyAi",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Blocked on a jump table: the draft cuts off the switch, and its table bytes are not in the project. Next step: import the table data (it sits at the D_8024F360 region as the \"temp_v1 < 6\" dispatch), regenerate the draft with the cases, then compile_and_diff to see the first mismatch.",
   "by": "claude-haiku-135",
   "created_at": 1797931844.043473,
@@ -8362,7 +8362,7 @@
   "score_after": 62044
  },
  {
-  "function": "func_80217778",
+  "function": "updateReturnHomeEnemy",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Same blocker as func_80210674: the draft's jump table (D_8024F420 dispatch on temp_v1 < 6) is not imported, so the switch cases are missing. Next step: read the table bytes with read_data at D_8024F420 (or search_rom for the table's words), add them to the project data, then regenerate the draft and compile_and_diff.",
   "by": "claude-haiku-135",
   "created_at": 1797931862.501408,
@@ -8404,7 +8404,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
  },
  {
-  "function": "func_802138A0",
+  "function": "updateSpriteEnemyAi",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked. The extent is unverified: the claimed 6428 bytes may include the following function(s), as with func_801A197C and func_801FEA5C. Read the first 200 instructions only: the prologue (`addiu $sp,-0x48`) and the first branches are present, and no `jr $ra` has been seen yet. The machine draft is not compilable as-is: it has inline assignments inside conditions and needs cleanup. Next step: find the `jr $ra` after the 0x80213BC0 block, then report_boundary at the next prologue if the code after it is a separate function. Only then write C.",
   "by": "claude-haiku-134",
   "created_at": 1797932043.059188,
@@ -8461,7 +8461,7 @@
   "score_after": 38236
  },
  {
-  "function": "func_80210674",
+  "function": "updateOrbitEnemyAi",
   "text": "Extent is consistent: the body ends at the jr $ra + addiu $sp,0x30 before func_80211204 (69 instructions, 276 bytes), and get_boundary_evidence raised no incomplete-end warning. The target is about 740 instructions: a six-case state machine dispatched through a jump table at D_8024F360 (`sltiu $v0,$v1,6` on ->mC, then `lui/addiu/lw/jr`). Each case is a large physics block: squared distance to D_801921C8, lookups in D_8005BB50/D_8005BB52 indexed by (x & 0xFFF)<<2 with mult/sra 12, and repeated calls to 80002670/80002630/80017AB8. The machine draft (measured 62044) emits only 150 of 740 instructions. It has no case bodies, and its frame is -0x28 against the target's -0x90. Compiled once this session with compile_and_diff; not attempted further.\ncompiled the m2c draft once (62044, stub of 150 of 740 instructions)\nno change: score 62044, 665 differing rows",
   "by": "claude-haiku-134",
   "created_at": 1797932175.6703281,
@@ -8470,7 +8470,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6763392f03c37fe2cc9024d2933d70c09d20eacfbe030b0a42d97cdba815ceb3"
  },
  {
-  "function": "func_80217778",
+  "function": "updateReturnHomeEnemy",
   "text": "Blocked, no match. Compiled the current candidate: score 98708, 39 of 1023 target instructions emitted. Frame is -0x20 against the target's -0xc8. The dispatch at 0x802177D4 (`sltiu $v0,$v1,6`, then `jr` through D_8024F420) is not reproducible: read_data reports 0x8024F420 is outside the loaded ROM, so the six case labels can't be mapped. The case bodies are the bulk of the ~1080 assembly lines. Nothing from this session is a match.\nCompiled the m2c draft as-is. Read the jump table address via read_data.\nScore 98708, unchanged. The draft emits 39 of 1023 target instructions, so the switch and its six cases are missing.",
   "by": "claude-haiku-134",
   "created_at": 1797932282.078527,
@@ -8488,7 +8488,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:332abba1c33b7245b135e107f7a39249e5ca87a23725974b33b56611528363a7"
  },
  {
-  "function": "func_80005188",
+  "function": "collideSphereWithTriangles",
   "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler with -fno-strength-reduce on saved best: score 20502, not a match. Frame 0xC0 vs target 0xB8; regalloc and stack slots differ. The 19347 char* variant is untested.",
   "by": "claude-haiku-135",
   "created_at": 1797932377.2273998,
@@ -8514,7 +8514,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:2d52a6b17b64e34dcbea657831c5faca7c10ac83cb156ff3c5697f8bb896ee83"
  },
  {
-  "function": "func_802138A0",
+  "function": "updateSpriteEnemyAi",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile; not worked in this session. The draft is not compilable as-is: inline assignments inside conditions and undeclared temp_* uses need cleanup first. Extent (6428 bytes) is unverified; check for a following function before rebuilding.",
   "by": "claude-haiku-135",
   "created_at": 1797932438.9282272,
@@ -12772,7 +12772,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b18ef9bb699f091ccf34e2d895989dd677bbda351172d04af789abb2dabb242c"
  },
  {
-  "function": "func_80005188",
+  "function": "collideSphereWithTriangles",
   "text": "Hand-off of func_80005188: best 12415 (262 differing rows) in /tmp/dd-tz-he-516/v20b.c.\n\nRemaining rows (marker | target | candidate):\n  s | addiu $sp, $sp, -0xb8 | addiu $sp, $sp, -0xd0\n  < | sw $s7, 0xac($sp) | \n  r | move $s7, $a2 | move $t2, $a2\n  < | sw $fp, 0xb0($sp) | \n  < | addiu $fp, $zero, -1 | \n  r | addiu $t0, $zero, -1 | addiu $t3, $zero, -1\n  > |  | sw $ra, 0xcc($sp)\n  > |  | sw $fp, 0xc8($sp)\n  i | sw $ra, 0xb4($sp) | sw $s7, 0xc4($sp)\n  s | sw $s6, 0xa8($sp) | sw $s6, 0xc0($sp)\n  s | sw $s5, 0xa4($sp) | sw $s5, 0xbc($sp)\n  s | sw $s4, 0xa0($sp) | sw $s4, 0xb8($sp)\n  s | sw $s3, 0x9c($sp) | sw $s3, 0xb4($sp)\n  s | sw $s2, 0x98($sp) | sw $s2, 0xb0($sp)\n  s | sw $s1, 0x94($sp) | sw $s1, 0xac($sp)\n  s | sw $s0, 0x90($sp) | sw $s0, 0xa8($sp)\n  r | lw $t8, 0x40($a0) | lw $v0, 0x40($a0)\n  r | addiu $t8, $t8, -1 | addiu $v0, $v0, -1\n  r | beq $t8, $t0, 0x82c | beq $v0, $t3, 0x878\n  r | sw $t8, 0x5c($sp) | sw $v0, 0x5c($sp)\n  r | addiu $t6, $zero, -1 | addiu $t8, $zero, -1\n  r | lw $t7, 0x64($sp) | lw $t9, 0x64($sp)\n  r | lw $v0, ($t7) | lw $v0, ($t9)\n  > |  | addiu $t9, $t9, 0x14\n  > |  | sw $t9, 0x64($sp)\n  r | lh $t4, ($v0) | lh $t6, ($v0)\n  i | addiu $t7, $t7, 0x14 | addiu $t5, $v0, 0x10\n  i | addiu $t3, $v0, 0x10 | addiu $t7, $v0, 0x4c\n  r | addiu $t4, $t4, -1 | addiu $t6, $t6, -1\n  r | beq $t4, $t6, 0x81c | beq $t6, $t8, 0x868\n  s | sw $t7, 0x64($sp) | sw $t7, 0x7c($sp)\n  i | addiu $s1, $v0, 0x4c | addiu $s1, $v0, 0x48\n  r | move $a0, $t3 | move $a0, $t5\n  i | sw $t3, 0x7c($sp) | sw $t2, 0x80($sp)\n  i | sw $t4, 0x80($sp) | sw $t3, 0x84($sp)\n  > |  | sw $t5, 0x8c($sp)\n  > |  | sw $t6, 0x90($sp)\n  i | sw $t6, 0x88($sp) | sw $t8, 0x98($sp)\n  > |  | lw $t2, 0x80($sp)\n  > |  | lw $t3, 0x84($sp)\n  ... 222 more (fast_judge.py --diff --rows all)\n\nRegister pairs (explain_regs.py):\n  $t9 where the target has $t7 (22 rows):\n  $t7 where the target has $t8 (16 rows):\n  $t2 where the target has $s7 (7 rows):\n  why not $s7: pseudo 119 conflicts with it and was allocated first (priority 0.36 > 0.33) into $s7: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  $t9 where the target has $t8 (7 rows):\n  $s4 where the target has $s5 (7 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $v0 where the target has $t8 (6 rows):\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 116 (0.10)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 116 (0.10)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $t8: block-local: local-alloc gives quantities registers in priority order and $t8 was taken or tied up in that block (also in $t8: pseudo 116 (0.10)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - v20b.c default profile: 12415 (saved in app, rev 1c76155a0aee9a3d6fa2, down from 24577)\n  - v20b.c with -G0 -mips3 -mgp32 -mfp32 -O2 -fno-strength-reduce: 1790 (down from 17595; 0 opcode, 0 stack, 0 branch target, 4 extra, 5 missing, 6 reordered, 12 operand, 38 regalloc)\n  - prove_chain.py on v14c.c (-fno-strength-reduce): 2070 -> 1855 (address_then_fence) -> 1670 (saved_int_local_reuse)\n\nFindings:\nExact fixes applied cleanly (no scaffolding): (1) s32 radius=0x100 local; (2) void *sp64 stepped by +0x14 (was s16** += 0x50), s16 sp30[3], func_80017AB8(s32); (3) s32 var_s5 (drops andi 0xff), sp4C <<= 16; (4) sign guard as plain && == 0; (5) arg0+0x40 count load before D_8005B0E4..E0=0; (6) char *var_t3 (was s16* + 0x4C -> 0x98), dropped var_t3_2/var_t4_2/f",
   "by": "manual-81fa29839e2945e7",
   "created_at": 1798377307.995397,
@@ -15743,7 +15743,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "Improved 730 -> 135 (97.9% match, rev 0430d6950100b7aa7021, 64/65 exact insns, exact $s0-$s5/$a0/$a1/frame). Decisive edits: (1) target = activeActorList before if (count != 0); (2) while (idx-- != 0) target = target->next; (3) 12-byte Vec3i struct copy at comp+0x54 = body+0x14; (4) comp+0x34 = 1 duplicated inside both if (target != NULL) and else arms (210 -> 135, no scaffolding). Remaining diff: ONLY idx ($v1 vs $v0) <-> loop-hoisted -1 ($v0 vs $v1) + missing `move $v1, $v0` after jal Rand_Range (and outer bnez offset -1 word from that insn). Proven via global.c/passes.py: `find_reg` gives idx (pseudo 74, pri 8.400, prefs {2}) $v0 unless $v0 conflicts with idx. Unfaithful `u32 Rand_Range(void);` hits score 10 only because count (reg 73) takes $v0 instead of $a0, blocking $v0 for idx (target DOES load count into $a0: `lw $a0, 0x38($s0)`). Tested ~100 clean forms (typed structs, if/else, ternary, switch, goto, inline helpers, st=comp->f34 reuse, all 4 Rand_Range prototypes, unprototyped, variadic, volatile qualifiers, while_1/do_while), all single do-while intervals (0 hits < 135), 24+ GCC 2.7.2 flags, sn-n64-272-0001/-0004/-0006 (best sn 295), and uncapped prove_chain.",
   "by": "manual-150d8cf4bb124d42",
   "created_at": 1798532918.594777,
@@ -15752,7 +15752,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:fe0ffa27aa5716452ec950597eb0f7bf9e6c94b536d8cac77a6e7217a950a7af"
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "Released with `setup.py release`, without a hand-off note.",
   "by": "manual-150d8cf4bb124d42",
   "created_at": 1798532918.712849,
@@ -15786,7 +15786,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:7e3b3e20b4525eea451f7ffa0a4a059881be29c521acc4e235e37934bcbcb1d0"
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "Verified against gcc-2.7.2-kmc source (global.c find_reg): with idx=0 in BB4 (after bnez comp->f34), idx (pseudo 74, pri 8.400) has hard_reg_conflicts={sp} only and no conflicting pseudo prefers $v0, so pass 0/1 always assigns $v0. Confirmed two ways that flip idx to $v1: (1) idx=0 before comp->f34 check conflicts with pseudo 79 (lw $v0, 0x34($s0)) and gives exact move $v1,$v0, but pulls move $v1,$zero into beqz comp, turns beqz $a0 into beql with sw $v1,0x40, and swaps $s0/$s1 (score 540); (2) s32 count with if (count > 0) keeps pseudo 80 in local-alloc ($v0), blocking $v0 for idx with exact move $v1,$v0, but emits blez instead of beqz (score 1534). Swept all valid gcc-2.7.2-kmc flags (none < 135; -O1/-fno-schedule-insns2=645, -fno-delayed-branch=745, -funroll-loops=1955, -G8=10251) and all installed GCC toolchains (gcc-2.8.1-pm=335, sn-n64-272-0001=295, -0004=1042, -0006=1092, -970404=2702, sn-n64-281=1007, gcc-2.95.1=2355, egcs-2.91.66=3872). search_rom confirms this is the only occurrence in tarzan of beqz; addu $v1,$zero,$zero; jal; nop; addu $v1,$v0,$zero.",
   "by": "manual-267d10fafcc442cc",
   "created_at": 1798533446.375069,
@@ -15794,7 +15794,7 @@
   "score_after": 135
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
   "by": "manual-267d10fafcc442cc",
   "created_at": 1798533457.652829,
@@ -15827,7 +15827,7 @@
   "score_after": 175
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "Confirmed global.c prune_preferences rule: because idx prefers $v0 (from Rand_Range) and allocno_size==1, lower-priority conflicting pseudos cannot block $v0 via regs_someone_prefers; idx only gets $v1 if hard_reg_conflicts[idx] contains $v0 (e.g., idx=0 before comp->f34 check, t1.c). Also checked t1.c with -O2 -fno-schedule-insns: score 460 (only 3 rows differ \u2014 exact $s0-$s5/$a0/$v1/$v0/move $v1,$v0, only move $v1,$zero still pulled into bnez $v0 leaving beql $a0;sw $v1,0x40). Tested ~60 additional C shapes (struct types, idx=comp->f34, idx=comp->f38, switch, goto, continue, do-while fences, two-var split, ternary, readback, f40=0 first, inline helpers, outer do-while, while variants, Rand_Range/return protos, volatiles); none < 135 faithfully. search_rom confirms only func_80241FA0 has addu $v1,$zero,$zero; jal; nop; addu $v1,$v0,$zero, and no other jal Rand_Range; nop; addu $v1,$v0 exists in tarzan.",
   "by": "manual-f0c6b3aafd6741fd",
   "created_at": 1798534415.485303,
@@ -16287,7 +16287,7 @@
   "score_after": 150
  },
  {
-  "function": "func_80204964",
+  "function": "updateSparkBurstTrigger",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped per coordinator skip list: unsplit concatenated overlay segment code_80202EB0_11DE74.",
   "by": "manual-09f3a66e153c471b",
   "created_at": 1798549256.918859,
@@ -16419,7 +16419,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:1129de8604c74e9e3d2a18be5f82edf41b4e96b21e0e73f281e2f322c22ddc11"
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Rebuilt cleanly from target asm under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2: 8309 -> 800 (97.0% match, exact 275/275 insns, 0 opcode diffs, 14 regalloc / 7 operand / 2 reordered / 3 extra / 2 missing). Key findings: (1) extern CellBspHeader * volatile cellBspHeader; reloads %lo(cellBspHeader) once; (2) SegView pointer starts at cell (fields at +0x48..+0x64) stepped by 0x38, while angle is read via ((SegView *)((u8 *)cell + i * 0x38))->angle (5635 -> 2780); (3) s32 shift = 12; emits the 4 srav sites while leaving angleCosTable shifts as literal sra 12; (4) tHi = t < 0x1000 after t<=0, tLo = t > 0 after !tHi, if (tLo & tHi) avoids sltiu folding (6370 -> 5775); (5) bestPoint.x/y/z field copy instead of struct copy removes last opcode diff (1615 -> 1130); (6) SegView *seg = (SegView *)cell hoisted above if (i < count) drops extra move $v0,$a0 (1125 -> 1015); (7) dx = closest.x - pos->x; dz = closest.z - pos->z; distSq = dx * dx + dz * dz; (1015 -> 875); (8) Actor *actor2 = actor; fixes prologue move $s0,$a1; lw $a1,0xa0($sp) (875 -> 800). Remaining wall: target assigns ($s1,$s2,$s3)=(angle,actor,negAngle) whereas KMC global.c ranks actor(0.150)>negAngle(0.101)>angle(0.097); also cellBspHeader prologue scheduling and move $t9,$s6 vs $zero.",
   "by": "manual-7a701e535b7c4051",
   "created_at": 1798556269.899383,
@@ -16428,7 +16428,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:ad21c92e70c2d3e6a5c4b9a38699ccc2da707656da75d844e4bd8acfaead9ac6"
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Released with `setup.py release`, without a hand-off note.",
   "by": "manual-7a701e535b7c4051",
   "created_at": 1798556276.561714,
@@ -16464,7 +16464,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e317e67c3e50eeb041d3f187bd3c605896012c17b3a9b7adb9730cc46c6c9755"
  },
  {
-  "function": "func_80212FA4",
+  "function": "updateChaserEnemyState",
   "text": "Matched 0 (485 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Note: s32 pad[2] accounts for 8 bytes at 0x58..0x5F (0x80 vs 0x78 frame; sp18..sp48 are Vec3i aligned to 0x10). Key controlled ablations vs 0: trackRes s16=885, speed else-if=1510, sp18 field-by-field=1315, prevPos field-by-field=585, trig->sin as angleSinTable=755, no inline distSqXZ=2440, rotY u16=400, rand add reversed=225, case9 separate var=15, distSqXZ swapped=10, no pad[2]=16.",
   "by": "manual-04c2f4b344b64d90",
   "created_at": 1798557897.862867,
@@ -16473,7 +16473,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:6398b9e67e52449777a49bb50a93451f5b905dad3daa675aa8e42bfd31ddc578"
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Handoff from tz-he-825 (800 -> 30, rev 992b9e3ef78b90eb08e4, 269/275 insns exact, 0 missing/extra/reordered/operand).\nCompiler: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2.\nDecisive steps already in saved best (t_30.c, score 30):\n1) angle = negAngle + 0x400; pushSc = angleCosTable[angle & 0xFFF]; (800->530, fixes $s1/$s2/$s3 and entire loop body).\n2) s32 i = 0; SegView *seg = (SegView *)cell; i = hit; (200->195, keeps move $t9, $s6 via GCC 2.7.2 cse2 REG_WAS_0; scaffolding to disclose if kept).\n3) cell = (BspCell *)(tbl + (relOff + 4) + *(s32 *)(off + (s32)hdr + relOff + 0x18)); with MHRSC before cell block (60->30).\nRemaining gap (6 regalloc rows only, $v0 <-> $v1 in cell lookup):\n  off (reg 84, 3 refs / 12 insns) wins $v0 over off+0x14 (reg 89, 2 refs / 2 insns) which gets $v1.\n  Target has off->$v1, off+0x14->$v0.\nKey local clue: placing shift=12 AFTER off = hdr->segTableOff extends off's live range 12->14 insns and fixes ALL 6 $v0/$v1 rows!\n  - Without actor2 (noa_MHR_S_after_off): 240 (exact $v0/$v1, only first 9 insns swap because shift=12 delayed hdr from T-15 to T-16 so cellIdx(12) launched at T-15).\n  - With actor2 AHMR (match_best.c): 30 (exact $v0/$v1, 271/275 exact, only sw $s2/move $s2 and sw $s6/move $s6 swapped).\n  - With actor2 MHRA (t_mhra.c): 120 (100% regalloc/operand exact, only sw $s2/move $s2 sits 6 lines low).\nNote: s32 *entry; in saved best is unused (removing it stays 30).\nAlready ruled out: all 120 AHMRS/MHRSC perms, all 24 inline-init orders, split-block M/H/R/S/A placements after off, comma operators, const/volatile/register qualifiers, u32/s16/void* parameter types, followTrackPath non-volatile array and isPathFlagAhead styles, prove_chain on match_best.c (252 variants) and t_30.c (300 variants).\nQueued repair request: 1798558943-f76c.",
   "by": "manual-2ccaac723db2496b",
   "created_at": 1798558963.854189,
@@ -16482,7 +16482,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d22fc6ddd1afcd073eb5ed188470cfa306aa5cd144bae1a5cad994bb3968118:ad21c92e70c2d3e6a5c4b9a38699ccc2da707656da75d844e4bd8acfaead9ac6"
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Saved best is 30 (rev 992b9e3ef78b90eb08e4, 269/275 exact, only 6 $v0/$v1 regalloc rows in cell lookup). See add_note for full breakdown of sched1 T-15/T-16 vs local-alloc live length 12->14.",
   "by": "manual-2ccaac723db2496b",
   "created_at": 1798558965.437078,
@@ -16536,7 +16536,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:2e3ad3dfa3d5d70e69efdddf36e21765be480a02f45276f0a3572ba11a9df471"
  },
  {
-  "function": "func_80211318",
+  "function": "updateWanderingChaserAi",
   "text": "Matched 58357 -> 0 (633/633 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key edits: (1) rebuilt 5-case switch from colliding overlay jump table D_8024F378 (ROM 0x137918) in target order (5,1,3,2,4); (2) count = countActiveActors(); comp->listCount = count; D_8024D668 = count; and s32 trackRes; (3) local decl order wallOut,savedPos,pushOut,outcode,worldPos; (4) moved comp->curSpeed=60 after setSequenceIndex in case 3; (5) hoisted wallRadius=0x200 before switch for the 15 wall-check calls only; (6) staged r2=Rand_Range(4)-0x39; comp->turnRate=r1-r2; to prevent GCC 2.7.2 folding a-(b-K) into (a+K)-b; (7) moved comp->counter=20 above if(comp->anim!=NULL) in case 2; (8) s32 outcode[2]; (disclosed: sphereVsRotatedBox only writes a single word at outcode, so outcode[2] is 8-byte sizing to place worldPos at 0x50($sp) instead of 0x48($sp)).",
   "by": "manual-74c5f278fa8143bc",
   "created_at": 1798564329.712697,
@@ -16721,7 +16721,7 @@
   "score_after": null
  },
  {
-  "function": "func_80164694_code_80164694",
+  "function": "readNextSequenceValue",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 830 under its own settings (the saved C: 110); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588830.023607,
@@ -16730,7 +16730,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:8acaffa39be91bcae66a0634b13f8633b7bb2a2ecf18934bc767b7ec7fc8b09e"
  },
  {
-  "function": "func_801646E0_code_801646E0",
+  "function": "fillSyncSlots",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1400 under its own settings (the saved C: 50); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588830.075287,
@@ -16739,7 +16739,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:93ba4a10c9d527bb96af3b700730991032eceaee7b0e205eecb49582ba3f0323"
  },
  {
-  "function": "func_80161600_code_80161600",
+  "function": "countActiveSlotUnits",
   "text": "Profile probe: this saved C scores 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588830.088419,
@@ -16757,7 +16757,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:655ef58669df74fed86e23a998ff6b7329f2cb60c2577700c26c2cbcfa6b6d1c"
  },
  {
-  "function": "func_801636B0_code_801636B0",
+  "function": "enterMenuScreen",
   "text": "Profile probe: this saved C scores 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588835.2958028,
@@ -16766,7 +16766,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d6da804fadcf7199a8ba5fed05575cca1178715c4d86e09067154def0ea589f8"
  },
  {
-  "function": "func_80240F44_code_80240000_E1400",
+  "function": "updateCameraTargetFromPlayer",
   "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588855.425544,
@@ -16775,7 +16775,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:7cf7634fb0c03b63711088e9a7479f9910a9ac8267b962018b4d5360e1a85a26"
  },
  {
-  "function": "func_801644F0_code_801644F0",
+  "function": "setFourThreeAspectRatio",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1230 under its own settings (the saved C: 260); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588858.701098,
@@ -16792,7 +16792,7 @@
   "score_after": null
  },
  {
-  "function": "func_80164524_code_80164524",
+  "function": "setAspectRatio16x9",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1230 under its own settings (the saved C: 260); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588869.190612,
@@ -16801,7 +16801,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:524375857f209d955d938bf170a0c67db6746b1e3eaff95c3eb5d58ffd07825c"
  },
  {
-  "function": "func_80233B8C_code_80232008",
+  "function": "easePlayerSpeedAndAdvanceNode",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), the saved C scores 960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588869.293841,
@@ -16818,7 +16818,7 @@
   "score_after": null
  },
  {
-  "function": "func_80241B24_code_80240000_E1400",
+  "function": "easeCameraYawRate",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), the saved C scores 960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588876.260535,
@@ -16836,7 +16836,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:ecb397f6ccdb24de4b32cf8a0ebc84c6d1c966ee3ed2ed86e65286940cba2e2f"
  },
  {
-  "function": "func_802338B8_code_80232008",
+  "function": "latchPlayerSideAnimStart",
   "text": "Profile probe: this saved C scores 1425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588899.277807,
@@ -17098,7 +17098,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:c0aceb8135e083a2f6e3ded7f4d16bd758acdef4f0ae608fbecf54d1c1b34616"
  },
  {
-  "function": "func_80205524",
+  "function": "updateArcBounceActor",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 23005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 26693 under its own settings (the saved C: 24602); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798589402.982477,
@@ -17445,7 +17445,7 @@
   "score_after": null
  },
  {
-  "function": "freeActorAndSlot19",
+  "function": "freeActorAndUnloadSlot19",
   "text": "[freeActorAndSlot19 before reimport: saved C]\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\nvoid unloadObjectSlot(s32); /* matched callee */\n/* Frees object slot 0x19, then frees the actor (and marks its linked actor). */ void freeActorAndSlot19(void *actor) {\n    unloadObjectSlot(0x19);\n    freeActorWithLinkedFlag(actor);\n}",
   "by": "",
   "created_at": 1798591213.249491,
@@ -17709,7 +17709,7 @@
   "score_after": null
  },
  {
-  "function": "updateTimedActor",
+  "function": "updateTrackedActorLifetime",
   "text": "[updateTimedActor before reimport: saved C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK freeActor(void *);                      /* extern */\nM2C_UNK freeActorWithLinkedFlag(void *);                      /* extern */\ns32 isActorOutOfBounds(void *);                          /* extern */\nM2C_UNK stepActorTrack();                            /* extern */\n\n/* Per-frame actor update: steps its track, advances the body timer in state 2, frees the actor when the timer ends or it leaves the level bounds. */ void updateTimedActor(void *actor) {\n    void *body;\n\n    body = M2C_FIELD(actor, void **, 0x38);\n    if (body != NULL) {\n        stepActorTrack();\n        if (M2C_FIELD(actor, u16 *, 0x48) == 2) {\n            M2C_FIELD(body, s32 *, 0x18) = (s32) (M2C_FIELD(body, s32 *, 0x18) + 0x90);\n        }\n        if (M2C_FIELD(body, s32 *, 0x18) >= 0x801) {\n            freeActorWithLinkedFlag(actor);\n        }\n    }\n    if (isActorOutOfBounds(actor) != 0) {\n        freeActor(actor);\n    }\n}\n",
   "by": "",
   "created_at": 1798591725.6982641,
@@ -18359,7 +18359,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53c45fb4a7d97cc2ebe723e34e8b53501296dd0da79fb67b73584c39176702a5"
  },
  {
-  "function": "func_80165F1C_code_80165F1C",
+  "function": "formatThreeDigits",
   "text": "Matched at score 0 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, unchanged profile). Note: prior saved best (score 20) from m2c/autopilot had bytes 1 and 2 semantically swapped (ones at [1], tens at [2]). Target asm computes $v1=tens, $a0=ones and stores sb $v1, 1($a1); sb $a0, 2($a1). True form scores 405 directly; deferring t += '0'; o += '0'; before storing achieves 0. Automated as JSON rule byte_store_pair_defer_const_add in RetroReversing/decomp-repair#8429.",
   "by": "manual-dc543b68fa514b60",
   "created_at": 1798598943.310051,
@@ -18418,7 +18418,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0d48ac04f6dee64b5b97cbe0bcd91e44304b5030dc3f990d2b59677b392baf44"
  },
  {
-  "function": "func_80165A58_code_80165A58",
+  "function": "countHudRowFlagsRow4",
   "text": "Matched 200 -> 0 with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Draft declared u8 var_a0 and wrote var_a0 = (u8)((s32)var_a0 >> 1), producing srl instead of target sra. Dropping only the (u8) cast = 200; widening only var_a0 to s32 = 200; both together = 0. Submitted clean twin shape from func_80165A2C_code_80165A2C (extern u8 hudRowState[]; bits = hudRowState[4]; for (i = 0; i < 4; i++) { count += bits & 1; bits >>= 1; }). Verified existing RetroReversing/decomp-repair PR #8436 (rules/narrow_signed_shift_local_widened.json, commit 22555754) already emits the exact 200 -> 0 fix on best.c + target.s; no duplicate PR opened.",
   "by": "manual-88bf1f0a58b54134",
   "created_at": 1798600780.968398,
@@ -18504,7 +18504,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8016431C_code_8016431C",
+  "function": "setupActiveViewports",
   "text": "Matched 280 -> 0 (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Only decisive change: replace (unsigned char *)(&updatePathSegmentProgress) + 0x88 and + 0x58 with separate extern u8 D_801684F0[] and D_801684C0[] symbols (0x80168468 + 0x88 / + 0x58). Ablations: dropping temp_s0/temp_s1 alone = 280; p+=off split alone = 280; D_801684C0 + 0x30 = 280; D_801684F0 - 0x30 = 280; separate D_ symbols keeping temp_s0/temp_s1 = 0. Queued code_symbol_offset_split extension via repair_queue.py.",
   "by": "manual-2aa1a7df9c894980",
   "created_at": 1798602240.060966,
@@ -18617,7 +18617,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:36d9d4394295d3081a596551884cbf92f95d7386a76ea535d9e9808e0800e044"
  },
  {
-  "function": "func_80233B8C_code_80232008",
+  "function": "easePlayerSpeedAndAdvanceNode",
   "text": "Matched byte-identical (960 -> 0) with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Saved best (960) was a wrong-program local minimum that deleted the else-arm comparison (leaving var_v0 uninitialized) from the raw m2c draft (1060). Folding the shared var_v0 flag into direct per-arm clamps matching neighbour func_80233C10_code_80232008 matched at 0. Existing decomp-repair rule flag_test_inline_into_arms already takes the raw draft 1060 -> 0 in one step.",
   "by": "manual-e46c695cc9c84554",
   "created_at": 1798606154.986251,
@@ -18659,7 +18659,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8015EAD4_code_8015EAD4",
+  "function": "findDialogStepIndex",
   "text": "Matched 1335 -> 0 on gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Saved best was a wrong fitted look-alike (findEntryByKey in RUGRATS IN PARIS: missing arg0, sentinel 0, stride 4, returned pointer). Rewrote from target asm as a sentinel-terminated (-1) linear search over 0x3c-byte Entry structs using an explicit pointer walk `Entry *p = D_80049A74; while (p->unk0 != -1) { if (p->unk0 == arg0 && p->unk4 == arg1) return i; p++; i++; } return -1;` (exact on first compile; indexed `for` variant scored 1185). Both callers read the s32 return value into D_800DD253. No scaffolding.",
   "by": "manual-9a1fdc8dc809429f",
   "created_at": 1798607680.212231,
@@ -18668,7 +18668,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:2163b3c0ec82af7999fa9ad2ecb2738f8be73f8ee05f1a263867c77eda143a98"
  },
  {
-  "function": "func_802412E4_code_80240008_FCDC8",
+  "function": "syncCameraChildState",
   "text": "Matched 1085 -> 0 on gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Replaced m2c nested != ladder with goto-merged store and early return with switch ((u32) val) with case 0/1/2 each storing to offset 0xC. prove_chain stopped at 660 because switch_far_case_with_default inserted a bogus case 0x63/default guard before unsigned_switch ran. Extended JSON rule nested_ne_three_case_switch_gcc with a 4th site (PR #8477) that takes m2c draft directly from 1085 -> 0.",
   "by": "manual-ebc63ca6c6f84451",
   "created_at": 1798607767.474835,
@@ -18784,7 +18784,7 @@
   "score_after": 0
  },
  {
-  "function": "func_802338B8_code_80232008",
+  "function": "latchPlayerSideAnimStart",
   "text": "Matched at score 0 under own profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Two changes from best.c (1770): (1) 12-byte Vec3 struct copy at startPlayerSideAnim+0x28 from playerNode+0x14 (1770 -> 480); (2) typed playerMeter->f10..f24 stores setting MEM_IN_STRUCT_P (mem/s) in RTL so sched1 drops ref_count 6 -> 1, hoists lw playerNode after lw playerMeter, and defers ori playerStatusFlags after sw arcTanTable+0x408 (480 -> 0; alone 1755). Extended rule base_field_store_through_offset_pointer (RetroReversing/decomp-repair#8491, merged) to match &SYM and byte-scaled casts like (unsigned char *)(&SYM) + K, enabling base_field_store_through_offset_pointer (1770 -> 1770) -> m2c_field_word_triple_copy (1770 -> 480) -> field_macro_member_access (480 -> 0). Note: the 950 -O1 closer attempt was a red herring (__repair_words2 on offsets +4/+8 only).",
   "by": "manual-7ea37d1f6c1a4601",
   "created_at": 1798609373.00886,
@@ -18872,7 +18872,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0389834e089b5458dc5ef7a274b9c80d1185e74ce7707e3609950fdb4b3fa22a"
  },
  {
-  "function": "func_8016169C_code_8016169C",
+  "function": "updateBonusMenuState",
   "text": "Matched 3185 -> 0 (412 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Key fixes: (1) Call signatures verified against target asm: drop extra args on func_80162FB8() and func_801614E0(); add &animSceneEntry on fadeOutDialogScene, 0 on func_8016274C, and (0, &sp10, &sp14) on func_8015CC30. (2) Move D_8016DC38 = 1 after fadeOutDialogScene(&animSceneEntry) (without: 60). (3) Drop unused pad[2] (with: 6). (4) Collapse temp_v0_5 = D_8016DC40 - 1; if (((D_8016DC40 == 0) || (D_8016DC40 = temp_v0_5, (temp_v0_5 == 0))) && ...) to --D_8016DC40 (without: 15). (5) Inline m2c cross-jump gotos block_64 (4590->4030), block_67 (4030->540), block_49 (540->50), and early guard var_v0/block_48 (50->0).",
   "by": "manual-6762b4f49eb548cc",
   "created_at": 1798615835.454703,
@@ -18962,7 +18962,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0988fe6bf1458d6c9746f1f695e2cfc1af815a46542bce3d1bb594cdf8239d6f"
  },
  {
-  "function": "func_80241A9C_code_80240000_122360",
+  "function": "updateTrackChaseActor",
   "text": "Matched at score 0 (499/499 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, 7988 -> 3890 -> 1835 -> 1035 -> 735 -> 695 -> 340 -> 210 -> 190 -> 135 -> 105 -> 100 -> 90 -> 60 -> 40 -> 20 -> 10 -> 0).\nKey fixes: (1) Vec3 out-params for steerAroundNearbyActors (frame -0x40 -> -0x60); (2) playSfxAt inside switch 1 cases in order 1,3,5,4,2,6 (fixes jtbl_802460D8); (3) dropped 2 extra m2c args on func_8016DB90(actor, 0xE) (kept arg 2 on func_8015C864(actor, 2) which target passes); (4) split D_80246254 > 0x2000 || D_80246254 < 0x500 into if/else if (prevents KMC range-merge into addiu -0x500; sltiu 0x1b01); (5) moved case 10 distSq2 before y<-0x200 check; (6) moved isTouchingPlayer tail inside cases 8/11/9 so switch default jumps to epilogue; (7) setSequenceIndex(seq,1) before comp->state=10 in case 11; (8) speed=0 initialized before if (actor->active); (9) reused dist across case 8 track==7, track==11, and push block, staged anchor->pos.x into distSq in case 10 and reused dx for distSq2.\nScaffolding note: case 8 if (dy < 0x1F4) / if (dist < 0x100) uses 3 nested do { ... } while (0); wrappers to raise loop_depth for KMC global.c/local-alloc.c priority (dx=$s1, dz=$s0, angle=$s2 above ent=$s3, dy=$s4, comp=$s5, actor=$s6, seq=$s7, track=$fp, push=$v1 vs sin=$a0).",
   "by": "manual-3863879b43bb41c1",
   "created_at": 1798624896.099168,
@@ -19015,7 +19015,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:8cd661fe55e8d5fd67d97c35543f84de30a1100f9c1d6260d92be79eb2c99c8f"
  },
  {
-  "function": "func_80240C18_code_80240008_FCDC8",
+  "function": "updateSphereZoneEnemy",
   "text": "Best score 119 (99.7% match, down from saved best 18653, rev dfb94cb6bce08cba3d1e, 435/435 insns, 0 missing, 0 extra, 0 opcode, 0 operand).\nCompiler verified: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (checked -O1/-O3/-g1/-g2/-g3, -fno-schedule-insns/2, -fno-delayed-branch, -fno-cse-follow-jumps/skip-blocks, -fno-strength-reduce, -fno-peephole, -fno-caller-saves, -fno-thread-jumps, -fvolatile, -fvolatile-global, -fno-omit-frame-pointer, -funroll-loops, -fshort-enums, -ffast-math, -funsigned-char/bitfields, sn-n64-272-0001/0004/0006/970404, gcc-2.8.1-pm).\nSemantic fixes vs old saved best (18653): case 0 compares body->x/y (not swapped 0xC/0x18); case 1 clamps comp2->m20 > comp2->m2C (not <); recordHitScore takes 2 args (arg0, 8).\nKey matches recovered:\n- case 0, case 1, hit_b, check_a, ALL of case 2 (incl. lh $a3/addiu $a3/andi $a0, negu $v0/andi $a3, sh $a3 delay placement), and case 6 preamble are 100% exact (0 diffs).\n- 209->184: reuse s32 rr across both & 0xFFF masks (rr = body->yaw; rr += 0x400; angle = rr & 0xFFF; ... idx = -angle2; rr = idx & 0xFFF;). Queued as repair 1798629207-80e1.\n- 184->129: val = angleSinTable[idx * 2]; val = -(comp2->m10 * val); in case 6 else arm. Landed as RetroReversing/decomp-repair#8601 (rules/negated_product_load_dest.json).\n- 129->119: in case 6 arm1, vz = comp2->m10; val = angleSinTable[idx * 2]; val = -(vz * val); vz *= angleCosTable[idx].cos;.\nExact remaining wall (25 rows: 14 stack, 9 register, 2 reordered):\n1) Stack frame (14 rows): target -0x48 (pos[3] at 0x10($sp), 16B unused at 0x20..0x2F($sp)), ours -0x38. Diagnostic s32 pos2[3] drops only those 14 stack rows (119->105), 0 insn/reg/order change. Not added as a fake unused pad (though other matched tarzan files like updateSwingingActor.c / updateSparkEmitter.c carry 16B pads).\n2) case 6 jump2/sched2 wall (9 register rows + 2 reordered): writing `val *= vz; val = -val;` in arm1 matches ALL 16+16 insns and registers of both arm1 and arm2 (`lw $v1, 0x10($s0)`, `lh $a0, angleSinTable`, `mult $v1, $a0; mflo $a0`, `lh $v0, angleCosTable`, `mult $v1, $v0; mflo $v1`, `negu $a0, $a0`), but in gcc-2.7.2-kmc-source/toplev.c sched2 (line 3117) runs before jump2 (line 3142, cross_jump=1, minimum=1), pushing `negu $a0, $a0` to the end of both arms so jump2 cross-jumps them (score 1784). Target keeps both arms unmerged (`mflo $v1; nop; nop; j L; negu $a0, $a0` vs `mflo $v1; negu $a0, $a0`). With current arm1 (`val = -(vz * val)`), `vz` conflicts with `$v1` and lands in `$a1`, causing `REG_DEP_ANTI` that pushes `sra $a1, $a0, 0xc` below `lw $v1, 0x1c($s1)`.",
   "by": "manual-c8653536f95c47f3",
   "created_at": 1798629224.216621,
@@ -19066,7 +19066,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:b2158b09ca9ee8223b02170c612cf253642da91db3ce6073837069e58fa7e6cb"
  },
  {
-  "function": "func_8020F090",
+  "function": "pushOutOfNearestWall",
   "text": "Wall-breaking pass (tz-wall-5) verified exact GCC 2.7.2 KMC compiler mechanics from gcc-2.7.2-kmc-source (sched.c, local-alloc.c) and confirmed both score-30 seeds are blocked by a single sched1/local-alloc trade-off:\n1. local-alloc.c:1598 qty_compare_1: off (3 refs / 12 insns in t_30.c) ties off+0x14 (2 refs / 2 insns) at pri=10000 and wins $v0 by lower qty number. Placing shift=12 after off=hdr->segTableOff extends off life 12->14, dropping pri(off) below 10000 so off+0x14 wins $v0 and off gets $v1 (fixes all 6 $v0/$v1 rows; dbranch moves li $s4,12 into beqz $a0 slot).\n2. sched.c:2385/2469 rank_for_schedule + birthing_insn_p (reg_n_sets == 1 -> LAUNCH_PRIORITY 0x7f000001):\n   - t_30.c (no actor2, S before off): exact prologue (269/275), wrong $v0/$v1 (30).\n   - noa_S (no actor2, S after off): exact $v0/$v1 + M/H/R/S, but off shifts T-12->T-13 which pushes hdr T-15->T-16 behind cellIdx (240).\n   - ahmr_u (actor2 used, AHMR, S after off): actor2 occupies T-15 (LAUNCH_PRIORITY) fixing hdr/cellIdx and all 6 $v0/$v1 rows (271/275 exact), but swaps sw $s2/move $s2 (actor2, priority 0x7f000001 -> T-15) with sw $s6/move $s6 (hit=0, reg_n_sets==2, priority 1 -> T-20) (30).\n3. Matched sibling comparison: pushOutOfCellWall (code_80240000_122360), followTrackPath, findCellEntry, findBoundsEntryAtPoint confirm the same cellBspHeader lookup idiom (double volatile load); func_8020F090 is the first function in code_80240000_1285A0 (0x80240000, no predecessor).\n4. Newly ruled out beyond prior handoff:\n   - Toolchains: sn-n64-272-0001 (250), -0001-as0004 (250), -0004 (887), -0006 (5388), -970404 (5640), sn-n64-281 (6429), gcc-2.8.1-pm (8730), gcc-egcs-2.91.66 (11792), gcc-2.95.1-n64 (14970).\n   - KMC flags via cc1: all 44 flags (-g/-g1/-g2/-g3, -fno-schedule-insns/-2, -fno-expensive-optimizations, -fno-strength-reduce, -fno-rerun-cse-after-loop, -fforce-addr, -fno-delayed-branch, -O1/-O3, -G8, -mips2/-mips1, -mcpu=r4000, -mmemcpy, -mabicalls, etc.).\n   - Valid M/H/R/S/hdr/off permutations (no actor2), AHMR/MHR/HMR/RHM interleaved with hdr/off/rel/tbl/cell.\n   - pos2/out2/rad2/idx2 (without actor2) on noa_S; actor2 posX/posZ-only; actor2+out2; double actor copy; return 1/0 & early-return; M/R/S/actor2 inside if(cell!=NULL); do{}while(0) barriers around every prologue/cell stmt (t_30 & ahmr_u); 102 qualifier/type/cell-reassociation/inline-helper variants (const/register/volatile/unsigned, static inline getCell/lookupCell/getHdr/idActor/zeroHit/getShift, TrigEntry). Best remains 30.",
   "by": "manual-2e9abfb2d3c543d5",
   "created_at": 1798632351.31701,
@@ -19098,7 +19098,7 @@
   "score_after": 60
  },
  {
-  "function": "func_80240C18_code_80240008_FCDC8",
+  "function": "updateSphereZoneEnemy",
   "text": "MATCHED 0 (rev b8704d1d22ced75a4808, case_id 296352745264, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Progression: 119 -> 89 (do { val *= vz; val = -val; } while (0); blocked sched2 sinking negu past angleCosTable so jump2 stopped merging arm1/arm2 while dbr pulled negu into j delay slot) -> 79 (do { angle2 = val >> 12; vz = -vz; dz = vz >> 12; } while (0);) -> 19 (vx = body->x; r = body->z; do { vx += angle2; r += dz; } while (0); body->x = vx; body->z = r;) -> 5 (unused s32 pos2[3]; for -0x48 frame, matching updateSwingingActor int pad[4]) -> 0 (s32 p = val; val = vz * p; val = -val; stops expand_mult swapping target==op1, fixing mult $a0,$v1 -> mult $v1,$a0). Scaffolding disclosure: uses unused s32 pos2[3] 16B stack pad and three do { ... } while (0) sched2 barriers (all semantically faithful, no wrong stores/dead blocks/volatile/asm).",
   "by": "manual-a9db90ad5dd34aa3",
   "created_at": 1798633862.221904,
@@ -19107,7 +19107,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:2f75ce5bb92865f8c0f8ea2cd8322d83d54b285d422bcbc792186858aaf4dc11"
  },
  {
-  "function": "func_80241FA0_code_80240000_1285A0",
+  "function": "pickRandomWanderTarget",
   "text": "Hand-off of func_80241FA0_code_80240000_1285A0: best 135 (9 differing rows) in /tmp/dd-tz-wall-11/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $v1, $zero | move $v0, $zero\n  < | move $v1, $v0 | \n  r | sw $v1, 0x40($s0) | sw $v0, 0x40($s0)\n  r | addiu $v1, $v1, -1 | addiu $v0, $v0, -1\n  r | beq $v1, $s5, 0xa0 | beq $v0, $s5, 0x9c\n  r | addiu $v0, $zero, -1 | addiu $v1, $zero, -1\n  r | addiu $v1, $v1, -1 | addiu $v0, $v0, -1\n  r | bne $v1, $v0, 0x90 | bne $v0, $v1, 0x8c\n  | | bnez $s2, 0x3c [bytes 1640ffd9] | bnez $s2, 0x3c [bytes 1640ffda]\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (6 rows):\n  why not $v1: its own copy preference for $v0 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  cause: call-result copy: insn 54 takes a copy of the result ($v0) of the call to Rand_Range (insn 52), C line 14.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 80 (1.25)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: pseudo 74 conflicts with it and was allocated first (priority 8.40 > 1.25) into $v0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n  cause: call-result copy: insn 54 takes a copy of the result ($v0) of the call to Rand_Range (insn 52), C line 14.\n\nTried (approach: score):\n  - t1_dw.c (idx=0 before f34 + do-while around idx=0 and count=f38): 460 (ALL regs $s0-$s5/$a0/$a1/$v0/$v1 and move $v1,$v0 exact; only reorg.c pulls move $v1,$zero across NOTE_INSN_LOOP_END into bnez $v0 slot, turning beqz $a0 into beql+sw)\n  - t1_dw_f40.c (t1_dw + store f40=0 before branch): 270 (still pulls move $v1,$zero into bnez $v0)\n  - proto_u64_rand (unfaithful, NOT submitted): 100 (DImode lo=$v1 gives exact regalloc minus move $v1,$v0)\n  - 130+ C variants (union/struct idx, register hints, narrow idx/count, switch, goto, inline helpers, volatile, stmt-exprs, loop shapes, dup arms, neg1 local, f34 double check): none < 135 faithful\n  - 26 gcc-2.7.2-kmc flags on best.c and t1.c (-mcpu=r4000, -mips2, -O3, -mno-gpopt, -fno-*): none < 135 / < 460\n  - sn-n64-272-0001-as0004 (295/560), gcc-2.8.1-pm-sn-as (335/655); 0 overrides in unit code_80240000_1285A0 (112/114 matched)\n\nFindings:\ngcc-2.7.2-kmc catch-22 verified in global.c/reorg.c source: (A) idx=0 after bnez $v0 -> idx (reg 74, pri 8.400) has hard_reg_conflicts={$sp} only and copy-prefers $v0, prune_preferences cannot block $v0 via lower-pri -1 (reg 80, pri 1.250) with allocno_size==1, so idx gets $v0 and move $v0,$v0 is deleted (best.c 135). (B) idx=0 before bnez $v0 -> conflicts with local-alloc reg 79 (lw $v0, 0x34($s0)), flips idx->$v1 / -1->$v0 / exact move $v1,$v0, and t1_dw.c gives exact $s0-$s5/$a0/$a1, but reorg.c fill_simple_delay_slots always pulls move $v1,$zero across NOTE_INSN_LOOP_END into bnez $v0 slot, turning beqz $a0 into beql+sw (460). Worth revisiting against another KMC 2.7.2 build if available.",
   "by": "manual-b39192c135664ff5",
   "created_at": 1798634371.276603,
@@ -19182,7 +19182,7 @@
   "score_after": null
  },
  {
-  "function": "func_8024269C_code_80240000_13E820",
+  "function": "snapCameraTargetToPlayer",
   "text": "Matched with do { ... } while (0); scoping wrapper inside the NULL guard (guarded_body_scope), which flips local-alloc birth order of playerNode ($a0) and initCyclingChildActorAlt+0x38 ($v1) to match target (40 -> 0). Semantically identical.",
   "by": "manual-c0887835c5bb4112",
   "created_at": 1798654526.181886,
@@ -19190,7 +19190,7 @@
   "score_after": null
  },
  {
-  "function": "func_802429EC_code_80240000_13E820",
+  "function": "enterPlayerAnimState2",
   "text": "Matched with static inline setAnim + OffsetRecord0 setupSpawnedChild (offset_record_globals: 124 -> 4) + inferred_frame_reservation char __repair_stack_padding[8] (4 -> 0). Original function likely had an unused 8-byte local or inlined local keeping frame at 0x20.",
   "by": "manual-c0887835c5bb4112",
   "created_at": 1798654537.265467,
@@ -19198,7 +19198,7 @@
   "score_after": null
  },
  {
-  "function": "func_80240000_code_80240000_142EF0",
+  "function": "pushOutOfTrackColliders",
   "text": "Saved 3837 (86.0% match, exact 276/276 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). All struct layouts and logic verified against target asm. Remaining blockers: (1) loop.c combine_givs picks addiu $s0, $s3, 0x10 (verts[2].x) instead of target 0x16 (verts[2].pad) \u2014 target has no 0($s0) access so s0=s3+0x16 may be a KMC/source-specific biv/giv difference; (2) spill slot order in target is 0x44=sub, 0x4C=i, 0x54=slot, 0x5C=j, 0x64=hit vs ours reversed (0x44=hit, 0x64=sub); (3) prologue hoists addiu $s1, $zero, -1 before ra/s7..s2 saves. Key steps that worked: while ((k = run[1]) != 0xFF), do { run += 2; } while (0) (boosted run into $s7, sub spilled, arg2->$fp, frame -0x90), savedPos after ptr setup, do { hit = 1; } while (0). Tested SN 2.7.2 (8422) and -fno-strength-reduce/-O1/-O3 (all worse/same).",
   "by": "manual-8eddf2e4013e42c9",
   "created_at": 1798655555.621336,
@@ -19207,7 +19207,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:f95dd5e4bb10851bc8b1b87bed4a41137677a820268f55997a2da4a6cb7e0c6a"
  },
  {
-  "function": "func_80240000_code_80240000_142EF0",
+  "function": "pushOutOfTrackColliders",
   "text": "Saved 3837 (86.0%, exact 276/276 insns); stalled on loop.c combine_givs picking 0x10 vs target 0x16 (no 0($s0) read in target) and reversed spill slot order (0x44=sub..0x64=hit vs 0x44=hit..0x64=sub). Tested decl orders, loop shapes, bitfield flags, SN 2.7.2 (8422), -fno-strength-reduce/-O1/-O3. Moving on to func 5.",
   "by": "manual-8eddf2e4013e42c9",
   "created_at": 1798655569.621674,
@@ -19216,7 +19216,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:f95dd5e4bb10851bc8b1b87bed4a41137677a820268f55997a2da4a6cb7e0c6a"
  },
  {
-  "function": "func_8024172C_code_80240000_142EF0",
+  "function": "applyCameraBlockAnchorOffset",
   "text": "Got to score 50 (only 2 regalloc / 4 operand rows: lw $v1,0x10($a2) and lw $v0,0x8($a2) swapped in final pos.y/pos.z/pos.x subtract). Changing pos order to y/x/z fixes those 6 rows exactly but flips $a1/$a2 for comp->unk10 and comp->unkC/playerAnchorNode (score 105). Used inline angleSin/angleCos(s32) for lh reload twice, Vec3i locals, s32 pad[6] for 0x50 frame. Releasing/moving on to finish remaining overlay functions.",
   "by": "manual-b4b5d4f2ba3f4839",
   "created_at": 1798655791.542767,
@@ -19225,7 +19225,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:bc11879f051281cbe4a9d57a8f2043fd043b1ca38ed48b780465d2992c8dc7ab"
  },
  {
-  "function": "func_8024172C_code_80240000_142EF0",
+  "function": "applyCameraBlockAnchorOffset",
   "text": "Saved score 50 (2 regalloc / 4 operand rows: lw/sw $v1 0x10($a2) vs 8($a2) swapped with $v0). Target needs local-alloc to put pos.x in $v0 and pos.z in $v1 while keeping $a1/$a2 for comp->unkC/comp->unk10. Releasing cleanly to finish remaining functions in batch.",
   "by": "manual-b4b5d4f2ba3f4839",
   "created_at": 1798655820.710022,
@@ -19250,5 +19250,48 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:d1d5fae65891795ff61878ec985569bad3119f38b3680869c749a5ddd95b2adb"
+ },
+ {
+  "function": "updateRaceTimerBonus",
+  "text": "Down to score 15 (3 register rows: srl $a0,$v0,4 vs srl $a2,$v0,4 for t0=raw>>4). Exact instructions match updateTimerHud BCD idiom. Releasing temporarily to finish remaining batch functions.",
+  "by": "manual-f7d61137ed5d4c56",
+  "created_at": 1798657898.120142,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:04c5c4de9431a348f3f52ade3466b7d6e5dd77e61d6b62430b24d86c190edca0"
+ },
+ {
+  "function": "updateRaceTimerBonus",
+  "text": "score 15 saved; 3 register rows left (t0=raw>>4 wants $a0 instead of $a2)",
+  "by": "manual-f7d61137ed5d4c56",
+  "created_at": 1798657907.3475451,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:04c5c4de9431a348f3f52ade3466b7d6e5dd77e61d6b62430b24d86c190edca0"
+ },
+ {
+  "function": "pushOutOfTrackColliders",
+  "text": "Matched 3837 -> 0 (276/276 insns, byte-identical, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Steps: (1) Spill-slot decl order SubEntry *sub; s32 i; OuterSlot *slot; s32 j; s32 hit; (3837 -> 3790, fixes all 7 stack slot rows: 0x44=sub, 0x4c=i, 0x54=slot, 0x5c=j, 0x64=hit). (2) Parenthesize run = (u8 *)obj + (obj->unk10 + 0x10); (3790 -> 3250, -540). (3) Pre-decrement countdown loops matching sibling probeGroundDistance: for (i = arg0->count; --i != -1; ), for (j = item->count; --j != -1; ), while (--k != -1), dropping s32 neg1 = -1 (3250 -> 3005, -245). (4) Drop do { run += 2; } while (0); -> run += 2; (3005 -> 2865, -140). (5) Offset temporaries o2/o1/o3 matching sibling func_80005188 (2865 -> 2840, -25). (6) Add distSq = -1; matching probeGroundDistance/func_80005188 (2840 -> 2535, -305, fixes prologue sw $s1,0x6c($sp); addiu $s1,$zero,-1; sw $ra..$s2 \u2014 all first 105 insns exact). (7) Add s32 maxDist = pad * pad; and distSq <= maxDist (2535 -> 2420 clean, 115 -> 0 with step 8, fixes ori $a3,$zero,0x9c40 and all 23 $a3<->$t0 reload rows). (8) Scaffolding disclosed: dead read distSq = verts[2].pad; immediately overwritten by distSq = func_800049E0(&localPos, verts); (deleted by flow.c, emits 0 insns, forces loop.c combine_givs to base $s0 on $s3 + 0x16, matching sibling func_80005188 which really checks verts[2].pad flags 0x400/0x200 at the loop tail), plus the existing do { hit = 1; } while (0); sched2 barrier (without it: 270).",
+  "by": "manual-5249ccfecea540ad",
+  "created_at": 1798658069.595487,
+  "score_before": 3837,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:f95dd5e4bb10851bc8b1b87bed4a41137677a820268f55997a2da4a6cb7e0c6a"
+ },
+ {
+  "function": "func_802430B4_code_80240000_142EF0",
+  "text": "tz-ov-15 deep dump analysis (score 10, 184/184 exact insns, 56/56 exact frame, only 2 regalloc rows: addu $t0,$v0,$v1 / addu $t1,$t1,$t0 vs $v0). Root cause isolated in gcc-2.7.2-kmc-source/sched.c (lines 2469-2546): in forward order target packs f_pack -> s_pack -> m_pack ($t0, $t1, $a3), and $t0 appears NOWHERE else in the target binary (lines 0..192 verified). In v_no_t_b2 (`s += ((b2 >> 4) * 10) + (b2 & 0xF);`), b2_add IS exact ($v0), but t (f_pack) has reg_n_sets[t] == 1 so birthing_insn_p() boosts f_pack to priority 0x7f000001; backwards sched emits s_pack -> m_pack -> f_pack (score 130, swapping f/m and rotating r1/r2/t). Giving f_pack var X a second set (reg_n_sets[X] >= 2) clears birthing_insn_p() so all three tie at priority 10 and emit exact f_pack -> s_pack -> m_pack, matching all 184 insns \u2014 EXCEPT global.c gives X hard reg $t0 everywhere (since X conflicts with $v0..$a3 = 2..7 in f_pack). Found 7 distinct score-10 shapes, each shifting the 2 $t0 rows to X other set: (1) best.c: b2_add=t; (2) b1_add=t; (3) pos.y=t; (4) pack=t; (5) r1=raw>>8 with f_pack=r1,s_pack=s,m_pack=r2; (6) r1=raw&0xFF with f_pack=r1,s_pack=s,m_pack=r2; (7) node38_copy_v=t. Also tested d800dd24c=t (15), f/s/m/b2_tens=t (15), c20/dx/dz/raw/t1/t2/b1/b2/bonus (25-540), all 6x6 pack statement/term perms, all {t,f,s,m,r1,r2} pack-var combos, all integer widths (s8/u8/s16/u16/s32/u32), unions, static inlines (from_bcd/to_bcd/pack_bcd/add_bcd), explicit q/r mod, volatile globals, outer-scope digit (matching updateTimerHud), call-result copies (125: cse folds away), do-while scopes, prove_chain (capped 200/684, stalled at 10), sn-n64-272-0001/0004/0006 (185/1110/2650), and KMC flags (-fno-schedule-insns/2, -fno-expensive-optimizations, -fstrength-reduce, -frerun-cse-after-loop, -fomit-frame-pointer, -mcpu=r4000, -g). Remaining wall: needs a source shape where reg_n_sets[f_pack] >= 2 at sched without emitting $t0 elsewhere (either a post-sched-eliminated second set of t, or a minor difference between retail KMC 2.7.2 and the reconstructed gcc-2.7.2-kmc sched/alloc).",
+  "by": "manual-427707722761404a",
+  "created_at": 1798660034.738972,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_802430B4_code_80240000_142EF0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best remains at score 10 (184/184 exact insns, 2 regalloc rows). Root cause documented in note via sched.c birthing_insn_p() vs global.c $t0 conflict; releasing after exhaustive C and pass-dump investigation.",
+  "by": "manual-427707722761404a",
+  "created_at": 1798660035.38961,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

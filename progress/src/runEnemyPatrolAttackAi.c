@@ -12,7 +12,7 @@ M2C_UNK func_801662F8_code_8015C000(void *, u16);
 M2C_UNK func_8016DB90_code_8015C000(void *, M2C_UNK);
 s32 func_80172110_code_8015C000(void *);
 typedef struct { s32 count; s32 offsets[1]; } TableA7A8; extern TableA7A8 * volatile trackPathTable;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern void *contactActor;
 
 typedef struct {
@@ -104,7 +104,7 @@ void runEnemyPatrolAttackAi(void *actor) {
 
     enemy = ((ActorCore *) actor)->enemyState;
     if (enemy != NULL) {
-        if (probeMode == 0xD) {
+        if (selectedEntryIndex == 0xD) {
             if (func_80165B40_code_8015C000(enemy, 0x258) != 0) {
                 enemy->flags &= 0x7FFF;
             } else {

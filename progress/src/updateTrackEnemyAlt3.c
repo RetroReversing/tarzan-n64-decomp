@@ -23,7 +23,7 @@ s32 isActorOutOfBounds(void *);
 void *playSfxAt(s32, void **, void *);
 void setSequenceIndex(void *, s32);
 s16 stepActorTrack(void *);
-s32 func_80163F64_code_8015C000(void *);
+s32 checkActorHitBoxes(void *);
 s32 func_8016644C_code_8015C000(void *, void *, s16);
 void func_80166568_code_8015C000(void *, void *, s32, s32);
 s32 func_80167498_code_8015C000(void *, s32);
@@ -71,7 +71,7 @@ void updateTrackEnemyAlt3(void *enemy) {
                 contactActor = track;
             }
 
-            if (func_80163F64_code_8015C000(enemy) != 0 && func_80167498_code_8015C000(enemy, cameraActor) == 0) {
+            if (checkActorHitBoxes(enemy) != 0 && func_80167498_code_8015C000(enemy, cameraActor) == 0) {
                 attackReady = 1;
             } else {
                 attackReady = 0;

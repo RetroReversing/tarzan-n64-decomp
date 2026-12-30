@@ -35,9 +35,9 @@ extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
 extern u8 dmaReplyQueue[];
 extern u8 followPathAt[];
-extern s32 hudRowState;
-extern s8 probeMode;
-extern s32 startupConfigVariant;
+extern s32 hudRowFlags;
+extern s8 selectedEntryIndex;
+extern s32 displayConfigVariant;
 
 /* Starts a dialog scene: when bonusTickCounter selects a step entry, copies its probe mode and
  * row state, resets the render and view state, picks the viewport, then plays the step's dialog
@@ -50,12 +50,12 @@ void setupDialogScene(void) {
     step = NULL;
     if (bonusTickCounter >= 0) {
         step = (unsigned char *)(&dialogStepTable) + (bonusTickCounter * 0x3C);
-        probeMode = (s8) M2C_FIELD(step, s32 *, 0);
+        selectedEntryIndex = (s8) M2C_FIELD(step, s32 *, 0);
         rowState = M2C_FIELD(step, s32 *, 4);
         if (rowState != -1) {
-            hudRowState = rowState;
+            hudRowFlags = rowState;
         } else {
-            hudRowState = 0;
+            hudRowFlags = 0;
         }
     }
     dialogInputFlags = 0;
@@ -64,7 +64,7 @@ void setupDialogScene(void) {
     resetViewGlobals();
     noopViewHook();
     viewport = &viewportDefault;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         viewport = &viewportAlt;
     }
     setActiveViewport(viewport);

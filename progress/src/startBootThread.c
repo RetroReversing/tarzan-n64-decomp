@@ -18,13 +18,13 @@ M2C_UNK osCreateViManager(M2C_UNK);                 /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK *, M2C_UNK);         /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
 extern M2C_UNK bootOsThread;
-extern M2C_UNK D_80068760;
+extern M2C_UNK bootSystemThreadStack;
 extern M2C_UNK bootSystemThreadBlock;
 extern M2C_UNK bootSystem;
 
 /* Starts the boot thread from main: creates the VI manager, creates and starts the boot thread with the given argument, lowers the idle thread's priority, then spins forever. */ void startBootThread(s32 threadArg) {
     osCreateViManager(0xFE);
-    osCreateThread(&bootSystemThreadBlock, 3, &bootSystem, threadArg, &D_80068760, 0xA);
+    osCreateThread(&bootSystemThreadBlock, 3, &bootSystem, threadArg, &bootSystemThreadStack, 0xA);
     osStartThread(&bootSystemThreadBlock);
     osSetThreadPri(&bootOsThread, 0);
 loop_1:

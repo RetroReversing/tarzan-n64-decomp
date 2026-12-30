@@ -114,10 +114,10 @@ extern s32 drawTagDefault;
 extern s32 drawTagAltPass;
 extern s32 drawOutBuf;
 extern s32 D_800E2050;
-extern s16 D_800E20FE;
+extern s16 drawUCoord;
 extern s16 D_800E2102;
 extern u8 *drawLastTexAddr[];
-extern u8 *D_800E1834;
+extern u8 *drawLastTlutAddr;
 extern s32 drawStateKey[];
 extern u32 drawCachedPrimColor[];
 extern s32 drawLastCombineMode;
@@ -289,7 +289,7 @@ ready:
             if (arg2 != drawStateKey[0]) {
                 drawStateKey[0] = arg2;
                 drawLastTexAddr[0] = (u8 *)-1;
-                D_800E1834 = (u8 *)-1;
+                drawLastTlutAddr = (u8 *)-1;
                 drawLastCombineMode = -1;
                 drawCachedRenderMode[0] = -1;
                 drawCachedTexWrap[0] = -1;
@@ -301,7 +301,7 @@ ready:
             {
                 DrawEntry *e;
                 {
-                    s16 u = D_800E20FE;
+                    s16 u = drawUCoord;
                     s16 v = D_800E2102;
                     drawEntryWritePtr->dlPtr = gfx;
                     drawEntryWritePtr->srcName = dlTag;
@@ -416,14 +416,14 @@ case0_body:
                 case 4: {
                     u32 *pe = (u32 *)(palBase + (*cmdPtr++ << 2));
                     u8 *palAddr = (u8 *)pe + *pe;
-                    if (palAddr != D_800E1834) {
+                    if (palAddr != drawLastTlutAddr) {
                         u32 nColors;
                         u32 halfDiff;
                         if ((cmd & 0xF) == 4) {
                             nColors = 0x100;
                             goto load_tlut;
                         }
-                        halfDiff = (u32)(palAddr - D_800E1834) >> 1;
+                        halfDiff = (u32)(palAddr - drawLastTlutAddr) >> 1;
                         nColors = 0x10;
                         if (halfDiff >= 0x100U) {
 load_tlut:
@@ -449,7 +449,7 @@ load_tlut:
                                     g4->w1 = 0;
                                 }
                             }
-                            D_800E1834 = palAddr;
+                            drawLastTlutAddr = palAddr;
                         } else {
                             u32 cur = (drawLastTlutCmd->w1 >> 14) & 0x3FF;
                             if (cur < halfDiff) {
@@ -458,7 +458,7 @@ load_tlut:
                         }
                     }
                     texFmt = 2;
-                    tlutSlot = (u32)(palAddr - D_800E1834) >> 5;
+                    tlutSlot = (u32)(palAddr - drawLastTlutAddr) >> 5;
                     if (tlutSlot >= 0x10U) {
                         tlutSlot = 0;
                     }
@@ -734,7 +734,7 @@ flush_mid:
         g->w1 = 0;
     }
     drawStateKey[0] = (drawStateKey[0] & 0x0FFFFFFF) | 0x40000000;
-    appendDrawEntry(gfx, &drawTagDefault, mtxIdx, drawStateKey[0], D_800E20FE, D_800E2102, depth);
+    appendDrawEntry(gfx, &drawTagDefault, mtxIdx, drawStateKey[0], drawUCoord, D_800E2102, depth);
     cullState = 1;
     otherState = 0x40;
     passFlag = 0;
@@ -744,7 +744,7 @@ flush_mid:
     drawCachedRenderMode[0] = texFmt;
     drawLastCombineMode = texFmt;
     drawLastTexAddr[0] = (u8 *)texFmt;
-    D_800E1834 = (u8 *)texFmt;
+    drawLastTlutAddr = (u8 *)texFmt;
     drawLastTlutCmd = NULL;
     drawCachedPrimColor[0] = 0;
     goto case0_body;

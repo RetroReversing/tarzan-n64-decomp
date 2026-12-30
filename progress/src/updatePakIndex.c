@@ -12,11 +12,11 @@ extern s32 pakEntryIndex;
 extern char pakSlotInfo[];
 extern s8 pakSlot;
 extern s8 pakProbeFailed;
-extern s32 D_80069A40;
-extern s32 D_80069A44;
+extern s32 pakMaxNoteCount;
+extern s32 pakUsedNoteCount;
 extern s32 pakFreeBytes;
 extern s8 pakFreeBlocks;
-extern char D_80069A50[];
+extern char pakNoteTable[];
 extern u8 sPakNoteGameId[];
 extern u8 sPakNoteCompanyCode[];
 extern u8 D_80069A5E[];
@@ -52,7 +52,7 @@ s32 updatePakIndex(void) {
             } else if (pakResult != 0) {
                 pakIndexState = 7;
             } else {
-                queuePakCommand(3, (s32)((pakSlot * 0x68) + pakSlotInfo), (s32)&D_80069A40, (s32)&D_80069A44, 0, 0, 0, 0);
+                queuePakCommand(3, (s32)((pakSlot * 0x68) + pakSlotInfo), (s32)&pakMaxNoteCount, (s32)&pakUsedNoteCount, 0, 0, 0, 0);
                 pakIndexState = 2;
             }
         }
@@ -78,7 +78,7 @@ s32 updatePakIndex(void) {
         }
         break;
     case 4:
-        queuePakCommand(5, (s32)((pakSlot * 0x68) + pakSlotInfo), pakEntryIndex, (s32)((pakEntryIndex << 5) + D_80069A50), 0, 0, 0, 0);
+        queuePakCommand(5, (s32)((pakSlot * 0x68) + pakSlotInfo), pakEntryIndex, (s32)((pakEntryIndex << 5) + pakNoteTable), 0, 0, 0, 0);
         pakIndexState = 5;
         break;
     case 5:

@@ -24,18 +24,18 @@ void debugPrintf();
 extern s32 pakRepairFailedMsgLine1;
 extern s32 pakErrorMsgLine2;
 extern s32 pakStatusMsgTable;
-extern char s_Unknown_case_d_8006496C[];
+extern char sDebugUnknownCaseFmt[];
 extern char pakSlotInfo[];
 extern s8 rumblePakDoneFlag;
 extern s8 firstPakErrorSlot;
 extern s8 pakSlot;
 extern s8 pakFirstProbeFailed;
 extern s32 pakSaveSize;
-extern s32 D_80069A40;
-extern s32 D_80069A44;
+extern s32 pakMaxNoteCount;
+extern s32 pakUsedNoteCount;
 extern s32 pakFreeBytes;
 extern u8 pakFreeBlocks;
-extern u8 D_80069A50[];
+extern u8 pakNoteTable[];
 extern u8 sPakNoteGameId[];
 extern u8 sPakNoteCompanyCode[];
 extern u8 D_80069A5E[];
@@ -99,7 +99,7 @@ s32 func_80026D50(s32 arg0) {
         if (!(updatePakIndex() & 0xFF)) {
             ret = 1;
         } else if (pakResult == 0) {
-            if (pakMenuMode == 1 && (D_80069A44 >= D_80069A40 || pakFreeBytes < pakSaveSize)) {
+            if (pakMenuMode == 1 && (pakUsedNoteCount >= pakMaxNoteCount || pakFreeBytes < pakSaveSize)) {
                 count = 0;
                 for (i = 0; i < 0x10; i++) {
                     if (isPakEntryValid(i) != 0) {
@@ -128,7 +128,7 @@ s32 func_80026D50(s32 arg0) {
         } else {
             ret = 4;
             if (pakEntries[pakFileIndex].used != 0) {
-                ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
+                ok = (*(u32 *)(pakNoteTable + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
             } else {
                 ok = pakFreeBlocks < 2U;
             }
@@ -305,7 +305,7 @@ s32 func_80026D50(s32 arg0) {
         s8 ok;
         ret = 4;
         if (pakEntries[pakFileIndex].used != 0) {
-            ok = (*(u32 *)(D_80069A50 + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
+            ok = (*(u32 *)(pakNoteTable + (pakFileIndex << 5)) + pakFreeBytes) < 0x200U;
         } else {
             ok = pakFreeBlocks < 2U;
         }
@@ -536,7 +536,7 @@ s32 func_80026D50(s32 arg0) {
         break;
     }
     default:
-        debugPrintf(s_Unknown_case_d_8006496C, D_80060ED1);
+        debugPrintf(sDebugUnknownCaseFmt, D_80060ED1);
         break;
     }
 

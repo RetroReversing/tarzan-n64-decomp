@@ -16,8 +16,8 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 <!-- decompdecomp:details:end -->
 
 <!-- decompdecomp:progress:start -->
-- **Completion:** 2,860 / 2,878 functions (99.4%) match byte for byte.
-- **Left:** 18 functions, 12 with an attempt saved.
+- **Completion:** 2,868 / 2,878 functions (99.7%) match byte for byte.
+- **Left:** 10 functions, 10 with an attempt saved.
 - **Set aside:** 91 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
@@ -36,7 +36,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,851 in C, 118 not in C (open or set aside) |
+| The game's code in C | ⬜ in progress | 2,868 in C, 101 not in C (open or set aside) |
 | Compiles for a PC | ⬜ not checked |  |
 | Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ not checked |  |
@@ -110,6 +110,11 @@ project**, give it this repository's address or folder, and pick your own copy o
 
 These have matching C that this build can't use yet:
 
+- `updatePakSaveState`: no longer matches
+- `initSoundHandlePool`: no longer matches
+- `audioSetupRateBuffer`: no longer matches
+- `initAudioMesgQueue`: no longer matches
+- `soundQueueInsert`: no longer matches
 - `linkTrackPathNode`: no longer matches
 - `trackPathState`: no longer matches
 

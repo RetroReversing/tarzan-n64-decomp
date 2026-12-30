@@ -15,15 +15,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80165D94_code_80165D94(s32);
+void playRandomSfxAndRequestMenu(s32);
 void *playSfxAt(s32, void **, void *);
 void releaseStaleEntries(u8 *, s32);
 void startScreenFade(u16, s16);
-M2C_UNK func_801646E0_code_801646E0(void *, M2C_UNK, M2C_UNK);
+M2C_UNK fillSyncSlots(void *, M2C_UNK, M2C_UNK);
 M2C_UNK setNumberDigits(void *, s32, s32);
 M2C_UNK initParticleBurst(void *, void *);
 M2C_UNK updateHudRow(s32);
-M2C_UNK func_801651EC_code_801651EC(s32);
+M2C_UNK setHudRowColor(s32);
 s32 func_80165A84(void);
 s32 computeBonusItemValue(void);
 M2C_UNK updateBonusDialogStep(s32);
@@ -52,7 +52,7 @@ extern s32 hudCompleteAllRows;
 extern s32 D_80172144;
 extern M2C_UNK angleCosTable;
 extern s32 frameCounter;
-extern M2C_UNK hudRowState;
+extern M2C_UNK hudRowFlags;
 extern s32 inputSlotMask;
 extern s32 inputSlotRaw;
 extern M2C_UNK isBearingInBackHalf;
@@ -79,14 +79,14 @@ void func_80165248_code_80165248(void) {
     void *temp_s0;
 
     temp_s0 = (unsigned char *)(&updateCameraForActor) + 0x138;
-    func_801646E0_code_801646E0(temp_s0, 1, 0x1000);
-    func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x144, 4, 0x380);
+    fillSyncSlots(temp_s0, 1, 0x1000);
+    fillSyncSlots((unsigned char *)(temp_s0) + 0x144, 4, 0x380);
     D_8016B962 = (frameCounter * 0x1E) & 0xFFF;
-    D_8016B8CC = (s16) M2C_FIELD(((unsigned char *)(&D_80169030) + (((s8) M2C_FIELD(&hudRowState, u8 *, 6) % 3) * 4)), s32 *, 0);
+    D_8016B8CC = (s16) M2C_FIELD(((unsigned char *)(&D_80169030) + (((s8) M2C_FIELD(&hudRowFlags, u8 *, 6) % 3) * 4)), s32 *, 0);
     setNumberDigits((unsigned char *)(temp_s0) + 0x288, D_8016B76C, 0x2000);
     setNumberDigits((unsigned char *)(temp_s0) + 0x8DC, D_8016B740 - D_80172144, 0x2000);
-    func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x654, 1, 0x294);
-    func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x798, 4, 0x380);
+    fillSyncSlots((unsigned char *)(temp_s0) + 0x654, 1, 0x294);
+    fillSyncSlots((unsigned char *)(temp_s0) + 0x798, 4, 0x380);
     D_8016BFB6 = (frameCounter * 0x32) & 0xFFF;
     if (D_80171EDC == 0) {
         setNumberDigits((unsigned char *)(temp_s0) + 0xCA8, func_80165A84(), 0x2000);
@@ -102,7 +102,7 @@ void func_80165248_code_80165248(void) {
                 updateHudRow(var_s0);
                 var_s0 += 1;
             } while (var_s0 < 6);
-            func_801646E0_code_801646E0((unsigned char *)(&updatePlayerFrame) + 0x188, 4, 0x600);
+            fillSyncSlots((unsigned char *)(&updatePlayerFrame) + 0x188, 4, 0x600);
             temp_a1 = (s32) (M2C_FIELD(((unsigned char *)(&angleCosTable) + ((wobblePhase << 9) & 0x3E00)), s32 *, 0) << 0x10) >> 0x12;
             D_8016D778 = (D_80168D34 << 8) + temp_a1;
             D_8016D8BC = (D_80168D4C << 8) + temp_a1;
@@ -112,7 +112,7 @@ void func_80165248_code_80165248(void) {
         switch (D_801720F4) {
         case 8:
             if (hudRowsDoneMask == 0x3F) {
-                if ((M2C_FIELD(&hudRowState, u8 *, 5) & 0x3F) == hudRowsDoneMask) {
+                if ((M2C_FIELD(&hudRowFlags, u8 *, 5) & 0x3F) == hudRowsDoneMask) {
                     D_80171EE0 = 0x1E;
                     D_801720F4 = 2;
                 } else {
@@ -126,7 +126,7 @@ void func_80165248_code_80165248(void) {
                 temp_s0_2 = 6 - temp_v1;
                 initParticleBurst((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(((unsigned char *)(&startPlayerDialogScene) + 0x18)) + (temp_s0_2 * 0x144));
                 if (temp_s0_2 == 0) {
-                    playSfxAt(M2C_FIELD(((unsigned char *)(&D_8016903C) + (((s8) M2C_FIELD(&hudRowState, u8 *, 6) % 3) * 4)), s32 *, 0), NULL, NULL);
+                    playSfxAt(M2C_FIELD(((unsigned char *)(&D_8016903C) + (((s8) M2C_FIELD(&hudRowFlags, u8 *, 6) % 3) * 4)), s32 *, 0), NULL, NULL);
                 }
             }
             if (hudCompleteAllRows != 0) {
@@ -162,23 +162,23 @@ void func_80165248_code_80165248(void) {
             D_80171EE0 = temp_a0 - 1;
             temp_s0_3 = (temp_a0 - 1) / 20;
             if (((temp_a0 / 20) * 20) == temp_a0) {
-                if (((s32) M2C_FIELD(&hudRowState, u8 *, 4) >> temp_s0_3) & 1) {
+                if (((s32) M2C_FIELD(&hudRowFlags, u8 *, 4) >> temp_s0_3) & 1) {
                     var_a0 = M2C_FIELD(((unsigned char *)(&D_80169048) + (temp_s0_3 * 4)), s32 *, 0);
                 } else {
                     var_a0 = 0x13;
                 }
                 playSfxAt(var_a0, NULL, NULL);
             }
-            func_801651EC_code_801651EC(temp_s0_3);
+            setHudRowColor(temp_s0_3);
             if (hudCompleteAllRows != 0) {
-                func_801651EC_code_801651EC(0);
-                func_801651EC_code_801651EC(1);
-                func_801651EC_code_801651EC(2);
-                func_801651EC_code_801651EC(3);
+                setHudRowColor(0);
+                setHudRowColor(1);
+                setHudRowColor(2);
+                setHudRowColor(3);
                 D_80171EE0 = 0;
             }
             if (D_80171EE0 == 0) {
-                if ((M2C_FIELD(&hudRowState, u8 *, 4) & 0xF) == 0xF) {
+                if ((M2C_FIELD(&hudRowFlags, u8 *, 4) & 0xF) == 0xF) {
                     playSfxAt(0x102, NULL, NULL);
                     initParticleBurst((unsigned char *)(&updatePlayerHurt) + 0x2C, (unsigned char *)(&updatePlayerFrame) + 0x1DC);
                 } else {
@@ -192,7 +192,7 @@ void func_80165248_code_80165248(void) {
                 temp_v1_2 = inputSlotRaw & inputSlotMask;
                 if (temp_v1_2 & 0x4000) {
                     playSfxAt(0xA1, NULL, NULL);
-                    if ((M2C_FIELD(&hudRowState, u8 *, 5) & 0x3F) == 0x3F) {
+                    if ((M2C_FIELD(&hudRowFlags, u8 *, 5) & 0x3F) == 0x3F) {
                         D_801720F4 = 7;
                         startScreenFade(2U, 0x200);
                         return;
@@ -203,7 +203,7 @@ void func_80165248_code_80165248(void) {
                 }
                 if (temp_v1_2 & 0x8000) {
                     playSfxAt(0xA1, NULL, NULL);
-                    func_80165D94_code_80165D94(0);
+                    playRandomSfxAndRequestMenu(0);
                     return;
                 }
             } else if (inputSlotRaw & inputSlotMask & 0x8000) {

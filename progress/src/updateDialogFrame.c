@@ -22,14 +22,14 @@ extern M2C_UNK camTargetPosX;
 extern M2C_UNK cameraAngles;
 extern M2C_UNK cameraState;
 extern u16 activeObjectSlotSel;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 /* Runs one frame of the dialog: updates the dialog menu if it is open, otherwise steps the dialog, then closes the dialog box and clears the top bits of the dialog state. */ s32 updateDialogFrame(void) {
     if (updateDialogMenu() != 0) {
         if (activeObjectSlotSel != 0) {
             updateCameraScroll(&cameraState, &camTargetPosX);
         }
-        if (probeMode == 0xB) {
+        if (selectedEntryIndex == 0xB) {
             updateProbeSceneFrame();
         } else {
             updateSceneFrame();

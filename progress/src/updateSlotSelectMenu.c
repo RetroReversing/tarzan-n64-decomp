@@ -1,14 +1,14 @@
 /* candidate 1: restore startScreenFade in case 2 else and case 3, clean switch 2 */
-void func_8015FC90_code_8015FC90(void); /* matched callee */
-void func_80161D0C_code_80161D0C(void); /* matched callee */
-void func_80163754_code_80163754(void); /* matched callee */
+void releaseSlotSelectMenuObjects(void); /* matched callee */
+void updateFollowCameraEffects(void); /* matched callee */
+void loadMenuAssetRecords(void); /* matched callee */
 void requestMenuScreen(s32); /* matched callee */
 void loadAssetObjectFromRecord(void *); /* matched callee */
 void releaseSlotObject(s32); /* matched callee */
 void setAnimTable(s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
 s32 handleSlotSelectInput();              /* extern */
-s32 func_80162FC0_code_80162FC0();              /* extern */
+s32 loadSlotScreenAssets();              /* extern */
 extern s32 screenFadeStageCount;
 extern s32 D_80166C3C;
 extern s32 D_80166C40;
@@ -121,14 +121,14 @@ extern s32 updatePathSegmentProgress;
         break;
     case 5:
         if ((screenFadeTimer == 0) && (screenFadeStageCount >= 4)) {
-            func_8015FC90_code_8015FC90();
-            func_80163754_code_80163754();
-            func_80162FC0_code_80162FC0();
+            releaseSlotSelectMenuObjects();
+            loadMenuAssetRecords();
+            loadSlotScreenAssets();
             loadAssetObjectFromRecord((u8 *)&spawnTrailEffectAtComponent + 0x2C);
             D_8016B768 = 6;
             requestMenuScreen((s32)((u8 *)&updatePathSegmentProgress + 0x34));
         }
         break;
     }
-    func_80161D0C_code_80161D0C();
+    updateFollowCameraEffects();
 }

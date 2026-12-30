@@ -17,14 +17,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801612E8_code_801612E8(void); /* matched callee */
-void func_801630A4_code_801630A4(void); /* matched callee */
-void func_80163754_code_80163754(void); /* matched callee */
+void loadFollowCameraAssets(void); /* matched callee */
+void setupFollowCamera(void); /* matched callee */
+void loadMenuAssetRecords(void); /* matched callee */
 void initCameraState(u8 *, s32); /* matched callee */
 void resetTextRenderState(void); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-M2C_UNK func_80162FC0_code_80162FC0();              /* extern */
-M2C_UNK func_801644C8_code_801644C8();              /* extern */
+M2C_UNK loadSlotScreenAssets();              /* extern */
+M2C_UNK enableCheatMaster();              /* extern */
 extern s32 gCheatFlags;
 extern s32 D_80168360;
 extern M2C_UNK D_8016857C;
@@ -43,15 +43,15 @@ extern M2C_UNK D_80168824;
 
     initCameraState(&camTargetPosX, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x20);
     if (gCheatFlags < 0) {
-        func_801644C8_code_801644C8();
+        enableCheatMaster();
     }
-    func_801612E8_code_801612E8();
-    func_80163754_code_80163754();
-    func_80162FC0_code_80162FC0();
+    loadFollowCameraAssets();
+    loadMenuAssetRecords();
+    loadSlotScreenAssets();
 
     D_80168360 = M2C_FIELD(((unsigned char *)(&D_8016857C) + (currentAnimIndex * 4)), s32 *, 0);
 D_80171ED8 = 0;
-    func_801630A4_code_801630A4();
+    setupFollowCamera();
     menuScreen = &D_80168824;
     currentMenuScreen = menuScreen;
     pendingMenuScreen = menuScreen;

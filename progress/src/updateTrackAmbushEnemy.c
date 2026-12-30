@@ -5,7 +5,7 @@ s32 isActorOutOfBounds(void *); /* matched callee */
 void *playSfxAt(s32, void **, void *); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
 s32 stepActorTrack(void *); /* matched callee */
-s32 func_80163F64_code_8015C000(void *); /* extern */
+s32 checkActorHitBoxes(void *); /* extern */
 s32 func_8016644C_code_8015C000(void *, void *, s32); /* extern */
 s32 func_80166568_code_8015C000(void *, void *, s32, s32); /* extern */
 s32 isTouchingPlayer(void *, s32); /* extern */
@@ -68,7 +68,7 @@ typedef struct {
                 arg0->m48 = 0U;
             }
         }
-        if (func_80163F64_code_8015C000(arg0) != 0) {
+        if (checkActorHitBoxes(arg0) != 0) {
             playSfxAt(0x3D, NULL, (void *)((u8 *)track + 0x14));
             if (arg0->m48 == 4) {
                 arg0->m4C = 0;

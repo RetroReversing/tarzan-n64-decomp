@@ -1,6 +1,6 @@
 void walkTransformStack(void);
 s32 isBoundingBoxVisible(s32);
-extern s32 transformState;
+extern s32 boneTransformState;
 extern s32 D_8005B4A4;
 extern s16 D_8005B4D4;
 extern s32 D_8005B528;
@@ -12,7 +12,7 @@ void func_80014FA0(s32 arg0, s32 arg1, s16 arg2, Node *arg3, s32 arg4) {
     transformScriptCursor.head = &transformScriptCursor.next;
     transformScriptCursor.head->unk20 = 0;
     if (arg3 == &transformScriptCursor.next) {
-        transformState = arg0 + 0x14;
+        boneTransformState = arg0 + 0x14;
         transformScriptCursor.head = arg3;
         D_8005B528 = 0;
         if ((arg4 & 0x800) || isBoundingBoxVisible(arg0 + 8)) {

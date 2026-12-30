@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 s32 freeActor(void *); /* matched callee */
 void freeActorWithLinkedFlag(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
-M2C_UNK func_80163F64_code_8015C000();              /* extern */
+M2C_UNK checkActorHitBoxes();              /* extern */
 extern s32 nearTargetTriggered;
 extern void *playerNode;
 

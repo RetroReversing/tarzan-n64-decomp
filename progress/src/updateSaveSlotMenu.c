@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80163754_code_80163754(void); /* matched callee */
+void loadMenuAssetRecords(void); /* matched callee */
 void requestMenuScreen(s32); /* matched callee */
 void loadAssetObjectFromRecord(void *); /* matched callee */
 void releaseSlotObject(s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-M2C_UNK func_80162FC0_code_80162FC0();              /* extern */
+M2C_UNK loadSlotScreenAssets();              /* extern */
 M2C_UNK presentFrameIfChanged(M2C_UNK, M2C_UNK);    /* extern */
 extern u8 slotMenuConfirmed;
 extern s32 selectedSlot;
@@ -73,8 +73,8 @@ extern Slot D_801685AC[];
             startScreenFade(2U, 0x200);
             presentFrameIfChanged(0, 1);
             loadAssetObjectFromRecord((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C);
-            func_80162FC0_code_80162FC0();
-            func_80163754_code_80163754();
+            loadSlotScreenAssets();
+            loadMenuAssetRecords();
         }
     }
 }

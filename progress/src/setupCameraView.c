@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s8 coinCount;
 extern s32 score;
 s32 resetRenderBuffers();
@@ -26,10 +26,10 @@ extern s32 cameraConfigAlt;
 extern s32 camTargetPosX;
 extern s32 cameraState;
 extern s32 groupFirstSlot;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 currentViewRecord;
 extern u16 activeObjectSlotSel;
-extern s32 D_800FE570;
+extern s32 cameraStateBlock;
 extern s32 D_80173CD0;
 
 /* Sets up the camera for the current probe mode: copies camera state, picks camera targets, and resets the view. */ void setupCameraView(void) {
@@ -43,7 +43,7 @@ extern s32 D_80173CD0;
     s32 savedPtr;
     s32 camTargetAngle;
 
-    modeBase = &probeMode + (((u8)probeMode) >> 8);
+    modeBase = &selectedEntryIndex + (((u8)selectedEntryIndex) >> 8);
     modeTable = (s8 *)&D_80173CD0;
     resetRenderBuffers(*(s32 *)(modeTable + (*modeBase * 4)), (s8 *)&groupFirstSlot + 0x100);
     resetViewState();
@@ -58,28 +58,28 @@ extern s32 D_80173CD0;
     finishFrame(2);
     camTargetAngle = *(s32 *)*(s32 *)*(s32 *)(modeTable + (*modeBase * 4));
     camSetV1 = &cameraSettingsTableA;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         camSetV1 = &cameraConfigAlt;
     }
     M2C_FIELD(M2C_FIELD(camSetV1, void **, 0x1C), s32 *, 0xC) = camTargetAngle;
     if (*modeBase == 0x14) {
         camSetV0 = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetV0 = &viewportAlt;
         }
         initCameraState(&camTargetPosX, M2C_FIELD(camSetV0, s32 *, 0x1C) + 0x20);
     } else {
         camSetFallback = &cameraSettingsTableA;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetFallback = &cameraConfigAlt;
         }
         initCameraState(&camTargetPosX, M2C_FIELD(camSetFallback, s32 *, 0x1C));
     }
     camSetA0 = &cameraSettingsTableA;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         camSetA0 = &cameraConfigAlt;
     }
-    initCameraState(&D_800FE570, M2C_FIELD(camSetA0, s32 *, 0x1C) + 0x20);
+    initCameraState(&cameraStateBlock, M2C_FIELD(camSetA0, s32 *, 0x1C) + 0x20);
     if ((activeViewDesc != NULL) && ((u32) M2C_FIELD(activeViewDesc, u32 *, 0x18) >= 3U)) {
         M2C_FIELD(M2C_FIELD(activeViewDesc, void **, 0x1C), s8 *, 0x58) = 0;
         M2C_FIELD(M2C_FIELD(activeViewDesc, void **, 0x1C), s8 *, 0x59) = 0;
@@ -94,17 +94,17 @@ extern s32 D_80173CD0;
     noopDialogHook();
     setScreenBlack(0);
     setScreenBlack(0);
-    if (probeMode == 0x14) {
+    if (selectedEntryIndex == 0x14) {
         camSetNext = &viewportDefault;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetNext = &viewportAlt;
         }
     } else {
         camSetNext = &cameraSettingsTableA;
-        if (startupConfigVariant == 1) {
+        if (displayConfigVariant == 1) {
             camSetNext = &cameraConfigAlt;
         }
     }
     setActiveViewport(camSetNext);
-    selectAnimTableForId(probeMode);
+    selectAnimTableForId(selectedEntryIndex);
 }

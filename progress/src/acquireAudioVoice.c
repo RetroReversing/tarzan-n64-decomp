@@ -4,7 +4,7 @@ s32 stopAudioVoice();
 s32 voiceListRemove();
 s32 linkVoiceIntoGroup();
 s32 allocVoiceSlot();
-extern char voicePool[];
+extern char voicePoolHead[];
 extern char voiceInPoolAFlags[];
 extern char voiceHandles[];
 extern char voiceInUseFlags[];
@@ -18,7 +18,7 @@ s32 acquireAudioVoice(s32 group) {
     groupId = group & 0xFF;
     voiceIndex = allocVoiceSlot(groupId, 0xFF, 0xFFFF, 1);
     if (voiceIndex != -1) {{ s32 __repair_value; __repair_value = voiceIndex * 0x1A0; voiceOffset = __repair_value; }
-        voice = voiceOffset + voicePool;
+        voice = voiceOffset + voicePoolHead;
         *(voiceInUseFlags + voiceOffset) = 1;
         *(voiceInPoolAFlags + voiceOffset) = 1;
         voiceListRemove(voice);
@@ -26,7 +26,7 @@ s32 acquireAudioVoice(s32 group) {
         if (audioVoiceIsActive(voiceIndex) & 0xFF) {
             stopAudioVoice(voiceIndex);
         }
-        *(s32 *)(voicePool + voiceOffset) = 0;
+        *(s32 *)(voicePoolHead + voiceOffset) = 0;
         linkVoiceIntoGroup(voice, groupId);
     }
     return voiceIndex;

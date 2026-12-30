@@ -1,5 +1,5 @@
 void clearInputSlots(void);
-void func_8015CB90_code_8015CB90(void);
+void runEmptyViewHooks(void);
 void initSlotHandles(void *);
 void initSoundEmitterPool(void);
 void loadAssetObjectFromRecord(void *);
@@ -32,9 +32,9 @@ extern s32 D_8016675C;
 extern s32 D_801667CC;
 extern s32 D_8016686C;
 extern s32 D_80166948;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 spawnTrailEffectAtComponent;
-extern s32 startupConfigVariant;
+extern s32 displayConfigVariant;
 extern s32 stepPathFollower;
 extern s32 updatePathSegmentProgress;
 extern s32 updateProbeActor;
@@ -51,7 +51,7 @@ void initStageViewports(void) {
     s32 entryIdx;
 
     resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
-    func_8015CB90_code_8015CB90();
+    runEmptyViewHooks();
     initSoundEmitterPool();
     if ((bonusTickCounter >= 0) && (((LevelEntry *)&dialogStepTable)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (dialogInputFlags == 0x8001)) {
         selectAnimTableForId(0x14);
@@ -60,7 +60,7 @@ void initStageViewports(void) {
     }
     viewport = &viewportDefault;
     dialogVoiceSuppressed = 0;
-    if (startupConfigVariant == 1) {
+    if (displayConfigVariant == 1) {
         viewport = &viewportAlt;
     }
     setActiveViewport(viewport);
@@ -102,7 +102,7 @@ void initStageViewports(void) {
             return;
         }
     }
-    probeMode = 0x15;
+    selectedEntryIndex = 0x15;
     pendingMenuScreen = (u8 *)&stepPathFollower + 0xD4;
     initStageScreenState();
     noopDialogHook();

@@ -24,7 +24,7 @@ void freeEntryById(s32); /* matched callee */
 extern void *activeActorList;
 extern s32 assetBlockBase;
 extern void *enemyList;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 /* Overlay update for an enemy spawn gate: sets a flag bit each frame; while the gate's 0x8000 flag is set it frees entry 0x1015 when fewer than two matching enemies are alive, otherwise it resets the linked entry, loads the 0x3C timing defaults and adds the gate to enemyList. */ /* Overlay update for an enemy spawn gate. Sets a flag bit on the gate each frame. If the gate's 0x8000 flag is set, it activates entry 0x1015 when fewer than two of the matching enemies are alive. Otherwise it resets the gate's linked entry and loads its timing defaults (0x3C), then adds the gate to enemyList. */ void updateEnemySpawnGateOverlayAlt2(void *spawnGate) {
     s32 activeCount;
@@ -33,7 +33,7 @@ extern s8 probeMode;
     void *gateLink;
     void *linkRecord;
 
-    if (probeMode != 0xD) {
+    if (selectedEntryIndex != 0xD) {
         M2C_FIELD(spawnGate, s32 *, 0x28) = (s32) (M2C_FIELD(spawnGate, s32 *, 0x28) | 4);
     }
     if (M2C_FIELD(spawnGate, u16 *, 0x42) & 0x8000) {

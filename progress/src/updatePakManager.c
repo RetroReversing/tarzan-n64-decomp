@@ -14,8 +14,8 @@ extern s32 pakScratchIndex;
 extern char pakSlotInfo[];
 extern s8 pakSlot;
 extern s32 pakSaveSize;
-extern s32 D_80069A40;
-extern s32 D_80069A44;
+extern s32 pakMaxNoteCount;
+extern s32 pakUsedNoteCount;
 extern s32 pakFreeBytes;
 extern u8 startButtonHeld;
 extern s8 rumblePakRetryFlag;
@@ -122,7 +122,7 @@ s32 updatePakManager(void) {
         break;
     case 9:
         count = 0;
-        if ((D_80069A44 >= D_80069A40) || (pakFreeBytes < pakSaveSize)) {
+        if ((pakUsedNoteCount >= pakMaxNoteCount) || (pakFreeBytes < pakSaveSize)) {
             for (i = 0; i < 16; i++) {
                 count += isPakEntryValid(i) != 0;
             }

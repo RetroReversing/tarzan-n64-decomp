@@ -62,7 +62,8 @@ typedef struct SpawnRecord {
 
 /* Component attached to a spawned enemy through +0x38. */
 typedef struct SpawnComponent {
-    char pad0[0x10];
+    char pad0[0xC];
+    s16 unkC;
     s32 unk10;
     char pad14[0x92];
     s16 unkA6;

@@ -19,7 +19,7 @@ s32 voiceReleaseHandles();
 extern u8 freeChannelHead;
 extern u8 activeVoiceCountA;
 extern u8 activeVoiceCountB;
-extern char voicePool[];
+extern char voicePoolHead[];
 extern s32 voiceFlags;
 extern u8 voiceInPoolAFlags[];
 extern u8 freeChannelTail;
@@ -51,7 +51,7 @@ channelId = 0;
         do {
             if (*(s32 *)activeFlagPtr != 0) {
                 if (!(keepFlagged & 0xff) || (*(voiceInPoolAFlags + voiceOffset) == 0)) {
-                    voiceState = voiceOffset + voicePool;
+                    voiceState = voiceOffset + voicePoolHead;
                     voiceListRemove(voiceState);
                     M2C_FIELD(voiceState, s32 *, 0x28) = 0;
                     M2C_FIELD(voiceState, s32 *, 0x24) &= lowBitsMask;

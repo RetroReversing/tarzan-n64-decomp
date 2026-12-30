@@ -1,4 +1,4 @@
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 *trackPathTable;
 extern s32 D_80246998;
 extern s32 D_8024699C;
@@ -40,7 +40,7 @@ typedef struct {
 
 void func_801697CC_code_8015C000(BufA060C *a, Vec3i *b);
 void func_80169348_code_8015C000(BufB060C *a, Vec3i *b);
-s32 func_80240574_code_80240000_142EF0(void *a, Vec3i *b, s32 *c);
+s32 findTrackPathSegment(void *a, Vec3i *b, s32 *c);
 
 /* In probe mode 0xF, runs the track path probes for each entry and stores the results in its output record. */
 void updateTrackProbes(Entry060C *entries, s32 count) {
@@ -56,7 +56,7 @@ void updateTrackProbes(Entry060C *entries, s32 count) {
     s32 i;
     Out060C *out;
 
-    if (probeMode == 0xF) {
+    if (selectedEntryIndex == 0xF) {
         p1 = (u8 *)trackPathTable + (D_80246998 * 4 + 4) + (*(volatile s32 **)&trackPathTable)[D_80246998 + 1];
         p2 = (u8 *)trackPathTable + (D_8024699C * 4 + 4) + (*(volatile s32 **)&trackPathTable)[D_8024699C + 1];
         p3 = (u8 *)trackPathTable + (trackPathIndex * 4 + 4) + (*(volatile s32 **)&trackPathTable)[trackPathIndex + 1];
@@ -73,7 +73,7 @@ void updateTrackProbes(Entry060C *entries, s32 count) {
             func_801697CC_code_8015C000(&spC8, &pos);
             func_80169348_code_8015C000(&sp100, &pos);
             out->unk8 = (sp58.unk14 << 16) | sp100.unk14;
-            out->unkC = func_80240574_code_80240000_142EF0(p3, &pos, &sp170);
+            out->unkC = findTrackPathSegment(p3, &pos, &sp170);
             out->unk10 = sp170;
             entries++;
         }

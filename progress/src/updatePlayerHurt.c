@@ -19,12 +19,12 @@ extern s32 startPadRumble(s32, u16, u8);
 extern u32 frameCounter;
 extern Struct_8009ED04 *lastHitSource;
 extern s32 gCheatFlags;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern Struct_8018FAC0 D_8018FAC0[];
 extern u16 playerStatusFlags;
 extern u16 playerHurtDamage;
 extern u16 playerHurtType;
-extern u16 playerStateFlags;
+extern u16 playerHitFlags;
 extern s16 playerHealth;
 extern Struct_801921E0 *playerAnchorNode;
 extern s32 playerHurtActive;
@@ -49,7 +49,7 @@ extern u16 playerFlashTimer;
         playerAnchorNode->unk2 |= 0x8000;
     }
 
-    if (playerStateFlags & 0x400) {
+    if (playerHitFlags & 0x400) {
         switch (playerHurtType) {
         case 1:
             playSfxAt(0x18D, 0, 0);
@@ -74,12 +74,12 @@ extern u16 playerFlashTimer;
         if (lastHitSource != NULL) {
             lastHitSource->unk42 |= 0x2000;
         }
-        if (((D_80192288 != lastHitSource) || (D_80192288 == NULL)) && !(playerStateFlags & 0xA00)) {
+        if (((D_80192288 != lastHitSource) || (D_80192288 == NULL)) && !(playerHitFlags & 0xA00)) {
             s32 effectIdx;
-            if (playerStateFlags & 0x100) {
+            if (playerHitFlags & 0x100) {
                 effectIdx = 1;
             } else {
-                effectIdx = playerStateFlags & 0xF;
+                effectIdx = playerHitFlags & 0xF;
             }
             startPadRumble(0, D_8018FAC0[effectIdx].unk0, D_8018FAC0[effectIdx].unk3);
         }
@@ -104,7 +104,7 @@ extern u16 playerFlashTimer;
                 }
                 return;
             }
-            switch (probeMode) {
+            switch (selectedEntryIndex) {
             case 4:
             case 7:
             case 12:

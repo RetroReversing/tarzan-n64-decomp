@@ -12,10 +12,10 @@ extern u16 playerAnimId;
 extern s32 playerNode;
 extern s32 D_8019223C;
 extern B_ *playerAnimScript;
-extern void *hitSoundEmitterSlot;
-extern s32 chargeActive;
+extern void *playerHitSoundHandle;
+extern s32 playerChargeActive;
 extern s32 D_8023673C;
-extern s32 chargeFrames;
+extern s32 playerChargeFrames;
 void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 s32 advanceAnimScript(s32);
 
@@ -75,15 +75,15 @@ extern s32 D_80236628;
     playerMeter->m20 = 0;
     playerMeter->m2C = 0;
     if (!(playerStatusFlags & 0x2000)) {
-        if (chargeActive != 0) {
+        if (playerChargeActive != 0) {
             playSfxAt(0xC5, (void **)(playerNode + 0x104), (Vec3i *)(playerNode + 0x14));
         }
-        chargeFrames = 0;
-        chargeActive = 0;
+        playerChargeFrames = 0;
+        playerChargeActive = 0;
     }
     
     {
-        void **emitterSlot = &hitSoundEmitterSlot;
+        void **emitterSlot = &playerHitSoundHandle;
         if (*emitterSlot == 0) {
             playSfxAt(0x1B0, emitterSlot, (Vec3i *)(playerNode + 0x14));
         }

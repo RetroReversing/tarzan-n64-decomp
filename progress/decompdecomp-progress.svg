@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">2,860 / 2,878 functions matched (99.4%)</title>
+<title id="title">2,868 / 2,878 functions matched (99.7%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">Disney&#x27;s Tarzan</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.4%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">2,860 / 2,878 functions · 912,240 / 930,232 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.7%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">2,868 / 2,878 functions · 918,236 / 930,232 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
-<rect x="12" y="80" width="854.22" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="850.65" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="856.00" height="6" rx="3" fill="#d29922"/>
+<rect x="12" y="80" width="853.03" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 2,860</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 2,868</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 12</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 10</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
-<text x="323" y="107" font-size="12" fill="#8b949e">Open: 6</text>
+<text x="323" y="107" font-size="12" fill="#8b949e">Open: 0</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
 <text x="468" y="107" font-size="12" fill="#8b949e">Set aside: 91</text>
 <g>
@@ -54,8 +54,8 @@
 147 of 147 functions matched, 1 set aside</title><rect x="657.7" y="143.0" width="112.5" height="111.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80240000_142EF0
-25.4 KB code, 91.9% matched
-68 of 74 functions matched, 3 attempted</title><rect x="770.2" y="143.0" width="94.8" height="111.1" fill="#238636" stroke="#161b22" stroke-width="1"/>
+25.4 KB code, 98.6% matched
+73 of 74 functions matched, 1 attempted</title><rect x="770.2" y="143.0" width="94.8" height="111.1" fill="#238636" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80240000_D1E20
 25.1 KB code, 100.0% matched
@@ -86,8 +86,8 @@
 26 of 26 functions matched</title><rect x="512.9" y="522.3" width="85.8" height="76.7" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80240000_13E820
-15.5 KB code, 94.3% matched
-50 of 53 functions matched</title><rect x="598.7" y="254.1" width="92.1" height="69.7" fill="#238636" stroke="#161b22" stroke-width="1"/>
+15.5 KB code, 100.0% matched
+53 of 53 functions matched</title><rect x="598.7" y="254.1" width="92.1" height="69.7" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80240000_122360
 15.2 KB code, 100.0% matched

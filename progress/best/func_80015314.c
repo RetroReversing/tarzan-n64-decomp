@@ -85,10 +85,10 @@ extern u8 blendFlags;
 extern s16 depthBias;
 extern s32 quadBlockTickCount;
 extern RenderEntry *drawEntryWritePtr;
-extern s32 D_800E1854;
+extern s32 drawCachedTexStateKey;
 extern s32 drawCachedGeomMode;
 extern s32 objectUpdateCtx;
-extern u16 D_800E20FE;
+extern u16 drawUCoord;
 extern u16 D_800E2102;
 extern s32 projectionScale;
 extern Gfx *gfxWritePtr;
@@ -278,7 +278,7 @@ void func_80015314(Obj *arg0, s32 arg1) {
     setTransformFromViewMatrix(viewMtxAddr->mtx[viewMtxAddr->count.w]);
     {
         u16 c = viewMtxAddr->count.h.lo;
-        u16 a = D_800E20FE;
+        u16 a = drawUCoord;
         u16 b = D_800E2102;
         Gfx *sdl = arg0->dl;
         drawEntryWritePtr->dl = gdl;
@@ -382,7 +382,7 @@ void func_80015314(Obj *arg0, s32 arg1) {
             gm |= 1;
         }
 
-        if (s3 != D_800E1854) {
+        if (s3 != drawCachedTexStateKey) {
             Gfx *g0 = gdl++;
             g0->w0 = 0xD9000000;
             g0->w1 = gm;
@@ -405,7 +405,7 @@ emit_de:
             { Gfx *g1 = gdl++; g1->w0 = 0xDF000000; g1->w1 = 0; }
         }
 
-        D_800E1854 = s3;
+        drawCachedTexStateKey = s3;
         drawCachedGeomMode = gm;
         objectUpdateCtx = s5;
         gfxWritePtr = gdl;

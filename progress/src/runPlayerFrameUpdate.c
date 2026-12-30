@@ -1,6 +1,6 @@
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s8 *playerActor;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -28,7 +28,7 @@ void func_80233730_code_80232010(void);
     func_8023232C_code_80232010();
     updatePlayerMeter(0);
     updatePlayerTargetFeedback();
-    if (((probeMode != 0xC) || (D_8024D664 == 0)) && (snapPlayerToFloor() != 0)) {
+    if (((selectedEntryIndex != 0xC) || (D_8024D664 == 0)) && (snapPlayerToFloor() != 0)) {
         oldPlayerMode = playerMode;
         playerMode = 0x4A;
         prevPlayerMode = oldPlayerMode;

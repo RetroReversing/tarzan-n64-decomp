@@ -24,7 +24,7 @@ s32 isBoundingBoxVisible(void *);    /* extern */
 RetStruct *transformActorToView(void *, void *);     /* extern */
 extern s16 depthBias;
 extern s16 actorDrawGate;
-extern M2C_UNK D_8005B4E4;
+extern M2C_UNK objScaleMatrix_m00;
 extern s32 actorViewPosX;
 extern s32 visibilityViewOffsetY;
 extern s32 actorCamRelZ;
@@ -36,8 +36,8 @@ extern s16 actorCamOffsetYS16;
 extern s16 renderActorCamRelZS16;
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
-extern s32 camTargetPosZ;
-extern Vec3 lastActorPosX;
+extern s32 camTargetSlots;
+extern Vec3 lastActorPos;
 extern void *lastViewMatrix;
 
 /* Draws an actor's render entry if its bounding box is on screen: first computes the actor's offset from the camera target,
@@ -50,11 +50,11 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
         s32 dx;
         actorCamOffsetXS16 = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
         actorCamOffsetYS16 = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
-        renderActorCamRelZS16 = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
+        renderActorCamRelZS16 = M2C_FIELD(actor, s32 *, 0x28) - camTargetSlots;
         actorCamOffsetX = M2C_FIELD(actor, s32 *, 0x20) - camTargetPosX;
         dx = actorCamOffsetX;
         actorCamOffsetY = M2C_FIELD(actor, s32 *, 0x24) - camTargetPosY;
-        renderActorCamRelZ = M2C_FIELD(actor, s32 *, 0x28) - camTargetPosZ;
+        renderActorCamRelZ = M2C_FIELD(actor, s32 *, 0x28) - camTargetSlots;
         lastViewMatrix = (s8 *)cam + 0x68;
         actorViewPosX = ((M2C_FIELD(cam, s16 *, 0x68) * dx) + (M2C_FIELD(cam, s16 *, 0x6A) * actorCamOffsetY) + (M2C_FIELD(cam, s16 *, 0x6C) * renderActorCamRelZ)) >> 0xC;
         visibilityViewOffsetY = ((M2C_FIELD(cam, s16 *, 0x6E) * dx) + (M2C_FIELD(cam, s16 *, 0x70) * actorCamOffsetY) + (M2C_FIELD(cam, s16 *, 0x72) * renderActorCamRelZ)) >> 0xC;
@@ -62,12 +62,12 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
         actorViewPosX += M2C_FIELD(cam, s32 *, 0x7C);
         visibilityViewOffsetY += M2C_FIELD(cam, s32 *, 0x80);
         actorCamRelZ += M2C_FIELD(cam, s32 *, 0x84);
-        viewRec = (RetStruct *)&D_8005B4E4;
+        viewRec = (RetStruct *)&objScaleMatrix_m00;
     } else {
         viewRec = transformActorToView(actor, cam);
     }
     lastViewMatrix = viewRec;
-    lastActorPosX = viewRec->pos;
+    lastActorPos = viewRec->pos;
     depthBias = 0;
     visible = isBoundingBoxVisible((s8 *)entry + (M2C_FIELD(entry, s32 *, 0xC) + 0xC));
     if ((visible != 0) && (actorDrawGate < 0)) {

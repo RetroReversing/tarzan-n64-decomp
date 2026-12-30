@@ -94,7 +94,7 @@ extern volatile u16 playerStatusFlags;
 extern volatile u16 playerHurtType;
 extern u16 D_801921BC, D_801922C0;
 extern volatile s32 playerHurtActive;
-extern s32 D_80235FC4;
+extern s32 playerSpeedCurrent;
 extern s32 D_80235F94;
 extern s16 toggleButtonMask;
 extern Cam *playerAnchorNode;
@@ -190,7 +190,7 @@ void func_801AD138(void) {
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x40) = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x44) = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x48) = 0;
-D_80235FC4 = 0;
+playerSpeedCurrent = 0;
     playerHurtActive = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x20) = 0;
     playerHurtActive = 0;
