@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     s16 m[3][3];
 } Rot3;
@@ -171,3 +171,4 @@ static inline void apply_mat(Mat *m, s16 *sv, Vec3 *out) {
         transformState.unk8++;
     }
 }
+

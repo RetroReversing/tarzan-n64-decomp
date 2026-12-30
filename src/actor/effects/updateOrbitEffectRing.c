@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s16 cos; s16 sin; } TrigEntry;
 extern TrigEntry angleCosTable[];
 void drawActorTree(void *);
@@ -83,3 +83,4 @@ typedef struct {
         } while (i < 0x30);
     }
 }
+

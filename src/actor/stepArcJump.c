@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
 extern s16 angleCosTable[];
@@ -76,3 +76,4 @@ s32 stepArcJump(Vec3 *from, Vec3 *to, ArcMotion *arc, Vec3 *pos) {
     pos->y -= diff;
     return 1;
 }
+

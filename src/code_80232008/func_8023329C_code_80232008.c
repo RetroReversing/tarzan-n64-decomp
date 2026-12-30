@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad_0[0xD];
     u8 mD;
@@ -82,3 +82,4 @@ void func_8023329C_code_80232008(void) {
     script->cmds = D_80235F78;
     func_8016DF24_code_8015C000();
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -41,3 +41,4 @@ void clampMoveAgainstAllActors(s32 mover, s32 maxMove) {
         } while (actor != NULL);
     }
 }
+

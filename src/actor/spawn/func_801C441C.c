@@ -1,8 +1,5 @@
-#include "common_code_801C0380_0F05A4.h"
-
-/* draft from the matched look-alike updateSpawnerCountdown (100% similar), tried by autopilot */
-/* fitted from the matched look-alike updateSpawnCountdownOverlay (96% similar) by autopilot */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,7 +22,10 @@ M2C_UNK updateMirroredAndMoveActor(void *, void *);              /* extern */
 M2C_UNK setActorTimerBlock(void *, s32);                 /* extern */
 
 typedef struct { s32 w[2]; } __repair_words2;
-/* Counts down a spawner's interval; when it expires, spawns an effect actor at the anchor's position and re-arms the timer with a random interval. Frees the spawner once it leaves the bounds. */ void func_801D7094(void *spawner) {
+
+/* Alternate copy of updateActorSpawnerTimer: counts down a spawner's interval; when it expires, spawns an effect
+ * actor at the anchor's position and re-arms the timer with a random interval. Frees the spawner once it leaves the bounds. */
+void func_801C441C(void *spawner) {
     s32 timer;
     void *spawnedState;
     void *anchor;
@@ -38,7 +38,7 @@ typedef struct { s32 w[2]; } __repair_words2;
         timer = M2C_FIELD(spawner, s32 *, 0x4C) - 1;
         M2C_FIELD(spawner, s32 *, 0x4C) = timer;
         if (timer < 0) {
-            spawned = func_8000A7A0(M2C_FIELD(anchor, s32 *, 0x14), M2C_FIELD(anchor, s32 *, 0x18), M2C_FIELD(anchor, s32 *, 0x1C), 176, 0x11);
+            spawned = func_8000A7A0(M2C_FIELD(anchor, s32 *, 0x14), M2C_FIELD(anchor, s32 *, 0x18), M2C_FIELD(anchor, s32 *, 0x1C), 116, 0x11);
             if (spawned != NULL) {
                 spawnedState = M2C_FIELD(spawned, void **, 0x38);
                 M2C_FIELD(spawned, u16 *, 0x4A) = (u16) (M2C_FIELD(spawned, u16 *, 0x4A) | 0x200);
@@ -66,3 +66,4 @@ typedef struct { s32 w[2]; } __repair_words2;
         func_8000AD60(spawner);
     }
 }
+

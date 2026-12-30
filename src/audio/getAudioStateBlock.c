@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,3 +19,4 @@ extern M2C_UNK D_80060F34;
 /* Returns the address of a zeroed 44-byte audio state block (D_80060F34). Its users are not yet identified. */ M2C_UNK *getAudioStateBlock(void) {
     return &D_80060F34;
 }
+

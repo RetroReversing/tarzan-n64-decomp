@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_80097CC8 in WWF War Zone (94% similar) by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -40,3 +40,4 @@ releaseSlotObject(&D_801677F0);
     releaseSlotObject((s32) &D_801678A4);
 freeObjectSlotResources(&D_801681A4);
 }
+

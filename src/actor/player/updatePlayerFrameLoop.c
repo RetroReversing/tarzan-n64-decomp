@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -126,3 +126,4 @@ static inline s32 checkHurtOrGround(void) {
     func_80232F64_code_80232008();
     func_80232FC0_code_80232008();
 }
+

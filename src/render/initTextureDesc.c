@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     u16 w;
     u16 h;
@@ -55,3 +55,4 @@ extern Entry tmemLoadTable[];
     dst->fC = src->f8;
     dst->f2C = (s32)((u8 *)src - (romBase - 0x10));
 }
+

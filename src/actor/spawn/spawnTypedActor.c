@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern s32 actorPool;
 extern s32 defaultActorTemplate;
 extern s32 D_8008A5B0;
@@ -55,3 +55,4 @@ typedef struct { s32 w[4]; } __repair_words4;
     }
     return actor;
 }
+

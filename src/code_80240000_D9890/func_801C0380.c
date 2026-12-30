@@ -1,5 +1,5 @@
-#include "common_code_801C0380.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern void playSfxAt(int, int, int);
 extern void resetAmbientSoundTimer(void);
 extern int D_8006032C;
@@ -39,3 +39,4 @@ void func_801C0380(void) {
     }
     *(int *)(p + 0x14) = 0;
 }
+

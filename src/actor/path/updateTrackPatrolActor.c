@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x14];
     s32 flags;
@@ -142,3 +142,4 @@ extern u8 initChildActorState[];
         freeActor(actor);
     }
 }
+

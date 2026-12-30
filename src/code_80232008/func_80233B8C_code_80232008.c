@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 D_80235FB8;
 extern s32 D_80235FBC;
 extern s32 D_80235FC0;
@@ -22,3 +22,4 @@ void func_80233B8C_code_80232008(void) {
     }
     *(s32 *)((s8 *)playerNode + 0x14) += D_80235FC4;
 }
+

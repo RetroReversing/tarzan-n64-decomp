@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32);
 s32 arcTan2(s32, s32);
 void *findComponentByTag(void *, s32);
@@ -87,3 +87,4 @@ typedef struct Comp {
         freeActor(actor);
     }
 }
+

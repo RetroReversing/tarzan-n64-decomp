@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern s32 D_80086700;
 extern s32 D_80086704;
 extern s32 D_80086708;
@@ -40,3 +40,4 @@ void startScreenFade(u16 fadeFlags, s16 fadeRate) {
     D_80086700 = 0x1000;
     D_800FE620 = 0x1000;
 }
+

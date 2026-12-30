@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 playerFacesAwayFromCamera(void);
 void easeCameraAngles(void);
 void updatePlayerGrabTarget(void);
@@ -85,3 +85,4 @@ extern s32 playerLoopMax;
     D_8023C73C[playerMode].fn();
     easeCameraAngles();
 }
+

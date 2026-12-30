@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -166,3 +166,4 @@ static inline void setPM(s32 m) { do {} while (0); { s32 (*fn)(s32) = D_802473EC
         stepActorTrack(actor);
     }
 }
+

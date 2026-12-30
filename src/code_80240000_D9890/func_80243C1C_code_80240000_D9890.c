@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to initEmitterActor (matched), with its names changed by decompdecomp */
 s32 freeActor(void *);
 void *spawnComponent(void *, s32, s32);
@@ -36,3 +36,4 @@ extern u8 updateDiveAttackActor[];
     }
     freeActor(owner);
 }
+

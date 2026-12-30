@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Interpolates a point along a path segment at the target time into outPos, returning the elapsed time; a flagged segment pins y to a fixed value. */ s32 lerpPathSegment(s32 targetTime, s32 *seg, s32 *outPos) {
     s32 span;
     s32 elapsed;
@@ -28,3 +28,4 @@
     }
     return elapsed;
 }
+

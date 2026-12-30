@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 M2C_UNK func_8016EA3C_code_8015C000(void);
 M2C_UNK func_802359FC_code_80232008(void);
@@ -14,7 +14,7 @@ extern u16 playerMode;
 extern void *playerNode;
 extern u16 prevPlayerMode;
 
-void func_802341DC_code_80232008(void) {
+/* Per-frame player update: enters anchor-hold mode when its button is held, runs the current mode's handler from a jump table, and eases the hold counter into the player node. */ void func_802341DC_code_80232008(void) {
     u16 temp_a0;
 
     temp_a0 = playerMode;
@@ -38,3 +38,4 @@ void func_802341DC_code_80232008(void) {
     *(s32 *)((u8 *)playerNode + 0x70) = D_80236744 >> 1;
     func_802359FC_code_80232008();
 }
+

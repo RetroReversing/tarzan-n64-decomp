@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     f32 x;
     f32 y;
@@ -40,3 +40,4 @@ void func_802338B8_code_80232008(void) {
     *(Vec3 **)(arcTanTable + 0x408) = dst;
     playerStatusFlags |= 0x1000;
 }
+

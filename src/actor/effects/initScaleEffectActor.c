@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1207F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void *func_8000B464(void *, s32, s32);
 void *func_8000E9FC(void *, void *);
@@ -41,3 +41,4 @@ void initScaleEffectActor(Obj *actor) {
     track->mB0 = 0x1000;
     actor->m4A = 0;
 }
+

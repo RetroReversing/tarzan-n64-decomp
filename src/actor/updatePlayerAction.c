@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -120,3 +120,4 @@ extern void (*playerModeChangedHook)(void);
         *(s32 *)(playerMeter + 0x24) = 0;
     }
 }
+

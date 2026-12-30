@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 func_8001A744(void *, s32);
 extern s32 frameCounter;
 extern s32 *cellEntryOffsets;
@@ -24,3 +24,4 @@ extern s32 *cellEntryOffsets;
         } while (entriesLeft != -1);
     }
 }
+

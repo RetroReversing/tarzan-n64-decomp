@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CCE64.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to resetEffectActor (matched), with its names changed by decompdecomp */
 void attachToOwner(void *);
 s32 initTaggedComponent(void *, void *);
@@ -26,3 +26,5 @@ extern char D_80246A24[];
         *(s16 *)((s8 *)arg0 + 0x4A) = 0;
     }
 }
+
+

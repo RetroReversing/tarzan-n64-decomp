@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Computes the N64 TMEM load code for a texture row: rounds the row to 8-byte units, returns twice its log2 and adds 1 for the 0x100 (second-half) case. */ s32 calcTmemLoadCode(s32 width, s32 minWidth, s32 format) {
     s32 code = 0;
     if (format == 0x10) {
@@ -27,3 +27,4 @@
     }
     return code;
 }
+

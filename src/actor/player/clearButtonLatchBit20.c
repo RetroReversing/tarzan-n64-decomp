@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to clearLatchBit20 (matched), with its names changed by decompdecomp */
 extern s32 buttonLatchFlags;
 
@@ -7,3 +7,4 @@ extern s32 buttonLatchFlags;
     s32 *p = &buttonLatchFlags;
     *p &= 0xFFEFFFFF;
 }
+

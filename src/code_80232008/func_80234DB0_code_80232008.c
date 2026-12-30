@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to updatePlayerMoveStateAlt (matched), with its names changed by decompdecomp */
 /* identical to updatePlayerMoveState (matched), kept as a separate copy */
 extern s32 buttonsHeld;

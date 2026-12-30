@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 #define FLD(p, T, off) (*(T *)((unsigned char *)(p) + (off)))
 
 void *func_8000B464(void *, s32, s32);
@@ -52,3 +52,4 @@ void *__repair_phase_v1;
     }
     func_8000B3E8(D_8009ED00, actor);
 }
+

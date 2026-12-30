@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 checkSegmentPairCollision(void *, s32, void *, s32, s32 *, s32 *);
 void *findComponentByTag(void *, s32);
 s32 freeActor(void *);
@@ -157,3 +157,4 @@ extern s32 trackPathTable;
         freeActor(actor);
     }
 }
+

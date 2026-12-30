@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -14,3 +14,4 @@ extern UnkDD1B0 contState[];
 u16 getContButtonsForSlot(void *slot) {
     return contState[slot != D_800A6A98].unk0;
 }
+

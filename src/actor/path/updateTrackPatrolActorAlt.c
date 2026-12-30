@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 void setActorMoveSpeed(void *, void *, s32, s32);
@@ -79,3 +79,4 @@ extern s32 trackPathTable;
         freeActor(actor);
     }
 }
+

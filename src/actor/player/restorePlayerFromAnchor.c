@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_0FCFB4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 getActorSegmentWorldPos(void *, s32, s32);
@@ -17,7 +17,7 @@ extern s16 targetMode;
 extern u16 playerTargetHeading;
 extern s8 func_80244240_code_80240000[];
 
-/* Runs when a spawned actor's linked component is in state 2 and still active. Copies the component's heading into its link, places the anchor, and when the linked actor has bit 0 set, resets the player meter and state, loads the player record, copies the anchor position into the player node, runs the anchor update, sets the camera mode, and frees actor. */ void restorePlayerFromAnchor(void *actor) {
+/* Runs when a spawned actor's linked component is in state 2 and still active: copies the component's heading into its link, places the anchor, and when the linked actor has bit 0 set, resets the player meter and state, reloads the player record, copies the anchor position into the player node, and frees the actor. */ /* Runs when a spawned actor's linked component is in state 2 and still active. Copies the component's heading into its link, places the anchor, and when the linked actor has bit 0 set, resets the player meter and state, loads the player record, copies the anchor position into the player node, runs the anchor update, sets the camera mode, and frees actor. */ void restorePlayerFromAnchor(void *actor) {
     s32 temp_a2;
     void *linkedActor;
     void *comp;
@@ -65,3 +65,4 @@ extern s8 func_80244240_code_80240000[];
         }
     }
 }
+

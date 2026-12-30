@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 void updateMovingObject(s32, s32, void *);
 
 /* Moves an enemy one step along its path at speed (reversed when its direction flag is set), then updates its position and facing. */ void moveEnemyAlongPath(s32 arg0, u8 *obj, s32 speed) {
@@ -23,3 +23,4 @@ void updateMovingObject(s32, s32, void *);
         *(u16 *)(obj + 0xA0) = (0x400 - *(u16 *)(obj + 0x130)) & 0xFFF;
     }
 }
+

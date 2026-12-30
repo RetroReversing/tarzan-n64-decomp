@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *playSfxAt(s32 sfxId, void **pos, void *arg);
 
 typedef struct {

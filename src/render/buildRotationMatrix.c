@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern s32 angleCosTable[];
 
 /* Builds a 3x3 fixed-point rotation matrix (4096 = 1.0) from three 12-bit angles, using the sin/cos table. */ void buildRotationMatrix(s16 *angles, s16 *matrix) {
@@ -40,3 +40,4 @@ extern s32 angleCosTable[];
     matrix[8] = (cos0 * cos1) >> 12;
     matrix[5] = (sin2 * sin1 + matrix[5] * cos1) >> 12;
 }
+

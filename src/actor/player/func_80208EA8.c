@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1223B8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *playSfxAt(s32, void **, void *); /* matched callee */
 s32 trackFindIndex(s32); /* matched callee */
 extern s32 D_8005B110;
@@ -25,26 +25,28 @@ extern s32 trackPathTable;
 typedef struct {
     char pad0[0x14];
     s32 m14;
-} Rec_func_80208EA8_var_v0;
+} TrackRecord;
 typedef struct {
     char pad0[0x4];
     s32 m4;
-} Rec_func_80208EA8_temp_v1;
+} TrackOffset;
 typedef struct {
     char pad0[0x8];
     s32 m8;
-} Rec_func_80208EA8_entry;
+} TrackEntry;
 
+/* Resets the sidestep and wobble state for a new track: clears the sidestep counters, loads the track indices for
+ * the sidestep, wobble and near-target tracks, and copies the sidestep path entry value into the three path slots. */
 void func_80208EA8(void) {
-    void *temp_v1;
-    void *var_v0;
+    void *entryBase;
+    void *recordBase;
 
     if (startupConfigVariant == 0) {
-        var_v0 = D_8006011C + 0x40;
+        recordBase = D_8006011C + 0x40;
     } else {
-        var_v0 = D_8006032C + 0x40;
+        recordBase = D_8006032C + 0x40;
     }
-    (((Rec_func_80208EA8_var_v0 *) var_v0)->m14) = 0;
+    (((TrackRecord *) recordBase)->m14) = 0;
     wobbleOffset = 0;
     playSfxAt(0, NULL, NULL);
     if (hudRowState != 0) {
@@ -59,8 +61,9 @@ void func_80208EA8(void) {
     D_80246240 = trackFindIndex(0x46);
     D_8024626C = trackFindIndex(0x47);
     D_80246248 = trackFindIndex(0x48);
-    temp_v1 = (void *)((D_80246240 * 4) + trackPathTable);
-    D_80246242 = (s16) ((Rec_func_80208EA8_entry *)((u8 *)temp_v1 + ((Rec_func_80208EA8_temp_v1 *)temp_v1)->m4))->m8;
-    D_80246264 = (s16) ((Rec_func_80208EA8_entry *)((u8 *)temp_v1 + ((Rec_func_80208EA8_temp_v1 *)temp_v1)->m4))->m8;
-    D_80246274 = (s16) ((Rec_func_80208EA8_entry *)((u8 *)temp_v1 + ((Rec_func_80208EA8_temp_v1 *)temp_v1)->m4))->m8;
+    entryBase = (void *)((D_80246240 * 4) + trackPathTable);
+    D_80246242 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
+    D_80246264 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
+    D_80246274 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
 }
+

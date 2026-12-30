@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern s32 func_80240ADC_code_80240000(void);
 extern void recordHitScore(s32, s32);
 extern void func_80245578_code_80240000(s32);
@@ -29,3 +29,4 @@ extern s16 checkpointIndex;
         D_8024A242 = 1;
     }
 }
+

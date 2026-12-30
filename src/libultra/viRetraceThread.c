@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* adapted from similar verified C in func_8009A200 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* Partial candidate from function #657129997767 in project #153; rechecked locally. */
 void osCreateMesgQueue(void *, s32, s32);
@@ -27,3 +27,4 @@ extern char D_800E2184[];
         }
     }
 }
+

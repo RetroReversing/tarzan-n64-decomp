@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1200B8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void * findComponentByTag(void *, s32); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 s32 getFloorDistance(void *); /* matched callee */

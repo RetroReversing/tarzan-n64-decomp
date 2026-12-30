@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 s32 freeActor(void *);
 void *spawnComponent(void *, s32, s32);
 
@@ -37,3 +37,4 @@ void *spawnComponent(void *, s32, s32);
     }
     return node;
 }
+

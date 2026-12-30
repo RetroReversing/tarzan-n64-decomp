@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 *allocQuadBlock();
 extern s32 quadBlockCursor;
 extern s32 quadBlockFreeCount;
@@ -32,3 +32,4 @@ extern u32 quadBlockCount;
     quadBlockFreeCount = 0;
     D_800A5A58 = 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void);
 void releaseSoundEmitterSlot(s32 *);
 s32 tryAnchorStep(void);
@@ -227,3 +227,4 @@ static __inline__ s32 check_state_10(void) {
         SET_STATE(0x2, D_8023C868);
     }
 }
+

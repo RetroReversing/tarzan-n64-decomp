@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 activeActorList;
 extern s32 assetBlockBase;
@@ -86,3 +86,4 @@ void func_80246644_code_80240000_E91A0(void *arg0) {
         addToListHead((void **) &activeActorList, arg0);
     }
 }
+

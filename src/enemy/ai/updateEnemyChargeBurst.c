@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EA184.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike updateEnemyBurstAi (97% similar) by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -174,3 +174,4 @@ typedef struct {
         freeActor(enemy);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern u8 fontCharAdvance[][256];
 extern u8 fontSpaceAdvance[][256];
 extern u16 textCursor;

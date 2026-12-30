@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern s32 buttonsHeld;
 extern void *playerMeter;
 extern u16 playerMode;
@@ -27,3 +27,4 @@ extern u16 playerMode;
         }
     }
 }
+

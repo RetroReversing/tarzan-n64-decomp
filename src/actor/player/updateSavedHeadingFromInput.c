@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 buttonsHeld;
 extern u16 meterNeedleAngle;
 extern u16 playerSavedHeading;
@@ -65,3 +65,4 @@ extern u16 playerMode;
     playerSavedHeading &= 0xFFF;
     return target;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct CmdStream {
     u8 pad0[0x18];
     s32 target;
@@ -65,3 +65,4 @@ s16 stepCmdStream(CmdStream *stream) {
     }
     return result;
 }
+

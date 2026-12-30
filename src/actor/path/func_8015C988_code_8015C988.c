@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -26,7 +26,7 @@ extern s32 D_80166400;
 extern M2C_UNK angleCosTable;
 extern M2C_UNK angleSinTable;
 
-void func_8015C988_code_8015C988(void *arg0) {
+/* Per-frame update for an actor on a track: steps the track, flips its state flag on finish, moves its anchor on a radius-20 circle using the angle tables, and frees the actor when it has no tagged component. */ void func_8015C988_code_8015C988(void *arg0) {
     int pad[2];
     s16 temp_v0_2;
     s32 temp_v0_3;
@@ -66,3 +66,4 @@ void func_8015C988_code_8015C988(void *arg0) {
         freeActor(arg0);
     }
 }
+

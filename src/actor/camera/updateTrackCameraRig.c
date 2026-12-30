@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32); /* matched callee */
 s32 arcTan2(s32, s32); /* matched callee */
 void *findComponentByTag(void *, s32); /* matched callee */
@@ -108,3 +108,4 @@ void updateTrackCameraRig(void) {
         func_80240F44_code_80240000_E1400();
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 s32 playSfxAt(s32, void *, void *);
 s32 freeActor(void *);
 void *findComponentByTag(void *, s32);
@@ -122,3 +122,4 @@ void updateTrackEnemyAlt5(void *actor) {
         freeActor(actor);
     }
 }
+

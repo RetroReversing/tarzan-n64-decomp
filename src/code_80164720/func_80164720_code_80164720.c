@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x000 */ u8 pad0[0xC];
     /* 0x00C */ s16 unkC;
@@ -37,3 +37,4 @@ void func_80164720_code_80164720(DigitObj *arg0, s32 arg1, s32 arg2) {
         arg0->unkE &= 0x7FFF;
     }
 }
+

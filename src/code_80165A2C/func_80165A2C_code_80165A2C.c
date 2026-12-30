@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern u8 hudRowState[];
 
 s32 func_80165A2C_code_80165A2C(void) {
@@ -15,3 +15,4 @@ s32 func_80165A2C_code_80165A2C(void) {
     }
     return count;
 }
+

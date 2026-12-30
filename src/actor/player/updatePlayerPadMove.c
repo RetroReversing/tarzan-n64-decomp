@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0x75];
     u8 m75;
@@ -82,3 +82,4 @@ void updatePlayerAnchorFollow(s32 arg0, s32 arg1, s32 arg2);
     }
     updatePlayerAnchorFollow(moveX, moveZ, buttons);
 }
+

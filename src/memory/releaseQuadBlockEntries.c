@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 void releaseQuadBlockEntry(void *);
 
 /* Releases each entry in a block's list: the count is at +0x30 and the 0x28-byte entries start at +0x34. */ void releaseQuadBlockEntries(char *block) {
@@ -19,3 +19,4 @@ void releaseQuadBlockEntry(void *);
         } while (remaining != m1);
     }
 }
+

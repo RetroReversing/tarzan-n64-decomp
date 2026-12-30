@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     u8 count;
     u8 flags;
@@ -17,7 +17,7 @@ typedef struct {
 
 void drawTextString(s16, s16, u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
-s32 func_80165B74_code_80165B74(s32);
+s32 getBonusProgressPercent(s32);
 void func_80165F1C_code_80165F1C(s32, s8 *);
 
 extern BonusEntry bonusItems[];
@@ -65,10 +65,11 @@ void drawBonusTableScreen(void) {
     }
     y2 = i * 12 + 0x30;
     drawTextString(0x28, y2, (u8 *)&initChildFromParent + 0x94, colour);
-    func_80165F1C_code_80165F1C(func_80165B74_code_80165B74((s32)&D_800DD23C), (s8 *)&updateFollowCamera + 0xF4);
+    func_80165F1C_code_80165F1C(getBonusProgressPercent((s32)&D_800DD23C), (s8 *)&updateFollowCamera + 0xF4);
     D_8016B74B[0] = '%';
     D_8016B74C[0] = '\0';
     drawTextString(0x208, y2, (u8 *)&updateFollowCamera + 0xF4, 0x808080);
     setupEntryViewport((void *)((u8 *)&isBearingInBackHalf + 0x30), (s32)((u8 *)&updatePathSegmentProgress + 0x58), 1, (void *)(activeViewDesc->viewBase + 0x40), 0);
     setupEntryViewport((void *)((u8 *)&isBearingInBackHalf + 0x30), (s32)((u8 *)&updatePathSegmentProgress + 0x58), 0, (void *)(activeViewDesc->viewBase + 0x40), 0);
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 loadFileSizedSync(void *);
 s32 countSignificantBits(u32);
 s32 loadBlockWordAndFree(s32 *);
@@ -94,3 +94,4 @@ typedef struct {
     ((Rec_arg0 *)state)->m14050 = gridSize - 1;
     ((Rec_arg0 *)state)->m14054 = allocQuadBlock(gridSize, &quadBlockHeap);
 }
+

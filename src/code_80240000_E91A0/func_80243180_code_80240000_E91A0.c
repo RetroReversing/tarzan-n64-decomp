@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to initEffectComponentActor (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,3 +44,4 @@ void func_80243180_code_80240000_E91A0(void *actor) {
     }
     freeActor(actor);
 }
+

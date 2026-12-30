@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -65,3 +65,4 @@ void func_8024067C_code_80240008_FCDC8(void) {
         *(s32 *)((u8 *)&camTargetPosZ + 0xC) = *(u8 *)((u8 *)&camTargetPosZ + 0xF);
     }
 }
+

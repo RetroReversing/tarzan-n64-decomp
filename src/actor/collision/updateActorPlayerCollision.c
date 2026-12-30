@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DADD8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000AD60(void *);
 s32 func_8000E880(void *);
 s32 checkSegmentPairCollision(void *, s32, void *, s32, void *, void *);
@@ -22,3 +22,4 @@ extern Sub *D_801921C8;
         func_8000AD60(arg0);
     }
 }
+

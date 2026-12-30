@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 void updateControllerInput(void); /* matched callee */
 extern s32 D_8005ACB0;
 extern s32 D_8005ACB4;
@@ -30,3 +30,4 @@ extern s32 D_800DB5F4;
     D_800DB5F4 = *((s32 *)((s8 *)&inputSlotRaw + prevOffset)) & *((s32 *)((s8 *)&inputSlotMask + prevOffset));
     D_800DB5EC = *((s32 *)((s8 *)&inputSlotMask + prevOffset));
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s16 pad0;
     s16 pad2;
@@ -52,3 +52,4 @@ Table *findActorSegmentRecord(Arg0 *);
         spinner->f88 = spinner->f98 - spinner->f94;
     }
 }
+

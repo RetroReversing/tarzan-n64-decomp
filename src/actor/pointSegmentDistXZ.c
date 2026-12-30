@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Finds the point on segment segA-segB closest to point in the XZ plane, writes it to closest, and returns its squared XZ distance from point (or 1 if the segment is degenerate and the projection misses). */ s32 pointSegmentDistXZ(s32 *segA, s32 *segB, s32 *point, s32 *closest) {
     s32 toPoint[3];
     s32 seg[3];
@@ -40,3 +40,4 @@
     }
     return 1;
 }
+

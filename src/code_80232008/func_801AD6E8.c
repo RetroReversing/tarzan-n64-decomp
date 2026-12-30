@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern void (*D_80235F2C)(void);
 extern s32 buttonsPressed;
 extern u16 playerMode;
@@ -20,3 +20,4 @@ s32 func_801AD6E8(void) {
     }
     return ret;
 }
+

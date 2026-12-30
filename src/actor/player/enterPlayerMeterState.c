@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void);
 extern s32 buttonsPressed;
 extern s32 buttonLatchFlags;
@@ -52,3 +52,4 @@ extern s32 updateTaggedPlayerFrame;
     meter->m20 = 0x88 - ((3 - meterStep) * 8);
     meter->m10 = 0;
 }
+

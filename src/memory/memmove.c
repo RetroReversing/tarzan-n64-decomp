@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_8008C8C4 in XENAWARRIORPRINCESS (matched), with its names changed by decompdecomp */
 /* identical to func_8003CFB4 in Waialae Country Club (matched), with its names changed by decompdecomp */
 /* identical to func_8007A524 in TRIPLE PLAY 2000 (matched), with its names changed by decompdecomp */

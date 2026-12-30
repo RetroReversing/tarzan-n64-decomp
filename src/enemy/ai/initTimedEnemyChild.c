@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_1021C8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct { s32 w[0x51]; } Blk324;
 typedef struct Obj {
@@ -68,3 +68,4 @@ void initTimedEnemyChild(Obj *arg0) {
         }
     }
 }
+

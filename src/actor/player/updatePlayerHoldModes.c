@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void);
 void updateActorMotion(s32);
 extern s32 buttonsHeld;
@@ -14,8 +14,9 @@ extern u16 prevPlayerMode;
 
 #define SET_MODE(m, f) { u16 prev = playerMode; playerMode = (m); prevPlayerMode = prev; (f)(); }
 
-/* Runs the actor motion and animation script for a frame, then switches player mode when Up or Down is held or A is pressed, using the anchor's timer to pick between the hold modes. */
-/* Runs the actor motion and animation script for a frame, then switches player mode when Up or Down is held or the 0x200000 button is pressed, using the anchor's timer to pick between the hold modes. */ void updatePlayerHoldModes(void) {
+/* Runs the actor motion and animation script for a frame, then switches player mode when Up or Down is held or the
+ * 0x200000 button is pressed, using the anchor's timer to pick between the hold modes. */
+void updatePlayerHoldModes(void) {
     updateActorMotion(1);
     advanceAnimScript();
     if (!(playerStatusFlags & 0xF000)) {
@@ -37,3 +38,4 @@ extern u16 prevPlayerMode;
         }
     }
 }
+

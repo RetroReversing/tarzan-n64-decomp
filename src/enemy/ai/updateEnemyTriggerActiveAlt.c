@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* adapted from similar verified C in updateEnemyTriggerActive (matched), with its names changed by decompdecomp */
 void addToListHead(void **, void *);
 void *initTaggedComponent(s32, void *);

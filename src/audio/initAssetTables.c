@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 void *allocQuadBlock(s32, void *);
 void initTextureDesc(void *, void *, void *);
 void initAssetPairEntry(void *, void *, void *);
@@ -61,3 +61,4 @@ extern u8 quadBlockHeap[];
         *(u8 **)(arg0 + 0x14) = NULL;
     }
 }
+

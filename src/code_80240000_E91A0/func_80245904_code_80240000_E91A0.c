@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to updateTaggedActorSpawn (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ void * initTaggedComponent(s32, void *); /* matched callee */
 s32 countActorsWithId(void *, s32); /* matched callee */
 void deactivateEntryById(s32); /* matched callee */
 void freeEntryById(s32); /* matched callee */
-void *func_80246344_code_80240000_101A70(void *);   /* extern */
+void *relinkSpawnedEnemyAlt2(void *);   /* extern */
 extern void *activeActorList;
 extern s32 assetBlockBase;
 extern M2C_UNK D_80248CCC;
@@ -69,7 +69,7 @@ void func_80245904_code_80240000_E91A0(void *actor) {
             (((TaggedActorChild *) child)->mA6) = 1;
             (((TaggedActorChild *) child)->m10) = (s32) (assetBlockBase + 0xA8C);
             initTaggedComponent((s32) actor, (unsigned char *)(&D_80248CCC) + 0x830);
-            linked = func_80246344_code_80240000_101A70(actor);
+            linked = relinkSpawnedEnemyAlt2(actor);
             if (linked != NULL) {
                 (((TaggedLinkedChild *) linked)->m10) = &updateEnemyAimedShotAi;
             }
@@ -77,3 +77,4 @@ void func_80245904_code_80240000_E91A0(void *actor) {
         addToListHead(&activeActorList, actor);
     }
 }
+

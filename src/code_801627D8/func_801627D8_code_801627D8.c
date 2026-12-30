@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void initFontSystem(s32);
 void setEntryListMode(s32);
 s32 showHighScoreResult(s32);
@@ -22,3 +22,4 @@ void func_801627D8_code_801627D8(void) {
     showHighScoreResult(1);
     *(s32 *)((u8 *)&camTargetPosZ + 0xC) = 0x280;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike resetPlayerAnimCmds (92% similar) by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,3 +43,4 @@ void func_80233044_code_80232008(void) {
  func_8016DF24(startCmds);
  } while (0);
 }
+

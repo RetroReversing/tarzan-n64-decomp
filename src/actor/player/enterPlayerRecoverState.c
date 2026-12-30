@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -51,3 +51,4 @@ typedef struct {
     playerFlashTimer = 0;
     (((Rec_D_801921E0 *) playerAnchorNode)->m2) = (u16) ((((Rec_D_801921E0 *) playerAnchorNode)->m2) | 0x8000);
 }
+

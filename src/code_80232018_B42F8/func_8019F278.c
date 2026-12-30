@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { u16 v; } U16Wrap;
 typedef struct { s32 v; } S32Wrap;
 typedef struct {
@@ -284,3 +284,4 @@ void func_8019F278(void) {
         }
     }
 }
+

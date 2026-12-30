@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void);
 void updateActorMotion(s32);
 extern s32 buttonsHeld;
@@ -36,3 +36,4 @@ extern u16 prevPlayerMode;
         }
     }
 }
+

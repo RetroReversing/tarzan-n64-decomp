@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 /* identical to updateTrackEnemyOverlay (matched), with its names changed by decompdecomp */
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
@@ -99,3 +99,4 @@ extern s32 enemyBobOffsets[];
         freeActor(arg0);
     }
 }
+

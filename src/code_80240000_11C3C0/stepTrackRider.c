@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32);
 s32 updateMovingObject(s32, s32, void *);
 int abs(int);
@@ -32,3 +32,4 @@ void stepTrackRider(void *arg0, s32 arg1) {
         }
     }
 }
+

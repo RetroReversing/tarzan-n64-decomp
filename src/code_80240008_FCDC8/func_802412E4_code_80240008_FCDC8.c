@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 cameraState;
 
 void func_802412E4_code_80240008_FCDC8(void *arg0) {
@@ -24,3 +24,4 @@ void func_802412E4_code_80240008_FCDC8(void *arg0) {
         }
     }
 }
+

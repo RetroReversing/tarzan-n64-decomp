@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CC470.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x75];
     u8 patrolDir;
@@ -39,3 +39,4 @@ void updateActorTrackPatrol(void *actor) {
         freeActor(actor);
     }
 }
+

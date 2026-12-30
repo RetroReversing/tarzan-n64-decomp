@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -71,3 +71,4 @@ void updateTurretArcFlight(void) {
     }
     advanceAnimScript();
 }
+

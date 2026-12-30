@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern unsigned char D_80060ED0;
 extern unsigned char D_80060ED1;
 extern unsigned char D_80060ED2;
@@ -544,3 +544,4 @@ s32 func_80026D50(s32 arg0) {
 
     return ret;
 }
+

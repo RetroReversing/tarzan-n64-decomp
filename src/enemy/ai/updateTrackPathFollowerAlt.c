@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to updateTrackFollower (matched), with its names changed by decompdecomp */
 /* identical to updateTrackFollowerAi (matched), with its names changed by decompdecomp */
 s32 arcTan2();
@@ -77,3 +77,4 @@ extern void *playerAnchorNode;
         freeActor(actor);
     }
 }
+

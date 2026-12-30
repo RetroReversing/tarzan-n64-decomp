@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -28,3 +28,4 @@ void func_80165D94_code_80165D94(void) {
     func_80163878_code_80163878((unsigned char *)(&spawnTrailEffect) + 0x58);
     playSfxAt(M2C_FIELD(((unsigned char *)(&D_80169058) + (Rand_Range(5U) * 4)), s32 *, 0), NULL, NULL);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to func_801D5434_code_80132000 in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075EA8 in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AB840 in POLARISSNOCROSS (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ void hos_05_curtain_callback_narration(void) {
     setAnimIndexAndRefreshSound();
     func_801636B0_code_801636B0((s32) &D_801683EC);
 }
+

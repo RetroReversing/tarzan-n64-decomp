@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 voiceResetSlot();
 s32 voiceListRemove();
 s32 voiceReleaseHandles();
@@ -105,3 +105,4 @@ no_head:
     }
     return result;
 }
+

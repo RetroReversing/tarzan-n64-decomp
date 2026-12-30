@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32);
 s32 arcTan2(s32, s32);
 s32 intSqrt(s32);
@@ -133,3 +133,4 @@ void updateTrackCameraFollowAim(void) {
         do { camTargetPosX = *(Vec3i *)&trackCamPos; } while (0);
     }
 }
+

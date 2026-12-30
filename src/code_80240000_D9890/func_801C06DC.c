@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D9BEC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to updateFadeTimerActor (matched), with its names changed by decompdecomp */
 typedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;
 typedef struct { char p[0x38]; G_ *m38; } O_;
@@ -24,3 +24,4 @@ void freeActorWithLinkedFlag(void *);
         }
     }
 }
+

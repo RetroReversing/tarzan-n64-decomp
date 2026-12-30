@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0CCD38.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,6 +18,8 @@ void *spawnActor(s32, s32, s32, u16, u16);
 
 typedef struct { s32 a; s32 b; } Pair;
 
+/* Counts down a spawner's timer. When it expires, spawns a child actor from the anchor's position, copies the
+ * anchor's pair of values into it, and re-arms the timer with a random delay. Frees the spawner once it is out of bounds. */
 void func_801B3828(void *spawner) {
     s32 timer;
     void *spawnedState;
@@ -61,3 +63,4 @@ void func_801B3828(void *spawner) {
         freeActor(spawner);
     }
 }
+

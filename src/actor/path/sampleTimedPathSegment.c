@@ -1,5 +1,5 @@
-#include "common_local_source_296352743505.h"
-
+#include "decompdecomp_sync_56ecb8892e1bad022ca8.h"
+#line 1 "func.c"
 /* Samples a timed path segment at `time`: writes the interpolated position to outPos and returns the
  * interpolated s16 value. Flag 0x2000 holds the start point; flag 0x100 pins Y. */
 s32 sampleTimedPathSegment(s32 time, s32 *segment, s32 *outPos) {
@@ -47,3 +47,4 @@ s32 sampleTimedPathSegment(s32 time, s32 *segment, s32 *outPos) {
     }
     return *(s16 *)((u8 *)segment + 0x10) + angleStep;
 }
+

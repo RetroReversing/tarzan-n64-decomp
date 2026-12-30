@@ -1,5 +1,5 @@
-#include "common_local_source_296352746144.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 D_800DD1F0;
 extern s32 hudRowState;
 extern s8 bonusTickCounter;
@@ -38,3 +38,4 @@ void func_801643AC_code_801643AC(void *arg0) {
     }
     func_80163904_code_80163904(arg0);
 }
+

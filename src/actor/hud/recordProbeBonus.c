@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     u8 val;
     u8 unk7 : 1;
@@ -52,3 +52,4 @@ extern u32 score[];
         bonusTickCounter++;
     }
 }
+

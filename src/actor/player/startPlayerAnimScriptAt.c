@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,3 +25,4 @@ void startPlayerAnimScriptAt(void) {
     M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
     advanceAnimScript(D_8024EB68);
 }
+

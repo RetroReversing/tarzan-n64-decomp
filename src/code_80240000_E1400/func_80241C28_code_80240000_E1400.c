@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -35,3 +35,4 @@ void func_80241C28_code_80240000_E1400(void) {
     M2C_FIELD(playerMeter, s32 *, 0x14) = 0x1000;
     M2C_FIELD(playerMeter, s32 *, 0x18) = 0x1000;
 }
+

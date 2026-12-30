@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 isPointOutsideSegment(void *, s32);
 
 /* Walks the path's segment records (16-bit count at +2, 0x1C-byte records from +0x30) and returns the index of the first segment that contains the point, or -1 if the walk runs past the last segment. */

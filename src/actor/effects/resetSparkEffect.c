@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to func_801138E4_packed_overlay_EE2870 in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008748 in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800042E4 in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ extern s32 sprayIdIndex;
     sprayIdIndex = 0;
     initSparkEffectState();
 }
+

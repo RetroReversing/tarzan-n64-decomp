@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 extern int D_80086698;
 extern int D_8008669C;
@@ -79,3 +79,4 @@ block_15:
         func_8000AD60(actor);
     }
 }
+

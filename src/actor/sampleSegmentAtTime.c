@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* Interpolates position and value along seg (start at 0-2, end at 7-9, timed from 3 to 10) at time, writing the result to out; flags at 5 clamp it. */
 void sampleSegmentAtTime(s32 time, s32 *seg, s32 *out) {
     s32 segDuration;
@@ -47,3 +47,4 @@ void sampleSegmentAtTime(s32 time, s32 *seg, s32 *out) {
         }
     }
 }
+

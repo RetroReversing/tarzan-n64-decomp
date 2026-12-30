@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -46,3 +46,4 @@ typedef struct {
     initPlayerEffectActor(spawnActor((((Rec_func_802466D4_D_801921E0 *) playerAnchorNode)->m8), (((Rec_func_802466D4_D_801921E0 *) playerAnchorNode)->mC), (((Rec_func_802466D4_D_801921E0 *) playerAnchorNode)->m10), 0x2A, 0x11));
     timedSequenceStarted = 0;
 }
+

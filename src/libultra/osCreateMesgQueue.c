@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_80003E60 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osCreateMesgQueue in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80042000 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ extern M2C_UNK __osThreadTail;
     M2C_FIELD(mq, s32 *, 0x10) = msgCount;
     M2C_FIELD(mq, s32 *, 0x14) = msgBuf;
 }
+

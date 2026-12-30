@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EB438.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to func_801D1424 (matched), with its names changed by decompdecomp */
 typedef struct SubNode {
     u8 pad0[0xC];
@@ -50,3 +50,4 @@ void func_801D1F28(Obj *arg0) {
         freeActor(arg0);
     }
 }
+

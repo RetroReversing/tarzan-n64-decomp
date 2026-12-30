@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -40,3 +40,4 @@ void func_80165DDC_code_80165DDC(void) {
     func_80163878_code_80163878((s32) ((unsigned char *)(&updateProbeActor) + 0xC8));
     D_8016DC48 = func_80165E88_code_80165E88() >> 1;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 lookupRefEntryData();
 
 /* Computes a voice's new 16.16 level from a sound event: scales the base level (or the
@@ -44,3 +44,4 @@ s32 computeVoiceLevel(void *voice, void *event) {
     (*(u32 *)((char *)(voice) + 0x30)) = level;
     return 0;
 }
+

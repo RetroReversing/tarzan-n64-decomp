@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct Out {
     u8 state;
     u8 b1;
@@ -41,3 +41,4 @@ typedef struct Ctx {
     out->p4 = entry;
     out->p8 = entry->w[3];
 }
+

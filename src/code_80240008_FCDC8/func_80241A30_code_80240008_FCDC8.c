@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 extern s32 cameraState;
 
@@ -28,3 +28,4 @@ void func_80241A30_code_80240008_FCDC8(void *arg0) {
         }
     }
 }
+

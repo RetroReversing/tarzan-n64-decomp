@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -22,3 +22,4 @@ extern Vec3i_80086650 camTargetPosX;
     outerBox[4] = camTargetPosX.y + 0x2100;
     outerBox[5] = camTargetPosX.z + 0x2100;
 }
+

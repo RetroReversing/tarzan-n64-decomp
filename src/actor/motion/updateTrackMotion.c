@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 void updateMovingObject(s32, s32, void *);
 
 /* Per-frame track motion for a waypoint actor: runs updateMovingObject, adds the velocity to the position
@@ -33,3 +33,4 @@ void updateTrackMotion(void *obj, s32 speed) {
     }
     *(s16 *)((s8 *)obj + 0xA0) = (s16)(angle & 0xFFF);
 }
+

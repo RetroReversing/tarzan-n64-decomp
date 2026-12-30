@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,3 +29,4 @@ extern void *lastViewMatrix;
     M2C_FIELD(dst, s32 *, 4) = (s32) ((s32) ((M2C_FIELD(mtx, s16 *, 6) * x) + (M2C_FIELD(mtx, s16 *, 8) * y) + (M2C_FIELD(mtx, s16 *, 0xA) * z)) >> 0xC);
     M2C_FIELD(dst, s32 *, 8) = (s32) ((s32) ((M2C_FIELD(mtx, s16 *, 0xC) * x) + (M2C_FIELD(mtx, s16 *, 0xE) * y) + (M2C_FIELD(mtx, s16 *, 0x10) * z)) >> 0xC);
 }
+

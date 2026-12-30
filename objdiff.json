@@ -9431,9 +9431,9 @@
       "target_path": "build/asm/nonmatchings/code_8015C87C/func_8015C87C_code_8015C87C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8015C87C/func_8015C87C_code_8015C87C.c"
+        "source_path": "src/actor/spawn/func_8015C87C_code_8015C87C.c"
       },
-      "base_path": "build/src/code_8015C87C/func_8015C87C_code_8015C87C.o"
+      "base_path": "build/src/actor/spawn/func_8015C87C_code_8015C87C.o"
     },
     {
       "name": "code_8015C000/freeActorIfFlagSet",
@@ -9458,9 +9458,9 @@
       "target_path": "build/asm/nonmatchings/code_8015C988/func_8015C988_code_8015C988.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_8015C988/func_8015C988_code_8015C988.c"
+        "source_path": "src/actor/path/func_8015C988_code_8015C988.c"
       },
-      "base_path": "build/src/code_8015C988/func_8015C988_code_8015C988.o"
+      "base_path": "build/src/actor/path/func_8015C988_code_8015C988.o"
     },
     {
       "name": "code_8015C000/findComponentFlag200",
@@ -10195,9 +10195,9 @@
       "target_path": "build/asm/nonmatchings/code_801614E0/func_801614E0_code_801614E0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_801614E0/func_801614E0_code_801614E0.c"
+        "source_path": "src/actor/hud/func_801614E0_code_801614E0.c"
       },
-      "base_path": "build/src/code_801614E0/func_801614E0_code_801614E0.o"
+      "base_path": "build/src/actor/hud/func_801614E0_code_801614E0.o"
     },
     {
       "name": "code_80161600/func_80161600_code_80161600",
@@ -13456,9 +13456,9 @@
       "target_path": "build/asm/nonmatchings/code_80232018_BF808/func_802329D8_code_80232018_BF808.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80232018_BF808/func_802329D8_code_80232018_BF808.c"
+        "source_path": "src/actor/player/func_802329D8_code_80232018_BF808.c"
       },
-      "base_path": "build/src/code_80232018_BF808/func_802329D8_code_80232018_BF808.o"
+      "base_path": "build/src/actor/player/func_802329D8_code_80232018_BF808.o"
     },
     {
       "name": "code_80232010/tryEnterCompassMode",
@@ -14446,9 +14446,9 @@
       "target_path": "build/asm/nonmatchings/code_80232008/func_802341DC_code_80232008.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80232008/func_802341DC_code_80232008.c"
+        "source_path": "src/actor/player/func_802341DC_code_80232008.c"
       },
-      "base_path": "build/src/code_80232008/func_802341DC_code_80232008.o"
+      "base_path": "build/src/actor/player/func_802341DC_code_80232008.o"
     },
     {
       "name": "code_80232010/noopTableCallback",
@@ -15058,9 +15058,9 @@
       "target_path": "build/asm/nonmatchings/code_80232008/func_802351E0_code_80232008.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80232008/func_802351E0_code_80232008.c"
+        "source_path": "src/actor/player/func_802351E0_code_80232008.c"
       },
-      "base_path": "build/src/code_80232008/func_802351E0_code_80232008.o"
+      "base_path": "build/src/actor/player/func_802351E0_code_80232008.o"
     },
     {
       "name": "code_80232018_BF808/runPlayerFeedbackStepAlt",
@@ -15112,9 +15112,9 @@
       "target_path": "build/asm/nonmatchings/code_80232008/func_802352F8_code_80232008.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80232008/func_802352F8_code_80232008.c"
+        "source_path": "src/actor/player/func_802352F8_code_80232008.c"
       },
-      "base_path": "build/src/code_80232008/func_802352F8_code_80232008.o"
+      "base_path": "build/src/actor/player/func_802352F8_code_80232008.o"
     },
     {
       "name": "code_80232010/hidePlayerMeter",
@@ -16884,9 +16884,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_E91A0/func_80240000_code_80240000_E91A0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_E91A0/func_80240000_code_80240000_E91A0.c"
+        "source_path": "src/enemy/ai/func_80240000_code_80240000_E91A0.c"
       },
-      "base_path": "build/src/code_80240000_E91A0/func_80240000_code_80240000_E91A0.o"
+      "base_path": "build/src/enemy/ai/func_80240000_code_80240000_E91A0.o"
     },
     {
       "name": "code_80240000_F2B90/noopEnemyComponentHook",
@@ -17000,9 +17000,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_122360/func_80208EA8.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_122360/func_80208EA8.c"
+        "source_path": "src/actor/player/func_80208EA8.c"
       },
-      "base_path": "build/src/code_80240000_122360/func_80208EA8.o"
+      "base_path": "build/src/actor/player/func_80208EA8.o"
     },
     {
       "name": "code_80240000_CA5E0/tickAmbientSound",
@@ -17144,9 +17144,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_101A70/func_801E85FC.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_101A70/func_801E85FC.c"
+        "source_path": "src/actor/component/func_801E85FC.c"
       },
-      "base_path": "build/src/code_80240000_101A70/func_801E85FC.o"
+      "base_path": "build/src/actor/component/func_801E85FC.o"
     },
     {
       "name": "code_80240008_FCDC8/noopOverlayHook",
@@ -17476,9 +17476,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_101A70/func_802403E4_code_80240000_101A70.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_101A70/func_802403E4_code_80240000_101A70.c"
+        "source_path": "src/actor/camera/func_802403E4_code_80240000_101A70.c"
       },
-      "base_path": "build/src/code_80240000_101A70/func_802403E4_code_80240000_101A70.o"
+      "base_path": "build/src/actor/camera/func_802403E4_code_80240000_101A70.o"
     },
     {
       "name": "code_80240000_109C50/cullActorIfOutOfBounds",
@@ -18934,9 +18934,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_E1400/func_801C927C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_E1400/func_801C927C.c"
+        "source_path": "src/actor/camera/func_801C927C.c"
       },
-      "base_path": "build/src/code_80240000_E1400/func_801C927C.o"
+      "base_path": "build/src/actor/camera/func_801C927C.o"
     },
     {
       "name": "code_80240000_112060/updateDroppingActor",
@@ -19096,9 +19096,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_E1400/func_80241518_code_80240000_E1400.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_E1400/func_80241518_code_80240000_E1400.c"
+        "source_path": "src/actor/camera/func_80241518_code_80240000_E1400.c"
       },
-      "base_path": "build/src/code_80240000_E1400/func_80241518_code_80240000_E1400.o"
+      "base_path": "build/src/actor/camera/func_80241518_code_80240000_E1400.o"
     },
     {
       "name": "code_80240000_D1E20/initSpawnedItemActorCopy",
@@ -19222,9 +19222,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_D9890/func_801C19DC.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_D9890/func_801C19DC.c"
+        "source_path": "src/actor/component/func_801C19DC.c"
       },
-      "base_path": "build/src/code_80240000_D9890/func_801C19DC.o"
+      "base_path": "build/src/actor/component/func_801C19DC.o"
     },
     {
       "name": "code_80240008_FCDC8/updateTrackChaserEnemy",
@@ -19402,9 +19402,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_D9890/func_801C1C00.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_D9890/func_801C1C00.c"
+        "source_path": "src/actor/component/func_801C1C00.c"
       },
-      "base_path": "build/src/code_80240000_D9890/func_801C1C00.o"
+      "base_path": "build/src/actor/component/func_801C1C00.o"
     },
     {
       "name": "code_80240000_122360/initSidestepEffectActor",
@@ -20670,9 +20670,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_CA5E0/func_801B3828.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_CA5E0/func_801B3828.c"
+        "source_path": "src/actor/spawn/func_801B3828.c"
       },
-      "base_path": "build/src/code_80240000_CA5E0/func_801B3828.o"
+      "base_path": "build/src/actor/spawn/func_801B3828.o"
     },
     {
       "name": "code_80240000_D1E20/updateRespawnTimer",
@@ -20742,9 +20742,9 @@
       "target_path": "build/asm/nonmatchings/code_80240008_FCDC8/func_802428F0_code_80240008_FCDC8.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240008_FCDC8/func_802428F0_code_80240008_FCDC8.c"
+        "source_path": "src/enemy/ai/func_802428F0_code_80240008_FCDC8.c"
       },
-      "base_path": "build/src/code_80240008_FCDC8/func_802428F0_code_80240008_FCDC8.o"
+      "base_path": "build/src/enemy/ai/func_802428F0_code_80240008_FCDC8.o"
     },
     {
       "name": "code_80240000_CA5E0/updatePatrolEnemyAlt",
@@ -22497,9 +22497,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_D9890/func_801C441C.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_D9890/func_801C441C.c"
+        "source_path": "src/actor/spawn/func_801C441C.c"
       },
-      "base_path": "build/src/code_80240000_D9890/func_801C441C.o"
+      "base_path": "build/src/actor/spawn/func_801C441C.o"
     },
     {
       "name": "code_80240000_D1E20/activateActorRandomized",
@@ -22992,9 +22992,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_101A70/func_80244B34_code_80240000_101A70.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_101A70/func_80244B34_code_80240000_101A70.c"
+        "source_path": "src/actor/effects/func_80244B34_code_80240000_101A70.c"
       },
-      "base_path": "build/src/code_80240000_101A70/func_80244B34_code_80240000_101A70.o"
+      "base_path": "build/src/actor/effects/func_80244B34_code_80240000_101A70.o"
     },
     {
       "name": "code_80240000_D9890/updateEnemyTriggerActiveAlt3",
@@ -23235,9 +23235,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_101A70/func_80244FC4_code_80240000_101A70.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_101A70/func_80244FC4_code_80240000_101A70.c"
+        "source_path": "src/enemy/ai/func_80244FC4_code_80240000_101A70.c"
       },
-      "base_path": "build/src/code_80240000_101A70/func_80244FC4_code_80240000_101A70.o"
+      "base_path": "build/src/enemy/ai/func_80244FC4_code_80240000_101A70.o"
     },
     {
       "name": "code_80240000_D9890/activateSpawnedEnemyAlt",
@@ -23352,9 +23352,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_CA5E0/func_8024524C_code_80240000_CA5E0.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_CA5E0/func_8024524C_code_80240000_CA5E0.c"
+        "source_path": "src/enemy/ai/func_8024524C_code_80240000_CA5E0.c"
       },
-      "base_path": "build/src/code_80240000_CA5E0/func_8024524C_code_80240000_CA5E0.o"
+      "base_path": "build/src/enemy/ai/func_8024524C_code_80240000_CA5E0.o"
     },
     {
       "name": "code_80240000_E91A0/func_801D4EDC",
@@ -23757,9 +23757,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_D9890/func_80245C34_code_80240000_D9890.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_D9890/func_80245C34_code_80240000_D9890.c"
+        "source_path": "src/enemy/ai/func_80245C34_code_80240000_D9890.c"
       },
-      "base_path": "build/src/code_80240000_D9890/func_80245C34_code_80240000_D9890.o"
+      "base_path": "build/src/enemy/ai/func_80245C34_code_80240000_D9890.o"
     },
     {
       "name": "code_80240000_109C50/setEnemyHitboxStateAlt",
@@ -24180,9 +24180,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_101A70/func_80246344_code_80240000_101A70.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_101A70/func_80246344_code_80240000_101A70.c"
+        "source_path": "src/enemy/ai/func_80246344_code_80240000_101A70.c"
       },
-      "base_path": "build/src/code_80240000_101A70/func_80246344_code_80240000_101A70.o"
+      "base_path": "build/src/enemy/ai/func_80246344_code_80240000_101A70.o"
     },
     {
       "name": "code_80240000_E91A0/attachEnemyBehaviour",
@@ -24657,9 +24657,9 @@
       "target_path": "build/asm/nonmatchings/code_80240000_E91A0/func_801D7094.o",
       "metadata": {
         "complete": true,
-        "source_path": "src/code_80240000_E91A0/func_801D7094.c"
+        "source_path": "src/actor/spawn/func_801D7094.c"
       },
-      "base_path": "build/src/code_80240000_E91A0/func_801D7094.o"
+      "base_path": "build/src/actor/spawn/func_801D7094.o"
     },
     {
       "name": "code_80240000_1285A0/initFloorSnapActor",

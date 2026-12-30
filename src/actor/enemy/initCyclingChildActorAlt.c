@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void *initTaggedComponent(void *, void *);
 extern s32 childSpawnCounterAlt;
@@ -107,3 +107,4 @@ void initCyclingChildActorAlt(Actor *actor) {
         }
     }
 }
+

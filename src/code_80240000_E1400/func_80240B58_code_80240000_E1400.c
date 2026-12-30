@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 func_80168A88_code_8015C000(s32, s32);
 void recordHitScore(s32);
 extern void (*D_802473D4)(void);
@@ -23,3 +23,4 @@ void func_80240B58_code_80240000_E1400(s32 arg0) {
         }
     }
 }
+

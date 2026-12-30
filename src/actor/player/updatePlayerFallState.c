@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 void updateAmbientSound(void); /* matched callee */
 void recordHitScore(s32, s32); /* matched callee */
 s32 *spawnActor(s32, s32, s32, u16, u16); /* matched callee */
@@ -91,3 +91,4 @@ void updatePlayerFallState(void) {
         }
     }
 }
+

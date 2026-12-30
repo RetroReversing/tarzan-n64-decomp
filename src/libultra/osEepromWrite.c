@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to pfs_write_block in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern void piAccessWait(void);
 extern void piAccessRelease(void);
@@ -57,3 +57,4 @@ typedef struct { u8 b[12]; } Blk12;
     piAccessRelease();
     return result;
 }
+

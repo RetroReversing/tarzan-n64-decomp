@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 struct S { s16 w; }; extern struct S viewportW;
 extern s32 startupConfigVariant;
 
@@ -134,3 +134,4 @@ extern s32 lastViewMatrix[];
     }
     return 0;
 }
+

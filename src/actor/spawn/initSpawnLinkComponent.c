@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_0FFA04.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -75,3 +75,4 @@ void initSpawnLinkComponent(void *arg0) {
         (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m40) = (s32) (M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), s32 *, 0x18) + 0x800);
     }
 }
+

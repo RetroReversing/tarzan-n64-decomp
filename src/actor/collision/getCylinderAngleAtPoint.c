@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 arcTan2(s32, s32);
 s32 getSubModel(void *);
 void mtxMulVec3(void *, void *, void *);
@@ -144,3 +144,4 @@ s32 getCylinderAngleAtPoint(ObjList *objList, Vec3 *pos) {
     }
     return 0;
 }
+

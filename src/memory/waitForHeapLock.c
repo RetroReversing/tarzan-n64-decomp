@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_8008C160 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002A0E8 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -22,3 +22,4 @@ extern M2C_UNK heapMesgQueue;
 /* Blocks until the heap message queue has a message, taking the heap lock before heapAllocBlock touches the heap. */ void waitForHeapLock(void) {
     osRecvMesg(&heapMesgQueue, 0, 1);
 }
+

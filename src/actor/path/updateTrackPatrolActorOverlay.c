@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to updateTrackPatrolActor (matched), with its names changed by decompdecomp */
 typedef struct {
     u8 pad0[0x14];
@@ -143,3 +143,4 @@ extern u8 initChildActorStateAlt[];
         freeActor(actor);
     }
 }
+

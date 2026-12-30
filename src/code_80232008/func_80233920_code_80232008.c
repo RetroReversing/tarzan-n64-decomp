@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct NodeData {
     u8 pad0[0x14];
     s32 x;
@@ -63,3 +63,4 @@ void func_80233920_code_80232008(void) {
     }
     func_8016DF24_code_8015C000();
 }
+

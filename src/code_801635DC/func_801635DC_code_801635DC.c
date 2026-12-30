@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to func_8021C4C0_code_801E84A0 in OgreBattle64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -27,3 +27,4 @@ void func_801635DC_code_801635DC(s32 arg0) {
     D_800DD240 = arg0;
     func_801636B0_code_801636B0((s32) &D_801683EC);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void releaseStaleEntries(u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 extern void *activeViewDesc;
@@ -39,3 +39,4 @@ void func_80163B9C_code_80163B9C(void *arg0) {
         releaseStaleEntries((s8 *)(*(void **)((s8 *)arg0 + 0)) + 4, 1);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad_0[0x20];
     s32 m20;
@@ -57,3 +57,4 @@ void func_80233740_code_80232008(void) {
     playerMeter->m20 = 0;
     playerMeter->m24 = 0;
 }
+

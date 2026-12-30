@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { char pad0[0x14]; s32 x; char pad18[0x4]; s32 z; char pad20[0x82]; s16 angle; } PlayerNode;
 typedef struct { char pad0[0x1C]; s32 target; } PlayerMeter;
 s32 angleDelta(s32, s32); /* matched callee */

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void setupEntryViewport(void *, s32, s32, void *, s32);
 void waitForViewGfxIfActive(void);
 
@@ -21,3 +21,4 @@ void func_80163D6C_code_80163D6C(void) {
         setupEntryViewport(D_8016858C, (s32) sp18, 0, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
     }
 }
+

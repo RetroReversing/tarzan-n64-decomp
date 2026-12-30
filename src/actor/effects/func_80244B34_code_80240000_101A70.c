@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* adapted from similar verified C in updateExplosionActor in TARZAN (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 s32 freeActor(void *);
 void releaseSoundEmitterSlot(s32 *);
 void appendActorChild(void *, void *);
@@ -9,7 +8,10 @@ s32 *spawnActor(s32, s32, s32, u16, u16);
 extern s32 D_802481E0;
 extern s32 D_802481E8;
 
-/* On the free flag (0x8000) releases its sound slots and frees its children; otherwise it marks itself, spawns eight burst children at its parent's position, plays the two burst sounds, and frees itself if flagged. */ void func_80244B34_code_80240000_101A70(void *self) {
+/* Explosion actor update. When flagged (0x8000) it releases its two sound slots and frees its children. Otherwise it
+ * marks itself, spawns eight burst children at its parent's position, plays the two burst sounds, and frees itself if
+ * flagged. */
+void func_80244B34_code_80240000_101A70(void *self) {
     s32 *child;
     s32 i;
     void *parent;
@@ -43,3 +45,4 @@ extern s32 D_802481E8;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E6230.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 void *initTaggedComponent(void *, void *);
 void setSequenceIndex(void *, s32);

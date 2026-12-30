@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 w[5];
 } Blk20;
@@ -27,3 +27,4 @@ void func_801613B4_code_801613B4(Target *arg0) {
     }
     *(Blk20 *)&D_800DD23C = arg0->a;
 }
+

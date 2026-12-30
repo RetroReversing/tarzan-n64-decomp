@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 extern f32 D_80061360[], D_80061364[], D_80061564[];
 
 /* Computes left/right gains for one voice from its volume and pan, plus the gains of its effect send from fxVolume and fxPan. Results are written as s16. */
@@ -56,3 +56,4 @@ void computeVoiceGains(s16 *leftGain, s16 *rightGain, u32 volume, u32 pan, u32 f
     volumeGain = (1.0f - frac) * D_80061360[tableIndex] + frac * D_80061364[tableIndex];
     *fxRightGain = (s32)(volumeGain * 23195.76f);
 }
+

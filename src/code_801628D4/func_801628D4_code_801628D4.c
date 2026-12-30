@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void drawActorTree(void *);
 void func_80161D0C_code_80161D0C(void);
 void releaseStaleEntries(u8 *, s32);
@@ -26,3 +26,4 @@ void func_801628D4_code_801628D4(void) {
     releaseStaleEntries(D_80167714, 2);
     releaseStaleEntries(D_801676F0, 2);
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct Obj {
     s32 unk0;
     s32 unk4;
@@ -44,3 +44,4 @@ void buildFreeActorList(void) {
         } if (slot > 0) goto loop_1;
     }
 }
+

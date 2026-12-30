@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -78,44 +78,47 @@ s32 updateMovingObject(s32 speed, s32 heading, Obj *obj);
 
 extern M2C_UNK D_80246780;
 
+/* Like updateLinkedActorObject, but the actor's speed (+0xA2) is set from the object's heading
+   (or the heading offset by the state-1 turn) before the component is spawned. Does not register under the parent. */
 void func_801E85FC(void *arg0) {
-    Obj *temp_s0;
-    u16 temp_v0_2;
-    s32 temp_v1;
-    s32 var_v0;
-    void *temp_s1;
-    void *temp_v0;
-    void *temp_v0_3;
+    Obj *linked;
+    u16 turn;
+    s32 state;
+    s32 speed;
+    void *link;
+    void *ref;
+    void *comp;
 
-    temp_s0 = M2C_FIELD(arg0, Obj **, 0x38);
-    M2C_FIELD(arg0, s32 *, 0x28) = (s32) (M2C_FIELD(arg0, s32 *, 0x28) ^ 3);
-    if (temp_s0 != NULL) {
-        temp_s0->unkA6 = 1;
-        temp_s0->unk10 = cameraState;
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x34);
-        if (temp_v0 != NULL) {
-            temp_s1 = M2C_FIELD(temp_v0, M2C_UNK **, 0x10);
-            temp_v1 = temp_s0->state;
-            temp_s0->unkC = M2C_FIELD(((unsigned char *)(&D_80246780) + (M2C_FIELD(temp_s1, s32 *, 4) * 2)), u16 *, 0);
-            if ((temp_v1 == 1) && (M2C_FIELD(playerNode, s32 *, 0x108) == temp_v1)) {
-                updateMovingObject(0, 0, temp_s0);
-                temp_v0_2 = (u16) temp_s0->m132 ^ 0x800;
-                temp_s0->unkA2 = temp_v0_2;
-                var_v0 = temp_v0_2 + M2C_FIELD(temp_s1, s32 *, 8);
+    linked = *(Obj **)((s8 *)arg0 + 0x38);
+    *(s32 *)((s8 *)arg0 + 0x28) = (s32) (*(s32 *)((s8 *)arg0 + 0x28) ^ 3);
+    if (linked != NULL) {
+        linked->unkA6 = 1;
+        linked->unk10 = cameraState;
+        link = *(void **)((s8 *)arg0 + 0x34);
+        if (link != NULL) {
+            ref = *(void **)((s8 *)link + 0x10);
+            state = linked->state;
+            linked->unkC = *(u16 *)((unsigned char *)(&D_80246780) + (*(s32 *)((s8 *)ref + 4) * 2));
+            if ((state == 1) && (*(s32 *)((s8 *)playerNode + 0x108) == state)) {
+                updateMovingObject(0, 0, linked);
+                turn = (u16) linked->m132 ^ 0x800;
+                linked->unkA2 = turn;
+                speed = turn + *(s32 *)((s8 *)ref + 8);
             } else {
-                var_v0 = M2C_FIELD(temp_s1, s32 *, 8);
+                speed = *(s32 *)((s8 *)ref + 8);
             }
-            temp_s0->unkA2 = (s16) var_v0;
-            temp_v0_3 = spawnComponent(arg0, 0x18, 0x10000004);
-            if (temp_v0_3 != NULL) {
-                M2C_FIELD(temp_v0_3, s16 *, 0xC) = 0;
-                M2C_FIELD(temp_v0_3, s16 *, 0xE) = 0;
-                M2C_FIELD(temp_v0_3, s16 *, 0x10) = 3;
-                M2C_FIELD(temp_v0_3, s16 *, 0x12) = (s16) M2C_FIELD(temp_s1, s32 *, 8);
-                M2C_FIELD(temp_v0_3, s16 *, 0x14) = (s16) M2C_FIELD(temp_s1, s32 *, 0xC);
-                M2C_FIELD(temp_v0_3, s16 *, 0x16) = (s16) M2C_FIELD(temp_s1, s32 *, 0x10);
+            linked->unkA2 = (s16) speed;
+            comp = spawnComponent(arg0, 0x18, 0x10000004);
+            if (comp != NULL) {
+                *(s16 *)((s8 *)comp + 0xC) = 0;
+                *(s16 *)((s8 *)comp + 0xE) = 0;
+                *(s16 *)((s8 *)comp + 0x10) = 3;
+                *(s16 *)((s8 *)comp + 0x12) = (s16) *(s32 *)((s8 *)ref + 8);
+                *(s16 *)((s8 *)comp + 0x14) = (s16) *(s32 *)((s8 *)ref + 0xC);
+                *(s16 *)((s8 *)comp + 0x16) = (s16) *(s32 *)((s8 *)ref + 0x10);
             }
         }
         addToListHead((void **) &activeActorList, arg0);
     }
 }
+

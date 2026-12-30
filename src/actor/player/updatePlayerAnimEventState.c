@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 spawnActor(s32, s32, s32, s32, s32);
 s32 advanceAnimScript(void);
 s32 updateActorMotion(s32);
@@ -67,3 +67,4 @@ block_29:
         }
     }
 }
+

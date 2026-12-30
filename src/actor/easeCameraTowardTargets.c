@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
 extern s32 camTargetPosZ[];
@@ -39,3 +39,4 @@ s32 angleDelta(s32, s32);
     D_800866A4 = (s16) ((u16) D_800866A4 + deltaRoll);
     return deltaA | deltaB | deltaSlot0 | deltaSlot1 | deltaSlot2 | deltaSlot3 | deltaPitch | deltaYaw | deltaRoll;
 }
+

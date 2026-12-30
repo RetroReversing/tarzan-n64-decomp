@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_80062BA0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B2B30 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80082F80 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@
 /* Returns nonzero while the serial interface is busy (DMA read or write pending), from the SI status register. */ s32 siIsBusy(void) {
     return (*(volatile s32 *)0xA4800018 & 3) != 0;
 }
+

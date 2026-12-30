@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 allocFlaggedBlock(s32 *); /* matched callee */
 void appendActorChild(void *, void *); /* matched callee */
 s32 freeActor(void *); /* matched callee */
@@ -41,7 +41,7 @@ typedef struct {
     s32 mC;
 } Rec_func_8015C87C_code_8015C87C_temp_v0_2;
 
-void func_8015C87C_code_8015C87C(s32 *arg0) {
+/* Once per frame: frees its child when flagged 0x8000; otherwise sets up its movement and tagged component, spawns child actor 0xAA, and frees itself when bit 1 of its flags is set. */ void func_8015C87C_code_8015C87C(s32 *arg0) {
     void *temp_v0;
     void *temp_a3;
 
@@ -79,3 +79,4 @@ void func_8015C87C_code_8015C87C(s32 *arg0) {
         }
     }
 }
+

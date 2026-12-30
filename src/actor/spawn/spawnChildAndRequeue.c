@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 freeActor(void *); /* matched callee */
 void actorUpdateTransform(void *); /* matched callee */
 void addToListHead(void **, void *); /* matched callee */
@@ -38,3 +38,4 @@ void spawnChildAndRequeue(void *actor) {
         freeActor(actor);
     }
 }
+

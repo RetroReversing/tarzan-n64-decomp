@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 angleDelta(s16, u16);
 extern s32 buttonsHeld;
 extern u16 meterNeedleAngle;

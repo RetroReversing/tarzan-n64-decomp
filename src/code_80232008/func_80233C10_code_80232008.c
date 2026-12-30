@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct PlayerMeter {
   char pad_0[0x30];
   s32 value;
@@ -33,3 +33,4 @@ void func_80233C10_code_80232008(void) {
     }
     *(int *)((char *)playerNode + 0x1c) += ((PlayerMeter *)playerMeter)->value;
 }
+

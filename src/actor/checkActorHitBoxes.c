@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     /* 0x00 */ s16 minX;
     /* 0x02 */ s16 maxY;
@@ -160,3 +160,4 @@ s32 checkActorHitBoxes(Obj *actor) {
 
     return 0;
 }
+

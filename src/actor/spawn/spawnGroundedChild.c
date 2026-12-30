@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11F934.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -42,3 +42,4 @@ void spawnGroundedChild(void *arg0) {
         M2C_FIELD(temp_v0, s32 *, 0x34) = (s32) ((M2C_FIELD(temp_v1, s32 *, 0x18) - M2C_FIELD(temp_v1, s32 *, 0x58)) - 0x40);
     }
 }
+

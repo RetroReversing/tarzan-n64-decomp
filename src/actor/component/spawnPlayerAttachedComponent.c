@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 void *spawnComponent(void *, s32, s32);
 extern s32 assetBlockBase;
 extern s32 playerNode[];
@@ -30,3 +30,4 @@ void spawnPlayerAttachedComponent(void *owner) {
         *(s32 *)((s8 *)child + 0x48) = *(s32 *)((s8 *)*(void **)((s8 *)owner + 0x38) + 0x18) + 0x400;
     }
 }
+

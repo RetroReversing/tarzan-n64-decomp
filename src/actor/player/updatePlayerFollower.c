@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -77,3 +77,4 @@ typedef struct {
         (((Rec_func_802455D4_D_80192338 *) launchObject)->m30) = (s32) (followValue & ((s32) ~followValue >> 0x1F));
     }
 }
+

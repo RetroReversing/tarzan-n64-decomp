@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E9FB4.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,3 +25,4 @@ void freeActorAndSlot19(void *arg0) {
     func_8016C69C_code_8015C000(0x19);
     freeActorWithLinkedFlag(arg0);
 }
+

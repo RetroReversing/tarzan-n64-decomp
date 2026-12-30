@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* identical to updateProbeSceneFrame (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,3 +20,4 @@ M2C_UNK stepActorTrack();                            /* extern */
 /* Table entry that advances an actor's track; forwards to stepActorTrack. */ void updateActorTrackEntry(void) {
     stepActorTrack();
 }
+

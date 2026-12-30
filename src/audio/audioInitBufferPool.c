@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to audioInitBufferPool in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct AudioBufferNode { struct AudioBufferNode *next, *prev; s32 a, b, c; u8 *buf; } AudioBufferNode;
 extern u8 *audioSampleBuffer; extern AudioBufferNode *audioBufferNodes, *audioBufferListHead; extern s32 D_8008334C, D_80083350; extern void *(*audioAllocFn)(s32, s32); void osInvalDCache(void *, s32);

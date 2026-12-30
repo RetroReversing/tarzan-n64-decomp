@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_104584.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* draft from the matched look-alike updateTimedActorSpawner (100% similar), tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -73,3 +73,4 @@ typedef struct { s32 w[2]; } PairW;
         freeActor(actor);
     }
 }
+

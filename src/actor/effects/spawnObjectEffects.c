@@ -1,5 +1,5 @@
-#include "common_code_80240000_D1E20.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ M2C_UNK spawnFollowActor(s32, s32, s32, M2C_UNK, s32, s32); /* extern */
     spawnRandomActorAt(M2C_FIELD(pos, s32 *, 0xC) + 0x28, M2C_FIELD(pos, s32 *, 0x10) - 0x8C, M2C_FIELD(pos, s32 *, 0x14));
     spawnTrailEffect(M2C_FIELD(pos, s32 *, 0xC) + 0x1E, M2C_FIELD(pos, s32 *, 0x10) - 0x32, M2C_FIELD(pos, s32 *, 0x14), 0x2A, 0x2012, 4, 8, 0x400);
 }
+

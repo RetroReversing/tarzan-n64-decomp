@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_c760ace92d338bffdf99.h"
+#line 1 "func.c"
 /* identical to spawnDebrisBurstAlt (matched), with its names changed by decompdecomp */
 extern s32 assetBlockBase;
 extern u8 debrisDescA[];
@@ -59,3 +59,5 @@ void spawnDebrisBurst(void *actor) {
         freeActor(actor);
     }
 }
+
+

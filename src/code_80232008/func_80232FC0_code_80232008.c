@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike updateCameraTargetBehindPlayer (90% similar) by autopilot */
 typedef struct {
     s32 x;
@@ -47,3 +47,4 @@ void func_80232FC0_code_80232008(void) {
         target->z -= offsetZ >> 12;
     
 }
+

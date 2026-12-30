@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 /* identical to func_80008140 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osViSetMode in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800440B0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -31,3 +31,4 @@ extern void *__osViNext;
   *((s32 *) (viContext + 0xC)) = (s32) (*((s32 *) (((char *) (*modeField)) + 4)));
   __osRestoreInt(intState, currentMode);
 }
+

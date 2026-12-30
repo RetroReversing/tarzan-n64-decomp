@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 typedef struct {
     char pad0[0x8];
@@ -115,3 +115,5 @@ extern Rec_D_801921C8 *playerNode;
         freeActor(arg0);
     }
 }
+
+

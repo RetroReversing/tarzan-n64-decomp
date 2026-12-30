@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0D9B48.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -55,3 +55,4 @@ void setupActorWithComponent(void *arg0) {
         M2C_FIELD((((Rec_setupActorWithComponent_arg0 *) arg0)->m38), s32 *, 0x30) = 0xFFF;
     }
 }
+

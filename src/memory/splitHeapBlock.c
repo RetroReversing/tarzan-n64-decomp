@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 s32 heapUnlinkFreeBlock();
 s32 heapInsertFreeBlock();
 
@@ -22,3 +22,4 @@ s32 heapInsertFreeBlock();
     heapInsertFreeBlock(rest, listIndex);
     return (s32)block;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 extern s32 timeBonusTier;
 extern u16 D_80173762[];
 
@@ -10,3 +10,4 @@ s32 setRaceTimerDigits(u16, s32);
     initRaceTimerHud(0x110, 0xC0, 0);
     setRaceTimerDigits(D_80173762[timeBonusTier], 0x81D0);
 }
+

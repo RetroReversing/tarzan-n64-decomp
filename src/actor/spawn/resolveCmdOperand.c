@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
+#line 1 "func.c"
 typedef struct {
     s8 pad0[0xC];
     u8 *fC;
@@ -33,3 +33,4 @@ extern S8008A780 *cameraState;
         break;
     }
 }
+
