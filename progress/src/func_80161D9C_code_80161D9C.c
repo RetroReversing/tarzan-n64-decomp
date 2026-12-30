@@ -6,7 +6,7 @@ void func_8016274C_code_8016274C(s32);
 void *playSfxAt(s32, void **, void *);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 void startScreenFade(u16, s16);
-void func_801613B4_code_801613B4(u8 *);
+void setSelectedBonusEntry(u8 *);
 void resetBonusProgressRecord(u8 *);
 
 extern s32 animSceneEntry;
@@ -96,7 +96,7 @@ mode = D_80171ED8 ? (D_801677A4 ? 2 : 1) : 0; state = func_80026D50(mode);
                     *d++ = *s++;
                 } while ((u32)d < (u32)(spA0 + 0x80));
             }
-            func_801613B4_code_801613B4(spA0);
+            setSelectedBonusEntry(spA0);
             startScreenFade(2, 0x80);
             fadeOutDialogScene(&animSceneEntry);
             D_8016DC38 = 1;

@@ -64,7 +64,10 @@ typedef struct SpawnRecord {
 typedef struct SpawnComponent {
     char pad0[0x10];
     s32 unk10;
-    char pad14[0x92];
+    char pad14[0x8C];
+    s16 randRotX;
+    s16 randRotY;
+    s16 randRotZ;
     s16 unkA6;
     char padA8[0x98];
     s16 unk140;
@@ -79,7 +82,7 @@ typedef struct SpawnedEnemy {
     SpawnComponent *component;
     char pad3C[0x6];
     u16 stateFlags;
-    char pad44[0x2];
+    u16 pendingFree;
     u16 typeId;
     s16 stateTimer;
     s16 stateParam;

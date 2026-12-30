@@ -30,11 +30,11 @@ extern s16 playerAnimId;
 extern s32 playerNode;
 extern s32 D_8019223C;
 extern B_ *playerAnimScript;
-extern s32 D_80236738;
+extern s32 chargeActive;
 extern s32 D_8023673C;
-extern s32 D_80236740;
+extern s32 chargeFrames;
 void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
-M2C_UNK func_8016DF24_code_8015C000(s32);           /* extern */
+M2C_UNK advanceAnimScript(s32);           /* extern */
 extern s32 D_802365D8;
 
 /* Sets up the player meter animation: anim 3 with the script's start values, resets the meter fields and timer, and plays the pending sfx unless status flag 0x2000 is set. */ void setupPlayerMeterAnim(void) {
@@ -42,7 +42,7 @@ extern s32 D_802365D8;
     playerAnimScript->mC = D_802365D8;
     playerAnimScript->m14 = -1;
     playerAnimScript->m16 = -1;
-    func_8016DF24_code_8015C000(D_802365D8);
+    advanceAnimScript(D_802365D8);
     playerMeter->mD = 0xFF;
     playerMeter->m20 = 0x80;
     playerMeter->m24 = 0xE;
@@ -51,11 +51,11 @@ extern s32 D_802365D8;
     playerMeter->m1C = D_8019223C;
     playerMeterTimer = M2C_FIELD(playerMeter, s32 *, 0x10);
     if (!(playerStatusFlags & 0x2000)) {
-        if (D_80236738 != 0) {
+        if (chargeActive != 0) {
             playSfxAt(0xC5, playerNode + 0x104, playerNode + 0x14);
         }
-        D_80236740 = 0;
-        D_80236738 = 0;
+        chargeFrames = 0;
+        chargeActive = 0;
     }
     D_8023673C = 0;
 }

@@ -1,5 +1,5 @@
 void func_80169EA8_code_8015C000(s32);
-s32 func_8016DF24_code_8015C000(void);
+s32 advanceAnimScript(void);
 s32 func_80171928_code_8015C000(void);
 void func_80232E48_code_80232008(void);
 void func_80232F64_code_80232008(void);
@@ -38,7 +38,7 @@ extern u16 prevPlayerMode;
             prevPlayerMode = oldModeB;
             D_80235F34();
         }
-        if (func_8016DF24_code_8015C000() != 0) {
+        if (advanceAnimScript() != 0) {
             oldModeC = playerMode;
             playerMode = 1;
             prevPlayerMode = oldModeC;

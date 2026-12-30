@@ -41,7 +41,7 @@ extern AnimScript_ *playerAnimScript;
 extern u16 prevPlayerMode;
 extern s32 D_80235F78;
 extern s32 D_80235F7C;
-void func_8016DF24_code_8015C000(void);
+void advanceAnimScript(void);
 
 /* Resets the player meter and anchor node, then picks the idle or return animation based on the previous mode (3 returns to mode 5 via anim 6). */ void resumePlayerAfterMode(void) {
     s32 pad[2];
@@ -70,7 +70,7 @@ void func_8016DF24_code_8015C000(void);
         script->timer = -1;
         script->idx = -1;
         script->cmds = D_80235F7C;
-        func_8016DF24_code_8015C000();
+        advanceAnimScript();
         playerMode = 5;
         return;
     }
@@ -78,5 +78,5 @@ void func_8016DF24_code_8015C000(void);
     script->timer = -1;
     script->idx = -1;
     script->cmds = D_80235F78;
-    func_8016DF24_code_8015C000();
+    advanceAnimScript();
 }

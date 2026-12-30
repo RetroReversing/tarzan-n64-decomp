@@ -1,4 +1,4 @@
-extern s32 D_800DD1F0;
+extern s32 dialogVoiceSuppressed;
 extern s32 hudRowState;
 extern s8 bonusTickCounter;
 extern s32 animSceneEntry;
@@ -10,7 +10,7 @@ void startScreenFade(u16 fadeFlags, s16 fadeRate);
 s32 func_8015EAD4_code_8015EAD4(s32, s32);
 extern char D_8005A16C[];
 extern char D_8005A170[];
-extern char D_8005A174[];
+extern char gIdleModeTable[];
 extern s32 D_80168820;
 
 typedef struct {
@@ -30,7 +30,7 @@ void updateIdleModeCycle(void *arg0) {
         }
         bonusTickCounter = func_8015EAD4_code_8015EAD4(*(s32 *)(D_8005A16C + buttonsPressed.modeIndex * 0xC), 0);
         hudRowState = *(s32 *)(D_8005A170 + buttonsPressed.modeIndex * 0xC);
-        D_800DD1F0 = *(s32 *)(D_8005A174 + buttonsPressed.modeIndex * 0xC);
+        dialogVoiceSuppressed = *(s32 *)(gIdleModeTable + buttonsPressed.modeIndex * 0xC);
         fadeOutDialogScene(&animSceneEntry);
         startScreenFade(2U, 0x100);
         D_80172140 = 0x12;

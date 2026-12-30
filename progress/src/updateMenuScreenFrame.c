@@ -21,7 +21,7 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 void releaseStaleEntries(u8 *, s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
 M2C_UNK func_8015CBE0();                            /* extern */
-extern s32 D_8009E7F0;
+extern s32 screenFadeStageCount;
 extern void *currentMenuScreen;
 extern s32 menuIdleFrames;
 extern void *pendingMenuScreen;
@@ -39,7 +39,7 @@ extern s32 wobblePhase;
     func_8016464C_code_8016464C();
     if ((currentMenuScreen != NULL) || (pendingMenuScreen != NULL)) {
         if (currentMenuScreen != pendingMenuScreen) {
-            if ((screenFadeTimer == 0) && (D_8009E7F0 >= 4)) {
+            if ((screenFadeTimer == 0) && (screenFadeStageCount >= 4)) {
                 if (currentMenuScreen != NULL) {
                     temp_a0 = M2C_FIELD(currentMenuScreen, s32 *, 0);
                     if (temp_a0 != 0) {

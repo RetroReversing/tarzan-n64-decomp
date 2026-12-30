@@ -77,16 +77,16 @@ typedef struct {
 
 extern s32 quadBlockCursor;
 extern s32 quadBlockFreeCount;
-extern u32 D_8005B43C[];
-extern Bank *D_8005B4AC;
+extern u32 renderStateDlTable[];
+extern Bank *gCurrentModelHolder;
 extern s32 *blendSourcePtr;
 extern s32 blendWeight;
 extern u8 blendFlags;
 extern s16 depthBias;
-extern s32 D_8005FE78;
+extern s32 quadBlockTickCount;
 extern RenderEntry *drawEntryWritePtr;
 extern s32 D_800E1854;
-extern s32 D_800E1858;
+extern s32 drawCachedGeomMode;
 extern s32 objectUpdateCtx;
 extern u16 D_800E20FE;
 extern u16 D_800E2102;
@@ -138,7 +138,7 @@ void func_80015314(Obj *arg0, s32 arg1) {
         s5 |= 2;
     }
 
-    bank = D_8005B4AC;
+    bank = gCurrentModelHolder;
     bank_sub = bank->unk20;
     info = &bank->info;
     tbl = (s32 *)(bank_sub + (((BankSub *)bank_sub)->off14 + 0x14));
@@ -163,9 +163,9 @@ void func_80015314(Obj *arg0, s32 arg1) {
         }
     }
 
-    if (arg0->dl == NULL || arg0->frame != D_8005FE78) {
+    if (arg0->dl == NULL || arg0->frame != quadBlockTickCount) {
         arg0->dl = gfxWritePtr;
-        arg0->frame = D_8005FE78;
+        arg0->frame = quadBlockTickCount;
         gdl = gfxWritePtr;
         if (data->tex != 0xFF) {
             u32 *entry_p;
@@ -390,10 +390,10 @@ emit_de:
             {
                 Gfx *g0 = gdl++;
                 g0->w0 = 0xDE010000;
-                g0->w1 = D_8005B43C[s5];
+                g0->w1 = renderStateDlTable[s5];
             }
         } else {
-            if (D_800E1858 != (s32)gm) {
+            if (drawCachedGeomMode != (s32)gm) {
                 Gfx *g0 = gdl++;
                 g0->w0 = 0xD9000000;
                 g0->w1 = gm;
@@ -406,7 +406,7 @@ emit_de:
         }
 
         D_800E1854 = s3;
-        D_800E1858 = gm;
+        drawCachedGeomMode = gm;
         objectUpdateCtx = s5;
         gfxWritePtr = gdl;
     }

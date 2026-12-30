@@ -53,7 +53,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_801612E8` | `0x0006B1B8` | `0x801612E8` | 52 bytes | `runtime_overlap_00065EC4` | 1: [func\_801612E8\_code\_801612E8](../src/code_801612E8/func_801612E8_code_801612E8.c "[[func_801612E8_code_801612E8]]") | 1 |
 | `code_8016131C` | `0x0006B1EC` | `0x8016131C` | 44 bytes | `runtime_overlap_00065EC4` | 1: [func\_8016131C\_code\_8016131C](../src/code_8016131C/func_8016131C_code_8016131C.c "[[func_8016131C_code_8016131C]]") | 1 |
 | `code_80161348` | `0x0006B218` | `0x80161348` | 108 bytes | `runtime_overlap_00065EC4` | 1: `func_80161348_code_80161348` | 0 |
-| `code_801613B4` | `0x0006B284` | `0x801613B4` | 160 bytes | `runtime_overlap_00065EC4` | 1: [func\_801613B4\_code\_801613B4](../src/code_801613B4/func_801613B4_code_801613B4.c "[[func_801613B4_code_801613B4]]") | 0 |
+| `code_801613B4` | `0x0006B284` | `0x801613B4` | 160 bytes | `runtime_overlap_00065EC4` | 1: `func_801613B4_code_801613B4` | 0 |
 | `code_80161454` | `0x0006B324` | `0x80161454` | 140 bytes | `runtime_overlap_00065EC4` | 1: `func_80161454_code_80161454` | 0 |
 | `code_801614E0` | `0x0006B3B0` | `0x801614E0` | 288 bytes | `runtime_overlap_00065EC4` | 1: `func_801614E0_code_801614E0` | 0 |
 | `code_80161600` | `0x0006B4D0` | `0x80161600` | 88 bytes | `runtime_overlap_00065EC4` | 1: [func\_80161600\_code\_80161600](../src/code_80161600/func_80161600_code_80161600.c "[[func_80161600_code_80161600]]") | 0 |
@@ -61,7 +61,7 @@ The parts of the game file that hold code, and where each is loaded in memory. S
 | `code_8016169C` | `0x0006B56C` | `0x8016169C` | 1,648 bytes | `runtime_overlap_00065EC4` | 1: [func\_8016169C\_code\_8016169C](../src/code_8016169C/func_8016169C_code_8016169C.c "[[func_8016169C_code_8016169C]]") | 0 |
 | `code_80161D0C` | `0x0006BBDC` | `0x80161D0C` | 144 bytes | `runtime_overlap_00065EC4` | 1: [func\_80161D0C\_code\_80161D0C](../src/code_80161D0C/func_80161D0C_code_80161D0C.c "[[func_80161D0C_code_80161D0C]]") | 1 |
 | `code_80161D9C` | `0x0006BC6C` | `0x80161D9C` | 2,148 bytes | `runtime_overlap_00065EC4` | 1: [func\_80161D9C\_code\_80161D9C](../src/code_80161D9C/func_80161D9C_code_80161D9C.c "[[func_80161D9C_code_80161D9C]]") | 0 |
-| `code_80162600` | `0x0006C4D0` | `0x80162600` | 164 bytes | `runtime_overlap_00065EC4` | 1: [func\_80162600\_code\_80162600](../src/code_80162600/func_80162600_code_80162600.c "[[func_80162600_code_80162600]]") | 0 |
+| `code_80162600` | `0x0006C4D0` | `0x80162600` | 164 bytes | `runtime_overlap_00065EC4` | 1: `func_80162600_code_80162600` | 0 |
 | `code_801626A4` | `0x0006C574` | `0x801626A4` | 168 bytes | `runtime_overlap_00065EC4` | 1: `func_801626A4_code_801626A4` | 1 |
 | `code_8016274C` | `0x0006C61C` | `0x8016274C` | 104 bytes | `runtime_overlap_00065EC4` | 1: [func\_8016274C\_code\_8016274C](../src/code_8016274C/func_8016274C_code_8016274C.c "[[func_8016274C_code_8016274C]]") | 1 |
 | `code_801627B4` | `0x0006C684` | `0x801627B4` | 36 bytes | `runtime_overlap_00065EC4` | 1: [func\_801627B4\_code\_801627B4](../src/code_801627B4/func_801627B4_code_801627B4.c "[[func_801627B4_code_801627B4]]") | 1 |

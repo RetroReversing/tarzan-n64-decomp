@@ -16,9 +16,9 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 <!-- decompdecomp:details:end -->
 
 <!-- decompdecomp:progress:start -->
-- **Completion:** 2,732 / 2,742 functions (99.6%) match byte for byte.
-- **Left:** 10 functions, 10 with an attempt saved.
-- **Set aside:** 90 that aren't counted, such as hand-written assembly and SDK code.
+- **Completion:** 2,860 / 2,878 functions (99.4%) match byte for byte.
+- **Left:** 18 functions, 12 with an attempt saved.
+- **Set aside:** 91 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->
@@ -36,7 +36,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,732 in C, 100 not in C (open or set aside) |
+| The game's code in C | ⬜ in progress | 2,851 in C, 118 not in C (open or set aside) |
 | Compiles for a PC | ⬜ not checked |  |
 | Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ not checked |  |

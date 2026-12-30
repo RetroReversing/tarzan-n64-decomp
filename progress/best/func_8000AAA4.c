@@ -10,7 +10,7 @@ void *attachActorDataBlock(s32 *, M2C_UNK);
 void *attachActorExtension(s32 *);
 extern s32 *freeActorHead;
 extern s32 defaultActorTemplate;
-extern s32 D_8008A5B0;
+extern s32 actorTypeLimit;
 extern s32 D_800E18A0;
 extern s32 *activeActorHead;
 
@@ -36,7 +36,7 @@ s32 func_8000AAA4(void *arg0) {
 
     temp_t0 = ((__repair_record_arg0*)arg0)->field_18;
     var_s1 = NULL;
-    if (temp_t0 > 0 && temp_t0 < D_8008A5B0) {
+    if (temp_t0 > 0 && temp_t0 < actorTypeLimit) {
         temp_v1 = freeActorHead;
         if (temp_v1 != NULL) {
             temp_v0 = M2C_FIELD(temp_v1, s32 **, 0x10);

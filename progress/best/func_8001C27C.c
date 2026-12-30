@@ -66,12 +66,12 @@ extern s16 viewportY;
 extern s16 viewportW;
 extern s16 viewportH;
 extern s8 blendFlags;
-extern s32 D_8005FCF0;
-extern s32 D_8005FD38;
-extern s32 D_8005FD90;
-extern s32 D_8005FDE8;
+extern s32 rdpStateSetupDl;
+extern s32 layerRdpStateDL;
+extern s32 rdpStateHiResDL;
+extern s32 bandRdpStateDL;
 extern s32 frameCounter;
-extern ClipRect D_80063DF0;
+extern ClipRect mapDrawClipDefault;
 extern s32 D_800894EC;
 extern s32 screenHeight;
 extern s16 screenFadeTimer;
@@ -98,7 +98,7 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
     s32 ulx, lrx, uly, lry;
 
     gfx = gfxWritePtr;
-    clip = D_80063DF0;
+    clip = mapDrawClipDefault;
     blendSourcePtr = (s32 *)&clip;
     blendFlags = 0;
     blendWeight = 0x1000 - screenFadeTimer;
@@ -116,13 +116,13 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
         scale = 4.0f;
         dsdx = 0x1000;
         if (arg0->flags & 1) {
-            PKT(gfx, 0xDE000000, &D_8005FD38);
+            PKT(gfx, 0xDE000000, &layerRdpStateDL);
             PKT(gfx, 0xFC121824, 0xFF33FFFF);
         } else {
-            PKT(gfx, 0xDE000000, &D_8005FD90);
+            PKT(gfx, 0xDE000000, &rdpStateHiResDL);
         }
     } else {
-        do { PKT(gfx, 0xDE000000, &D_8005FCF0); } while (0);
+        do { PKT(gfx, 0xDE000000, &rdpStateSetupDl); } while (0);
         { s32 _d = viewportWidth; scale = ((f32)screenWidth / (f32)_d) * 4.0f; }
         dsdx = (s32)(4096.0f / scale);
         if (arg0->flags & 1) {
@@ -278,7 +278,7 @@ void func_8001C27C(MapData *arg0, TileSet *arg1, s32 arg2, Vec2i *arg3) {
         }
         curY += tileH;
     }
-    PKT(gfx, 0xDE010000, &D_8005FDE8);
+    PKT(gfx, 0xDE010000, &bandRdpStateDL);
     gfxWritePtr = gfx;
 }
 

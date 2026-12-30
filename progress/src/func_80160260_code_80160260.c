@@ -137,7 +137,7 @@ extern char D_8016B0E0[];
 extern char D_8016B114[];
 extern char D_8016B148[];
 extern char D_8016B168[];
-extern s32 D_800DD21C;
+extern s32 gCheatFlags;
 extern u8 D_800DD259[];
 extern s32 D_80166BFC[];
 extern u32 D_80166C3C;
@@ -190,7 +190,7 @@ void func_80160260_code_80160260(s32 arg0) {
     case 5:
         temp_s2 = &((SlotInfo *)((unsigned char *)(&getVectorDistance) + 0x20))[slotSelectIndex];
         temp_v1 = temp_s2->unk0C;
-        if ((temp_v1 == -1) || (D_800DD21C & 0x8000) || ((D_800DD259[temp_v1 * 2] >> 1) & 0x3F & temp_s2->unk10)) {
+        if ((temp_v1 == -1) || (gCheatFlags & 0x8000) || ((D_800DD259[temp_v1 * 2] >> 1) & 0x3F & temp_s2->unk10)) {
             D_80174764 = (s16) M2C_FIELD(((unsigned char *)(&D_80166CFC) + (slotSelectIndex * 0x1C)), s32 *, 0);
             setupEntryViewport((unsigned char *)(&getObjectHorizontalDistance) + 0x1C, (s32) ((unsigned char *)(&updatePathSegmentProgress) + 0x58), 0, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
         } else {

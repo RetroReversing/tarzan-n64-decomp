@@ -64,7 +64,9 @@ typedef struct SpawnRecord {
 typedef struct SpawnComponent {
     char pad0[0x10];
     s32 unk10;
-    char pad14[0x92];
+    char pad14[0x58];
+    s32 unk6C; /* timer set to 0x14 when the component is initialised */
+    char pad70[0x36];
     s16 unkA6;
     char padA8[0x98];
     s16 unk140;

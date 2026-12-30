@@ -1,0 +1,41 @@
+extern u16 gStartingCoins;
+extern s32 startupConfigVariant;
+extern s32 gCheatFlags;
+extern s32 hudRowState;
+extern s8 timerFrameRate;
+extern s32 hudAllRowsFlag;
+extern s16 dialogInputFlags;
+extern s16 dialHoldFlags;
+extern s16 viewportWidth;
+extern s32 timeBonusTier;
+extern s8 probeMode;
+extern s8 coinCount;
+extern s8 bonusTickCounter;
+extern s32 score;
+
+/**
+ * Resets the run's score, coins and timers.
+ */
+void resetRunState(void) {
+    s8 timerStart;
+    u16 startCoins;
+    s32 modeFlag;
+
+    startCoins = gStartingCoins;
+    modeFlag = startupConfigVariant;
+    gCheatFlags = 0;
+    hudRowState = 0;
+    timeBonusTier = probeMode = 1;
+    bonusTickCounter = -1;
+    hudAllRowsFlag = 0;
+    dialogInputFlags = 0;
+    score = 0;
+    viewportWidth = 0x200;
+    dialHoldFlags = 0;
+    coinCount = (s8) startCoins;
+    timerStart = 0x3C;
+    if (modeFlag == 1) {
+        timerStart = 0x32;
+    }
+    timerFrameRate = timerStart;
+}

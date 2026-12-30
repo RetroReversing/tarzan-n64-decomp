@@ -26,8 +26,8 @@ M2C_UNK updateHudRow(s32);
 M2C_UNK func_801651EC_code_801651EC(s32);
 s32 func_80165A84(void);
 s32 computeBonusItemValue(void);
-M2C_UNK func_80165DDC_code_80165DDC(s32);
-extern s32 D_8009E7F0;
+M2C_UNK updateBonusDialogStep(s32);
+extern s32 screenFadeStageCount;
 extern s32 D_80168D34;
 extern s32 D_80168D4C;
 extern s32 D_80168D64;
@@ -197,7 +197,7 @@ void func_80165248_code_80165248(void) {
                         startScreenFade(2U, 0x200);
                         return;
                     }
-                    func_80165DDC_code_80165DDC(0);
+                    updateBonusDialogStep(0);
                     D_801720F4 = 5;
                     break;
                 }
@@ -208,12 +208,12 @@ void func_80165248_code_80165248(void) {
                 }
             } else if (inputSlotRaw & inputSlotMask & 0x8000) {
                 playSfxAt(0xA1, NULL, NULL);
-                func_80165DDC_code_80165DDC(0);
+                updateBonusDialogStep(0);
                 D_801720F4 = 5;
             }
             break;
         case 7:
-            if ((screenFadeTimer == 0) && (D_8009E7F0 >= 4)) {
+            if ((screenFadeTimer == 0) && (screenFadeStageCount >= 4)) {
                 startScreenFade(1U, 0x200);
                 D_801720F4 = 6;
                 releaseStaleEntries((unsigned char *)(&isBearingInBackHalf) + 0xC, -1);
@@ -222,7 +222,7 @@ void func_80165248_code_80165248(void) {
             }
             break;
         case 6:
-            D_80171EE0--; if ((inputSlotRaw & inputSlotMask & 0x8000) || (D_80171EE0 <= 0)) { func_80165DDC_code_80165DDC(0); D_801720F4 = 8; }
+            D_80171EE0--; if ((inputSlotRaw & inputSlotMask & 0x8000) || (D_80171EE0 <= 0)) { updateBonusDialogStep(0); D_801720F4 = 8; }
             break;
         default:
             break;

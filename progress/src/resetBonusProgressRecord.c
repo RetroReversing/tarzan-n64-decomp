@@ -12,10 +12,10 @@ typedef struct {
     Blk72 b;
 } Target;
 
-extern Blk72 D_800DD23C;
+extern Blk72 selectedBonusEntry;
 
 void resetBonusProgressRecord(Target *arg0) {
-    arg0->b = D_800DD23C;
-    arg0->a = *(Blk20 *)&D_800DD23C;
+    arg0->b = selectedBonusEntry;
+    arg0->a = *(Blk20 *)&selectedBonusEntry;
     arg0->id = 0x7B;
 }

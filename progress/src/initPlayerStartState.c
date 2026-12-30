@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void * playSfxAt(s32, void **, void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
-M2C_UNK func_8016DF24_code_8015C000(s32);           /* extern */
+M2C_UNK advanceAnimScript(s32);           /* extern */
 extern s32 D_80247404;
 extern s16 playerAnimId;
 extern void *playerAnimScript;
@@ -38,7 +38,7 @@ typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
     M2C_FIELD(playerAnimScript, s32 *, 0xC) = (s32) D_80247404;
     M2C_FIELD(playerAnimScript, s16 *, 0x14) = -1;
     M2C_FIELD(playerAnimScript, s16 *, 0x16) = -1;
-    func_8016DF24_code_8015C000(D_80247404);
+    advanceAnimScript(D_80247404);
     ((__repair_field_1C *)playerMeter)->value = -0x5000;
     spawnedActor = spawnActor(M2C_FIELD(playerNode, s32 *, 0x14), M2C_FIELD(playerNode, s32 *, 0x18), ((__repair_field_1C *)playerNode)->value - 0x200, 0x15DU, 0x11U);
     if (spawnedActor != NULL) {

@@ -1,8 +1,8 @@
 void *playSfxAt(s32, void **, void *); /* matched callee */
 s32 trackFindIndex(s32); /* matched callee */
 extern s32 D_8005B110;
-extern s32 D_8006011C;
-extern s32 D_8006032C;
+extern s32 startupDataBlockA;
+extern s32 gAltStateBlockPtr;
 extern u16 D_80246240;
 extern s16 D_80246242;
 extern s16 D_80246248;
@@ -40,9 +40,9 @@ void resetSidestepState(void) {
     void *recordBase;
 
     if (startupConfigVariant == 0) {
-        recordBase = D_8006011C + 0x40;
+        recordBase = startupDataBlockA + 0x40;
     } else {
-        recordBase = D_8006032C + 0x40;
+        recordBase = gAltStateBlockPtr + 0x40;
     }
     (((TrackRecord *) recordBase)->m14) = 0;
     wobbleOffset = 0;

@@ -2,10 +2,10 @@ u32 Rand_Range(u32);
 void *spawnComponent(void *, s32, s32);
 void *initTaggedComponent(void *, void *);
 void stepActorTrack(void *);
-extern char D_80173858[];
-extern char D_8005B140[];
+extern char effectTagDesc[];
+extern char gEffectMotionTemplate[];
 
-/* Sets up an effect actor that starts at unit scale (0x1000 in 4.12 fixed point). Points its track at D_8005B140 and clears its track state. Stores a frame index (abs of the track frame, mod 24) in a tagged component, advances the track once, then adds a particle node with a random rotation of 0x80 to 0xBF. */
+/* Sets up an effect actor that starts at unit scale (0x1000 in 4.12 fixed point). Points its track at gEffectMotionTemplate and clears its track state. Stores a frame index (abs of the track frame, mod 24) in a tagged component, advances the track once, then adds a particle node with a random rotation of 0x80 to 0xBF. */
 void initScaleEffectActor(SpawnedEnemy *actor) {
     SpawnComponent *track;
     TaggedFx *fx;
@@ -13,8 +13,8 @@ void initScaleEffectActor(SpawnedEnemy *actor) {
 
     track = actor->component;
     track->unkA6 = 0;
-    track->unk10 = (s32) D_8005B140;
-    fx = initTaggedComponent(actor, D_80173858);
+    track->unk10 = (s32) gEffectMotionTemplate;
+    fx = initTaggedComponent(actor, effectTagDesc);
     if (fx != NULL) {
         fx->unk16 = __builtin_abs(track->unk14) % 24;
         stepActorTrack(actor);

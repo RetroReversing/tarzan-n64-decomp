@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 angleDelta(s32, s32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
 void updateActorGroundProbe(void *);
-M2C_UNK func_8016DF24_code_8015C000();
+M2C_UNK advanceAnimScript();
 void updatePlayerMeter(s32);
 s32 snapPlayerToFloor(void);
 M2C_UNK func_802411C0_code_80240000_E1400(void);
@@ -60,6 +60,6 @@ void updatePlayerCameraFollowDamage(void) {
         *(s16 *)((s8 *)playerNode + 0xA2) = (s16) ((u16) *(s16 *)((s8 *)playerNode + 0xA2) + (angleDelta((s32) *(s16 *)((s8 *)playerNode + 0xA2), heading) >> 3));
         func_802411C0_code_80240000_E1400();
         advanceCameraAnchorByHeading();
-        func_8016DF24_code_8015C000();
+        advanceAnimScript();
     }
 }

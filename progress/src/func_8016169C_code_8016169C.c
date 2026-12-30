@@ -4,16 +4,16 @@ s32 func_8015CC30_code_8015CC30(s32, s32 *, s32 *);
 s32 func_8015CC38_code_8015CC38(void);
 s32 func_80161658_code_80161658(s32);
 void func_8016274C_code_8016274C(s32);
-void func_80163878_code_80163878(s32);
+void requestMenuScreen(s32);
 void *playSfxAt(s32, void **, void *);
 void startScreenFade(u16, s16);
-void func_801613B4_code_801613B4(void *);
+void setSelectedBonusEntry(void *);
 void updateBonusProgressText(void);
 void func_80162FB8_code_80162FB8(void);
 
 extern s32 animSceneEntry;
-extern s32 D_8005B970;
-extern u16 D_800DD22C;
+extern s32 queuedSfxBlockTimer;
+extern u16 dialogInputFlags;
 extern s8 bonusTickCounter;
 extern s32 D_80166714;
 extern s32 D_8016671C;
@@ -43,11 +43,11 @@ void func_8016169C_code_8016169C(void) {
     s32 sp14;
 
     if (D_8016DC38 != 0) {
-        if (D_8005B970 <= 0) {
-            if (bonusTickCounter >= 0 && D_800DD22C == 0x8001) {
-                func_80163878_code_80163878((s32)(updateProbeActor + 0xA8));
+        if (queuedSfxBlockTimer <= 0) {
+            if (bonusTickCounter >= 0 && dialogInputFlags == 0x8001) {
+                requestMenuScreen((s32)(updateProbeActor + 0xA8));
             } else {
-                func_80163878_code_80163878((s32)(stepPathFollower + 0xD4));
+                requestMenuScreen((s32)(stepPathFollower + 0xD4));
             }
         }
         return;
@@ -118,7 +118,7 @@ void func_8016169C_code_8016169C(void) {
         if ((inputSlotRaw & inputSlotMask & 0x9000) && func_80161658_code_80161658(D_80166EE0) != 0) {
             playSfxAt(0xA1, NULL, NULL);
             playSfxAt(0x82A8, NULL, NULL);
-            func_801613B4_code_801613B4(isItemNearSegment + 0xFC + D_80166EE0 * 0x288);
+            setSelectedBonusEntry(isItemNearSegment + 0xFC + D_80166EE0 * 0x288);
             startScreenFade(2U, 0x80);
             fadeOutDialogScene(&animSceneEntry);
             D_8016DC38 = 1;

@@ -1,9 +1,9 @@
 
 
 <!-- decompdecomp:progress:start -->
-- **Completion:** 2,732 / 2,742 functions (99.6%) match byte for byte.
-- **Left:** 10 functions, 10 with an attempt saved.
-- **Set aside:** 90 that aren't counted, such as hand-written assembly and SDK code.
+- **Completion:** 2,860 / 2,878 functions (99.4%) match byte for byte.
+- **Left:** 18 functions, 12 with an attempt saved.
+- **Set aside:** 91 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
 <!-- decompdecomp:visuals:start -->

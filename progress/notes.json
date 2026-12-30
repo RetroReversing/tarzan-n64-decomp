@@ -5927,7 +5927,7 @@
   "score_after": 11654
  },
  {
-  "function": "func_8019E37C",
+  "function": "updatePlayerLandOrFall",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft is partial: it has a function-pointer call through D_8023C9B0 and the 0x70/0x38 range test, and it is likely wrong about the goto into block_6. Next step: read get_assembly for the function and redraft the range test and the indirect call before compiling. Also check the 564-byte extent against neighbours before spending compiles.",
   "by": "claude-haiku-135",
   "created_at": 1797912366.955106,
@@ -6462,7 +6462,7 @@
   "score_after": 5895
  },
  {
-  "function": "func_8019DE60",
+  "function": "updatePlayerMainFrame",
   "text": "Not matched. The machine draft is a stub: it compiles to 41 of the target's 254 instructions (score 22225; saved best 22095). The target has about 15 `jal func_8023350C_code_80232010+0x1c` calls and about 24 `%hi(D_801921BC)` loads, which the draft does not reproduce; the `if (0 == 0)` guard is a draft artefact. Same stub pattern as func_8019FBD4. Next step: redraft from the full assembly listing, starting with the calls and their argument setup, rather than tuning this candidate.",
   "by": "claude-haiku-134",
   "created_at": 1797917749.567491,
@@ -6471,7 +6471,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:38114ee1d04c5120b9a12d4f3a38175cc2f49d60b92410b44c64705808431044"
  },
  {
-  "function": "func_8019EC24",
+  "function": "updatePlayerAltMainFrame",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary problem, not a C problem. The claimed 928-byte extent (0x8019EC24..0x8019EFC4) holds three code pieces. A is 0x8019EC24..0x8019ECC8 (41 instructions, one return at ECC0, no edge into the rest). B is 0x8019ECC8..0x8019EE00, a frameless leaf ending at jr EDF8 with no caller in the segment. C is 0x8019EE00..0x8019EFC4, with prologue at EE08 and return at EFBC. The draft's m2c output mixes all three, so no single C function can match the claimed extent. Proposed split_gap (end 0x8019ECC8, entry 0x8019EE00) is waiting for user approval. Next step: once split_gap is applied, match A alone (it is 41 instructions; the first block calls func_8023596C, func_801701DC, func_8016DF24, func_802357E0 and tail-jumps to func_80235EC4 and func_802361AC).",
   "by": "claude-haiku-135",
   "created_at": 1797917757.447551,
@@ -7094,7 +7094,7 @@
   "score_after": 6980
  },
  {
-  "function": "func_801A03E8",
+  "function": "tryEnterHitReaction",
   "text": "Extent problem, not an assembly verdict. The symbol size (2036) merges several dispatchers. The true first function ends at 0x801A04B8: its shared epilogue is at 0x801A04AC-0x801A04B4 and the next prologue at 0x801A04B8 is a different arg0 dispatcher (cases 5-7). report_boundary(end=0x801A04B8) is filed and awaits review. Within 0x801A03E8-0x801A04B8 the control flow is: arg0 dispatch (1..4), with D_801921B4 compares, a call to func_80237554, returns from func_802376DC/func_80237670, and a D_801921BC/D_801922C0 store block that calls through D_8023C8F0. Best C so far (draft, 50 insns) matches the instruction count of that extent but scores 49541 against the merged 509-insn target. Next step: after the boundary is accepted, recompile the draft against the 0x801A03E8-0x801A04B8 extent and tune branch order and register use.\nplain s32 rewrite of the m2c draft (no M2C typedefs, which broke the first compile)\nscore 49541 against merged 2036-byte extent; 495 differing rows, mostly from extra instructions of other functions",
   "by": "claude-haiku-134",
   "created_at": 1797923245.6919281,
@@ -7229,7 +7229,7 @@
   "score_after": 62878
  },
  {
-  "function": "func_801F10C0",
+  "function": "findNearestRowNeighbor",
   "text": "Boundary problem, not a C problem. The recorded extent is 0x801F10C0-0x801F1C38 (2936 bytes), but the function returns at jr $ra at 0x801F115C (delay nop 0x801F1160), and 0x801F1164 starts a new function with its own prologue (addiu $sp,-0x20; sw $s0/$s1/$ra). report_boundary filed end=0x801F1164 and is awaiting review. Until that is applied, the target is 734 insns and no C of the true ~41-insn function can match. Hand-written C (in the candidate-revision dedada4f80b67fe43abe) reaches the early-exit path, but the stack frame and register numbering differ. Next step: after the boundary is applied, re-run the C: the target uses $t0 for the loop pointer (not $t1), tail-calls func_802409E8/func_80240A10 with j, and has no stack frame.",
   "by": "claude-haiku-135",
   "created_at": 1797923929.465626,
@@ -7980,7 +7980,7 @@
   "score_after": 670
  },
  {
-  "function": "func_8019E37C",
+  "function": "updatePlayerLandOrFall",
   "text": "Blocked on extent, not on the C. The claimed 564-byte range holds at least three functions. The first ends at 0x8019E44C (52 instructions, jr $ra at 0x8019E448; reported via report_boundary, awaiting review), and the next function starts at 0x8019E44C with its own 0x18 frame. Candidate revision 0f391ebeab6b28fa99ff is the first function written in C. Its scored 10095 is a stub score against the full extent. Fixes made: func_8023565C takes the value of D_8023C960 (lw a0), not its address; D_8023C9B0 is called through the pointer with its own value as the argument; the D_801921BC load stays in block 6. Next step after the boundary is approved: compile the first function alone and check whether gcc keeps the dead lhu of D_801921BC before the j to func_8023565C.",
   "by": "claude-haiku-134",
   "created_at": 1797929387.935711,
@@ -14116,7 +14116,7 @@
   "score_after": null
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "BLOCKED by wrong segment VRAM (unmatchable without reimport): code_801C0380 (ROM 0xD9890..0xF09B0) is mapped at VRAM 0x801C0380, but ROM word 0x801C0774 (+0x98, ROM 0xD9C84) is 0x08090102 (j 0x80240408), which is this function epilogue (+0xAC) if code_801C0380 starts at VRAM 0x80240000 (0x80240000 + (0xD9BEC - 0xD9890) + 0xAC = 0x80240408). Disassembly renders it as j func_801F0B48. Identical C to matched twin func_8016A194 gives exact score 150 with only that 1 branch-target diff (j func_801F0B48 vs j func_801C06DC+0xac). Also seen in ROM scan: code_801C0380 contains multiple 0x80240000/0x8023xxxx overlays (same issue in code_801E38B8 and code_80202EB0).",
   "by": "manual-43a047554a11499b",
   "created_at": 1798519140.248585,
@@ -14124,7 +14124,7 @@
   "score_after": 150
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by wrong overlay VRAM: code_801C0380 starts at 0x80240000 (not 0x801C0380), so internal epilogue jump encodes j 0x80240408 (rendered as j func_801F0B48) and exact twin C scores 150 with only that branch target differing.",
   "by": "manual-43a047554a11499b",
   "created_at": 1798519144.265682,
@@ -14330,7 +14330,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:a1b40d94cf2f1bcb7201a4b69ce1f4d42126a0f99a6691b48fafa9a0a9fce066:06e251633bd5c1208b54f6bcb3937fc69030cf34794b018a85bdd10cc591c543"
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
   "by": "manual-a2be881fb7ac4736",
   "created_at": 1798521417.519642,
@@ -14675,7 +14675,7 @@
   "score_after": 60
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still blocked by wrong overlay VRAM in unsplit code_801C0380 after reimport: identical twin C to func_8016A194 scores 150 with only j func_801F0B48 (0x80240408) vs j func_801C06DC+0xac.",
   "by": "manual-f7e06c5fd93f4641",
   "created_at": 1798523595.235246,
@@ -14756,7 +14756,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d041e0ac6cfd9aa31be3dfd942179af7db200e04d1e614b098804012bf42bba2:11056da8b65be4d8147db9328906e31ded63460496222317a66789ee5c3a7003"
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "Wrong overlay VRAM / unsplit concatenated segment (code_801C0380*): best.c matches 46/47 insns identically to func_8016A194, differing only at j func_801F0B48 vs j func_801C06DC+0xac (0x801C0788). Delta = +0x303C0. Cannot match until the overlay VRAM is fixed.",
   "by": "manual-2044434eb219492d",
   "created_at": 1798524620.802732,
@@ -14764,7 +14764,7 @@
   "score_after": 150
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Wrong overlay VRAM: j func_801F0B48 instead of 0x801C0788 (delta +0x303C0). All other 46/47 insns match func_8016A194 identically.",
   "by": "manual-2044434eb219492d",
   "created_at": 1798524620.91387,
@@ -15031,7 +15031,7 @@
   "score_after": 115
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "Released immediately: blocked by unsplit concatenated overlay segment code_801C0380* (wrong VRAM j target: j func_801F0B48 instead of 0x801C0788, delta +0x303C0). All other 46/47 insns match twin func_8016A194.",
   "by": "manual-65dbd8d05dd24196",
   "created_at": 1798526806.264845,
@@ -15039,7 +15039,7 @@
   "score_after": 150
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by unsplit code_801C0380* wrong-VRAM j target (func_801F0B48 vs 0x801C0788).",
   "by": "manual-65dbd8d05dd24196",
   "created_at": 1798526806.406473,
@@ -15136,7 +15136,7 @@
   "score_after": 175
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "tz-he-615: improved saved best 350 -> 150 (49/49 insns). Only remaining diff is row 29: target j func_8024374C_code_80240000+0x3c (0x80243788) vs compiled j func_8020C528+0xb0 (0x8020C5D8), an exact +0x371B0 VRAM offset in the unsplit concatenated overlay segment code_80202EB0_125A38. Will match 0 immediately once code_80202EB0_125A38 is split at its real overlay VRAM.",
   "by": "manual-5492211390c84020",
   "created_at": 1798527845.953983,
@@ -15145,7 +15145,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:8bb90430c5b55470886b8ae5ea0f6d743cc4f8277201bd54c8da1d025df38e44"
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "Wrong-VRAM j target in unsplit overlay code_80202EB0_125A38 (+0x371B0). Clean 150 saved.",
   "by": "manual-5492211390c84020",
   "created_at": 1798527846.117045,
@@ -15204,7 +15204,7 @@
   "score_after": 175
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "Released immediately: blocked by unsplit code_801C0380* wrong-VRAM j target (j func_801F0B48 vs func_801C06DC+0xac); other 46/47 insns match twin func_8016A194.",
   "by": "manual-4c0ec7ceb56540cd",
   "created_at": 1798528225.035639,
@@ -15246,7 +15246,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d80f552728d238aede434d7b2012b5e977a0ca0ad7e8113088699791e13eca0c"
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by unsplit concatenated overlay code_801C0380* wrong-VRAM j target (j func_801F0B48 vs .L801C0788). Releasing to claim another open function.",
   "by": "manual-099808af63014d1a",
   "created_at": 1798528581.92516,
@@ -15271,7 +15271,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5d642a2422da2daf834f153413872dcd5a449c39bf229e72f67910abb399530e:ed974104e4ffcb34f4fd221f8903129dbeee4389a6064a23f6ac335b74bade90"
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by unsplit concatenated overlay code_801C0380* wrong-VRAM j target (j func_801F0B48 vs .L801C0788). Releasing to pick a clean open function.",
   "by": "manual-1191fde41ebd4d1f",
   "created_at": 1798528804.899271,
@@ -15279,7 +15279,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
   "by": "manual-03b7dff2557c4bf5",
   "created_at": 1798528845.309004,
@@ -15384,7 +15384,7 @@
   "score_after": 530
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed wrong-VRAM j target in unsplit overlay code_80202EB0_125A38 (j func_80243788 vs .L8020C5D8, +0x371B0). Clean 150 already saved.",
   "by": "manual-fb5d5044fb0f4965",
   "created_at": 1798529942.837751,
@@ -15475,7 +15475,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:afbd018bf8e847cba207ea012559a15f9bb109c0300fb1b4aa33c292ed47ad92"
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by unsplit concatenated overlay code_801C0380* wrong-VRAM j target (j func_801F0B48 vs .L801C0788). Releasing to claim a clean open function.",
   "by": "manual-f4f092029b0b46fc",
   "created_at": 1798530816.1975,
@@ -15491,7 +15491,7 @@
   "score_after": 0
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "Byte-identical except for wrong-VRAM j target: target has `j func_80243788` (func_8024374C_code_80240000+0x3c) where compiled code has `j func_8020C528+0xb0` (.L8020C5D8). Unsplit concatenated overlay segment (code_80202EB0*). Releasing until overlay segment split is fixed.",
   "by": "manual-5a387edd338e4d2b",
   "created_at": 1798530893.940969,
@@ -15499,7 +15499,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Byte-identical except wrong-VRAM j target: target has j func_80243788 (func_8024374C_code_80240000+0x3c) vs compiled j func_8020C528+0xb0 (.L8020C5D8), unsplit concatenated overlay segment code_80202EB0*.",
   "by": "manual-5a387edd338e4d2b",
   "created_at": 1798530903.244636,
@@ -15597,7 +15597,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:be929779594b20fe777292505581eebbfa524a1c9750ef29b58f298d6bf0fbd2"
  },
  {
-  "function": "func_801EA780",
+  "function": "updateTrackedActorSequenceRandom",
   "text": "Wrong-VRAM overlay segment: func_801EA780 (unit code_801E38B8_103C90, rom 0x103C90, recorded vram 0x801EA780) is actually part of a concatenated overlay loaded at 0x80240000 (+0x57AA0 shift from 0x801E8560). At +0x74 (0x801EA7F4), word 0x080908AF decodes to j 0x802422BC, which is actually j .L801EA81C (0x801EA81C + 0x57AA0 = 0x802422BC) with sh $zero, 0x48($s0) in the delay slot. Neighbors (func_801E9CC4, func_801E9F70, func_801EA3EC, func_801EA8F8, etc.) show the exact same +0x57AA0 delta on every j target. Unmatchable until code_801E38B8* is split at 0x80240000.",
   "by": "manual-4f1c43886b554b9e",
   "created_at": 1798531385.246892,
@@ -15605,7 +15605,7 @@
   "score_after": 550
  },
  {
-  "function": "func_801EA780",
+  "function": "updateTrackedActorSequenceRandom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Wrong-VRAM j target: +0x74 word 0x080908AF jumps to 0x802422BC = .L801EA81C + 0x57AA0 (unsplit code_801E38B8* overlay loaded at 0x80240000). Same +0x57AA0 shift across neighboring functions.",
   "by": "manual-4f1c43886b554b9e",
   "created_at": 1798531385.447877,
@@ -15654,7 +15654,7 @@
   "score_after": 60
  },
  {
-  "function": "func_801EA780",
+  "function": "updateTrackedActorSequenceRandom",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: already noted as wrong-VRAM unsplit overlay (j 0x802422BC = .L801EA81C + 0x57AA0). Moving on to a clean open function.",
   "by": "manual-4ec2bc5210dd482c",
   "created_at": 1798531703.240533,
@@ -15711,7 +15711,7 @@
   "score_after": 150
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped: already at score 150 with only wrong-VRAM j target (j func_80243788 instead of .L8020C5D8 / +0xB0) in unsplit overlay code_80202EB0_125A38.",
   "by": "manual-1f14b379d2834031",
   "created_at": 1798532300.79839,
@@ -16262,7 +16262,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:b8c325f622b2bdddce8754b864c66b86023fc0520faa2b14a633e08c7e08a678"
  },
  {
-  "function": "func_8019DE60",
+  "function": "updatePlayerMainFrame",
   "text": "Matched 0 (byte-identical, 42 insns) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Saved best had spliced an unrelated ~60-line function body after tryEnterMode35 inline. Clean rewrite from target asm hit 320 with if ((playerStatusFlags & 0xF000) || !(buttonsPressed & 0x200000)) { return 0; } BODY; return 1; and matched 0 when inverted to if (playerStatusFlags & 0xF000) { return 0; } if (buttonsPressed & 0x200000) { BODY; return 1; } return 0;. Added JSON rule or_negated_guard_to_return_block (RetroReversing/decomp-repair#8074).",
   "by": "manual-0bd77de5d1e04718",
   "created_at": 1798548758.301807,
@@ -16279,7 +16279,7 @@
   "score_after": 150
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Skipped per coordinator skip list: unsplit concatenated overlay segment code_801C0380_0D9BEC (wrong VRAM j target cullActorIfOutOfBounds vs 0x801C0788).",
   "by": "manual-09f3a66e153c471b",
   "created_at": 1798549197.705345,
@@ -16321,7 +16321,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d9e465ce1c9328dee81743dd093bdf795d66773497b8f628dfe505d6a79c5c70"
  },
  {
-  "function": "func_8019E37C",
+  "function": "updatePlayerLandOrFall",
   "text": "Matched 360 -> 60 -> 0. Saved autopilot twin_fit draft dropped the +0x14 deref on playerPathNode and inverted the branch polarity (! vs positive). Fixing that + using D_8023C960/playerModeCallback directly gave 60 (only sw $a0, 0xC($v1) reordered before lw playerPathNode). Assigning void *path = playerPathNode before the store gave 0. Also verified prove_chain single_field_record closes 60 -> 0.",
   "by": "manual-ae00e4ff97a945d4",
   "created_at": 1798551373.604982,
@@ -16518,7 +16518,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e7036cf85399824f56f9b669312316b1d681b46c9a22f8a5d5206c3d0c88c30f"
  },
  {
-  "function": "func_801D1424",
+  "function": "updateActorChildTimers",
   "text": "41/41 instructions match (785 -> 150, 96.3%). Only remaining diff is row [17] `j noopEnemyTableHook+0x4` (0x80241810) vs `j func_801D1424+0x7c` (0x801D14A0). Unsplit overlay VRAM mismatch in code_801C0380_0EA934: twin func_801D1F28 (delta +0xB04) has `j func_80242314` (also delta +0xB04), proving both jump to their own loop tail (.L+0x7C) linked at VRAM +0x70370 (real VRAM 0x80241794 for func_801D1424). Candidate saved at 150; unmatchable at 0 until overlay segment is split with correct VRAM.",
   "by": "manual-a35c15b837ff4ddc",
   "created_at": 1798563351.014206,
@@ -16863,7 +16863,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a592e5f5b23fd5bf842cf0f76260ae1e2e96cf6eb4d463824b15a7d1c5da0164"
  },
  {
-  "function": "func_80241A30_code_80240008_FCDC8",
+  "function": "spawnFacingChild",
   "text": "Profile probe: this saved C scores 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588916.0227442,
@@ -16872,7 +16872,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:36d9d4394295d3081a596551884cbf92f95d7386a76ea535d9e9808e0800e044"
  },
  {
-  "function": "func_801613B4_code_801613B4",
+  "function": "setSelectedBonusEntry",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fforce-addr (the target reads offsets off a register holding a symbol's address), the saved C scores 4255 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
   "created_at": 1798588929.2944598,
@@ -17081,7 +17081,7 @@
   "score_after": null
  },
  {
-  "function": "func_801C06DC",
+  "function": "updateFadeTimerActorAlt",
   "text": "[func_801C06DC before reimport: saved C]\n/* identical to updateFadeTimerActor (matched), with its names changed by decompdecomp */\ntypedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;\ntypedef struct { char p[0x38]; G_ *m38; } O_;\ntypedef struct { char p[0xC]; s16 mC, mE, m10, m12; } H_;\nH_ *findComponentByTag(void *, s32);\nvoid freeActorWithLinkedFlag(void *);\n\nvoid func_801C06DC(O_ *arg0) {\n    H_ *t = findComponentByTag(arg0, 0x10000000);\n    if (t != NULL) {\n        t->mC += (u16) t->mE;\n        if (t->mC > t->m10) {\n            t->mC = t->m10;\n        }\n        arg0->m38->mA8 = t->mC + 0x1000;\n        arg0->m38->mAC = t->mC + 0x1000;\n        arg0->m38->mB0 = t->mC + 0x1000;\n        if (arg0->m38->m30 <= 0) {\n            freeActorWithLinkedFlag(arg0);\n        } else {\n            arg0->m38->m30 -= t->m12;\n        }\n    }\n}\n",
   "by": "",
   "created_at": 1798589360.904732,
@@ -17981,7 +17981,7 @@
   "score_after": null
  },
  {
-  "function": "func_801EA780",
+  "function": "updateTrackedActorSequenceRandom",
   "text": "[func_801EA780 before reimport: saved C]\n/* its saved C fitted to the target by autopilot */\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 Rand_Range(u32); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\ns32 freeActor(void *); /* matched callee */\nvoid setSequenceIndex(void *, s32); /* matched callee */\ns16 stepActorTrack(void *); /* matched callee */\ns32 isActorOutOfBounds(void *); /* matched callee */\nM2C_UNK func_802422BC();                            /* extern */\n\nvoid func_801EA780(void *arg0) {\n    void *temp_v0;\n\n    if (M2C_FIELD(arg0, s32 *, 0x38) != 0) {\n        temp_v0 = findComponentByTag(arg0, 0x400);\n        if ((temp_v0 != NULL) && (stepActorTrack(arg0) == 8)) {\n            if (M2C_FIELD(arg0, u16 *, 0x48) != 0) {\n                if (Rand_Range(8U) == 0) {\n\n                    setSequenceIndex(temp_v0, 6);\n*(short *) ((char *) arg0 + 0x48) = 0;\n\n                    return;\n                }\n                goto block_9;\n            }\n            if (Rand_Range(6U) == 0) {\n                setSequenceIndex(temp_v0, 4);\n                M2C_FIELD(arg0, u16 *, 0x48) = 1U;\n            }\n        }\n    }\nblock_9:\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}",
   "by": "",
   "created_at": 1798592450.211659,
@@ -18133,7 +18133,7 @@
   "score_after": null
  },
  {
-  "function": "func_802044CC",
+  "function": "updatePlayerRaceFrame",
   "text": "[func_802044CC before reimport: saved C]\n/* its saved C fitted to the target by autopilot */\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 advanceAnimScript(void); /* matched callee */\nvoid updatePlayerMeterDrift(void); /* matched callee */\nvoid updateActorGroundProbe(void *); /* matched callee */\ns32 snapPlayerToFloor();                                /* extern */\nM2C_UNK func_802416AC();                            /* extern */\nM2C_UNK func_802416B8();                            /* extern */\nM2C_UNK func_80241714();                            /* extern */\nextern M2C_UNK func_80245994_code_80240000;\nextern u16 playerMode;\nextern void *playerNode;\nextern u16 prevPlayerMode;\n\nextern int playerAnchorNode;\nextern int playerMeter;\nextern char angleSinTable[];\nextern int bcdRaceTimer;\nvoid func_802044CC(void) {\n    u16 temp_v0;\n\n    updateActorGroundProbe(playerNode);\n    updatePlayerMeterDrift();\n    if (snapPlayerToFloor() != 0) {\n        temp_v0 = playerMode;\n        playerMode = 0;\n        prevPlayerMode = temp_v0;\n        M2C_FIELD(&func_80245994_code_80240000, M2C_UNK (**)(), 0x30)();\n    }\n    if (M2C_FIELD(playerNode, s32 *, 0x18) >= 0x191) {\nbcdRaceTimer = 0;\n\n        return;\n    }\n    func_802416B8();\n    func_80241714();\n    advanceAnimScript();\nif ((*(int *) ((char *) playerMeter + 0x10)) != (*(int *) ((char *) playerMeter + 0x1c))) {\nif ((*(int *) ((char *) playerMeter + 0x1c)) < (*(int *) ((char *) playerMeter + 0x10))) {\n*(int *) ((char *) playerMeter + 0x10) = (*(int *) ((char *) playerMeter + 0x10)) - (*(int *) ((char *) playerMeter + 0x18));\n*(int *) ((char *) playerMeter + 0x10) = (*(int *) ((char *) playerMeter + 0x10)) + (*(int *) ((char *) playerMeter + 0x1c));\n}\n}\n*(int *) ((char *) playerAnchorNode + 0x8) = (*(int *) ((char *) playerAnchorNode + 0x10)) + ((((*(int *) ((char *) playerMeter + 0x10)) >> 8) * (*(short *) ((char *) ((((*(unsigned short *) ((char *) playerNode + 0xa2)) & 0xFFF) * 4) + (char *) (&angleSinTable)) + 0x0))) >> 12);\n}",
   "by": "",
   "created_at": 1798592889.5275562,
@@ -18253,7 +18253,7 @@
   "score_after": null
  },
  {
-  "function": "func_8020C528",
+  "function": "updateNearTargetActorTimer",
   "text": "[func_8020C528 before reimport: saved C]\ns32 freeActor(void *);\nvoid freeActorWithLinkedFlag(void *);\ns32 checkActorHitBoxes(void *);\ns32 isActorOutOfBounds(void *);\nextern s32 nearTargetTriggered;\nextern void *playerNode;\n\ntypedef struct {\n    u8 pad0[0xE];\n    u16 unkE;\n    u8 pad10[0x8];\n    s32 unk18;\n    u8 pad1C[0xF4];\n    s32 unk110;\n} Sub;\n\ntypedef struct {\n    u8 pad0[0x38];\n    Sub *sub;\n    u8 pad3C[0xE];\n    u16 unk4A;\n} Obj;\n\nvoid func_8020C528(Obj *arg0) {\n    Sub *s = arg0->sub;\n    if (s != NULL) {\n        checkActorHitBoxes(arg0);\n        if (nearTargetTriggered != 0) {\n            s->unkE |= 0x8000;\n            if (arg0->unk4A == 1) {\n                if (s->unk110 == *(s32 *)((u8 *)playerNode + 0x110)) {\n                    arg0->unk4A = 2;\n                }\n            } else {\n                s->unk18 -= 0x14;\n                if (s->unk18 < -0xB00) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n            }\n        }\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
   "by": "",
   "created_at": 1798593509.829321,
@@ -18385,8 +18385,8 @@
   "score_after": 0
  },
  {
-  "function": "func_80165A90_code_80165A90",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
+  "function": null,
+  "text": "[func_80165A90_code_80165A90 before reimport] [Released without compiling it once; notes not checked by a compile.] Released with `setup.py release`, without a hand-off note.",
   "by": "manual-6fe065ae752e49f0",
   "created_at": 1798599792.922684,
   "score_before": 100,
@@ -18436,7 +18436,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:ff4931b7472d609dc5f937fe7a25c835a66d33d5d27ff61bb98bb3d4ec4af482"
  },
  {
-  "function": "func_80162600_code_80162600",
+  "function": "drawActorViewFrame",
   "text": "Matched 250 -> 0 (byte-identical, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Root cause: m2c/app aliased overlay data symbols D_801676F0, D_80167714, D_8016B770, D_80168A94 (in code_80162600) to renamed functions in overlapping overlay code_8015C000 (&spawnTrailEffectAtComponent+0xC/+0x30, &updateFollowCamera+0x11C, &isBearingInBackHalf+0xC). Sharing the base symbol caused GCC 2.7.2 CSE to fold +0x30 into $s0+0x24. Using the separate D_8016xxxx extern u8[] symbols from undefined_syms_auto.txt/.s matched at 0 immediately. Queued as kind=app repair (overlay_symbol_scoping).",
   "by": "manual-15605dae4de44075",
   "created_at": 1798601509.824581,
@@ -18453,7 +18453,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80163D6C_code_80163D6C",
+  "function": "setupSelectedEntryViewports",
   "text": "Matched 250 -> 0 (byte-identical, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). Root cause: m2c/symbolizer folded distinct data symbols D_8016858C and D_801685B0 onto overlapping overlay function updatePathSegmentProgress+0x124/+0x148 (code_8015C000), letting GCC CSE the second load as addiu $v0, $s0, 0x24. Using separate extern u8 D_8016858C[] and D_801685B0[] (and clean D_80168714[]) matches at 0. Queued in repair_queue.py as 1798601869-907a (kind=app).",
   "by": "manual-c5c8d56cdbe34791",
   "created_at": 1798601875.806898,
@@ -18545,7 +18545,7 @@
   "score_after": 0
  },
  {
-  "function": "func_801EA8F8",
+  "function": "updateSpawnedEnemySfx",
   "text": "Matched at score 0 (byte-identical, 47 insns) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Fix from m2c draft (530): unfolded m2c switch shared-tail label block_7 / goto block_7 into direct playSfxAt calls in both case 1 and case 2 (GCC 2.7.2 then cross-jumps case 1 into case 2's jal instead of vice versa). Also verified natural if/else-if scores 810. Already covered by existing decomp-repair family goto_shared_tail (goto_structure_repairs): prove_chain.py takes best.c 530 -> 0 in step 1. Note: brief warned of a start boundary issue at +0x8 referencing linkSpawnedEnemy, which was a false positive (the first 2 words are the real prologue addiu $sp,-0x20; sw $s2,0x18($sp)).",
   "by": "manual-44fd23dafe524aff",
   "created_at": 1798603862.274937,
@@ -18581,7 +18581,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:670720a938f65c045544084247d05e4fd60e5ea3812f9d786e9ed34b81036426"
  },
  {
-  "function": "func_8015C050_code_8015C050",
+  "function": "runPooledActorCallbacks",
   "text": "Matched 810 -> 0 (byte-identical) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 by widening u16 var_s0; to s32 var_s0;. Removes both andi 0xffff masks and changes sltu to slt. Existing decomp-repair family narrow_widening also matches this baseline directly (810 -> 0 in step 1).",
   "by": "manual-d67b1df16c5345a2",
   "created_at": 1798605420.472061,
@@ -18608,7 +18608,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:3629c3f245ca380c9925c235e9c4b8a928fa7ce253f38174cf97b0d118dc86f4"
  },
  {
-  "function": "func_80241A30_code_80240008_FCDC8",
+  "function": "spawnFacingChild",
   "text": "Matched 925 -> 0 under default profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Decisive edits: (1) nested if (!=0)/if (!=1) return/goto block_7 -> switch (temp_a0) case 0 / case 1 with var_v0 folded directly into field 0x14 (925 -> 60; keeping var_v0 scored 665/470; case 1 first scored 560); (2) split outer load temp_v0_2->0x10 ahead of store temp_v0->0xC = 0 so GCC emits lw; sw; lw (60 -> 0; alone 925 -> 865). Added JSON rules m2c_nested_ne_return_goto_tail_switch and m2c_chained_field_split_before_store in https://github.com/RetroReversing/decomp-repair/pull/8469.",
   "by": "manual-6ff482215b9745af",
   "created_at": 1798606152.454852,
@@ -19172,5 +19172,83 @@
   "created_at": 1798637488.3078668,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": null,
+  "text": "[func_80165A90_code_80165A90 before reimport: it matched with this C]\nextern u16 bonusCountLimit;\nextern u16 bonusCount;\n\ns32 func_80165A90_code_80165A90(void) {\n    if (bonusCountLimit == 0) {\n        return 100;\n    }\n    return (bonusCount * 100) / bonusCountLimit;\n}\n",
+  "by": "",
+  "created_at": 1798652883.1021922,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8024269C_code_80240000_13E820",
+  "text": "Matched with do { ... } while (0); scoping wrapper inside the NULL guard (guarded_body_scope), which flips local-alloc birth order of playerNode ($a0) and initCyclingChildActorAlt+0x38 ($v1) to match target (40 -> 0). Semantically identical.",
+  "by": "manual-c0887835c5bb4112",
+  "created_at": 1798654526.181886,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_802429EC_code_80240000_13E820",
+  "text": "Matched with static inline setAnim + OffsetRecord0 setupSpawnedChild (offset_record_globals: 124 -> 4) + inferred_frame_reservation char __repair_stack_padding[8] (4 -> 0). Original function likely had an unused 8-byte local or inlined local keeping frame at 0x20.",
+  "by": "manual-c0887835c5bb4112",
+  "created_at": 1798654537.265467,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80240000_code_80240000_142EF0",
+  "text": "Saved 3837 (86.0% match, exact 276/276 insns, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2). All struct layouts and logic verified against target asm. Remaining blockers: (1) loop.c combine_givs picks addiu $s0, $s3, 0x10 (verts[2].x) instead of target 0x16 (verts[2].pad) \u2014 target has no 0($s0) access so s0=s3+0x16 may be a KMC/source-specific biv/giv difference; (2) spill slot order in target is 0x44=sub, 0x4C=i, 0x54=slot, 0x5C=j, 0x64=hit vs ours reversed (0x44=hit, 0x64=sub); (3) prologue hoists addiu $s1, $zero, -1 before ra/s7..s2 saves. Key steps that worked: while ((k = run[1]) != 0xFF), do { run += 2; } while (0) (boosted run into $s7, sub spilled, arg2->$fp, frame -0x90), savedPos after ptr setup, do { hit = 1; } while (0). Tested SN 2.7.2 (8422) and -fno-strength-reduce/-O1/-O3 (all worse/same).",
+  "by": "manual-8eddf2e4013e42c9",
+  "created_at": 1798655555.621336,
+  "score_before": 4232,
+  "score_after": 3837,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:f95dd5e4bb10851bc8b1b87bed4a41137677a820268f55997a2da4a6cb7e0c6a"
+ },
+ {
+  "function": "func_80240000_code_80240000_142EF0",
+  "text": "Saved 3837 (86.0%, exact 276/276 insns); stalled on loop.c combine_givs picking 0x10 vs target 0x16 (no 0($s0) read in target) and reversed spill slot order (0x44=sub..0x64=hit vs 0x44=hit..0x64=sub). Tested decl orders, loop shapes, bitfield flags, SN 2.7.2 (8422), -fno-strength-reduce/-O1/-O3. Moving on to func 5.",
+  "by": "manual-8eddf2e4013e42c9",
+  "created_at": 1798655569.621674,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:f95dd5e4bb10851bc8b1b87bed4a41137677a820268f55997a2da4a6cb7e0c6a"
+ },
+ {
+  "function": "func_8024172C_code_80240000_142EF0",
+  "text": "Got to score 50 (only 2 regalloc / 4 operand rows: lw $v1,0x10($a2) and lw $v0,0x8($a2) swapped in final pos.y/pos.z/pos.x subtract). Changing pos order to y/x/z fixes those 6 rows exactly but flips $a1/$a2 for comp->unk10 and comp->unkC/playerAnchorNode (score 105). Used inline angleSin/angleCos(s32) for lh reload twice, Vec3i locals, s32 pad[6] for 0x50 frame. Releasing/moving on to finish remaining overlay functions.",
+  "by": "manual-b4b5d4f2ba3f4839",
+  "created_at": 1798655791.542767,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:bc11879f051281cbe4a9d57a8f2043fd043b1ca38ed48b780465d2992c8dc7ab"
+ },
+ {
+  "function": "func_8024172C_code_80240000_142EF0",
+  "text": "Saved score 50 (2 regalloc / 4 operand rows: lw/sw $v1 0x10($a2) vs 8($a2) swapped with $v0). Target needs local-alloc to put pos.x in $v0 and pos.z in $v1 while keeping $a1/$a2 for comp->unkC/comp->unk10. Releasing cleanly to finish remaining functions in batch.",
+  "by": "manual-b4b5d4f2ba3f4839",
+  "created_at": 1798655820.710022,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:bc11879f051281cbe4a9d57a8f2043fd043b1ca38ed48b780465d2992c8dc7ab"
+ },
+ {
+  "function": "func_802430B4_code_80240000_142EF0",
+  "text": "Saved best at score 10 (99.9%, 184/184 insns, only 2 regalloc rows: addu $t0,$v0,$v1 / addu $t1,$t1,$t0 vs $v0). Key finding: the original code wrote `if (f > D_800DD227) { s += 1; f -= D_800DD227; }` just like updateTimerHud, and KMC GCC 2.7.2 reorg.c emits the exact retail bug overwriting $v1 with `srl $v1, $a1, 8` in the beql delay slot (f -= bonus >> 8 gives beqz, 225+). Used `do { bonus = D_8017375C[D_800DD24C]; raw = D_801735FC; } while (0);` and Vec3i by-value call to func_80243888. Needs the exact source shape that puts `t` in $t0 at f_pack (1461B0) without using $t0 in b2_add (14615C).",
+  "by": "manual-b07924e6da4649ff",
+  "created_at": 1798657384.539141,
+  "score_before": 225,
+  "score_after": 10,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:d1d5fae65891795ff61878ec985569bad3119f38b3680869c749a5ddd95b2adb"
+ },
+ {
+  "function": "func_802430B4_code_80240000_142EF0",
+  "text": "Released with `setup.py release`, without a hand-off note.",
+  "by": "manual-b07924e6da4649ff",
+  "created_at": 1798657449.937077,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:879268ea4e29d4cc5978d872c7162b8aaed151846e0d69d8104ea71bb392f232:d1d5fae65891795ff61878ec985569bad3119f38b3680869c749a5ddd95b2adb"
  }
 ]
