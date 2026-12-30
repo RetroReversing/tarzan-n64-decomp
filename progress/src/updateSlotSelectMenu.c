@@ -7,7 +7,7 @@ void loadAssetObjectFromRecord(void *); /* matched callee */
 void releaseSlotObject(s32); /* matched callee */
 void setAnimTable(s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
-s32 func_8015FCD0_code_8015FCD0();              /* extern */
+s32 handleSlotSelectInput();              /* extern */
 s32 func_80162FC0_code_80162FC0();              /* extern */
 extern s32 D_8009E7F0;
 extern s32 D_80166C3C;
@@ -15,7 +15,7 @@ extern s32 D_80166C40;
 extern s32 D_80166CF4;
 extern s32 D_80166EB4;
 extern u32 D_8016B768;
-extern s32 D_8016DC50;
+extern s32 slotSelectIndex;
 extern s32 buttonsPressed;
 extern s32 followPathAt;
 extern u16 screenFadeFlags;
@@ -27,7 +27,7 @@ extern s32 updatePathSegmentProgress;
     switch (D_8016B768) {
     case 0:
         if (!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) {
-            func_8015FCD0_code_8015FCD0();
+            handleSlotSelectInput();
         }
         break;
     case 1:
@@ -36,7 +36,7 @@ extern s32 updatePathSegmentProgress;
         }
         break;
     case 2:
-        switch (*(s32 *)((u8 *)&D_80166CF4 + (D_8016DC50 * 0x1C))) {
+        switch (*(s32 *)((u8 *)&D_80166CF4 + (slotSelectIndex * 0x1C))) {
         case -4294934511:
             D_80166C3C = 0;
             break;

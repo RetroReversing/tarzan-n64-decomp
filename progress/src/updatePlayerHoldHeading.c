@@ -17,7 +17,7 @@ extern u16 playerMode;
 extern void *playerNode;
 extern u16 prevPlayerMode;
 
-void func_80233EA0_code_80232008(void) {
+/* Turns the player toward the camera's heading while a hold mode is active, then switches between the hold and move modes on the hold button. Falls back to mode 1 when the camera-follow state is cleared. */ void updatePlayerHoldHeading(void) {
     s32 var_v0;
     s32 var_v0_2;
     u16 temp_v0_2;

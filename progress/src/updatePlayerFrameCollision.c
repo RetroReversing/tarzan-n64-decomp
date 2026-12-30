@@ -64,8 +64,8 @@ static inline s32 checkHurtOrGround(void) {
     return 0;
 }
 
-void func_80233590_code_80232008(void) {
-    s32 sp10;
+/* Per-frame player update: runs the movement helpers, handles hurt and ground hits, and applies a limited anchor offset when D_8019218C is set. */ void updatePlayerFrameCollision(void) {
+    s32 limitedOffset;
 
     if (!(playerStatusFlags & 0x2000)) {
         func_80232E48_code_80232008();
@@ -77,9 +77,9 @@ void func_80233590_code_80232008(void) {
         func_80169EA8_code_8015C000(playerNode);
         func_80171AA4_code_8015C000();
         if (D_8019218C != 0) {
-            func_8016F3C8_code_8015C000(&sp10, 0x14E);
-            if (sp10 != 0) {
-                *(s32 *)((s8 *)playerAnchorNode + 0xC) = sp10;
+            func_8016F3C8_code_8015C000(&limitedOffset, 0x14E);
+            if (limitedOffset != 0) {
+                *(s32 *)((s8 *)playerAnchorNode + 0xC) = limitedOffset;
                 setMode4();
                 D_8019218C = 0;
             } else {

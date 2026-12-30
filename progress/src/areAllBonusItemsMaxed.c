@@ -9,13 +9,13 @@ typedef struct {
 } Item;
 
 extern Entry D_80049A74[];
-extern Item D_800DD258[];
+extern Item bonusItems[];
 
-s32 func_8015EC74_code_8015EC74(void) {
+s32 areAllBonusItemsMaxed(void) {
     s32 i;
 
     for (i = 0; i < 13; i++) {
-        if (D_800DD258[D_80049A74[i].id].val != 100) {
+        if (bonusItems[D_80049A74[i].id].val != 100) {
             return 0;
         }
     }

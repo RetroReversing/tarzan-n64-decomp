@@ -5,7 +5,7 @@ void loadAssetObjectFromRecord(void *);
 void waitForViewGfxIfActive(void);
 s32 func_801646E0_code_801646E0(void *, s32, s32);
 s32 func_80165030_code_80165030(s32);
-s32 func_80165BF0_code_80165BF0(s32);
+s32 recordProbeBonus(s32);
 
 typedef struct {
     s32 f00;
@@ -146,6 +146,6 @@ extern u8 updateProbeActor[];
     D_8016B740 = score;
     D_80172138 = (s32)coinCount;
     D_8016B76C = (s32)coinCount;
-    func_80165BF0_code_80165BF0(score);
+    recordProbeBonus(score);
     waitForViewGfxIfActive();
 }

@@ -4,7 +4,7 @@ void releaseStaleEntries(u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 s32 func_80161D9C_code_80161D9C(s32);
 
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern void *activeViewDesc;
 extern u8 D_801676F0[];
 extern u8 D_80167714[];
@@ -22,7 +22,7 @@ void func_80162600_code_80162600(void) {
     drawActorTree(D_8016B770);
     releaseStaleEntries(D_80167714, 2);
     releaseStaleEntries(D_801676F0, 2);
-    if (D_800DD253 >= 0) {
+    if (bonusTickCounter >= 0) {
         releaseStaleEntries(D_80168A94, 2);
     }
 }

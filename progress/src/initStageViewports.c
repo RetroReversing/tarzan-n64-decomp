@@ -21,7 +21,7 @@ extern s32 D_80060208;
 extern s32 D_8006028C;
 extern s32 D_800DD1F0;
 extern u16 D_800DD22C;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 D_8016DC44;
 extern void *D_80171E88;
 extern s32 D_80171EDC;
@@ -53,7 +53,7 @@ void initStageViewports(void) {
     resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
     func_8015CB90_code_8015CB90();
     initSoundEmitterPool();
-    if ((D_800DD253 >= 0) && (((LevelEntry *)&D_80049A74)[(entryIdx = D_800DD253 + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
+    if ((bonusTickCounter >= 0) && (((LevelEntry *)&D_80049A74)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (D_800DD22C == 0x8001)) {
         selectAnimTableForId(0x14);
     } else {
         selectAnimTableForId(0x15);
@@ -88,9 +88,9 @@ void initStageViewports(void) {
     if ((D_800DD22C & 0x8080) == 0x8080) {
         D_80172140 = 0x18;
     }
-    if (D_800DD253 >= 0) {
+    if (bonusTickCounter >= 0) {
         if (D_800DD22C == 0x8001) {
-            if (D_800DD253 & 1) {
+            if (bonusTickCounter & 1) {
                 D_80171EDC = 1;
             } else {
                 D_80171EDC = 0;

@@ -22,7 +22,7 @@ s32 freeActor(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 void setSequenceIndex(void *, s32); /* matched callee */
 extern s32 assetBlockBase;
-extern M2C_UNK func_801D4214;
+extern M2C_UNK updateEnemyPatrolAlt2;
 
 typedef struct {
     char pad0[0x34];
@@ -74,7 +74,7 @@ void func_80240B10_code_80240008_FCDC8(s32 *arg0) {
         }
         (((Rec_func_80240B10_code_80240008_FCDC8_temp_s2 *) temp_s2)->mA6) = 1;
         (((Rec_func_80240B10_code_80240008_FCDC8_temp_s2 *) temp_s2)->m10) = (s32) (assetBlockBase + 0x1BD8);
-        temp_s1 = initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D4214) + 8);
+        temp_s1 = initTaggedComponent((s32) arg0, (unsigned char *)(&updateEnemyPatrolAlt2) + 8);
         allocActorFromTemplate(arg0);
         if (var_s3 == 1) {
             (((Rec_func_80240B10_code_80240008_FCDC8_arg0 *) arg0)->m48) = 0;

@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 616" width="880" height="616" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title desc">
-<title id="title">2,723 / 2,742 functions matched (99.3%)</title>
+<title id="title">2,728 / 2,742 functions matched (99.5%)</title>
 <desc id="desc">Completion excludes set-aside functions. Green: matched; gold: attempted; dark: open; red: set aside.</desc>
 <rect width="880" height="616" fill="#0d1117"/>
 <text x="18" y="42" font-size="26" font-weight="600" fill="#e6edf3">TARZAN</text>
 <text x="18" y="66" font-size="13" fill="#8b949e">n64 · code matched byte for byte</text>
-<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.3%</text>
-<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">2,723 / 2,742 functions · 849,824 / 883,788 bytes</text>
+<text x="862" y="48" font-size="36" font-weight="700" text-anchor="end" fill="#e6edf3">99.5%</text>
+<text x="862" y="66" font-size="13" fill="#8b949e" text-anchor="end">2,728 / 2,742 functions · 864,920 / 883,788 bytes</text>
 <rect x="12" y="80" width="856" height="6" rx="3" fill="#161b22"/>
 <rect x="12" y="80" width="856.00" height="6" rx="3" fill="#d29922"/>
-<rect x="12" y="80" width="850.07" height="6" rx="3" fill="#3fb950"/>
+<rect x="12" y="80" width="851.63" height="6" rx="3" fill="#3fb950"/>
 <rect x="18" y="98" width="10" height="10" rx="2" fill="#3fb950" stroke="#30363d" stroke-width="0.5"/>
-<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 2,723</text>
+<text x="33" y="107" font-size="12" fill="#8b949e">Matched: 2,728</text>
 <rect x="163" y="98" width="10" height="10" rx="2" fill="#d29922" stroke="#30363d" stroke-width="0.5"/>
-<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 19</text>
+<text x="178" y="107" font-size="12" fill="#8b949e">Attempted: 14</text>
 <rect x="308" y="98" width="10" height="10" rx="2" fill="#21262d" stroke="#30363d" stroke-width="0.5"/>
 <text x="323" y="107" font-size="12" fill="#8b949e">Open: 0</text>
 <rect x="453" y="98" width="10" height="10" rx="2" fill="#6e3630" stroke="#30363d" stroke-width="0.5"/>
@@ -102,20 +102,20 @@
 43 of 43 functions matched, 1 set aside</title><rect x="607.5" y="352.1" width="51.6" height="91.2" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80240000_11C3C0
-9.6 KB code, 87.5% matched
-14 of 16 functions matched, 2 attempted</title><rect x="607.5" y="443.4" width="51.6" height="81.2" fill="#238636" stroke="#161b22" stroke-width="1"/>
+9.6 KB code, 100.0% matched
+16 of 16 functions matched</title><rect x="607.5" y="443.4" width="51.6" height="81.2" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
-<g><title>code_8015CC50
-5.9 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="607.5" y="524.6" width="51.6" height="49.7" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+<g><title>local_source_296352746059
+5.9 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="607.5" y="524.6" width="51.6" height="49.7" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8015ECC0
 2.9 KB code, 100.0% matched
 1 of 1 functions matched</title><rect x="607.5" y="574.3" width="51.6" height="24.7" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80160260
-2.9 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="659.0" y="352.1" width="39.6" height="32.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+2.9 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="659.0" y="352.1" width="39.6" height="32.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_80202EB0_11DE74
 2.4 KB code, 100.0% matched
@@ -138,8 +138,8 @@
 4 of 4 functions matched</title><rect x="817.4" y="352.1" width="24.0" height="32.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_8015E3E4
-1.7 KB code, 0.0% matched
-0 of 1 functions matched, 1 attempted</title><rect x="841.4" y="352.1" width="23.6" height="32.1" fill="#d29922" stroke="#161b22" stroke-width="1"/>
+1.7 KB code, 100.0% matched
+1 of 1 functions matched</title><rect x="841.4" y="352.1" width="23.6" height="32.1" fill="#3fb950" stroke="#161b22" stroke-width="1"/>
 </g>
 <g><title>code_801C0380_0EAA88
 1.7 KB code, 100.0% matched

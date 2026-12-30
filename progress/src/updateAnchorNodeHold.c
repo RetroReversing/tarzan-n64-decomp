@@ -13,7 +13,7 @@ extern u16 prevPlayerMode;
 extern AnchorNode *playerAnchorNode;
 extern void (*D_80235F34)(void);
 
-void func_802339E4_code_80232008(void) {
+/* Per-frame anchor-node hold: while the hold button is down, the d-pad and the two extra buttons move playerAnchorNode by 4; the hold ends (switching to mode 4) on release after the timer window or once the timer goes non-negative. */ void updateAnchorNodeHold(void) {
     if (buttonsHeld[0] & anchorHoldMask) {
         if (anchorHoldTimer++ < 0) {
             prevPlayerMode = playerMode;

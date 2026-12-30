@@ -13,13 +13,13 @@ typedef struct {
 } Target;
 
 extern Blk72 D_800DD23C;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 
 void func_801613B4_code_801613B4(Target *arg0) {
     s8 *p;
 
     D_800DD23C = arg0->b;
-    p = &D_800DD253;
+    p = &bonusTickCounter;
     if (*p & 1) {
         (*p)++;
     }

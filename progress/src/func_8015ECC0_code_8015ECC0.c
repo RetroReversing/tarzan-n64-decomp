@@ -16,7 +16,7 @@ void func_8015CBB4_code_8015CBB4(void);
 s32 func_8015CC50_code_8015CC50(s32);
 void func_8015E3DC_code_8015E3DC(void);
 void func_8015EB28_code_8015EB28(void);
-s32 func_8015EC74_code_8015EC74(void);
+s32 areAllBonusItemsMaxed(void);
 void showHighScoreResult(s32);
 void func_80162FC0_code_80162FC0(void);
 void func_8016303C_code_8016303C(void);
@@ -41,7 +41,7 @@ extern s32 D_8005B970;
 extern s32 D_80060208;
 extern s32 D_8006028C;
 extern s32 D_8009E7F0;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 typedef struct { u32 pad0:25; u32 bits:6; u32 pad1:1; } S270;
 extern S270 D_800DD270;
 extern s32 D_800E21F0;
@@ -219,7 +219,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
             D_8016DC3C = 0x96;
             D_80172140++;
             startScreenFade(1, 0x200);
-            if (D_800DD253 < 0xC) {
+            if (bonusTickCounter < 0xC) {
                 playSfxAt(D_80166838[Rand_Range(5)], 0, 0);
             } else {
                 playSfxAt(D_8016684C[Rand_Range(5)], 0, 0);
@@ -283,7 +283,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
     case 36:
         if (!(screenFadeFlags & 0x8000) || screenFadeTimer == 0) {
             D_80172140 = 0xF;
-            D_800DD253 = -1;
+            bonusTickCounter = -1;
             releaseSlotObject(&D_80166780);
             releaseSlotObject(&D_801667A4);
             func_8001E930(0);
@@ -382,11 +382,11 @@ s32 func_8015ECC0_code_8015ECC0(void) {
         setActiveViewport(vp); }
         clearQueuedSfx();
         noopDialogHook();
-        if (func_8015EC74_code_8015EC74() != 0) {
+        if (areAllBonusItemsMaxed() != 0) {
             D_800DD270.bits |= 1 << (timeBonusTier + 3);
             returnZeroDialogCallback(D_8016693C[timeBonusTier], 0);
         }
-        { s8 *p = &D_800DD253; *p = -1;
+        { s8 *p = &bonusTickCounter; *p = -1;
         selectAnimTableForId(0x14);
         func_8015E3DC_code_8015E3DC();
         *p = -1; }
@@ -399,7 +399,7 @@ s32 func_8015ECC0_code_8015ECC0(void) {
             func_8016131C_code_8016131C();
             func_801638F0_code_801638F0((s32)&D_8016908C);
             D_80172140 = 0xF;
-            D_8016DC48 = D_800DD253 >> 1;
+            D_8016DC48 = bonusTickCounter >> 1;
         }
         break;
     case 41:

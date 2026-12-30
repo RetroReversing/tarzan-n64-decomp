@@ -3,7 +3,7 @@ void * playSfxAt(s32, void **, void *);
 void startScreenFade(u16, s16);
 extern u8 D_80049A74[];
 extern s32 animSceneEntry;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern u8 D_800DD259[];
 extern s32 D_8016DC30;
 extern s32 D_8016DC48;
@@ -19,7 +19,7 @@ void func_801661B8_code_801661B8(void) {
             playSfxAt(0xA1, NULL, NULL);
             if ((D_8016DC48 * 2) < 0x19) {
                 D_8016DC30 = 1;
-                D_800DD253 = D_8016DC48 * 2;
+                bonusTickCounter = D_8016DC48 * 2;
                 fadeOutDialogScene(&animSceneEntry);
                 startScreenFade(2U, 0x100);
                 D_80172140 = 0x11;

@@ -1,7 +1,7 @@
 {
  "format": 2,
- "saved_at": 1798627159.006283,
- "revision": 5154,
+ "saved_at": 1798628488.3990011,
+ "revision": 5172,
  "title": "TARZAN",
  "platform": "n64",
  "game": {
@@ -481,6 +481,19 @@
     "-O2",
     "-fno-strength-reduce"
    ]
+  },
+  "420640:2148912208": {
+   "vram": 2148912208,
+   "function": "func_8015CC50_code_8015CC50",
+   "toolchain": "gcc-2.7.2-kmc",
+   "flags": [
+    "-G0",
+    "-mips3",
+    "-mgp32",
+    "-mfp32",
+    "-O2",
+    "-fno-expensive-optimizations"
+   ]
   }
  },
  "instructions": "",
@@ -801,6 +814,7 @@
   "local_source_296352745459": "common_local_source_296352745459.h",
   "local_source_296352745487": "common_local_source_296352745487.h",
   "local_source_296352745779": "common_local_source_296352745779.h",
+  "local_source_296352746059": "common_local_source_296352746059.h",
   "local_source_296352746144": "common_local_source_296352746144.h",
   "local_source_296352746283": "common_local_source_296352746283.h",
   "main": "common_main.h"
@@ -809,8 +823,7 @@
   "resetRunState": {
    "vram": 2147484768,
    "matched_by": "manual-41a86715f40d4c4f",
-   "readable": true,
-   "build": "src/scene/resetRunState.c"
+   "readable": true
   },
   "initGameSystems": {
    "vram": 2147484912,
@@ -839,8 +852,7 @@
   "resetBonusState": {
    "vram": 2147485660,
    "matched_by": "claude-haiku-134",
-   "readable": true,
-   "build": "src/scene/resetBonusState.c"
+   "readable": true
   },
   "resetRenderBuffers": {
    "vram": 2147485788,
@@ -3574,8 +3586,7 @@
   "selectAnimTableForId": {
    "vram": 2147615664,
    "matched_by": "claude-haiku-135",
-   "readable": true,
-   "build": "src/actor/motion/selectAnimTableForId.c"
+   "readable": true
   },
   "stopAnimSceneSfx": {
    "vram": 2147615756,
@@ -6886,8 +6897,8 @@
   },
   "func_8015CC50_code_8015CC50": {
    "vram": 2148912208,
-   "best_score": 155860,
-   "best_by": "autopilot"
+   "matched_by": "manual-e012d1dc93304c79",
+   "readable": false
   },
   "resetHealthBarSegments": {
    "vram": 2148912252,
@@ -6962,8 +6973,8 @@
   },
   "func_8015E3E4_code_8015E3E4": {
    "vram": 2148918244,
-   "best_score": 27076,
-   "best_by": "autopilot"
+   "matched_by": "manual-47b707a188a04acd",
+   "readable": false
   },
   "initHudMenuList": {
    "vram": 2148918624,
@@ -7005,7 +7016,7 @@
    "readable": true,
    "build": "src/actor/hud/resetHudLayoutDefaults.c"
   },
-  "func_8015EC74_code_8015EC74": {
+  "areAllBonusItemsMaxed": {
    "vram": 2148920436,
    "matched_by": "manual-203973b242dc40de",
    "readable": false
@@ -7048,8 +7059,7 @@
   "updateScoreHud": {
    "vram": 2148922444,
    "matched_by": "manual-cedaf350b60d4ca1",
-   "readable": true,
-   "build": "src/actor/updateScoreHud.c"
+   "readable": true
   },
   "initStageViewports": {
    "vram": 2148923512,
@@ -7096,18 +7106,17 @@
   "closeDialogBox": {
    "vram": 2148924576,
    "matched_by": "claude-haiku-135",
-   "readable": true,
-   "build": "src/controller/closeDialogBox.c"
+   "readable": true
   },
   "func_8015FCC8_code_8015FCC8": {
    "vram": 2148924616,
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_8015FCD0_code_8015FCD0": {
+  "handleSlotSelectInput": {
    "vram": 2148924624,
    "matched_by": "manual-976243e5b8a942fc",
-   "readable": false
+   "readable": true
   },
   "initSpinnerActor": {
    "vram": 2148924992,
@@ -7133,8 +7142,8 @@
   },
   "func_80160260_code_80160260": {
    "vram": 2148926048,
-   "best_score": 50975,
-   "best_by": "autopilot"
+   "matched_by": "manual-da5451cb5aa64ec4",
+   "readable": false
   },
   "updateTaggedActorAnim": {
    "vram": 2148926288,
@@ -7904,7 +7913,7 @@
    "readable": true,
    "build": "src/actor/motion/stepPosTowardTarget.c"
   },
-  "func_80165AE4_code_80165AE4": {
+  "computeBonusItemValue": {
    "vram": 2148948708,
    "matched_by": "manual-7f5f87e263204ee1",
    "readable": false
@@ -7925,10 +7934,10 @@
    "readable": true,
    "build": "src/actor/motion/updateTrackMotion.c"
   },
-  "func_80165BF0_code_80165BF0": {
+  "recordProbeBonus": {
    "vram": 2148948976,
    "matched_by": "manual-f1d446abe6654737",
-   "readable": false
+   "readable": true
   },
   "noopActorCallbackB": {
    "vram": 2148949036,
@@ -8999,8 +9008,7 @@
   "updatePlayerControlFrame": {
    "vram": 2149785760,
    "matched_by": "manual-294712562e264699",
-   "readable": false,
-   "build": "src/actor/player/updatePlayerControlFrame.c"
+   "readable": true
   },
   "updatePlayerModeInput": {
    "vram": 2149785860,
@@ -9663,10 +9671,10 @@
    "readable": true,
    "build": "src/actor/player/startPlayerHitAnimation.c"
   },
-  "func_80233590_code_80232008": {
+  "updatePlayerFrameCollision": {
    "vram": 2149791120,
    "matched_by": "manual-0405c4aec3ca419f",
-   "readable": false
+   "readable": true
   },
   "resetPlayerIdle": {
    "vram": 2149791136,
@@ -9788,10 +9796,10 @@
    "readable": true,
    "build": "src/actor/player/updatePlayerIdleState.c"
   },
-  "func_802339E4_code_80232008": {
+  "updateAnchorNodeHold": {
    "vram": 2149792228,
    "matched_by": "manual-de3375f77c4344f8",
-   "readable": false
+   "readable": true
   },
   "toggleFlagAndResetMeter": {
    "vram": 2149792564,
@@ -9868,10 +9876,10 @@
    "readable": true,
    "build": "src/actor/hud/updatePlayerMeterState.c"
   },
-  "func_80233EA0_code_80232008": {
+  "updatePlayerHoldHeading": {
    "vram": 2149793440,
    "matched_by": "manual-4cac6da9df9f4534",
-   "readable": false
+   "readable": true
   },
   "startPlayerMeterSequence": {
    "vram": 2149793460,
@@ -9958,11 +9966,10 @@
    "matched_by": "manual-b4de73850bbb4160",
    "readable": false
   },
-  "func_80234320_code_80232018_B42F8": {
+  "updatePlayerMovementFrame": {
    "vram": 2149794592,
    "matched_by": "manual-5bb99d668f52440f",
-   "readable": false,
-   "build": "src/code_80232018_B42F8/func_80234320_code_80232018_B42F8.c"
+   "readable": true
   },
   "enterPlayerToggleState": {
    "vram": 2149794624,
@@ -10154,11 +10161,10 @@
    "readable": true,
    "build": "src/actor/player/clearPlayerMeterAndLatches.c"
   },
-  "func_8019DA10": {
+  "updatePlayerAnimEventState": {
    "vram": 2149796928,
    "matched_by": "manual-7ddcb11c7d884388",
-   "readable": false,
-   "build": "src/code_80232018_B42F8/func_8019DA10.c"
+   "readable": true
   },
   "noopPlayerTableSlot": {
    "vram": 2149796968,
@@ -10575,11 +10581,10 @@
    "readable": true,
    "build": "src/actor/player/updateMeterNeedle.c"
   },
-  "func_80235DE0_code_80232018_BF808": {
+  "updatePlayerSideIdleFrame": {
    "vram": 2149801440,
    "matched_by": "manual-42288b68e5fa4c7c",
-   "readable": false,
-   "build": "src/code_80232018_BF808/func_80235DE0_code_80232018_BF808.c"
+   "readable": true
   },
   "endFlaggedPlayerAnim": {
    "vram": 2149801520,
@@ -11006,11 +11011,10 @@
    "readable": true,
    "build": "src/actor/player/updatePlayerAnchorControl.c"
   },
-  "func_80236F60_code_80232018_B42F8": {
+  "spawnPlayerCloneActor": {
    "vram": 2149805920,
    "matched_by": "manual-44408bb908764541",
-   "readable": false,
-   "build": "src/code_80232018_B42F8/func_80236F60_code_80232018_B42F8.c"
+   "readable": true
   },
   "resetPlayerMeterForAnim1D": {
    "vram": 2149806140,
@@ -11578,8 +11582,8 @@
   },
   "func_80202EF8": {
    "vram": 2149843016,
-   "best_score": 36166,
-   "best_by": "autopilot"
+   "matched_by": "manual-86127e1e718f4c5e",
+   "readable": false
   },
   "func_80208EA8": {
    "vram": 2149843032,
@@ -11936,10 +11940,10 @@
    "matched_by": "manual-c3e5f75be394418f",
    "readable": false
   },
-  "func_801C08AC": {
+  "updateItemPickupActor": {
    "vram": 2149844268,
    "matched_by": "manual-dd0fbbc12c074053",
-   "readable": false
+   "readable": true
   },
   "initPlayerCopyActor": {
    "vram": 2149844268,
@@ -12321,7 +12325,7 @@
   },
   "func_80240C18_code_80240008_FCDC8": {
    "vram": 2149846040,
-   "best_score": 1064,
+   "best_score": 134,
    "best_by": "manual-c8653536f95c47f3"
   },
   "initActorSpriteEffect": {
@@ -12371,10 +12375,10 @@
    "matched_by": "autopilot",
    "readable": true
   },
-  "func_801E9270": {
+  "updateMovingActorState": {
    "vram": 2149846288,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateAmbientSoundEntry": {
    "vram": 2149846344,
@@ -12999,13 +13003,12 @@
   "initSharedOwnerNode": {
    "vram": 2149848988,
    "matched_by": "manual-cb90f134339244b1",
-   "readable": false,
-   "build": "src/actor/player/initSharedOwnerNode.c"
+   "readable": true
   },
-  "func_802417C0_code_80240000_E1400": {
+  "startTrackLaunch": {
    "vram": 2149849024,
    "matched_by": "manual-f686d0f3b0154a87",
-   "readable": false
+   "readable": true
   },
   "updateOrbitingActor": {
    "vram": 2149849044,
@@ -13333,10 +13336,10 @@
    "matched_by": "manual-0940d9fa970d4d8c",
    "readable": true
   },
-  "func_801E5750": {
+  "updateTurnToPlayerActor": {
    "vram": 2149850784,
    "matched_by": "manual-0d8d9fa3bee24023",
-   "readable": false
+   "readable": true
   },
   "func_80241EAC_code_80240000_E1400": {
    "vram": 2149850796,
@@ -13772,8 +13775,8 @@
   },
   "func_80205524": {
    "vram": 2149852788,
-   "best_score": 24602,
-   "best_by": "autopilot"
+   "matched_by": "manual-25cfdab8a25a431d",
+   "readable": false
   },
   "setupAttachedComponent": {
    "vram": 2149852860,
@@ -14253,10 +14256,10 @@
    "matched_by": "autopilot",
    "readable": false
   },
-  "func_801EB7D0": {
+  "updateEnemyPatrolAlt3": {
    "vram": 2149855856,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateTrackPatrolActor": {
    "vram": 2149855944,
@@ -14549,10 +14552,10 @@
    "matched_by": "manual-769bd7a804a84161",
    "readable": true
   },
-  "func_801B49D8": {
+  "updateEnemyPatrolAlt": {
    "vram": 2149857544,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "updateEnemyThrowAttack": {
    "vram": 2149857580,
@@ -15035,10 +15038,10 @@
    "readable": true,
    "build": "src/enemy/ai/updateSpawnLinkState.c"
   },
-  "func_801D4214": {
+  "updateEnemyPatrolAlt2": {
    "vram": 2149860740,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "initCyclingChildActorAlt": {
    "vram": 2149860848,
@@ -15382,7 +15385,7 @@
   "setupActorAnimation": {
    "vram": 2149863920,
    "matched_by": "autopilot",
-   "readable": false
+   "readable": true
   },
   "runEnemyShooterAi2": {
    "vram": 2149863964,
@@ -16309,8 +16312,7 @@
   "initBounceEffectActor": {
    "vram": 2149875208,
    "matched_by": "manual-90538bbc19a04ac7",
-   "readable": true,
-   "build": "src/actor/effects/initBounceEffectActor.c"
+   "readable": true
   },
   "armEnemyAttackTimer": {
    "vram": 2149875224,
@@ -16712,6 +16714,7 @@
   "initSpriteBatch": "local_source_296352743810",
   "updateCameraViewState": "local_source_296352743897",
   "main": "local_source_296352743923",
+  "func_8015CC50_code_8015CC50": "local_source_296352746059",
   "func_801643AC_code_801643AC": "local_source_296352746144",
   "initRandomHeadingActor": "local_source_296352744575",
   "loadObjectSlot": "local_source_296352744675",
@@ -23310,7 +23313,7 @@
    "status": "open"
   },
   {
-   "name": "func_8015EC74_code_8015EC74",
+   "name": "areAllBonusItemsMaxed",
    "vram": 2148920436,
    "size": 76,
    "status": "open"
@@ -23418,7 +23421,7 @@
    "status": "open"
   },
   {
-   "name": "func_8015FCD0_code_8015FCD0",
+   "name": "handleSlotSelectInput",
    "vram": 2148924624,
    "size": 456,
    "status": "open"
@@ -24312,7 +24315,7 @@
    "status": "open"
   },
   {
-   "name": "func_80165AE4_code_80165AE4",
+   "name": "computeBonusItemValue",
    "vram": 2148948708,
    "size": 144,
    "status": "open"
@@ -24336,7 +24339,7 @@
    "status": "open"
   },
   {
-   "name": "func_80165BF0_code_80165BF0",
+   "name": "recordProbeBonus",
    "vram": 2148948976,
    "size": 420,
    "status": "open"
@@ -26130,7 +26133,7 @@
    "status": "open"
   },
   {
-   "name": "func_80233590_code_80232008",
+   "name": "updatePlayerFrameCollision",
    "vram": 2149791120,
    "size": 432,
    "status": "open"
@@ -26262,7 +26265,7 @@
    "status": "open"
   },
   {
-   "name": "func_802339E4_code_80232008",
+   "name": "updateAnchorNodeHold",
    "vram": 2149792228,
    "size": 424,
    "status": "open"
@@ -26346,7 +26349,7 @@
    "status": "open"
   },
   {
-   "name": "func_80233EA0_code_80232008",
+   "name": "updatePlayerHoldHeading",
    "vram": 2149793440,
    "size": 432,
    "status": "open"
@@ -26442,7 +26445,7 @@
    "status": "open"
   },
   {
-   "name": "func_80234320_code_80232018_B42F8",
+   "name": "updatePlayerMovementFrame",
    "vram": 2149794592,
    "size": 432,
    "status": "open"
@@ -26652,7 +26655,7 @@
    "status": "open"
   },
   {
-   "name": "func_8019DA10",
+   "name": "updatePlayerAnimEventState",
    "vram": 2149796928,
    "size": 448,
    "status": "open"
@@ -27084,7 +27087,7 @@
    "status": "open"
   },
   {
-   "name": "func_80235DE0_code_80232018_BF808",
+   "name": "updatePlayerSideIdleFrame",
    "vram": 2149801440,
    "size": 420,
    "status": "open"
@@ -27516,7 +27519,7 @@
    "status": "open"
   },
   {
-   "name": "func_80236F60_code_80232018_B42F8",
+   "name": "spawnPlayerCloneActor",
    "vram": 2149805920,
    "size": 440,
    "status": "open"
@@ -28506,7 +28509,7 @@
    "status": "open"
   },
   {
-   "name": "func_801C08AC",
+   "name": "updateItemPickupActor",
    "vram": 2149844268,
    "size": 448,
    "status": "open"
@@ -28980,7 +28983,7 @@
    "status": "open"
   },
   {
-   "name": "func_801E9270",
+   "name": "updateMovingActorState",
    "vram": 2149846288,
    "size": 444,
    "status": "open"
@@ -29682,7 +29685,7 @@
    "status": "open"
   },
   {
-   "name": "func_802417C0_code_80240000_E1400",
+   "name": "startTrackLaunch",
    "vram": 2149849024,
    "size": 468,
    "status": "open"
@@ -30048,7 +30051,7 @@
    "status": "open"
   },
   {
-   "name": "func_801E5750",
+   "name": "updateTurnToPlayerActor",
    "vram": 2149850784,
    "size": 448,
    "status": "open"
@@ -31056,7 +31059,7 @@
    "status": "open"
   },
   {
-   "name": "func_801EB7D0",
+   "name": "updateEnemyPatrolAlt3",
    "vram": 2149855856,
    "size": 440,
    "status": "open"
@@ -31386,7 +31389,7 @@
    "status": "open"
   },
   {
-   "name": "func_801B49D8",
+   "name": "updateEnemyPatrolAlt",
    "vram": 2149857544,
    "size": 440,
    "status": "open"
@@ -31932,7 +31935,7 @@
    "status": "open"
   },
   {
-   "name": "func_801D4214",
+   "name": "updateEnemyPatrolAlt2",
    "vram": 2149860740,
    "size": 440,
    "status": "open"
@@ -42878,6 +42881,12 @@
    "kind": "bss"
   },
   {
+   "name": "bonusCount",
+   "address": 2148389424,
+   "size": 2,
+   "kind": "bss"
+  },
+  {
    "name": "dialHoldFlags",
    "address": 2148389428,
    "size": 2,
@@ -42920,9 +42929,21 @@
    "kind": "bss"
   },
   {
+   "name": "bonusTickCounter",
+   "address": 2148389459,
+   "size": 1,
+   "kind": "bss"
+  },
+  {
    "name": "score",
    "address": 2148389460,
    "size": 4,
+   "kind": "bss"
+  },
+  {
+   "name": "bonusItems",
+   "address": 2148389464,
+   "size": 1,
    "kind": "bss"
   },
   {
@@ -43878,7 +43899,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8015EC74_code_8015EC74",
+   "name": "areAllBonusItemsMaxed",
    "address": 2148920436,
    "size": 76,
    "kind": "func"
@@ -44040,7 +44061,7 @@
    "kind": "func"
   },
   {
-   "name": "func_8015FCD0_code_8015FCD0",
+   "name": "handleSlotSelectInput",
    "address": 2148924624,
    "size": 456,
    "kind": "func"
@@ -45264,7 +45285,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80165AE4_code_80165AE4",
+   "name": "computeBonusItemValue",
    "address": 2148948708,
    "size": 144,
    "kind": "func"
@@ -45300,7 +45321,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80165BF0_code_80165BF0",
+   "name": "recordProbeBonus",
    "address": 2148948976,
    "size": 420,
    "kind": "func"
@@ -46912,6 +46933,12 @@
    "address": 2148981812,
    "size": 752,
    "kind": "func"
+  },
+  {
+   "name": "slotSelectIndex",
+   "address": 2148981840,
+   "size": 4,
+   "kind": "data"
   },
   {
    "name": "func_8016DF24_code_8015C000",
@@ -49667,7 +49694,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80233590_code_80232008",
+   "name": "updatePlayerFrameCollision",
    "address": 2149791120,
    "size": 432,
    "kind": "func"
@@ -49889,7 +49916,7 @@
    "kind": "func"
   },
   {
-   "name": "func_802339E4_code_80232008",
+   "name": "updateAnchorNodeHold",
    "address": 2149792228,
    "size": 424,
    "kind": "func"
@@ -50033,7 +50060,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80233EA0_code_80232008",
+   "name": "updatePlayerHoldHeading",
    "address": 2149793440,
    "size": 432,
    "kind": "func"
@@ -50183,7 +50210,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80234320_code_80232018_B42F8",
+   "name": "updatePlayerMovementFrame",
    "address": 2149794592,
    "size": 432,
    "kind": "func"
@@ -50525,6 +50552,12 @@
   },
   {
    "name": "func_80234C40_code_80232018_B42F8",
+   "address": 2149796928,
+   "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "updatePlayerAnimEventState",
    "address": 2149796928,
    "size": 448,
    "kind": "func"
@@ -51298,7 +51331,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80235DE0_code_80232018_BF808",
+   "name": "updatePlayerSideIdleFrame",
    "address": 2149801440,
    "size": 420,
    "kind": "func"
@@ -52158,7 +52191,7 @@
    "kind": "func"
   },
   {
-   "name": "func_80236F60_code_80232018_B42F8",
+   "name": "spawnPlayerCloneActor",
    "address": 2149805920,
    "size": 440,
    "kind": "func"
@@ -54171,6 +54204,13 @@
    "kind": "func"
   },
   {
+   "name": "updateItemPickupActor",
+   "address": 2149844268,
+   "size": 448,
+   "kind": "func",
+   "unit": "code_801C0380_0D9DBC"
+  },
+  {
    "name": "initPlayerCopyActor",
    "address": 2149844268,
    "size": 256,
@@ -55040,6 +55080,12 @@
   },
   {
    "name": "func_80240D10_code_80240000_101A70",
+   "address": 2149846288,
+   "size": 444,
+   "kind": "func"
+  },
+  {
+   "name": "updateMovingActorState",
    "address": 2149846288,
    "size": 444,
    "kind": "func"
@@ -56288,7 +56334,7 @@
    "kind": "func"
   },
   {
-   "name": "func_802417C0_code_80240000_E1400",
+   "name": "startTrackLaunch",
    "address": 2149849024,
    "size": 468,
    "kind": "func"
@@ -56959,6 +57005,12 @@
   },
   {
    "name": "func_80241EA0_code_80240008_FCDC8",
+   "address": 2149850784,
+   "size": 448,
+   "kind": "func"
+  },
+  {
+   "name": "updateTurnToPlayerActor",
    "address": 2149850784,
    "size": 448,
    "kind": "func"
@@ -58864,6 +58916,12 @@
    "kind": "func"
   },
   {
+   "name": "updateEnemyPatrolAlt3",
+   "address": 2149855856,
+   "size": 440,
+   "kind": "func"
+  },
+  {
    "name": "updateTrackPatrolActor",
    "address": 2149855944,
    "size": 812,
@@ -59458,6 +59516,12 @@
   },
   {
    "name": "func_80243908_code_80240000_CA5E0",
+   "address": 2149857544,
+   "size": 440,
+   "kind": "func"
+  },
+  {
+   "name": "updateEnemyPatrolAlt",
    "address": 2149857544,
    "size": 440,
    "kind": "func"
@@ -60439,6 +60503,12 @@
   },
   {
    "name": "func_80244584_code_80240000_E91A0",
+   "address": 2149860740,
+   "size": 440,
+   "kind": "func"
+  },
+  {
+   "name": "updateEnemyPatrolAlt2",
    "address": 2149860740,
    "size": 440,
    "kind": "func"
@@ -65008,7 +65078,7 @@
   },
   {
    "address": 2147859280,
-   "type": "TrigEntry[]",
+   "type": "MyTrig[]",
    "source": "match"
   },
   {
@@ -67433,7 +67503,7 @@
   },
   {
    "address": 2148034160,
-   "type": "CamAngles",
+   "type": "MyCamAngles",
    "source": "match"
   },
   {
@@ -68003,7 +68073,7 @@
   },
   {
    "address": 2148134132,
-   "type": "s32[]",
+   "type": "Obj *[]",
    "source": "match"
   },
   {
@@ -68788,7 +68858,7 @@
   },
   {
    "address": 2148389408,
-   "type": "s32",
+   "type": "HudRow",
    "source": "match"
   },
   {
@@ -68809,6 +68879,11 @@
   {
    "address": 2148389422,
    "type": "char[]",
+   "source": "match"
+  },
+  {
+   "address": 2148389424,
+   "type": "u16",
    "source": "match"
   },
   {
@@ -68873,17 +68948,17 @@
   },
   {
    "address": 2148389459,
-   "type": "s8",
+   "type": "u8",
    "source": "match"
   },
   {
    "address": 2148389460,
-   "type": "s32",
+   "type": "u32[]",
    "source": "match"
   },
   {
    "address": 2148389464,
-   "type": "BonusEntry[]",
+   "type": "BonusItem[]",
    "source": "match"
   },
   {
@@ -69502,6 +69577,11 @@
    "source": "match"
   },
   {
+   "address": 2148981840,
+   "type": "s32",
+   "source": "match"
+  },
+  {
    "address": 2148998784,
    "type": "s32",
    "source": "match"
@@ -69938,7 +70018,7 @@
   },
   {
    "address": 2149130632,
-   "type": "PlayerMeterObj *",
+   "type": "PlayerMeter *",
    "source": "match"
   },
   {
@@ -70013,12 +70093,12 @@
   },
   {
    "address": 2149130692,
-   "type": "s16",
+   "type": "u16",
    "source": "match"
   },
   {
    "address": 2149130696,
-   "type": "NodePos *",
+   "type": "s32",
    "source": "match"
   },
   {
@@ -70038,7 +70118,7 @@
   },
   {
    "address": 2149130720,
-   "type": "LocalAnchor *",
+   "type": "s32 *",
    "source": "match"
   },
   {
@@ -70068,7 +70148,7 @@
   },
   {
    "address": 2149130772,
-   "type": "LocalActor *",
+   "type": "MyActor *",
    "source": "match"
   },
   {
@@ -70138,7 +70218,7 @@
   },
   {
    "address": 2149130852,
-   "type": "B_ *",
+   "type": "PlayerAnimScript *",
    "source": "match"
   },
   {
@@ -71344,6 +71424,7 @@
   "handlePlayerHurtSteered": "actor/player",
   "handlePlayerModeEvents": "actor/player",
   "handlePlayerRelease": "actor",
+  "handleSlotSelectInput": "controller",
   "heapAlloc": "memory",
   "heapAllocBlock": "memory",
   "heapAllocFreeBlock": "memory",
@@ -71498,7 +71579,7 @@
   "initScreenFadeState": "render",
   "initScreenMode": "render",
   "initSequenceActor": "actor/spawn",
-  "initSharedOwnerNode": "actor/player",
+  "initSharedOwnerNode": "actor/path",
   "initShotActor": "actor",
   "initSidestepEffectActor": "actor/effects",
   "initSlotHandles": "memory",
@@ -71899,6 +71980,7 @@
   "readEntryHeaderHalf": "memory",
   "readRelativeTableWord": "math",
   "recordHitScore": "actor/player",
+  "recordProbeBonus": "actor/hud",
   "refineNearestPathSegment": "actor/path",
   "registerCameraFollowActor": "actor/camera",
   "registerChunkEntries": "audio",
@@ -72219,7 +72301,7 @@
   "setVoiceParam14FromVoice": "audio",
   "setVoiceParam14IfReady": "audio",
   "setVoiceRate": "audio",
-  "setupActorAnimation": "actor/component",
+  "setupActorAnimation": "actor/motion",
   "setupActorComponent": "actor/component",
   "setupActorSegment": "actor",
   "setupActorSequenceComponent": "actor/spawn",
@@ -72322,6 +72404,7 @@
   "spawnPlayerAttachedComponent": "actor/component",
   "spawnPlayerBurstActor": "actor/spawn",
   "spawnPlayerClone": "actor/player",
+  "spawnPlayerCloneActor": "actor/player",
   "spawnPlayerPartEffects": "actor/player",
   "spawnPuffEffect": "actor/effects",
   "spawnRadialParticleBurst": "actor/effects",
@@ -72414,6 +72497,7 @@
   "startSystemThreads": "libultra",
   "startTaggedActor": "actor/spawn",
   "startToggleFlagAnim": "actor/player",
+  "startTrackLaunch": "actor/camera",
   "startTurretAim": "enemy/ai",
   "startTurretAttackCycle": "enemy/ai",
   "startTurretAttackCycleAlt": "actor/collision",
@@ -72650,6 +72734,7 @@
   "updateAmbientSoundEntry": "audio",
   "updateAmbientSoundSlot": "audio",
   "updateAmbientSoundTick": "audio",
+  "updateAnchorNodeHold": "actor/player",
   "updateAnchorProximity": "actor/player",
   "updateAnchoredPlayerFrame": "actor/player",
   "updateAnchoredTimerMode": "actor/player",
@@ -72764,6 +72849,9 @@
   "updateEnemyPathPatrolAlt": "enemy/ai",
   "updateEnemyPathPatrolAlt2": "enemy/ai",
   "updateEnemyPatrolAi": "actor",
+  "updateEnemyPatrolAlt": "enemy/ai",
+  "updateEnemyPatrolAlt2": "enemy/ai",
+  "updateEnemyPatrolAlt3": "enemy/ai",
   "updateEnemyPatrolCycle": "actor/enemy",
   "updateEnemyPatrolFrame": "actor/enemy",
   "updateEnemyPatrolLoop": "actor/enemy",
@@ -72811,6 +72899,7 @@
   "updateIdleSfxActor": "enemy/ai",
   "updateInputState": "controller",
   "updateItemList": "actor",
+  "updateItemPickupActor": "actor/pickup",
   "updateItemPool": "actor",
   "updateLaunchStateActor": "actor/effects",
   "updateLinkedActorObject": "actor/component",
@@ -72826,11 +72915,13 @@
   "updateMeterTrackActor": "actor/path",
   "updateMirroredAndMoveActor": "actor/path",
   "updateMirroredComponent": "actor/motion",
+  "updateMovingActorState": "actor/motion",
   "updateMovingObject": "actor",
   "updateNodeShake": "actor/effects",
   "updateObjectLoad": "memory",
   "updateObjectPool": "actor",
   "updateObjectTransform": "controller",
+  "updateOrbitEffectRing": "actor/effects",
   "updateOrbitingActor": "actor/effects",
   "updateOrbitingEnemy": "actor/enemy",
   "updateOrbitingPartsActor": "actor/effects",
@@ -72876,6 +72967,7 @@
   "updatePlayerAnimCue": "actor/player",
   "updatePlayerAnimEntry": "actor/player",
   "updatePlayerAnimEvent": "actor/player",
+  "updatePlayerAnimEventState": "actor/player",
   "updatePlayerAnimEvents": "actor/player",
   "updatePlayerAnimEventsFrame": "actor/player",
   "updatePlayerAnimFrame": "actor/player",
@@ -72894,6 +72986,7 @@
   "updatePlayerFalling": "actor/player",
   "updatePlayerFollower": "actor/player",
   "updatePlayerFrame": "actor/player",
+  "updatePlayerFrameCollision": "actor/player",
   "updatePlayerFrameEvents": "actor/player",
   "updatePlayerFrameLoop": "actor/player",
   "updatePlayerFrameModes": "actor/player",
@@ -72908,6 +73001,7 @@
   "updatePlayerHeadingFromCamera": "actor/player",
   "updatePlayerHitBurstActor": "actor/effects",
   "updatePlayerHitState": "actor/player",
+  "updatePlayerHoldHeading": "actor/player",
   "updatePlayerHoldInputModes": "actor/player",
   "updatePlayerHoldModes": "actor/player",
   "updatePlayerHurt": "actor",
@@ -72946,6 +73040,7 @@
   "updatePlayerMotionState": "actor/player",
   "updatePlayerMoveState": "actor",
   "updatePlayerMoveStateAlt": "actor/player",
+  "updatePlayerMovementFrame": "actor/player",
   "updatePlayerNeutralState": "actor/player",
   "updatePlayerNodeFromProbe": "actor/player",
   "updatePlayerNormalState": "actor",
@@ -72953,6 +73048,7 @@
   "updatePlayerPathStep": "actor/player",
   "updatePlayerReaction": "actor",
   "updatePlayerRecovery": "actor/player",
+  "updatePlayerSideIdleFrame": "actor/player",
   "updatePlayerSidestep": "enemy/ai",
   "updatePlayerSlide": "actor/player",
   "updatePlayerSlideCapture": "actor/player",
@@ -73131,6 +73227,7 @@
   "updateTrackingEnemyAi": "enemy/ai",
   "updateTriggerSpawnActor": "actor/spawn",
   "updateTriggeredActor": "actor",
+  "updateTurnToPlayerActor": "actor/enemy",
   "updateTurnTowardPlayerActor": "enemy/ai",
   "updateTurretAim": "enemy/ai",
   "updateTurretAttack": "enemy/ai",

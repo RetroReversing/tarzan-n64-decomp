@@ -25,7 +25,7 @@ M2C_UNK func_80164820_code_80164820(void *, void *);
 M2C_UNK func_8016509C_code_8016509C(s32);
 M2C_UNK func_801651EC_code_801651EC(s32);
 s32 func_80165A84(void);
-s32 func_80165AE4_code_80165AE4(void);
+s32 computeBonusItemValue(void);
 M2C_UNK func_80165DDC_code_80165DDC(s32);
 extern s32 D_8009E7F0;
 extern s32 D_80168D34;
@@ -90,7 +90,7 @@ void func_80165248_code_80165248(void) {
     D_8016BFB6 = (frameCounter * 0x32) & 0xFFF;
     if (D_80171EDC == 0) {
         func_80164720_code_80164720((unsigned char *)(temp_s0) + 0xCA8, func_80165A84(), 0x2000);
-        func_80164720_code_80164720((unsigned char *)(temp_s0) + 0x11B8, func_80165AE4_code_80165AE4(), 0x2000);
+        func_80164720_code_80164720((unsigned char *)(temp_s0) + 0x11B8, computeBonusItemValue(), 0x2000);
     }
     if (!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) {
         if (inputSlotMask & 0xC000) {

@@ -18,7 +18,7 @@ void setupEntryViewport(void *, s32, s32, void *, s32);
 s32 func_80165B74_code_80165B74(s32);
 void func_80165F1C_code_80165F1C(s32, s8 *);
 
-extern BonusEntry D_800DD258[];
+extern BonusEntry bonusItems[];
 extern u8 *followPathAt[];
 extern LevelEntry D_80049A74[];
 extern ViewDesc *activeViewDesc;
@@ -44,13 +44,13 @@ void drawBonusTableScreen(void) {
     for (i = 0; i < 13; i++) {
         id = D_80049A74[i].id;
         colour = 0x82181818;
-        if ((D_800DD258[id].flags >> 7) != 0) {
+        if ((bonusItems[id].flags >> 7) != 0) {
             colour = 0x7F7F;
         }
         if (i == D_8016DC48) {
             colour = 0xC8C87F;
         }
-        func_80165F1C_code_80165F1C(D_800DD258[id].count, (s8 *)&updateFollowCamera + 0xF4);
+        func_80165F1C_code_80165F1C(bonusItems[id].count, (s8 *)&updateFollowCamera + 0xF4);
         D_8016B74B[0] = '%';
         D_8016B74C[0] = '\0';
         y = (s16)(i * 12 + 0x30);

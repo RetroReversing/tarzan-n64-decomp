@@ -21,7 +21,7 @@ void fadeOutDialogScene(s32 *);
 void startScreenFade(u16, s16); /* matched callee */
 extern M2C_UNK D_80049A10;
 extern s16 D_800DD22C;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 D_80172140;
 extern s32 animSceneEntry;
 extern s8 coinCount;
@@ -34,7 +34,7 @@ void func_80164298_code_80164298(void) {
     D_800DD22C = 0;
     score = 0;
     coinCount = (s8) M2C_FIELD(((unsigned char *)(((unsigned char *)(&D_80049A10) + 0x58)) + (timeBonusTier * 2)), u16 *, 0);
-    D_800DD253 = 0;
+    bonusTickCounter = 0;
     fadeOutDialogScene(&animSceneEntry);
     startScreenFade(2U, 0x100);
     D_80172140 = 0x11;

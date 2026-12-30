@@ -14,7 +14,7 @@ void func_80162FB8_code_80162FB8(void);
 extern s32 animSceneEntry;
 extern s32 D_8005B970;
 extern u16 D_800DD22C;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 D_80166714;
 extern s32 D_8016671C;
 extern s32 D_80166EE0;
@@ -44,7 +44,7 @@ void func_8016169C_code_8016169C(void) {
 
     if (D_8016DC38 != 0) {
         if (D_8005B970 <= 0) {
-            if (D_800DD253 >= 0 && D_800DD22C == 0x8001) {
+            if (bonusTickCounter >= 0 && D_800DD22C == 0x8001) {
                 func_80163878_code_80163878((s32)(updateProbeActor + 0xA8));
             } else {
                 func_80163878_code_80163878((s32)(stepPathFollower + 0xD4));

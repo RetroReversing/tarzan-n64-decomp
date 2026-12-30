@@ -21,7 +21,7 @@ void func_80163878_code_80163878(s32); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
 s32 func_80165E88_code_80165E88();                  /* extern */
 extern M2C_UNK D_80049A74;
-extern u8 D_800DD253;
+extern u8 bonusTickCounter;
 extern s32 D_8016DC48;
 extern s32 D_80172140;
 extern M2C_UNK hudRowState;
@@ -29,7 +29,7 @@ extern M2C_UNK updateProbeActor;
 extern s32 animSceneEntry;
 
 void func_80165DDC_code_80165DDC(void) {
-    if (((M2C_FIELD(&hudRowState, u8 *, 4) & 0xF) == 0xF) && (D_800DD253 & 1) && (M2C_FIELD(((unsigned char *)(&D_80049A74) + ((s8) D_800DD253 * 0x3C)), s32 *, 0) != -1)) {
+    if (((M2C_FIELD(&hudRowState, u8 *, 4) & 0xF) == 0xF) && (bonusTickCounter & 1) && (M2C_FIELD(((unsigned char *)(&D_80049A74) + ((s8) bonusTickCounter * 0x3C)), s32 *, 0) != -1)) {
         fadeOutDialogScene(&animSceneEntry);
         startScreenFade(2U, 0x100);
         D_80172140 = 0x11;

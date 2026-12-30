@@ -64,13 +64,13 @@ typedef struct {
     s32 m6C;
 } Rec_setupActorAnimation_temp_v1_2;
 
-void setupActorAnimation(s8 *arg0) {
-    Obj *temp_v0_3;
+/* Sets up an actor's animation component: it picks the animation from the mode in its parameter block, attaches the matching model to the owner, and initialises the component's sequence and timers. */ void setupActorAnimation(s8 *arg0) {
+    Obj *seqObj;
     s32 temp_v1;
     s32 var_v1;
     void *temp_v0;
     void *temp_v0_2;
-    void *temp_v1_2;
+    void *ownerNode;
     void *var_s2;
 
     temp_v0 = spawnComponent(arg0, 0x30, 0x10000000);
@@ -119,13 +119,13 @@ block_6:
         }
     }
     M2C_FIELD((((Rec_setupActorAnimation_arg0 *) arg0)->m38), s16 *, 0xA6) = 0;
-    temp_v0_3 = initTaggedComponent((s32) arg0, (unsigned char *)(&initActorDelays) + 0x84);
-    (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m10) = temp_v0_3;
-    setSequenceIndex(temp_v0_3, (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m2C));
+    seqObj = initTaggedComponent((s32) arg0, (unsigned char *)(&initActorDelays) + 0x84);
+    (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m10) = seqObj;
+    setSequenceIndex(seqObj, (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m2C));
     (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m18) = 0x3C;
     (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m24) = 0;
     (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m1C) = 2;
     (((Rec_setupActorAnimation_temp_v0 *) temp_v0)->m20) = 2;
-    temp_v1_2 = (((Rec_setupActorAnimation_arg0 *) arg0)->m38);
-    (((Rec_setupActorAnimation_temp_v1_2 *) temp_v1_2)->m6C) -= 0x40;
+    ownerNode = (((Rec_setupActorAnimation_arg0 *) arg0)->m38);
+    (((Rec_setupActorAnimation_temp_v1_2 *) ownerNode)->m6C) -= 0x40;
 }

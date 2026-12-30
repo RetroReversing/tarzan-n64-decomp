@@ -152,10 +152,10 @@ void func_80240C18_code_80240008_FCDC8(Actor *arg0) {
                 case 2:
                     ev = stepActorTrack(arg0);
                     if (ev == 8) {
-                        r = Rand_Range(0xA);
-                        if (r == 7) {
+                        dx = Rand_Range(0xA);
+                        if (dx == 7) {
                             setSequenceIndex(comp1, 3);
-                        } else if (r == ev) {
+                        } else if (dx == ev) {
                             setSequenceIndex(comp1, 5);
                         } else {
                             setSequenceIndex(comp1, Rand_Range(3));
@@ -163,7 +163,7 @@ void func_80240C18_code_80240008_FCDC8(Actor *arg0) {
                     }
                     steerActorMotion(arg0, 0x30);
                     body->y += body->m58;
-                    { s32 d = arg0->m50 ? -1 : 1; arg0->m4C += d; }
+                    dx = arg0->m50 ? -1 : 1; arg0->m4C += dx;
                     if (arg0->m4C >= 0x12) {
                         arg0->m50 = 1;
                     }
@@ -178,14 +178,17 @@ void func_80240C18_code_80240008_FCDC8(Actor *arg0) {
                         val = -0xF;
                     }
                     tbl = angleCosTable;
-                    idx = (body->yaw + 0x400) & 0xFFF;
-                    angle = (val * 0x8C) / 15;
-                    body->m3C = -(angle * tbl[idx].sin) >> 12;
-                    body->m44 = -(angle * tbl[idx].cos) >> 12;
-                    angle2 = angle + angle / 2;
-                    roll = -angle2 & 0xFFF;
-                    body->roll = roll;
-                    body->m40 = -(angle2 * tbl[roll].sin) >> 12;
+                    angle2 = (val * 0x8C) / 15;
+                    { s32 rr = body->yaw;
+                    rr = rr + 0x400;
+                    angle = rr & 0xFFF;
+                    body->m3C = -(angle2 * tbl[angle].sin) >> 12;
+                    body->m44 = -(angle2 * tbl[angle].cos) >> 12;
+                    angle2 = angle2 + angle2 / 2;
+                    idx = -angle2;
+                    rr = idx & 0xFFF;
+                    body->m40 = -(angle2 * tbl[rr].sin) >> 12;
+                    body->roll = rr; }
                     if (getNodeWorldPos(body, 0x20, pos) != NULL) {
                         if (D_80236744 >= 4 && anchoredSphereB.r2 != 0) {
                             dx = pos[0] - anchoredSphereB.x;
@@ -239,16 +242,19 @@ void func_80240C18_code_80240008_FCDC8(Actor *arg0) {
                     }
                     if (comp2->m0C != 0) {
                         idx = (body->yaw + 0x400) & 0xFFF;
-                        vx = -(comp2->m10 * angleSinTable[idx * 2]);
-                        vz = comp2->m10 * angleCosTable[idx].cos;
+                        val = -(angleSinTable[idx * 2] * comp2->m10);
+                        angle2 = comp2->m10 * angleCosTable[idx].cos;
                     } else {
                         idx = (body->yaw - 0x400) & 0xFFF;
-                        vx = -(comp2->m10 * angleSinTable[idx * 2]);
-                        vz = comp2->m10;
-                        vz *= angleCosTable[idx].cos;
+                        val = angleSinTable[idx * 2];
+                        val *= comp2->m10;
+                        val = -val;
+                        angle2 = comp2->m10 * angleCosTable[idx].cos;
                     }
-                    body->x += vx >> 12;
-                    body->z += (-vz) >> 12;
+                    dz = (-angle2) >> 12;
+                    dx = val >> 12;
+                    body->x += dx;
+                    body->z += dz;
                     break;
                 }
             }

@@ -9,7 +9,7 @@ void noopActorCallbackA(void *);
 
 extern u16 D_80049A68[];
 extern s32 D_800DD1F0;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 D_80166438;
 extern u16 D_80166404[];
 extern u8 D_8016686C[];
@@ -221,7 +221,7 @@ void func_8015C220_code_8015C220(void) {
                 hudRowState = 0;
                 break;
             }
-            D_800DD253 = func_8015EAD4_code_8015EAD4(probeMode, hudRowState);
+            bonusTickCounter = func_8015EAD4_code_8015EAD4(probeMode, hudRowState);
             coinCount = *(u16 *)((u8 *)D_80049A68 + timeBonusTier * 2);
             D_800DD1F0 = 0;
             fadeOutDialogScene(&animSceneEntry);

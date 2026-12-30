@@ -5,7 +5,7 @@ s32 func_80165B74_code_80165B74(void *);
 typedef struct { s32 id; u8 pad[0x38]; } LevelEntry_;
 extern s32 D_80049A10[];
 extern LevelEntry_ D_80049A74[];
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 D_80166EE0;
 extern s32 D_80171E8C;
 extern u8 isItemNearSegment[];
@@ -14,7 +14,7 @@ extern char D_8016B250[];
 extern char D_8016B264[];
 
 void func_801614E0_code_801614E0(void) {
-    s8 *p = &D_800DD253;
+    s8 *p = &bonusTickCounter;
     func_80161454_code_80161454(isItemNearSegment + 0xFC + D_80166EE0 * 0x288);
     if (*p >= 25 || func_80165B74_code_80165B74(p - 0x17) == 100) {
         sprintf((s32)(pushPlayerFromWalls + 0x158), (s32)D_8016B250, D_8016B264, func_80165B74_code_80165B74(p - 0x17));

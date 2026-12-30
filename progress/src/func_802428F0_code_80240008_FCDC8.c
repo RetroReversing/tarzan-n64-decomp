@@ -4,7 +4,7 @@ void *playSfxAt(s32, void **, void *);
 void setSequenceIndex(void *, s32);
 void *spawnComponent(void *, s32, s32);
 extern s32 assetBlockBase;
-extern s32 func_801D4214;
+extern s32 updateEnemyPatrolAlt2;
 
 void func_802428F0_code_80240008_FCDC8(void *arg0) {
     void *temp_v0;
@@ -14,7 +14,7 @@ void func_802428F0_code_80240008_FCDC8(void *arg0) {
     temp_v0 = spawnComponent(arg0, 0x7C, 0x10000000);
     if (temp_v0 != NULL) {
         *(s32 *)((s8 *)*(void **)((s8 *)arg0 + 0x38) + 0x10) = (s32)(assetBlockBase + 0x1BD8);
-        *(void **)((s8 *)temp_v0 + 0x10) = initTaggedComponent((s32)arg0, (unsigned char *)(&func_801D4214) + 8);
+        *(void **)((s8 *)temp_v0 + 0x10) = initTaggedComponent((s32)arg0, (unsigned char *)(&updateEnemyPatrolAlt2) + 8);
         attachToOwner(*(void **)((s8 *)arg0 + 0x38));
         setSequenceIndex(*(void **)((s8 *)temp_v0 + 0x10), 0);
         *(s32 *)((s8 *)temp_v0 + 0xC) = 1;

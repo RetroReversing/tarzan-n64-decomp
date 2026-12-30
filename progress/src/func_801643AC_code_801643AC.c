@@ -1,6 +1,6 @@
 extern s32 D_800DD1F0;
 extern s32 hudRowState;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 animSceneEntry;
 extern s32 menuIdleFrames;
 extern s32 D_80172140;
@@ -27,7 +27,7 @@ void func_801643AC_code_801643AC(void *arg0) {
         if (buttonsPressed.m4 >= 3) {
             buttonsPressed.m4 = 0;
         }
-        D_800DD253 = func_8015EAD4_code_8015EAD4(*(s32 *)(D_8005A16C + buttonsPressed.m4 * 0xC), 0);
+        bonusTickCounter = func_8015EAD4_code_8015EAD4(*(s32 *)(D_8005A16C + buttonsPressed.m4 * 0xC), 0);
         hudRowState = *(s32 *)(D_8005A170 + buttonsPressed.m4 * 0xC);
         D_800DD1F0 = *(s32 *)(D_8005A174 + buttonsPressed.m4 * 0xC);
         fadeOutDialogScene(&animSceneEntry);

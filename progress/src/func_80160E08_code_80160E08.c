@@ -11,7 +11,7 @@ void func_8016303C_code_8016303C(void);
 void noopPoolCallbackC(void);
 
 extern s32 D_8016B768;
-extern s32 D_8016DC50;
+extern s32 slotSelectIndex;
 extern M2C_UNK D_8017489C;
 extern M2C_UNK advancePathFollower;
 extern u8 camTargetPosX;
@@ -50,7 +50,7 @@ void func_80160E08_code_80160E08(void) {
     noopPoolCallbackC();
     func_8015FC30_code_8015FC30();
     D_8016B768 = 0;
-    D_8016DC50 = 0;
+    slotSelectIndex = 0;
     initActorDefaults(&D_80174758);
     D_80174758.f10 = (s32) D_80166C44;
     D_80174758.f0E = 0x9521;

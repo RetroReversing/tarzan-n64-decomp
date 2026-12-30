@@ -34,22 +34,22 @@ typedef struct MyActor {
 } MyActor;
 
 /* Per-frame AI for a patrolling enemy: idles or steers based on its sub-flags, picks random wait times, follows its track, and records a hit when it touches the player. Frees the actor once it leaves the bounds. */
-void func_801EB7D0(MyActor *actor) {
-    void *seqObj;
+/* Per-frame AI for a patrolling enemy: idles or steers based on its sub-state flag, picks random wait times, follows its track, and records a hit when it touches the player. Frees the actor once it leaves the bounds. */ void updateEnemyPatrolAlt2(MyActor *actor) {
+    void *sequenceComp;
     ActorComp *comp;
     ActorSub *sub;
 
     comp = actor->comp;
     if (comp != NULL) {
-        seqObj = findComponentByTag(actor, 0x400);
-        if (seqObj != NULL) {
+        sequenceComp = findComponentByTag(actor, 0x400);
+        if (sequenceComp != NULL) {
             sub = comp->sub;
             switch (actor->state) {
             case 1:
                 if (sub->flags & 1) {
                     actor->state = 0;
                     actor->timer = Rand_Range(0x32) + 0xA;
-                    setSequenceIndex(seqObj, 0);
+                    setSequenceIndex(sequenceComp, 0);
                 } else {
                     steerActorMotion(actor, actor->speed);
                 }
@@ -74,9 +74,9 @@ void func_801EB7D0(MyActor *actor) {
             case 8:
                 if (actor->timer < 0) {
                     actor->state = 2;
-                    setSequenceIndex(seqObj, 4);
+                    setSequenceIndex(sequenceComp, 4);
                 } else if (Rand_Range(4) == 0) {
-                    setSequenceIndex(seqObj, 1);
+                    setSequenceIndex(sequenceComp, 1);
                 }
                 break;
             }

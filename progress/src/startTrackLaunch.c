@@ -51,7 +51,7 @@ extern AnimScript *playerAnimScript;
 extern Meter *playerMeter;
 extern Node *playerNode;
 
-void func_802417C0_code_80240000_E1400(void) {
+/* Starts a track launch: sets the player's meter, measures the offset from the player to the track anchor, clears the camera track flag, and starts the launch animation and sound. */ void startTrackLaunch(void) {
     s32 dx;
     s32 dy;
     s32 dz;

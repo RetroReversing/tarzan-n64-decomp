@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern unsigned short D_800DD230;
+extern unsigned short bonusCount;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 void * findComponentByTag(void *, s32); /* matched callee */
@@ -53,7 +53,7 @@ void func_802073E8(void *arg0) {
         if ((M2C_FIELD(arg0, u16 *, 0x4A) == 0) && (isWithinPairRange(M2C_FIELD(arg0, s32 **, 0x38), sp10, playerNode, sp38) != 0) && (func_801606E0_code_8015C000(arg0) != 0)) {
             score[0] += 1;
             if (M2C_FIELD(arg0, s32 *, 0x28) & 8) {
-                D_800DD230 = (u16) (D_800DD230 + 1);
+                bonusCount = (u16) (bonusCount + 1);
             }
             if (hudTimer < 0x50) {
                 hudTimer = 0x50;

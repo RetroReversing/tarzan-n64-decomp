@@ -31,7 +31,7 @@ void attachToOwner(void *node);
 void * initTaggedComponent(s32 owner, void *desc);
 void setSequenceIndex(Obj *obj, s32 index);
 void * spawnComponent(void *owner, s32 size, s32 nodeType);
-extern s32 func_801D4214;
+extern s32 updateEnemyPatrolAlt2;
 
 typedef struct {
     char pad0[0x38];
@@ -59,7 +59,7 @@ void initSpawnLinkComponent(void *arg0) {
     temp_v0 = spawnComponent(arg0, 0x7C, 0x10000000);
     if (temp_v0 != NULL) {
         M2C_FIELD((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
-        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m10) = initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D4214) + 8);
+        (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m10) = initTaggedComponent((s32) arg0, (unsigned char *)(&updateEnemyPatrolAlt2) + 8);
         attachToOwner((((Rec_initSpawnLinkComponent_arg0 *) arg0)->m38));
         setSequenceIndex((((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->m10), 0);
         (((Rec_initSpawnLinkComponent_temp_v0 *) temp_v0)->mC) = 3;

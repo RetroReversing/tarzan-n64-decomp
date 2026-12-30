@@ -27,7 +27,7 @@ extern s32 assetBlockBase;
 void addToListHead(void **listHead, void *node);
 s32 freeActor(Obj *arg0);
 void * initTaggedComponent(s32 owner, void *desc);
-extern s32 func_801D4214;
+extern s32 updateEnemyPatrolAlt2;
 extern s32 trackWaypointCursor;
 
 typedef struct {
@@ -52,7 +52,7 @@ void setupSpawnedActor(Obj *arg0) {
         (((Rec_setupSpawnedActor_temp_a2 *) temp_a2)->mB4) = 1;
         (((Rec_setupSpawnedActor_temp_a2 *) temp_a2)->mA6) = 1;
         temp_a2->prev = assetBlockBase + 0xA8C;
-        initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D4214) + 0x14);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&updateEnemyPatrolAlt2) + 0x14);
     }
     addToListHead((unsigned char *)(&trackWaypointCursor) + 8, arg0);
     if ((((Rec_setupSpawnedActor_arg0 *) arg0)->m44) != 0) {

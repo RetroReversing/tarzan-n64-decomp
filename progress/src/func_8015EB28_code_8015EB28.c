@@ -33,7 +33,7 @@ extern void *D_80060224;
 extern M2C_UNK D_8006028C;
 extern s32 D_800DD1F0;
 extern s16 D_800DD22C;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern u8 dmaReplyQueue[];
 extern u8 followPathAt[];
 extern s32 hudRowState;
@@ -46,8 +46,8 @@ void func_8015EB28_code_8015EB28(void) {
     void *var_s0;
 
     var_s0 = NULL;
-    if (D_800DD253 >= 0) {
-        var_s0 = (unsigned char *)(&D_80049A74) + (D_800DD253 * 0x3C);
+    if (bonusTickCounter >= 0) {
+        var_s0 = (unsigned char *)(&D_80049A74) + (bonusTickCounter * 0x3C);
         probeMode = (s8) M2C_FIELD(var_s0, s32 *, 0);
         temp_v1 = M2C_FIELD(var_s0, s32 *, 4);
         if (temp_v1 != -1) {

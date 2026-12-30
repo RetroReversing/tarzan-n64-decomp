@@ -4,7 +4,7 @@ s32 func_80165A58_code_80165A58(void);      /* extern */
 s32 func_80165A84();                                /* extern */
 extern s8 probeMode;
 
-s32 func_80165AE4_code_80165AE4(void) {
+s32 computeBonusItemValue(void) {
     s32 temp_s0;
     s32 temp_s0_2;
 
