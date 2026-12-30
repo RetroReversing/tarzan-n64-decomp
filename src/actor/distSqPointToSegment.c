@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* Finds the point on a segment closest to point, writes it to closest, and returns its squared distance from point. */ s32 distSqPointToSegment(void *segment, void *point, void *closest) {
     s32 fromStart[3];
     s32 segDir[3];
@@ -82,4 +82,3 @@
     }
     return distSq;
 }
-

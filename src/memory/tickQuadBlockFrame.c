@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,4 +25,3 @@ extern M2C_UNK quadBlockHeap;
     tickTimedNodeList(&quadBlockHeap);
     D_8005FE78 += 2;
 }
-

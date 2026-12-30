@@ -1,22 +1,56 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-s32 freeActor(void *);
-void addToListHead(void *, void *);
-extern char activeActorList[];
-extern s32 cameraState;
-typedef struct { char p[0xC]; s16 mC; char p2[2]; s32 m10; char p3[0x92]; s16 mA6; } RCB;
-typedef struct { char p[0x38]; RCB *m38; char p2[8]; u16 m44; } ACB;
+#include "common_code_80202EB0_1260E8.h"
 
-/* Links the actor's component into the active actor list (if it has one) and frees the actor when its m44 flag is set. */
-void linkActorComponent(ACB *actor) {
-    RCB *component = actor->m38;
-    if (component != NULL) {
-        component->mC = 0x508A;
-        component->mA6 = 1;
-        component->m10 = cameraState;
-        addToListHead(activeActorList, actor);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct Obj {
+    s32 flags;
+    u8 pad04[8];
+    struct Obj *next;
+    struct Obj *prev;
+    u8 pad14[6];
+    u16 stateFlags;
+    u8 pad1C[0xC];
+    s32 callbackFlags;
+    void (*onFree)(struct Obj *);
+    u8 pad30[4];
+    struct Obj *parent;
+    struct Obj *childList;
+    u8 pad3C[6];
+    u16 statusFlags;
+} Obj;
+typedef struct Node {
+    u8 pad0[0x34];
+    struct Node *next;
+    u8 pad38[0x28];
+    struct Node *link;
+    s32 pendingA;
+    s32 pendingB;
+} Node;
+extern s32 cameraState;
+extern s32 activeActorList;
+void addToListHead(void **listHead, void *node);
+s32 freeActor(Obj *arg0);
+typedef struct {
+    char pad0[0xC];
+    s16 mC;
+    char padE[0x98];
+    s16 mA6;
+} Rec_linkActorComponent_temp_a1;
+typedef struct {
+    char pad0[0x44];
+    u16 m44;
+} Rec_linkActorComponent_arg0;
+
+void linkActorComponent(Obj *arg0) {
+    Obj *temp_a1;
+
+    temp_a1 = arg0->childList;
+    if (temp_a1 != NULL) {
+        (((Rec_linkActorComponent_temp_a1 *) temp_a1)->mC) = 0x508A;
+        (((Rec_linkActorComponent_temp_a1 *) temp_a1)->mA6) = 1;
+        temp_a1->prev = cameraState;
+        addToListHead((void **) &activeActorList, arg0);
     }
-    if (actor->m44 != 0) {
-        freeActor(actor);
+    if ((((Rec_linkActorComponent_arg0 *) arg0)->m44) != 0) {
+        freeActor(arg0);
     }
 }

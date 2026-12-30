@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102BA8.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,42 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct {
-    char pad0[0x38];
-    void *body;
-} ActorCtrl;
-
-typedef struct {
-    char pad0[0x75];
-    u8 turnPhase;
-} ActorBody;
-
-s32 func_8000AD60(void *); /* matched callee */
+s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
-s16 stepActorTrack(void *); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
-void recordHitScore(s32, s32); /* matched callee */
-s32 isTouchingPlayer(void *); /* matched callee */
+s16 stepActorTrack(void *); /* matched callee */
+M2C_UNK recordHitScore(s8 *, M2C_UNK); /* extern */
+s32 func_80172110_code_8015C000(void *);            /* extern */
 extern void *contactActor;
 
-/* Per-frame contact check for an actor: when its body touches the player, it records
- * that actor as the contact actor and flips its facing; then it runs the frame updates
- * and frees the actor once it leaves the play area. */
-void updateActorContact(ActorCtrl *ctrl) {
-    ActorBody *body;
+void updateActorContact(s8 *arg0) {
+    void *temp_s0;
 
-    body = ctrl->body;
-    if (body != NULL) {
-        if (isTouchingPlayer(body) != 0) {
-            recordHitScore((s32) ctrl, 7);
-            contactActor = body;
-            body->turnPhase = ~body->turnPhase;
+    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if (temp_s0 != NULL) {
+        if (func_80172110_code_8015C000(temp_s0) != 0) {
+            recordHitScore(arg0, 7);
+            contactActor = temp_s0;
+            M2C_FIELD(temp_s0, u8 *, 0x75) = (u8) ~M2C_FIELD(temp_s0, u8 *, 0x75);
         }
-        stepActorTrack(ctrl);
-        steerActorMotion((char *) ctrl, 0x40);
+        stepActorTrack(arg0);
+        steerActorMotion(arg0, 0x40);
     }
-    if (isActorOutOfBounds(ctrl) != 0) {
-        func_8000AD60(ctrl);
+    if (isActorOutOfBounds(arg0) != 0) {
+        freeActor(arg0);
     }
 }
-

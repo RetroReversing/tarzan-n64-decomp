@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 snapActorToFloor(s32);
 extern s8 probeMode;
 extern void *playerMeter;
@@ -35,4 +35,3 @@ extern void (*enemySetupAttack)(void);
         *(s32 *)((s8 *)playerAnchorNode + 0xC) = *(s32 *)((s8 *)playerAnchorNode + 0xC) + *(s32 *)((s8 *)playerMeter + 0x20);
     }
 }
-

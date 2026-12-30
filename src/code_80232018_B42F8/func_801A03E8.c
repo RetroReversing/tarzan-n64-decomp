@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void func_80237554_code_80232018_B42F8(void);
 extern s32 playerSpeedScale;
 extern u16 playerMode;
@@ -33,4 +33,3 @@ s32 func_801A03E8(s32 mode) {
             return 0;
     }
 }
-

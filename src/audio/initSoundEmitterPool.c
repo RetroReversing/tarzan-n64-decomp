@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void initScreenFadeState(void);
 extern char soundEmitterPool[];
 extern s32 *soundEmitterFree;
@@ -25,4 +25,3 @@ extern s32 soundEmitterActive;
     *activeListPtr = 0;
     soundEmitterFree = (s32 *)((char *)activeListPtr - 0x484);
 }
-

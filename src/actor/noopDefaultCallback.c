@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E9FA4.h"
+
+/* identical to noopPlayerAnimCallback (matched), with its names changed by decompdecomp */
 /* identical to noopPlayerHandler (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-/* Empty default callback; does nothing. Reached only through a function table. */ void noopDefaultCallback(void) {
+/* Empty placeholder callback; does nothing, used where an animation callback slot needs no action. */ void noopDefaultCallback(void) {
 
 }
-

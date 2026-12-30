@@ -1,5 +1,8 @@
-#include "decompdecomp_sync_7508ebbfbdfe1f652bd3.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DDD38.h"
+
+/* identical to activateActorWithChild (matched), with its names changed by decompdecomp */
+/* identical to activateActorWithChildAlt (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,31 +20,51 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void addToListHead(void **head, void *node);
-void attachToOwner(void *component);
-M2C_UNK initTaggedComponent(void *actor, M2C_UNK *desc);
-M2C_UNK advancePathFollower(void *, void *, M2C_UNK, M2C_UNK);
+void func_8000B3E8(void **, void *); /* matched callee */
+void func_8000BEA4(void *); /* matched callee */
+M2C_UNK func_8000E9FC(void *, M2C_UNK *);           /* extern */
+M2C_UNK advancePathFollower(void *, void *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 assetBlockBase;
 extern void *enemyList;
 extern M2C_UNK D_80247264;
 
-/* Gives a freshly spawned enemy its component: sets up the component, attaches it to the owner, and links the enemy into enemyList. */
-void setupSpawnedChild(SpawnedEnemy *actor) {
-    SpawnComponent *component;
+typedef struct {
+    char pad0[0x38];
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+    char pad4C[0x4];
+    s32 m50;
+} Rec_func_801FCC94_arg0;
+typedef struct {
+    char pad0[0x10];
+    s32 m10;
+    char pad14[0x8C];
+    s16 mA0;
+    char padA2[0x4];
+    s16 mA6;
+    char padA8[0x6C];
+    void *m114;
+    char pad118[0x28];
+    s16 m140;
+} Rec_func_801FCC94_temp_s0;
 
-    component = actor->component;
-    if (component != NULL) {
-        component->unkA6 = 2;
-        component->unk140 = 0;
-        component->unk10 = (s32) (assetBlockBase + 0x798);
-        attachToOwner(component);
-        component->unkA0 = 0x400;
-        initTaggedComponent(actor, &D_80247264);
-        actor->stateTimer = 0;
-        actor->stateParam = 0;
-        actor->unk50 = *(s32 *)((s8 *)component->unk114 + 0xC);
-        advancePathFollower(actor, component, 0, 0x40);
+/* Sets up the actor's child object, attaches it to the actor's owner, and adds the actor to the active list. */ void setupSpawnedChild(void *actor) {
+    void *child;
+
+    child = (((Rec_func_801FCC94_arg0 *) actor)->m38);
+    if (child != NULL) {
+        (((Rec_func_801FCC94_temp_s0 *) child)->mA6) = 2;
+        (((Rec_func_801FCC94_temp_s0 *) child)->m140) = 0;
+        (((Rec_func_801FCC94_temp_s0 *) child)->m10) = (s32) (assetBlockBase + 0x798);
+        func_8000BEA4(child);
+        (((Rec_func_801FCC94_temp_s0 *) child)->mA0) = 0x400;
+        func_8000E9FC(actor, &D_80247264);
+        (((Rec_func_801FCC94_arg0 *) actor)->m48) = 0;
+        (((Rec_func_801FCC94_arg0 *) actor)->m4A) = 0;
+        (((Rec_func_801FCC94_arg0 *) actor)->m50) = (s32) M2C_FIELD((((Rec_func_801FCC94_temp_s0 *) child)->m114), s32 *, 0xC);
+        advancePathFollower(actor, child, 0, 0x40);
     }
-    addToListHead(&enemyList, actor);
+    func_8000B3E8(&enemyList, actor);
 }
-

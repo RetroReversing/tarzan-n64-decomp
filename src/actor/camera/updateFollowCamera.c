@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -54,4 +54,3 @@ static inline s32 mul_shift(s16 a, s32 b) {
     D_80190528.unk20 = 0x118;
     smoothCameraState(&camTargetPosX, &D_80190528, snap == 0 ? &D_80173DF8 : NULL);
 }
-

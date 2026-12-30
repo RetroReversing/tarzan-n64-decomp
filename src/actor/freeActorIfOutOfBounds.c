@@ -1,5 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_126150.h"
+
+/* identical to stepActorAndCullOutOfBounds (matched), with its names changed by decompdecomp */
+/* identical to freeActorIfOutOfBounds (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,7 +23,7 @@ s32 freeActor(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 M2C_UNK checkActorHitBoxes();                            /* extern */
 
-/* Runs the actor's hit-box check, then frees the actor if it is outside the play area. */ void freeActorIfOutOfBounds(void *actor) {
+/* Steps the actor's track, then frees the actor if its body has left the level bounds. */ void freeActorIfOutOfBounds(void *actor) {
     checkActorHitBoxes();
     if (isActorOutOfBounds(actor) != 0) {
         freeActor(actor);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_75b2de249c3c9ea57699.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_120000.h"
+
 typedef struct SpawnedPart {
     char pad0[0xC];
     s32 state;

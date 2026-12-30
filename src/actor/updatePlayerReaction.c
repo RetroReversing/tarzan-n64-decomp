@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -14,7 +14,7 @@ void setPlayerAnimState(s32);
 
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
-extern s32 D_80086670[];
+extern s32 cameraAngles[];
 extern s32 buttonLatchFlags;
 extern u8 *D_800E451C;
 extern s32 playerMeterTimer;
@@ -50,8 +50,8 @@ void updatePlayerReaction(void) {
     D_800E451C = NULL;
 
     if (playerAnimId == 0x16) {
-        D_80086670[0x28 / 4] = 0x32;
-        D_80086670[0x2C / 4] = 0x14;
+        cameraAngles[0x28 / 4] = 0x32;
+        cameraAngles[0x2C / 4] = 0x14;
         startPadRumble(0, 2, 0xF);
     }
 
@@ -160,4 +160,3 @@ void updatePlayerReaction(void) {
         }
     }
 }
-

@@ -1,34 +1,63 @@
-#include "decompdecomp_sync_1e117e2e3ec1506bd3c3.h"
-#line 1 "func.c"
-extern void *cameraState;
+#include "common_code_801E38B8_0FEE20.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern s32 cameraState;
 extern s32 assetBlockBase;
-extern s32 func_8024476C_code_80240000;
+void attachToOwner(void *node);
+void * spawnComponent(void *owner, s32 size, s32 nodeType);
+extern void *D_802447D8;
+
 typedef struct {
     char pad0[0x2C];
-    s32 *flags2C;
-} CameraState;
-
+    void *m2C;
+} Rec_setupEnemyComponent_cameraState;
+typedef struct {
+    char pad0[0x38];
+    void *m38;
+} Rec_setupEnemyComponent_arg0;
+typedef struct {
+    char pad0[0xE];
+    u16 mE;
+} Rec_setupEnemyComponent_temp_v1_2;
 typedef struct {
     char pad0[0xC];
-    s32 unkC;
-} SpawnChild;
+    s32 mC;
+} Rec_setupEnemyComponent_temp_v0;
 
-/* Gives an enemy its component: spawns it, sets the component's fields, attaches it to its owner and flags the camera. */
-void setupEnemyComponent(SpawnedEnemy *enemy) {
-    s32 *cameraFlags;
-    SpawnChild *child;
+void setupEnemyComponent(void *arg0) {
+    s32 *temp_v1;
+    void *temp_v0;
+    void *temp_v1_2;
 
-    child = (SpawnChild *)spawnComponent((s32)enemy, 0x1C, 0x10000000);
-    if (child != NULL) {
-        cameraFlags = ((CameraState *)cameraState)->flags2C;
-        *cameraFlags |= 2;
-        enemy->component->unk10 = assetBlockBase + 0x288;
-        enemy->component->unkC = 0x200D;
-        attachToOwner(enemy->component);
-        enemy->component->flagsE = (u16)(enemy->component->flagsE | 0x800);
-        child->unkC = 0;
-        enemy->component->unk6C = -0x40;
-        (*(s32 *)((s8 *)&func_8024476C_code_80240000 + 0x6C)) = (s32)enemy;
-        enemy->component->unkA6 = 0;
+    temp_v0 = spawnComponent(arg0, 0x1C, 0x10000000);
+    if (temp_v0 != NULL) {
+        temp_v1 = (((Rec_setupEnemyComponent_cameraState *) cameraState)->m2C);
+        *temp_v1 |= 2;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x288);
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s16 *, 0xC) = 0x200D;
+        attachToOwner((((Rec_setupEnemyComponent_arg0 *) arg0)->m38));
+        temp_v1_2 = (((Rec_setupEnemyComponent_arg0 *) arg0)->m38);
+        (((Rec_setupEnemyComponent_temp_v1_2 *) temp_v1_2)->mE) |= 0x800;
+        (((Rec_setupEnemyComponent_temp_v0 *) temp_v0)->mC) = 0;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s32 *, 0x6C) = -0x40;
+        D_802447D8 = arg0;
+        M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) arg0)->m38), s16 *, 0xA6) = 0;
     }
 }

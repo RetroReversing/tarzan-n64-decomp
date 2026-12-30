@@ -1,5 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0CFC60.h"
+
+/* identical to initTrackActorWithTemplate (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,22 +26,37 @@ extern void *activeActorList;
 extern s32 assetBlockBase;
 extern M2C_UNK D_80247508;
 
-/* Turns a spawned enemy on: sets flag 0x1000, sets up its component if it has one, initialises the
- * tagged component from D_80247508, clears its state timers, then links it into the active actor list. */
-void registerSpawnedEnemy(SpawnedEnemy *enemy) {
-    SpawnComponent *component;
+typedef struct {
+    char pad0[0x28];
+    s32 m28;
+    char pad2C[0xC];
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+} Rec_func_802484D0_arg0;
+typedef struct {
+    char pad0[0x10];
+    s32 m10;
+    char pad14[0x92];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_func_802484D0_temp_a0;
 
-    enemy->flags28 |= 0x1000;
-    component = enemy->component;
+/* Marks the actor as initialized and, if it has a component, sets up that component from the track asset block template, then links the actor into the active actor list. */ void registerSpawnedEnemy(void *actor) {
+    void *component;
+
+    component = (((Rec_func_802484D0_arg0 *) actor)->m38);
+    (((Rec_func_802484D0_arg0 *) actor)->m28) = (s32) ((((Rec_func_802484D0_arg0 *) actor)->m28) | 0x1000);
     if (component != NULL) {
-        component->unkA6 = 1;
-        component->unk140 = 0;
-        component->unk10 = (s32) (assetBlockBase + 0x804);
+        (((Rec_func_802484D0_temp_a0 *) component)->mA6) = 1;
+        (((Rec_func_802484D0_temp_a0 *) component)->m140) = 0;
+        (((Rec_func_802484D0_temp_a0 *) component)->m10) = (s32) (assetBlockBase + 0x804);
         attachToOwner(component);
-        initTaggedComponent(enemy, &D_80247508);
-        enemy->stateParam = 0;
-        enemy->stateTimer = 0;
+        initTaggedComponent(actor, &D_80247508);
+        (((Rec_func_802484D0_arg0 *) actor)->m4A) = 0;
+        (((Rec_func_802484D0_arg0 *) actor)->m48) = 0;
     }
-    addToListHead(&activeActorList, enemy);
+    addToListHead(&activeActorList, actor);
 }
-

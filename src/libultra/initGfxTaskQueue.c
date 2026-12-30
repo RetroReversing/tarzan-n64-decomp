@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void osCreateMesgQueue(void *, s32, s32);
 s32 osSetEventMesg(s32, void *, s32);
 
@@ -59,4 +59,3 @@ void initGfxTaskQueue(void) {
         gfxTasks[taskIndex].data_size = 0;
     }
 }
-

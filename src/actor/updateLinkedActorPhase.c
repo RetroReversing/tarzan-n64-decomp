@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1066CC.h"
+
 /* identical to updateLinkedActorsAndCull (matched), with its names changed by decompdecomp */
 s32 func_8000AD60(void *);
 s32 func_8000E880(void *);
 extern char angleSinTable[];
 
-/* Advances the actor's phase, shifts each linked child by the sine offset relative to the parent, then culls the actor when it is out of bounds. Identical to updateLinkedActorsAndCull. */ /* Advances the actor's phase, shifts every child linked to parent by the sine offset, then frees the actor if it is out of bounds. */ void updateLinkedActorPhase(void *actor) {
+/* Advances the actor's phase, shifts every child linked to parent by the sine offset, then frees the actor if it is out of bounds. */ void updateLinkedActorPhase(void *actor) {
     void *parent;
     s32 phase;
     s32 scrollOffset;
@@ -32,4 +32,3 @@ extern char angleSinTable[];
         func_8000AD60(actor);
     }
 }
-

@@ -1,34 +1,54 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-typedef struct { char p[0xC]; s16 mC; u16 mE; s32 m10, m14, m18, m1C; char p2[0x10]; s32 m30; char p3[0x72]; s16 mA6; s32 mA8, mAC, mB0, mB4; } G_;
-typedef struct { char p[0x38]; G_ *m38; } O_;
-typedef struct { char p[0xC]; s32 mC, m10; } P_;
-typedef struct { char p[0x48]; s16 m48; } Q_;
-extern s32 assetBlockBase;
-void *spawnComponent(void *, s32, s32);
-void *spawnActor(s32, s32, s32, s32, s32);
+#include "common_code_801C0380_0DB014.h"
 
-/* Sets up a pickup's target state for the flash effect: spawns a component on the actor and an effect actor at the target's position, flagging the effect as a one-shot. */
-void setupPickupFlashEffect(O_ *actor) {
-    P_ *component = spawnComponent(actor, 0x18, 0x10000000);
-    Q_ *effect;
-    if (component != NULL) {
-        actor->m38->mA6 = 0;
-        actor->m38->mE |= 0xC00;
-        actor->m38->m30 = 0x1000;
-        actor->m38->m10 = assetBlockBase + 0x14AC;
-        actor->m38->mC = 0x200E;
-        actor->m38->mB4 = 1;
-        actor->m38->mA8 = 0xFFF;
-        actor->m38->mAC = 0;
-        actor->m38->mB0 = 0xFFF;
-        component->mC = 0;
-        component->m10 = 0;
-        spawnActor(actor->m38->m14, actor->m38->m18, actor->m38->m1C, 0x84, 0x11);
-        effect = spawnActor(actor->m38->m14, actor->m38->m18, actor->m38->m1C, 0x84, 0x11);
-        if (effect != NULL) {
-            effect->m48 = 1;
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
+void * spawnComponent(void *, s32, s32); /* matched callee */
+extern s32 assetBlockBase;
+
+void setupPickupFlashEffect(void *arg0) {
+    s32 *temp_v0_4;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v1;
+
+    temp_v0 = spawnComponent(arg0, 0x18, 0x10000000);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 0;
+        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+        M2C_FIELD(temp_v1, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1, u16 *, 0xE) | 0xC00);
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x30) = 0x1000;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x14AC);
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200E;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xA8) = 0xFFF;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB0) = 0xFFF;
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x10) = 0;
+        temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+        spawnActor(M2C_FIELD(temp_v0_2, s32 *, 0x14), M2C_FIELD(temp_v0_2, s32 *, 0x18), M2C_FIELD(temp_v0_2, s32 *, 0x1C), 0x84U, 0x11U);
+        temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+        temp_v0_4 = spawnActor(M2C_FIELD(temp_v0_3, s32 *, 0x14), M2C_FIELD(temp_v0_3, s32 *, 0x18), M2C_FIELD(temp_v0_3, s32 *, 0x1C), 0x84U, 0x11U);
+        if (temp_v0_4 != NULL) {
+            M2C_FIELD(temp_v0_4, s16 *, 0x48) = 1;
         }
     }
 }
-

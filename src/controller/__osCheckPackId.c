@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 __osPfsSelectBank(void *, s32);
 s32 __osContRamRead(s32, s32, u16, u16 *);
 s32 __osContRamWrite(s32, s32, u16, u16 *, s32);

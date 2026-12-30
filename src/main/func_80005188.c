@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_local_source_296352743529.h"
+
 typedef struct { s32 x, y, z; } Vec3i_t;
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -243,4 +243,3 @@ s32 func_80005188(void *arg0, void *arg1, void *arg2) {
     sp4C <<= 16;
     return sp44 | sp4C;
 }
-

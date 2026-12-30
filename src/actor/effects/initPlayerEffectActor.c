@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 extern void freeActor(void *);
 extern s32 assetBlockBase;
 extern u8 *playerNode;
@@ -23,4 +23,3 @@ void initPlayerEffectActor(u8 *actor) {
     *(s16 *)(effect + 0xA6) = 0;
     *(u16 *)(effect + 0xA2) = *(u16 *)(player + 0xA2);
 }
-

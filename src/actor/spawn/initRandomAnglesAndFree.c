@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_1036B0.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,29 +18,28 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 Rand_Range(u32);
-s32 freeActor(void *);
+u32 Rand_Range(u32); /* matched callee */
+s32 freeActor(void *); /* matched callee */
+extern M2C_UNK D_80247424;
+extern M2C_UNK D_80247444;
 extern s32 cameraState;
-extern M2C_UNK func_801FFEBC;
 
-/* Sets up the actor's component with random starting angles (0..0x1000 each) and a state of 1, copies the camera state, and picks two table values using a random index; then frees the actor if its flag at +0x44 is set. */
-void initRandomAnglesAndFree(void *actor) {
-    s32 tableOffset;
-    void *component;
+void initRandomAnglesAndFree(void *arg0) {
+    s32 temp_v0;
+    void *temp_s0;
 
-    component = M2C_FIELD(actor, M2C_UNK **, 0x38);
-    if (component != NULL) {
-        M2C_FIELD(component, s16 *, 0xA6) = 1;
-        M2C_FIELD(component, s16 *, 0xA0) = Rand_Range(0x1000U);
-        M2C_FIELD(component, s16 *, 0xA2) = Rand_Range(0x1000U);
-        M2C_FIELD(component, s16 *, 0xA4) = Rand_Range(0x1000U);
-        M2C_FIELD(component, s32 *, 0x10) = (s32) cameraState;
-        tableOffset = Rand_Range(0x10U) * 2;
-        M2C_FIELD(component, u16 *, 0xC) = (u16) M2C_FIELD(((unsigned char *)(((unsigned char *)(&func_801FFEBC) + 0xB8)) + tableOffset), u16 *, 0);
-        M2C_FIELD(actor, s32 *, 0x4C) = (s32) M2C_FIELD(((unsigned char *)(((unsigned char *)(&func_801FFEBC) + 0xD8)) + tableOffset), u16 *, 0);
+    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if (temp_s0 != NULL) {
+        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
+        M2C_FIELD(temp_s0, s16 *, 0xA0) = Rand_Range(0x1000U);
+        M2C_FIELD(temp_s0, s16 *, 0xA2) = Rand_Range(0x1000U);
+        M2C_FIELD(temp_s0, s16 *, 0xA4) = Rand_Range(0x1000U);
+        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) cameraState;
+        temp_v0 = Rand_Range(0x10U) * 2;
+        M2C_FIELD(temp_s0, u16 *, 0xC) = (u16) M2C_FIELD(((unsigned char *)(&D_80247424) + temp_v0), u16 *, 0);
+        M2C_FIELD(arg0, s32 *, 0x4C) = (s32) M2C_FIELD(((unsigned char *)(&D_80247444) + temp_v0), u16 *, 0);
     }
-    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
-        freeActor(actor);
+    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
+        freeActor(arg0);
     }
 }
-

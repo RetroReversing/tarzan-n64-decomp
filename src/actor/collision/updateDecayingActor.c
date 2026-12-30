@@ -1,25 +1,25 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
-typedef struct { char pad0[0x30]; s32 health; char pad34[0x74]; s32 unkA8, unkAC, unkB0; } ActorBody;
-typedef struct { char pad0[0x38]; ActorBody *body; } ActorBase;
-typedef struct { char pad0[0xC]; s16 value; s16 rate; s16 maxValue; s16 decay; } TimedComponent;
-TimedComponent *findComponentByTag(void *, s32);
-void freeActorWithLinkedFlag(void *);
+#include "common_local_source_296352745459.h"
 
-/* Advances the actor's timed component by its rate up to its max, copies the value into three body fields, subtracts the decay from the body's health, and frees the actor once health runs out. */
-void updateDecayingActor(ActorBase *actor) {
-    TimedComponent *component = findComponentByTag(actor, 0x10000000);
+/* identical to updateDecayingActorAlt (matched), with its names changed by decompdecomp */
+/* identical to updateDecayingActor (matched), with its names changed by decompdecomp */
+typedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;
+typedef struct { char p[0x38]; G_ *m38; } O_;
+typedef struct { char p[0xC]; s16 mC, mE, m10, m12; } H_;
+H_ *findComponentByTag(void *, s32);
+void freeActorWithLinkedFlag(void *);
+/* Same as updateDecayingActor: advances this actor's decay component (tag 0x10000000) toward its limit, copies the value into the actor's three timers, drains its m30 by the component's m12, and frees the actor once that reaches zero. */ void updateDecayingActor(O_ *arg0) {
+    H_ *component = findComponentByTag(arg0, 0x10000000);
     if (component != NULL) {
-        component->value += (u16) component->rate;
-        if (component->maxValue < component->value) {
-            component->value = component->maxValue;
+        component->mC += (u16) component->mE;
+        if (component->m10 < component->mC) {
+            component->mC = component->m10;
         }
-        actor->body->unkA8 = component->value + 0x1000;
-        actor->body->unkAC = component->value + 0x1000;
-        actor->body->unkB0 = component->value + 0x1000;
-        actor->body->health -= component->decay;
-        if (actor->body->health <= 0) {
-            freeActorWithLinkedFlag(actor);
+        arg0->m38->mA8 = component->mC + 0x1000;
+        arg0->m38->mAC = component->mC + 0x1000;
+        arg0->m38->mB0 = component->mC + 0x1000;
+        arg0->m38->m30 -= component->m12;
+        if (arg0->m38->m30 <= 0) {
+            freeActorWithLinkedFlag(arg0);
         }
     }
 }

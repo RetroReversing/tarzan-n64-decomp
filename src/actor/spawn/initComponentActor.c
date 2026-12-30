@@ -1,8 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-extern void *activeActorList;
-extern char D_80246AFC[];
-extern int assetBlockBase;
+#include "common_code_801C0380_0DB590.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,33 +18,55 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void addToListHead(void **, void *);
-void attachToOwner(void *);
-void *initTaggedComponent(s32, void *);
-void setActorTimerBlock(void *, s32);
+extern char activeActorList[];
+extern s32 assetBlockBase;
+void addToListHead(void **listHead, void *node);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+s32 func_8016667C_code_8015C000();
+extern s32 updateTimedEnemyActor;
 
-/* Sets up the actor's component (flags, default values and tag), attaches it, then links the
- * actor into the active list and clears its two state halfwords. */
-void initComponentActor(void *actor) {
-    void *component;
-    void *sibling;
+typedef struct {
+    char pad0[0x34];
+    void *m34;
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+} Rec_initComponentActor_arg0;
+typedef struct {
+    char pad0[0x10];
+    s32 m10;
+    char pad14[0x58];
+    s32 m6C;
+    char pad70[0x36];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_initComponentActor_temp_s0;
+typedef struct {
+    char pad0[0x10];
+    void *m10;
+} Rec_initComponentActor_temp_v0;
 
-    component = M2C_FIELD(actor, char **, 0x38);
-    if (component != NULL) {
-        s32 assetBase = assetBlockBase;
-        M2C_FIELD(component, s16 *, 0xA6) = 1;
-        M2C_FIELD(component, s16 *, 0x140) = 0x100;
-        M2C_FIELD(component, s32 *, 0x6C) = 0x14;
-        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBase + 0xDEC);
-        attachToOwner(component);
-        addToListHead((void **)&activeActorList, actor);
-        initTaggedComponent((s32) actor, (void *)D_80246AFC);
-        sibling = M2C_FIELD(actor, char **, 0x34);
-        M2C_FIELD(actor, s16 *, 0x48) = 0;
-        M2C_FIELD(actor, s16 *, 0x4A) = 0;
-        if (sibling != NULL) {
-            setActorTimerBlock(component, M2C_FIELD(M2C_FIELD(sibling, char **, 0x10), s32 *, 0x10));
+void initComponentActor(void *arg0) {
+    void *temp_s0;
+    void *temp_v0;
+
+    temp_s0 = (((Rec_initComponentActor_arg0 *) arg0)->m38);
+    if (temp_s0 != NULL) {
+        (((Rec_initComponentActor_temp_s0 *) temp_s0)->mA6) = 1;
+        (((Rec_initComponentActor_temp_s0 *) temp_s0)->m140) = 0x100;
+        (((Rec_initComponentActor_temp_s0 *) temp_s0)->m6C) = 0x14;
+        (((Rec_initComponentActor_temp_s0 *) temp_s0)->m10) = (s32) (assetBlockBase + 0xDEC);
+        attachToOwner(temp_s0);
+        addToListHead((void **) activeActorList, arg0);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&updateTimedEnemyActor) + 0xAC);
+        temp_v0 = (((Rec_initComponentActor_arg0 *) arg0)->m34);
+        (((Rec_initComponentActor_arg0 *) arg0)->m48) = 0;
+        (((Rec_initComponentActor_arg0 *) arg0)->m4A) = 0;
+        if (temp_v0 != NULL) {
+            func_8016667C_code_8015C000(temp_s0, M2C_FIELD((((Rec_initComponentActor_temp_v0 *) temp_v0)->m10), s32 *, 0x10));
         }
     }
 }
-

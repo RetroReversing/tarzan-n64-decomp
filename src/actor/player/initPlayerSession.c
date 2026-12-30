@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 typedef struct {
     s32 words[0x54 / 4];
@@ -64,7 +64,7 @@ void func_802424F8(void);
 void func_8024A700(void);
 
 extern Struct54 defaultActorTemplate;
-extern volatile s16 D_800DD230;
+extern volatile s16 bonusCount;
 extern s32 timeBonusTier;
 extern u8 *assetBlockBase;
 extern u16 coinScoreStepTable[];
@@ -92,7 +92,7 @@ extern StructObj *launchObject;
     playerAnimScript = 0;
     playerSnapshot = 0;
     playerMaxHealth = 0x100;
-    D_800DD230 = 0;
+    bonusCount = 0;
     nextCoinScore = coinScoreStepTable[timeBonusTier];
     resetPlayerState();
     *(Struct54 *)cameraActor = defaultActorTemplate;
@@ -165,5 +165,3 @@ extern StructObj *launchObject;
         }
     }
 }
-
-

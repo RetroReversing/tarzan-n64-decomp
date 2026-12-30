@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80013084 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodePageCopies in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to pfsCountInodePageCopies in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -95,4 +95,3 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
-

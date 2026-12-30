@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct Rec {
     u8 pad0[0xC];
     u8 *mC;
@@ -47,4 +47,3 @@ s32 updatePathSegmentProgress(u32 a, s32 b);
     }
     return 0;
 }
-

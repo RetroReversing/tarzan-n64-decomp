@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to heapAllocBlock in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 waitForHeapLock();
 s32 signalHeapMesgQueue(u16 *, u16 *);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void *findComponentByTag(s32, s32);
 s32 setPlayerAnimState(s32);
 extern u8 playerSideFlag;
@@ -40,4 +40,3 @@ void releasePlayerTag(void) {
     playerAnimTicks = 0;
     playerTagCooldown = 0xA;
 }
-

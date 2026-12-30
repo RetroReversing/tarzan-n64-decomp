@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8000D640 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osVirtualToPhysical in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ s32 __osProbeTLB(s32);
   }
   return vaddr & 0x1FFFFFFF;
 }
-

@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240008.h"
+
 /* identical to enterTurretAttackMode (matched), with its names changed by decompdecomp */
 extern void *findComponentByTag(void *, s32);
 extern void freeActorWithLinkedFlag(s32);
-extern void func_802428CC_code_80240008(void *);
+extern void initSpawnedItemActorCopy2(void *);
 extern s32 Rand_Range(s32);
 extern void updateTurretAim(void);
 
@@ -19,7 +19,7 @@ extern void updateTurretAim(void);
             }
         }
     } else {
-        func_802428CC_code_80240008(actor);
+        initSpawnedItemActorCopy2(actor);
         aimComp = findComponentByTag(actor, 0x10000000);
         if (aimComp != NULL) {
             *(void **)(aimComp + 0xC) = updateTurretAim;
@@ -32,4 +32,3 @@ extern void updateTurretAim(void);
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -72,4 +72,3 @@ void func_80240A24_code_80240000_109C50(void *arg0) {
         freeActor(arg0);
     }
 }
-

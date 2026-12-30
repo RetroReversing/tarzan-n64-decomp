@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct { u8 pad[0xA0]; s16 a0; s16 a2; } S;
 extern u8 *playerMeter;
 extern s16 meterNeedleAngle;
@@ -72,4 +72,3 @@ typedef struct {
     playSfxAt(0x23A, 0, &playerNode->pad[0x14], camFlags);
     deactivateEntryById(0x203A);
 }
-

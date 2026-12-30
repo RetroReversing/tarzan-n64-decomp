@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_126BDC.h"
+
+/* identical to setEnemyHitboxStateOverlay (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,29 +20,29 @@ extern f32 m2c_fbits;
 
 u32 Rand_Range(u32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
-M2C_UNK func_80243E30();                            /* extern */
+M2C_UNK initSpawnedItemActorCopy3();                            /* extern */
 
-/* Sets up the actor's hitbox component: sizes it, sets flag 0x1 with a random 100-349 frame timer, and adjusts the size for flags 0x20, 0x200, and a linked actor of type 0x10. */ void initTimedHitbox(void *actor) {
-    void *linkedActor;
+/* Resizes the enemy's hitbox component, starts a 100-349 frame timer and adjusts the box for the enemy's flags and parent type. */ void initTimedHitbox(void *enemy) {
+    void *parent;
     void *hitbox;
 
-    func_80243E30();
-    hitbox = findComponentByTag(actor, 0x10000000);
+    initSpawnedItemActorCopy3();
+    hitbox = findComponentByTag(enemy, 0x10000000);
     if (hitbox != NULL) {
         M2C_FIELD(hitbox, s16 *, 0x10) = 0x28;
         M2C_FIELD(hitbox, s16 *, 0x14) = 0x28;
         M2C_FIELD(hitbox, s16 *, 0x16) = 0xA;
-        M2C_FIELD(actor, u16 *, 0x4A) = (u16) (M2C_FIELD(actor, u16 *, 0x4A) | 1);
-        M2C_FIELD(actor, s32 *, 0x4C) = (s32) (Rand_Range(0xFAU) + 0x64);
-        if (M2C_FIELD(actor, u16 *, 0x4A) & 0x20) {
+        M2C_FIELD(enemy, u16 *, 0x4A) = (u16) (M2C_FIELD(enemy, u16 *, 0x4A) | 1);
+        M2C_FIELD(enemy, s32 *, 0x4C) = (s32) (Rand_Range(0xFAU) + 0x64);
+        if (M2C_FIELD(enemy, u16 *, 0x4A) & 0x20) {
             M2C_FIELD(hitbox, s16 *, 0x16) = 0;
         }
-        if (M2C_FIELD(actor, u16 *, 0x4A) & 0x200) {
+        if (M2C_FIELD(enemy, u16 *, 0x4A) & 0x200) {
             M2C_FIELD(hitbox, s32 *, 0x24) = 0xA;
             M2C_FIELD(hitbox, s16 *, 0x22) = 0x3E8;
         }
-        linkedActor = M2C_FIELD(actor, M2C_UNK **, 0x34);
-        if ((linkedActor != NULL) && (M2C_FIELD(M2C_FIELD(linkedActor, M2C_UNK **, 0x10), s32 *, 4) == 0x10)) {
+        parent = M2C_FIELD(enemy, M2C_UNK **, 0x34);
+        if ((parent != NULL) && (M2C_FIELD(M2C_FIELD(parent, M2C_UNK **, 0x10), s32 *, 4) == 0x10)) {
             M2C_FIELD(hitbox, s16 *, 0x10) = 0x32;
             M2C_FIELD(hitbox, s16 *, 0x14) = 0x32;
         }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +16,7 @@ extern void *playerAnchorNode;
 extern s16 playerInvulnTimer;
 extern s16 playerFlashTimer;
 extern u16 prevPlayerMode;
-extern M2C_UNK (*D_8023C8C0)(void);
+extern M2C_UNK (*playerEnterAnchorHook)(void);
 
 typedef struct {
     char pad0[0x10];
@@ -41,7 +41,7 @@ typedef struct {
     prevMode = playerMode;
     playerMode = 0x31;
     prevPlayerMode = prevMode;
-    D_8023C8C0();
+    playerEnterAnchorHook();
     launchPlayerAtAngle(flags & 0xFFFF, 0x20, 0, 0x30, 8, 0x1E);
     (((Rec_D_80192188 *) playerMeter)->m10) = (s32) ((((Rec_D_801921E0 *) playerAnchorNode)->m8) / 150);
     (((Rec_D_80192188 *) playerMeter)->m30) = (s32) ((((Rec_D_801921E0 *) playerAnchorNode)->m10) / 150);
@@ -51,4 +51,3 @@ typedef struct {
     playerFlashTimer = 0;
     (((Rec_D_801921E0 *) playerAnchorNode)->m2) = (u16) ((((Rec_D_801921E0 *) playerAnchorNode)->m2) | 0x8000);
 }
-

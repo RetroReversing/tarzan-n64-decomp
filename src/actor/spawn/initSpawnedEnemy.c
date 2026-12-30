@@ -1,8 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-extern char activeActorList[];
-extern char D_802489E8[];
-extern int assetBlockBase;
+#include "common_code_801C0380_0ED118.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,45 +18,70 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 Rand_Range(u32); /* matched callee */
-void addToListHead(void **, void *); /* matched callee */
-void attachToOwner(void *); /* matched callee */
-void * initTaggedComponent(s32, void *); /* matched callee */
+extern s32 activeActorList;
+extern s32 assetBlockBase;
+extern char D_802489E8[];
+u32 Rand_Range(u32 range);
+void addToListHead(void **listHead, void *node);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+typedef struct {
+    char pad0[0x28];
+    s32 m28;
+    char pad2C[0x8];
+    void *m34;
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+} Rec_initSpawnedEnemy_arg0;
+typedef struct {
+    char pad0[0xE];
+    u16 mE;
+    s32 m10;
+    char pad14[0x5C];
+    s32 m70;
+    char pad74[0x32];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_initSpawnedEnemy_temp_s1;
+typedef struct {
+    char pad0[0x10];
+    void *m10;
+} Rec_initSpawnedEnemy_temp_v0;
 
-/* Spawn setup for an enemy: flags it active, primes its component (asset base timer, flags from the spawn record) and links it into activeActorList. */
-void initSpawnedEnemy(void *enemy) {
-    s32 behaviour;
-    s32 spawnFlag;
-    void *component;
-    void *record;
+void initSpawnedEnemy(void *arg0) {
+    s32 temp_v1;
+    s32 var_a0;
+    void *temp_s1;
+    void *temp_v0;
 
-    component = M2C_FIELD(enemy, char **, 0x38);
-    M2C_FIELD(enemy, s32 *, 0x28) = (s32) (M2C_FIELD(enemy, s32 *, 0x28) | 0x1000);
-    if (component != NULL) {
-        s32 assetBase = assetBlockBase;
-        M2C_FIELD(component, s16 *, 0xA6) = 1;
-        M2C_FIELD(component, s16 *, 0x140) = 0;
-        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBase + 0x654);
-        attachToOwner(component);
-        initTaggedComponent((s32) enemy, (void *)D_802489E8);
-        record = M2C_FIELD(enemy, char **, 0x34);
-        M2C_FIELD(enemy, s16 *, 0x48) = 0;
-        M2C_FIELD(enemy, s16 *, 0x4A) = 0;
-        if (record != NULL) {
-            if (M2C_FIELD(M2C_FIELD(record, char **, 0x10), u16 *, 2) & 0x100) {
-                M2C_FIELD(enemy, s16 *, 0x4A) = 0x80;
+    temp_s1 = (((Rec_initSpawnedEnemy_arg0 *) arg0)->m38);
+    (((Rec_initSpawnedEnemy_arg0 *) arg0)->m28) |= 0x1000;
+    if (temp_s1 != NULL) {
+        (((Rec_initSpawnedEnemy_temp_s1 *) temp_s1)->mA6) = 1;
+        (((Rec_initSpawnedEnemy_temp_s1 *) temp_s1)->m140) = 0;
+        (((Rec_initSpawnedEnemy_temp_s1 *) temp_s1)->m10) = (s32) (assetBlockBase + 0x654);
+        attachToOwner(temp_s1);
+        initTaggedComponent((s32) arg0, D_802489E8);
+        temp_v0 = (((Rec_initSpawnedEnemy_arg0 *) arg0)->m34);
+        (((Rec_initSpawnedEnemy_arg0 *) arg0)->m48) = 0;
+        (((Rec_initSpawnedEnemy_arg0 *) arg0)->m4A) = 0;
+        if (temp_v0 != NULL) {
+            if (M2C_FIELD((((Rec_initSpawnedEnemy_temp_v0 *) temp_v0)->m10), u16 *, 2) & 0x100) {
+                (((Rec_initSpawnedEnemy_arg0 *) arg0)->m4A) = 0x80;
             }
-            behaviour = M2C_FIELD(M2C_FIELD(M2C_FIELD(enemy, char **, 0x34), char **, 0x10), s32 *, 4);
-            spawnFlag = behaviour & 1;
-            if (behaviour == 0x63) {
-                spawnFlag = Rand_Range(8U) & 1;
+            temp_v1 = M2C_FIELD(M2C_FIELD((((Rec_initSpawnedEnemy_arg0 *) arg0)->m34), s32 **, 0x10), s32 *, 4);
+            var_a0 = temp_v1 & 1;
+            if (temp_v1 == 0x63) {
+                var_a0 = Rand_Range(8U) & 1;
             }
-            if (spawnFlag & 0xFF) {
-                M2C_FIELD(component, s32 *, 0x70) = 1;
-                M2C_FIELD(component, u16 *, 0xE) = (u16) (M2C_FIELD(component, u16 *, 0xE) | 0x200);
+            if (var_a0 & 0xFF) {
+                (((Rec_initSpawnedEnemy_temp_s1 *) temp_s1)->m70) = 1;
+                (((Rec_initSpawnedEnemy_temp_s1 *) temp_s1)->mE) |= 0x200;
             }
         }
     }
-    addToListHead((void **)activeActorList, enemy);
+    addToListHead((void **) &activeActorList, arg0);
 }
-

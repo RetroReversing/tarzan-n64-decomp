@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern u32 playerEventFlags;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -8,7 +8,7 @@ extern u32 buttonsHeld;
 extern u8 *playerNode;
 extern void (*D_8023C9D8)(void);
 extern void (*D_8023C9E0)(void);
-extern void (*D_8023C8C0)(void);
+extern void (*playerEnterAnchorHook)(void);
 
 void recordHitScore(s32, s32);
 u32 Rand_Range(u32);
@@ -51,9 +51,8 @@ s32 func_8019BDBC(void) {
     if (playerInputFlags & 0x100) {
         prevPlayerMode = playerMode;
         playerMode = 0x31;
-        D_8023C8C0();
+        playerEnterAnchorHook();
         return 1;
     }
     return 0;
 }
-

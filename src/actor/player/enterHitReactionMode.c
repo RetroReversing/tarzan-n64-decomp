@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void recordHitScore(s32 arg0, s32 arg1);
 extern u16 D_801921BC;
 extern u16 D_801922C0;
@@ -14,4 +14,3 @@ extern void (*D_8023C8F0)(void);
     D_8023C8F0();
     recordHitScore(0, 4);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 startSoundVoice(u32, s32, s32, u8, u8, u8, u8, u16, u16, u8, u8);
 void copyMixControllers(s32, s32);
 extern u8 voicePool[];
@@ -78,4 +78,3 @@ s32 audioCmdNoteOn(void *channel, void *noteCmd)
 
     return 0;
 }
-

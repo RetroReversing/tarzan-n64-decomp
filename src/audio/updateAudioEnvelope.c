@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct AudioEnvelope {
     u8 pad0;
     u8 disabled;
@@ -83,4 +83,3 @@ block_18:
         env->level4C = __repair_store_1;
     }
 }
-

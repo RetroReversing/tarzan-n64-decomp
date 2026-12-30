@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 piDomainCfgCache[];
 extern s32 D_A0000000;
 /* Writes one word to a PI device address after waiting for DMA idle and reprogramming domain timing if the handle's cached values differ. */
@@ -36,4 +36,3 @@ s32 __osEPiRawWriteIo(u8 *epiHandle, s32 devAddr, s32 *data) {
     *(s32 *)(unsigned long)(*(u32 *)(epiHandle + 0xC) | (u32)devAddr | 0xA0000000U) = (s32)data;
     return 0;
 }
-

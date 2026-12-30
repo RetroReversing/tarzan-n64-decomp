@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef s32 M2C_UNK;
 M2C_UNK updateObjectTransform(M2C_UNK *);
 extern s32 blendSourcePtr;
@@ -22,4 +22,3 @@ extern M2C_UNK D_800FE570;
     updateObjectTransform(&D_800FE570);
     updateObjectTransform(&camTargetPosX);
 }
-

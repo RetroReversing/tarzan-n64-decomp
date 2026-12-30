@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 arcTan2(s32, s32, s32);
 /* Returns 1 if the bearing from other to actor is within a quarter turn either side of zero (0x400 / 0xC00 in 4096-unit angles), 0 otherwise. */ /* Returns 1 when the bearing from other to actor is within 90 degrees of the front (0x400) or back-side limits (0xC01), i.e. not in the side arc; 0 otherwise. */ s32 isInFrontArc(void *actor, void *other) {
     s32 actorX;
@@ -18,4 +18,3 @@ s32 arcTan2(s32, s32, s32);
     }
     return inFront;
 }
-

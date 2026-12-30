@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,7 +21,7 @@ M2C_UNK updateDialogHud();                            /* extern */
 s32 updateDialogMenu();                                /* extern */
 M2C_UNK updateSceneFrame();                            /* extern */
 extern M2C_UNK camTargetPosX;
-extern M2C_UNK D_80086670;
+extern M2C_UNK cameraAngles;
 extern M2C_UNK cameraState;
 extern u16 D_800DD232;
 extern s8 probeMode;
@@ -40,7 +40,6 @@ extern s8 probeMode;
         updateDialogHud();
     }
     closeDialogBox();
-    M2C_FIELD(&D_80086670, u16 *, 0x32) = (u16) (M2C_FIELD(&D_80086670, u16 *, 0x32) & 0xFFF);
+    M2C_FIELD(&cameraAngles, u16 *, 0x32) = (u16) (M2C_FIELD(&cameraAngles, u16 *, 0x32) & 0xFFF);
     return 1;
 }
-

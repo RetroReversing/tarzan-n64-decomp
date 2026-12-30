@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -81,7 +81,7 @@ typedef struct {
     char pad0[0x2D8];
     s32 m2D8;
 } Rec_func_801F0B7C_func_80248144_code_80240000;
-extern Rec_func_801F0B7C_func_80248144_code_80240000 trackPathState;
+extern s32 D_8024841C;
 typedef struct {
     char pad0[0x44];
     u16 m44;
@@ -103,7 +103,7 @@ typedef struct {
         if (component != NULL) {
             {
                 u16 flags = (((Rec_func_801F0B7C_temp_s1 *) component)->mE);
-                nodeIndex = trackPathState.m2D8;
+                nodeIndex = D_8024841C;
                 (((Rec_func_801F0B7C_temp_s1 *) component)->mA6) = 0;
                 (((Rec_func_801F0B7C_temp_s1 *) component)->mE) = flags | 0x200;
             }
@@ -155,5 +155,3 @@ typedef struct {
         func_8000AD60(actor);
     }
 }
-
-

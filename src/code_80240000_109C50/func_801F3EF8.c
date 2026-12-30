@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern s32 assetBlockBase;
 extern u8 D_80247970[];
 extern u8 D_8024797C[];
@@ -55,5 +55,3 @@ void func_801F3EF8(void *arg0) {
         freeActor(arg0);
     }
 }
-
-

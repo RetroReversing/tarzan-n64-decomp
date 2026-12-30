@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 osInvalDCache(s32, u32);
 s32 osPiStartDma(void *, s32, s32, s32, s32, u32, void *);
 s32 osRecvMesg(void *, s32, s32);
@@ -24,4 +24,3 @@ void dmaCopyFromRom(s32 ramAddr, s32 romAddr, u32 size)
         } while (size != 0);
     }
 }
-

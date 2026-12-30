@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern s32 D_801900F4;
 extern s32 D_80190754;
 extern s32 D_80190810;
@@ -50,4 +50,3 @@ extern s16 D_80190D6A;
         D_80190D58 = 0;
     }
 }
-

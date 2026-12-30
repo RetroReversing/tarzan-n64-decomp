@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA28C.h"
+
 /* identical to tryRegisterCameraFollowByRef (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -20,7 +20,7 @@ void *findComponentByTag();
 s32 encodeObjectRef();
 extern char cameraFollowList[];
 
-/* If the actor has a tagged component (0x200) whose object ref at 0x18 is 0x507E, marks the actor (flag 0x3D, state 4) and adds it to the camera follow list. */ void registerCameraFollowActor(void *actor) {
+/* If the actor has a tag 0x200 component whose object reference encodes to 0x507E, marks the actor and adds it to the camera follow list. */ void registerCameraFollowActor(void *actor) {
     void *component;
 
     component = findComponentByTag(actor, 0x200);
@@ -30,4 +30,3 @@ extern char cameraFollowList[];
         addToListHead(cameraFollowList, actor);
     }
 }
-

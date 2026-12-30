@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8009A990 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 randomU16Next();
 void storeBankParam();
@@ -120,5 +120,3 @@ inline static s32 inline_fn(u32 arg0)
   audioUpdateClipSelection(obj, p);
   return 0;
 }
-
-

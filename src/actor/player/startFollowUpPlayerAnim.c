@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 void startPlayerAnim(s32);
 extern u16 playerAnimId;
 
@@ -21,4 +21,3 @@ extern u16 playerAnimId;
     }
     startPlayerAnim(0x72);
 }
-

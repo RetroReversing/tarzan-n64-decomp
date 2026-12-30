@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80012088 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80076654 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A88E8 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -48,4 +48,3 @@ typedef s32 M2C_UNK32;
     } while ((u32) cursor < endAddr);
     return 0;
 }
-

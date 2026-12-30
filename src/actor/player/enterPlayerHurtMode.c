@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 typedef struct {
     s32 x;
@@ -126,5 +126,3 @@ extern Rec_C8 *launchObject;
         return;
     }
 }
-
-

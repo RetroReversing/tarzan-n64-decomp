@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to releaseSceneGroupRef in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 data; u16 id; u16 pad; u16 ref; u16 pad2; } Entry;
 typedef struct { u16 id; u16 a; u16 b; u16 c; u16 d; u16 e; } Entry2;
@@ -21,4 +21,3 @@ s32 releaseSceneGroupRef(u16 groupId) {
     }
     workerLockRelease(); return 0;
 }
-

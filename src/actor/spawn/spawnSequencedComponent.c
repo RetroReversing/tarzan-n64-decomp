@@ -1,47 +1,43 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-void *spawnComponent(void *, s32, s32);
-void *initTaggedComponent(void *, void *);
-void setSequenceIndex(void *, s32);
-s16 stepActorTrack(void *);
-extern s32 func_802447CC_code_80240000_F2B90;
+#include "common_code_801E38B8_0FEBCC.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void * initTaggedComponent(s32, void *); /* matched callee */
+void setSequenceIndex(void *, s32); /* matched callee */
+void * spawnComponent(void *, s32, s32); /* matched callee */
+s16 stepActorTrack(void *); /* matched callee */
 extern s32 assetBlockBase;
+extern M2C_UNK initEnemyActorWithList;
 
-typedef struct {
-    u8 pad0[0xC];
-    s32 fC;
-    u8 pad10[0x8];
-    void *f18;
-} Comp;
+void spawnSequencedComponent(void *arg0) {
+    void *temp_v0;
+    void *temp_v0_2;
 
-typedef struct {
-    u8 pad0[0x10];
-    s32 f10;
-    u8 pad14[0x58];
-    s32 f6C;
-    u8 pad70[0x36];
-    s16 fA6;
-} Sub;
-
-typedef struct {
-    u8 pad0[0x38];
-    Sub *sub;
-} Obj;
-
-/* Spawns a component that drives a sequence: it gets a tagged sub-component set to sequence 1, and its
- * sub-block is given the asset block offset and the starting values. Does nothing when the spawn fails. */
-void spawnSequencedComponent(Obj *actor) {
-    Comp *component;
-
-    component = spawnComponent(actor, 0x1C, 0x10000000);
-    if (component != NULL) {
-        component->f18 = initTaggedComponent(actor, &func_802447CC_code_80240000_F2B90);
-        setSequenceIndex(component->f18, 1);
-        stepActorTrack(actor);
-        actor->sub->f10 = assetBlockBase + 0x1BD8;
-        component->fC = 0;
-        actor->sub->f6C = -0x40;
-        actor->sub->fA6 = 0;
+    temp_v0 = spawnComponent(arg0, 0x1C, 0x10000000);
+    if (temp_v0 != NULL) {
+        temp_v0_2 = initTaggedComponent((s32) arg0, (unsigned char *)(&initEnemyActorWithList) + 0x60);
+        M2C_FIELD(temp_v0, M2C_UNK **, 0x18) = temp_v0_2;
+        setSequenceIndex(temp_v0_2, 1);
+        stepActorTrack(arg0);
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1BD8);
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x6C) = -0x40;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 0;
     }
 }
-

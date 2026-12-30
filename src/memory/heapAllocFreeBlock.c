@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void *findFreeBlock(u32, void *);
 void heapUnlinkFreeBlock(void *, void *);
 void *findNextFreeBlock(void *);
@@ -29,4 +29,3 @@ void *heapAllocFreeBlock(u32 size, u32 *heap) {
     }
     return result;
 }
-

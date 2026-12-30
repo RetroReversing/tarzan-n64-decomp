@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003A728 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023A558 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -532,5 +532,3 @@ extern s32 voicePool;
   while (voiceIdx < 0x20);
   emptyAudioHookStub();
 }
-
-

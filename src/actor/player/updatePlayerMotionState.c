@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void releaseSoundEmitterSlot(s32 *);
 extern s32 advanceAnimScript(void);
 extern s32 updateActorMotion(s32);
@@ -42,4 +42,3 @@ extern void (*playerIdleEnterHook)(void);
         setPlayerAnimState(0x20);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80076CB4 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800794D4 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80056374 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -40,4 +40,3 @@ s32 bcmp(void *, s32 *, s32);
     }
     return (bcmp((char *) pfs + 0xC, idBlock, 0x20) != 0) * 2;
 }
-

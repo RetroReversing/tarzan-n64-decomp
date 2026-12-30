@@ -1,7 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-extern char cameraFollowList[];
-extern char D_802481FC[];
+#include "common_code_801C0380_0EB4DC.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,20 +18,23 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8000AD60(void *); /* matched callee */
-void func_8000B3E8(void **, void *); /* matched callee */
-void * func_8000B9E8(void *, s32); /* matched callee */
-/* Attaches a 0x200 component to the actor when one can be allocated, then sets up its state, links it into the list and frees the actor if its 0x44 flag is set. */ void attachDebrisComponent(void *actor) {
-    void *component;
+void addToListHead(void **, void *); /* matched callee */
+void * findComponentByTag(void *, s32); /* matched callee */
+s32 freeActor(void *); /* matched callee */
+extern void *cameraFollowList;
+extern M2C_UNK updateBouncingDebris;
 
-    component = func_8000B9E8(actor, 0x200);
-    if (component != NULL) {
-        M2C_FIELD(actor, s8 *, 0x3D) = 0x63;
-        func_8000B3E8((void **)cameraFollowList, actor);
-        M2C_FIELD(actor, s16 *, 0x48) = 2;
-        M2C_FIELD(component, s32 *, 0x20) = D_802481FC;
+void attachDebrisComponent(void *arg0) {
+    void *temp_v0;
+
+    temp_v0 = findComponentByTag(arg0, 0x200);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(arg0, s8 *, 0x3D) = 0x63;
+        addToListHead(&cameraFollowList, arg0);
+        M2C_FIELD(arg0, s16 *, 0x48) = 2;
+        M2C_FIELD(temp_v0, M2C_UNK **, 0x20) = (void *) ((unsigned char *)(&updateBouncingDebris) + 0xB4);
     }
-    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
-        func_8000AD60(actor);
+    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
+        freeActor(arg0);
     }
 }

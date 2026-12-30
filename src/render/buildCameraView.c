@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -61,4 +61,3 @@ extern s16 depthMax;
     viewportH = (u16)M2C_FIELD(arg2, u16 *, 6);
     func_8001D6B4(arg0, viewOffset, arg2);
 }
-

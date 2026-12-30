@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsPressed;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
@@ -27,4 +27,3 @@ extern void (*D_8023C970)(void);
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 /* identical to startTurretAttackCycle (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 
 s32 Rand_Range(M2C_UNK);                         /* extern */
 void *findComponentByTag(void *, M2C_UNK);               /* extern */
-M2C_UNK func_80241540_code_80240000_D1E20();                            /* extern */
+M2C_UNK initSpawnedItemActorCopy();                            /* extern */
 
 /* Sets the turret's active flag and a random 100-349 frame timer, and tunes its tagged component's values, with the parent actor's type deciding the final tuning. */ void armTurretWithTimer(void *actor) {
     void *parentActor;
     void *component;
 
-    func_80241540_code_80240000_D1E20();
+    initSpawnedItemActorCopy();
     component = findComponentByTag(actor, 0x10000000);
     if (component != NULL) {
         M2C_FIELD(component, s16 *, 0x10) = 0x28;
@@ -45,4 +45,3 @@ M2C_UNK func_80241540_code_80240000_D1E20();                            /* exter
         }
     }
 }
-

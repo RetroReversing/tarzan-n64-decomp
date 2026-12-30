@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u32 w0;
     u32 w1;
@@ -399,4 +399,3 @@ void func_8001D6B4(Layer *layer, Vec2i *offset) {
     PKT(gfx, 0xDE010000, &D_8005FDE8);
     gfxWritePtr = gfx;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,4 +20,3 @@ extern M2C_UNK cameraState;
 /* Measures the distance from the actor's position to the ground and stores it in the actor's +0x58 field. */ void updateActorGroundProbe(void *actor) {
     M2C_FIELD(actor, s32 *, 0x58) = probeGroundDistance(&cameraState, actor + 0x14, 0xC8);
 }
-

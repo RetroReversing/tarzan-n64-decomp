@@ -1,34 +1,48 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-typedef struct { char pad0[0xA2]; s16 heading; } PlayerNode;
-typedef struct { char pad0[0x1C]; s32 angle; } CameraComponent;
-extern void *cameraActor;
-extern PlayerNode *playerNode;
-extern s32 D_80247438;
-s32 angleDelta(s32, s32);
-CameraComponent *findComponentByTag(void *, s32);
-void func_80241BAC(void *);
-void updatePlayerMeterDrift(void);
-void updateActorGroundProbe(void *);
-void tryAnchorStep(void);
-void advanceAnimScript(void);
+#include "common_code_801C0380_0E35A8.h"
 
-/* Turns the player toward the camera's yaw, then runs the per-frame player updates. */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3i;
+typedef struct {
+    u8 pad0[0x54];
+    Vec3i pos;
+} Glob1C8;
+extern Glob1C8 *playerNode;
+s32 angleDelta(s32 fromAngle, s32 toAngle);
+void * findComponentByTag(void *owner, s32 flagsAndTag);
+s32 func_80167E88_code_8015C000();
+s32 func_80169EA8_code_8015C000();
+s32 func_8016DF24_code_8015C000();
+s32 func_80171928_code_8015C000();
+s32 func_80241BAC_code_80240000_E1400();
+extern s32 D_80247438;
+extern void *cameraActor;
+
+typedef struct {
+    char pad0[0x1C];
+    s32 m1C;
+} Rec_updatePlayerHeadingFromCamera_temp_v0;
+typedef struct {
+    char pad0[0xA2];
+    s16 mA2;
+} Rec_updatePlayerHeadingFromCamera_playerNode;
+
 void updatePlayerHeadingFromCamera(void) {
-    CameraComponent *cam = findComponentByTag(cameraActor, 0x40000000);
-    if (cam != NULL) {
-        s32 ang = (-cam->angle + 0x800) & 0xFFF;
-        s32 d;
-        PlayerNode *p;
-        D_80247438 = ang;
-        d = angleDelta(playerNode->heading, ang);
-        p = playerNode;
-        p->heading = (u16) p->heading + (d >> 4);
-        func_80241BAC(p);
-        updatePlayerMeterDrift();
-        updateActorGroundProbe(playerNode);
-        tryAnchorStep();
-        advanceAnimScript();
+    s32 temp_a1;
+    void *temp_v0;
+
+    temp_v0 = findComponentByTag(cameraActor, 0x40000000);
+    if (temp_v0 != NULL) {
+        temp_a1 = (-(((Rec_updatePlayerHeadingFromCamera_temp_v0 *) temp_v0)->m1C) + 0x800) & 0xFFF;
+        D_80247438 = temp_a1;
+        (((Rec_updatePlayerHeadingFromCamera_playerNode *) playerNode)->mA2) = (s16) ((u16) (((Rec_updatePlayerHeadingFromCamera_playerNode *) playerNode)->mA2) + (angleDelta((s32) (((Rec_updatePlayerHeadingFromCamera_playerNode *) playerNode)->mA2), temp_a1) >> 4));
+        func_80241BAC_code_80240000_E1400(playerNode);
+        func_80167E88_code_8015C000();
+        func_80169EA8_code_8015C000(playerNode);
+        func_80171928_code_8015C000();
+        func_8016DF24_code_8015C000();
     }
 }
-

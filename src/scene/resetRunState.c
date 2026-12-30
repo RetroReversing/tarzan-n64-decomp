@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u16 D_80049A6A;
 extern s32 startupConfigVariant;
 extern s32 D_800DD21C;
@@ -12,7 +12,7 @@ extern s16 viewportWidth;
 extern s32 timeBonusTier;
 extern s8 probeMode;
 extern s8 coinCount;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 extern s32 score;
 
 /**
@@ -28,7 +28,7 @@ void resetRunState(void) {
     D_800DD21C = 0;
     hudRowState = 0;
     timeBonusTier = probeMode = 1;
-    D_800DD253 = -1;
+    bonusTickCounter = -1;
     D_800DD228 = 0;
     D_800DD22C = 0;
     score = 0;
@@ -41,4 +41,3 @@ void resetRunState(void) {
     }
     timerFrameRate = timerStart;
 }
-

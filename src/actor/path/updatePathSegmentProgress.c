@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void mtxMulVec3(void *, void *, void *);
 s16 arcTan2(s32, s32);
 void *findComponentByTag(void *, s32);
@@ -83,4 +83,3 @@ s32 updatePathSegmentProgress(PathSegment *segment, PathActor *actor) {
     }
     return -1;
 }
-

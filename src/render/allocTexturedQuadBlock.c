@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct Node {
     s16 f0; s16 f2; s32 f4; s32 f8; s32 fC; s32 f10; struct Node *f14; s32 f18; s32 f1C;
 } Node;
@@ -34,4 +34,3 @@ void *heapAlloc(s32, void *);
     *(void **)((char *)block - 0xC) = prevHead;
     quadBlockList = blockHeader;
 }
-

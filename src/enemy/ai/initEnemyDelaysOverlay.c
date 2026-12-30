@@ -1,5 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0CD144.h"
+
+/* identical to initEnemyDelays (matched), with its names changed by decompdecomp */
+/* identical to initSpawnedEnemyComponent (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,7 +19,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK attachToOwner(void *);                      /* extern */
 extern s32 assetBlockBase;
 
-/* Same as initEnemyDelays: sets up an enemy's component and copies its two delay values from the spawn record's params (0x3C frames when zero). */
+/* Sets up an enemy's component and copies its two delay values from the spawn record's params (0x3C frames when zero). The component's 0x8000 flag is cleared. */
 void initEnemyDelaysOverlay(void *enemy) {
     void *component;
     void *record;
@@ -45,4 +47,3 @@ void initEnemyDelaysOverlay(void *enemy) {
         }
     }
 }
-

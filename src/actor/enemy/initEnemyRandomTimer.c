@@ -1,27 +1,42 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-extern unsigned int Rand_Range(unsigned int);
-extern void attachToOwner();
-extern void initTaggedComponent();
-extern int assetBlockBase;
-extern char D_80246DC4[];
+#include "common_code_801AC9D8_0CDE78.h"
 
-/* If the enemy has a component, sets up the component against the asset block and attaches it to its owner. Clears the enemy's state word and sets a random timer of 10 to 59 frames. */ void initEnemyRandomTimer(void *enemy) {
-    char *component;
-    int assetBase;
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s32 assetBlockBase;
+u32 Rand_Range(u32 range);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+extern s32 initEffectEmitter;
 
-    component = *(char **)((char *)enemy + 0x38);
-    if (component != 0) {
-        assetBase = assetBlockBase;
-        *(short *)(component + 0xA6) = 1;
-        *(short *)(component + 0x140) = 0;
-        *(int *)(component + 0x10) = assetBase + 0x654;
-        attachToOwner(component);
-        initTaggedComponent(enemy, D_80246DC4);
-        *(short *)((char *)enemy + 0x48) = 0;
-        *(int *)((char *)enemy + 0x4C) = Rand_Range(0x32) + 0xA;
-        *(int *)((char *)enemy + 0x50) = 0;
+typedef struct {
+    char pad0[0x38];
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    char pad4A[0x2];
+    s32 m4C;
+    s32 m50;
+} Rec_initEnemyRandomTimer_arg0;
+typedef struct {
+    char pad0[0x10];
+    s32 m10;
+    char pad14[0x92];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_initEnemyRandomTimer_temp_a0;
+
+void initEnemyRandomTimer(void *arg0) {
+    void *temp_a0;
+
+    temp_a0 = (((Rec_initEnemyRandomTimer_arg0 *) arg0)->m38);
+    if (temp_a0 != NULL) {
+        (((Rec_initEnemyRandomTimer_temp_a0 *) temp_a0)->mA6) = 1;
+        (((Rec_initEnemyRandomTimer_temp_a0 *) temp_a0)->m140) = 0;
+        (((Rec_initEnemyRandomTimer_temp_a0 *) temp_a0)->m10) = (s32) (assetBlockBase + 0x654);
+        attachToOwner(temp_a0);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&initEffectEmitter) + 0x6C);
+        (((Rec_initEnemyRandomTimer_arg0 *) arg0)->m48) = 0;
+        (((Rec_initEnemyRandomTimer_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x32U) + 0xA);
+        (((Rec_initEnemyRandomTimer_arg0 *) arg0)->m50) = 0;
     }
 }
-
-

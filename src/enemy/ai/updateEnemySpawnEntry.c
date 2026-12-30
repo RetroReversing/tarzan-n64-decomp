@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 u32 Rand_Range(u32);
 void addToListHead(void **, void *);
 void *initTaggedComponent(s32, void *);
@@ -8,7 +8,7 @@ void deactivateEntryById(s32);
 void freeEntryById(s32);
 extern s32 assetBlockBase;
 extern void *enemyList;
-extern s32 func_8021584C;
+extern s32 updateCoinCollectBurst;
 
 /* Keeps the enemy's spawn entry in step with it: frees the entry once it has died and fewer than two of its kind remain; otherwise deactivates the entry and initializes the enemy's component, random timers, and enemy-list membership. */ void updateEnemySpawnEntry(void *enemy) {
     void *component;
@@ -30,7 +30,7 @@ extern s32 func_8021584C;
             *(s32 *)((u8 *)component + 0xAC) = 0x1700;
             *(s32 *)((u8 *)component + 0xB0) = 0x1700;
             *(u8 *)((u8 *)component + 0x75) = 0xFF;
-            initTaggedComponent((s32)enemy, (u8 *)(&func_8021584C) + 0x78);
+            initTaggedComponent((s32)enemy, (u8 *)(&updateCoinCollectBurst) + 0x78);
             *(s16 *)((u8 *)enemy + 0x48) = 0;
             *(s16 *)((u8 *)enemy + 0x4A) = 0;
             *(s32 *)((u8 *)enemy + 0x4C) = Rand_Range(0x1EU) - 0xF;
@@ -39,4 +39,3 @@ extern s32 func_8021584C;
         addToListHead(&enemyList, enemy);
     }
 }
-

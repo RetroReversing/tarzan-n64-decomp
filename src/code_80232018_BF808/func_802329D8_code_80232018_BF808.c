@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 playerTimerStart;
@@ -34,4 +34,3 @@ s32 func_802329D8_code_80232018_BF808(void) {
     }
     return 0;
 }
-

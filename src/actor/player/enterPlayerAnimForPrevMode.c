@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 typedef struct {
     u8 pad0[0xC];
     s32 unk0C;
@@ -46,4 +46,3 @@ extern PlayerNode *playerNode;
     advanceAnimScript();
     playerNode->unk75 = ~playerNode->unk75;
 }
-

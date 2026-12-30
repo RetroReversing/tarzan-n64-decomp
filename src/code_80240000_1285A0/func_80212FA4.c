@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s16 cos;
     s16 sin;
@@ -67,7 +67,7 @@ void *playSfxAt(s32 sfxId, void *owner, Vec3i *pos);
 void setSequenceIndex(s32 seqObj, s32 seqIdx);
 void explodeActor(Actor *actor, s32 arg1);
 s16 stepActorTrack(Actor *actor);
-s32 func_802438AC_code_80240000_1285A0(Actor *actor, Vec3i *out);
+s32 findSteerPosAroundActors(Actor *actor, Vec3i *out);
 s32 arcTan2(s32 y, s32 x);
 s32 angleDelta(s32 fromAngle, s32 toAngle);
 void recordHitScore(Actor *actor, s32 score);
@@ -164,7 +164,7 @@ void func_80212FA4(Actor *actor) {
         switch (comp->state) {
         case 10:
             stepActorTrack(actor);
-            if (func_802438AC_code_80240000_1285A0(actor, &sp38) == 0) {
+            if (findSteerPosAroundActors(actor, &sp38) == 0) {
                 actor->body->rotY += angleDelta(
                     actor->body->rotY,
                     (arcTan2(sp38.x - actor->body->x, sp38.z - actor->body->z) & 0xFFF) + 0x800
@@ -231,7 +231,7 @@ void func_80212FA4(Actor *actor) {
             }
             break;
         case 11:
-            if (func_802438AC_code_80240000_1285A0(actor, &sp48) == 0) {
+            if (findSteerPosAroundActors(actor, &sp48) == 0) {
                 comp->state = 10;
             }
             break;
@@ -256,4 +256,3 @@ void func_80212FA4(Actor *actor) {
         freeActor(actor);
     }
 }
-

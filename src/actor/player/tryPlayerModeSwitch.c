@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 isPlayerFacingContact(void);
 extern s32 buttonsHeld;
 extern u16 targetButtonMask;
@@ -28,4 +28,3 @@ extern u8 updatePlayerTagStateOverlay[];
     }
     return 0;
 }
-

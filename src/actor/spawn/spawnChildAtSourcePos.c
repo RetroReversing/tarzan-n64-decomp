@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -34,4 +34,3 @@ Dst *func_8000B464(Arg *, s32, s32);
         child->m18 = owner->m38->m14;
     }
 }
-

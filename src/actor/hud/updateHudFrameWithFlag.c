@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern int D_800E1860;
 s32 updateHudFrame();
 extern char objectUpdateCtx[];
@@ -10,4 +10,3 @@ void updateHudFrameWithFlag(void) {
     updateHudFrame();
     D_800E1860 = 0;
 }
-

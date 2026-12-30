@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 s32 func_8000B3E8();
 void *func_8000B464();
 s32 func_8000BEA4();
@@ -37,4 +37,3 @@ typedef struct { s32 x, y, z; } Vec3;
   }
   func_8000B3E8(D_8009ED00, owner);
 }
-

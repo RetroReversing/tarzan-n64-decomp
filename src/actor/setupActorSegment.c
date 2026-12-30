@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void actorUpdateTransform(void *);
@@ -161,4 +161,3 @@ typedef struct {
     D_80192320 = ((Rec_D_801921C8 *) playerNode)->m108;
     return result;
 }
-

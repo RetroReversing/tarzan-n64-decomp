@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80077490 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047BB0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80078B50 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -59,4 +59,3 @@
   } while (bit != 0);
   return crc & 0x1F;
 }
-

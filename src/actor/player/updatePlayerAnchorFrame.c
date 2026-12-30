@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 /* fitted from the matched look-alike updatePlayerAnchorTagState (96% similar) by autopilot */
 void tryPlayerHurtFlash();
 extern void updateActorMotion(int);

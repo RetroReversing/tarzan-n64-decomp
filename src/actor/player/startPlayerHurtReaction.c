@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern u16 playerMode;
 extern u16 playerStateFlags;
 extern s32 playerHurtActive;
@@ -40,4 +40,3 @@ extern void (*playerModeChangedHook)(void);
     }
     return 0;
 }
-

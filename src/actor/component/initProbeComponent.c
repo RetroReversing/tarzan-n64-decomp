@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void *spawnComponent(s8 *, s32, s32);
 extern s8 probeMode;
 extern s32 assetBlockBase;
@@ -36,4 +36,3 @@ void initProbeComponent(s8 *actor) {
         *(s32 *)(*(s8 **)(actor + 0x38) + 0x30) = 0xFFF;
     }
 }
-

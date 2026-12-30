@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -34,4 +34,3 @@ extern f32 m2c_fbits;
     pointZ = M2C_FIELD(seg, s16 *, 0x2E);
     M2C_FIELD(heading, s32 *, 0x18) = arcTan2(pointX - M2C_FIELD(seg, s32 *, 0xC), (M2C_FIELD(seg, s32 *, 0x20) - pointZ) - (M2C_FIELD(seg, s32 *, 4) - M2C_FIELD(seg, s16 *, 0x12)), pointZ, pointX);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 steerPlayerTowardContact(void);
 extern u16 playerStateFlags;
 extern s32 playerHurtActive;
@@ -65,4 +65,3 @@ s32 tryPlayerHurtReaction(void) {
     }
     return 0;
 }
-

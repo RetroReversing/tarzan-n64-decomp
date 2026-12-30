@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11F9DC.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,19 +18,20 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+void * findComponentByTag(void *, s32); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 void freeActorWithLinkedFlag(void *); /* matched callee */
-void * findComponentByTag(void *, s32); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
-s32 stepArcBounce(void *, void *); /* matched callee */
-/* Frees the actor once its arc motion has finished (freeing its linked child too), or when it has left the bounds. */ void updateArcActorLifetime(void *actor) {
-    void *tagged;
+s32 func_8016806C_code_8015C000(s32, void *);       /* extern */
 
-    tagged = findComponentByTag(actor, 0x10000000);
-    if ((tagged != NULL) && (stepArcBounce(M2C_FIELD(actor, M2C_UNK **, 0x38), tagged + 0x10) != 0)) {
-        freeActorWithLinkedFlag(actor);
+void updateArcActorLifetime(void *arg0) {
+    void *temp_v0;
+
+    temp_v0 = findComponentByTag(arg0, 0x10000000);
+    if ((temp_v0 != NULL) && (func_8016806C_code_8015C000(M2C_FIELD(arg0, s32 *, 0x38), (unsigned char *)(temp_v0) + 0x10) != 0)) {
+        freeActorWithLinkedFlag(arg0);
     }
-    if (isActorOutOfBounds(actor) != 0) {
-        freeActor(actor);
+    if (isActorOutOfBounds(arg0) != 0) {
+        freeActor(arg0);
     }
 }

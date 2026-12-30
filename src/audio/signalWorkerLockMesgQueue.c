@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800117E0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075210 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043350 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -25,4 +25,3 @@ extern M2C_UNK workerLockMesgQueue;
 /* Posts an empty message to the audio worker lock queue, letting the audio worker continue. */ void signalWorkerLockMesgQueue(void) {
     osSendMesg(&workerLockMesgQueue, 0, 0);
 }
-

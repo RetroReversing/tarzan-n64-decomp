@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0C6B14.h"
+
 extern void updateActorGroundProbe(void *);
 extern int tryAnchorStep();
 extern unsigned short playerMode;

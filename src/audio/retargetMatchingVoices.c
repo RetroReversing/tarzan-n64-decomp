@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in retargetMatchingVoices in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in retargetMatchingVoices in TWINE (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -78,4 +78,3 @@ storeBankParam(M2C_FIELD(matchedVoice, u8 *, 0x4A), M2C_FIELD(matchedVoice, u8 *
 }
 return firstVoiceHandle;
 }
-

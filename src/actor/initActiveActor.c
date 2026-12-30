@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0ECB64.h"
+
+/* identical to activateSpawnedActor (matched), with its names changed by decompdecomp */
 /* identical to initActiveActorAlt (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -52,7 +53,7 @@ typedef struct {
     void *m10;
 } Rec_func_80246F38_temp_v1;
 
-/* Marks the actor as active, sets up its component, links it into activeActorList, and resets its state and speed fields. */ void initActiveActor(void *actor) {
+/* Activates a spawned actor: flags it, sets up its component, links it into the active list, and starts its child handler when its record has one. */ void initActiveActor(void *actor) {
     void *component;
     void *record;
 
@@ -74,4 +75,3 @@ typedef struct {
         }
     }
 }
-

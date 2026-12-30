@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
 extern s8 *D_800E451C;
 extern s32 D_8019218C;
@@ -64,4 +64,3 @@ void func_80233730_code_80232010(void);
         }
     }
 }
-

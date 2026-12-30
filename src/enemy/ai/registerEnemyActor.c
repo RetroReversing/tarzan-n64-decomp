@@ -1,5 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DC990.h"
+
+/* identical to initEnemyWithOwner (matched), with its names changed by decompdecomp */
+extern char D_80246EE0[];
 extern void attachToOwner();
 extern void initTaggedComponent();
 extern void addToListHead();
@@ -7,21 +9,19 @@ extern int assetBlockBase;
 extern char D_80246EE0[];
 extern char enemyList[];
 
-/* Sets up an enemy actor: if it has a component (+0x38), gives the component its state and base address and links it to its owner, then flags the actor and adds it to the enemy list. */
-void registerEnemyActor(void *self) {
-    char *component;
-    int base;
+/* Sets up an enemy actor's owner link: when the owner at +0x38 exists it sets its state and data pointer, attaches it to the owner and tags it, then adds the actor to the enemy list. */ void registerEnemyActor(void *arg0) {
+    char *ownerActor;
+    int blockBase;
 
-    component = *(char **)((char *)self + 0x38);
-    if (component != 0) {
-        base = assetBlockBase;
-        *(short *)(component + 0xA6) = 2;
-        *(short *)(component + 0x140) = 0;
-        *(int *)(component + 0x10) = base + 0xBD0;
-        attachToOwner(component);
-        initTaggedComponent(self, D_80246EE0);
-        *(unsigned short *)((char *)self + 0x4A) |= 1;
+    ownerActor = *(char **)((char *)arg0 + 0x38);
+    if (ownerActor != 0) {
+        blockBase = assetBlockBase;
+        *(short *)(ownerActor + 0xA6) = 2;
+        *(short *)(ownerActor + 0x140) = 0;
+        *(int *)(ownerActor + 0x10) = blockBase + 0xBD0;
+        attachToOwner(ownerActor);
+        initTaggedComponent(arg0, D_80246EE0);
+        *(unsigned short *)((char *)arg0 + 0x4A) |= 1;
     }
-    addToListHead(enemyList, self);
+    addToListHead(enemyList, arg0);
 }
-

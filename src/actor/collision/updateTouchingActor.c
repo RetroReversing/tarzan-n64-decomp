@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 s32 freeActor(void *);
 s32 isComponentOutsideBounds(void *);
 s32 checkActorHitBoxes();
@@ -25,4 +25,3 @@ void updateTouchingActor(void *self) {
         } while (0);
     }
 }
-

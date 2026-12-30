@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 /* its saved C fitted to the target by autopilot */
 extern int D_80086698;
 extern int D_8008669C;
@@ -16,7 +16,7 @@ s32 func_802418CC();
 s32 func_802419C8();
 extern char D_8005BB50[];
 extern char angleSinTable[];
-extern char D_80086670[];
+extern char cameraAngles[];
 extern void *D_801921E0;
 
 /* Moves an orbiting actor around its node by the angle in its tagged component, shrinks the orbit each frame, and on the last hit plays the burst effects and frees the actor. */ void updateOrbitingActor(char *actor) {
@@ -79,4 +79,3 @@ block_15:
         func_8000AD60(actor);
     }
 }
-

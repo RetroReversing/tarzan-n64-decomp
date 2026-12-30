@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 typedef struct Node {
     u8 pad0[0x75];
     u8 flag75;
@@ -53,4 +53,3 @@ void func_801F10C0(Node *node, s32 *outFront, s32 *outBack) {
         }
     }
 }
-

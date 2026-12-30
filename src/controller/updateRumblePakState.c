@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 rumblePakPhase;
 extern u8 D_80069771;
 s32 resetRumbleEntryCount(void);
@@ -285,4 +285,3 @@ extern u8 pakCommand;
 
     return progress;
 }
-

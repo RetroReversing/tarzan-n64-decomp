@@ -1,28 +1,29 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-void func_8000BEA4(void *);
-s32 func_8000E9FC(void *, void *);
+#include "common_code_80240000_D1E20.h"
+
+/* draft from the matched look-alike initOwnedActor (100% similar), tried by autopilot */
+/* identical to resetEffectActor (matched), with its names changed by decompdecomp */
+void attachToOwner(void *);
+s32 initTaggedComponent(void *, void *);
 extern s8 D_800DD251;
 extern s32 assetBlockBase;
-extern char func_80246F38_code_80240000[];
+extern char D_80246F3C[];
 
-/* Resets an effect actor: flags it, clears the component's timer, and points it at the effect block; the probe mode check skips the component step when set to 0xA. */ void resetEffectActor(void *actor) {
-    s8 *component;
-    s32 assetBase;
+/* Sets up an actor that has an owner: flags it, resets the owner's state and position base, attaches it to the owner unless probe mode is 0xA, and clears the actor's offsets. */ void resetEffectActor(void *arg0) {
+    s8 *owner;
+    s32 blockBase;
 
-    component = *(s8 **)((s8 *)actor + 0x38);
-    *(s32 *)((s8 *)actor + 0x28) |= 0x1000;
-    if (component != NULL) {
-        assetBase = assetBlockBase;
-        *(s16 *)(component + 0xA6) = 1;
-        *(s16 *)(component + 0x140) = 0;
-        *(s32 *)(component + 0x10) = assetBase + 0xEC4;
+    owner = *(s8 **)((s8 *)arg0 + 0x38);
+    *(s32 *)((s8 *)arg0 + 0x28) |= 0x1000;
+    if (owner != NULL) {
+        blockBase = assetBlockBase;
+        *(s16 *)(owner + 0xA6) = 1;
+        *(s16 *)(owner + 0x140) = 0;
+        *(s32 *)(owner + 0x10) = blockBase + 0xEC4;
         if (D_800DD251 != 0xA) {
-            func_8000BEA4(component);
+            attachToOwner(owner);
         }
-        func_8000E9FC(actor, func_80246F38_code_80240000 + 4);
-        *(s16 *)((s8 *)actor + 0x48) = 0;
-        *(s16 *)((s8 *)actor + 0x4A) = 0;
+        initTaggedComponent(arg0, D_80246F3C);
+        *(s16 *)((s8 *)arg0 + 0x48) = 0;
+        *(s16 *)((s8 *)arg0 + 0x4A) = 0;
     }
 }
-

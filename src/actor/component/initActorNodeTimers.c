@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F0508.h"
+
+/* identical to setupAttachedComponent (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,31 +18,31 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000BEA4(void *); /* matched callee */
-/* Attaches the actor's node to its owner list, clears the node's active flag, and copies the timers from the parent's info, defaulting each to 60 frames. */ void initActorNodeTimers(void *actor) {
-    void *node;
-    void *parent;
-    void *parentInfo;
+void attachToOwner(void *); /* matched callee */
+/* Attaches the actor's component to its owner and copies the owner's timers, defaulting both to 0x3C. */ void initActorNodeTimers(void *arg0) {
+    void *component;
+    void *owner;
+    void *ownerData;
 
-    node = M2C_FIELD(actor, M2C_UNK **, 0x38);
-    if (node != NULL) {
-        M2C_FIELD(node, s32 *, 0x10) = (s32) (*(s32 *)0x800E18A4 + 0xEC4);
-        func_8000BEA4(node);
-        M2C_FIELD(node, u16 *, 0xE) = (u16) (M2C_FIELD(node, u16 *, 0xE) & 0x7FFF);
-        parent = M2C_FIELD(actor, M2C_UNK **, 0x34);
-        M2C_FIELD(actor, s32 *, 0x4C) = 0;
-        if (parent != NULL) {
-            parentInfo = M2C_FIELD(parent, M2C_UNK **, 0x10);
-            if (parentInfo != NULL) {
-                M2C_FIELD(actor, u16 *, 0x4A) = (u16) M2C_FIELD(parentInfo, s32 *, 0xC);
-                M2C_FIELD(actor, s32 *, 0x50) = (s32) M2C_FIELD(parentInfo, s32 *, 0x10);
+    component = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s32 *, 0x10) = (s32) (*(s32 *)0x800E18A4 + 0xEC4);
+        attachToOwner(component);
+        M2C_FIELD(component, u16 *, 0xE) = (u16) (M2C_FIELD(component, u16 *, 0xE) & 0x7FFF);
+        owner = M2C_FIELD(arg0, M2C_UNK **, 0x34);
+        M2C_FIELD(arg0, s32 *, 0x4C) = 0;
+        if (owner != NULL) {
+            ownerData = M2C_FIELD(owner, M2C_UNK **, 0x10);
+            if (ownerData != NULL) {
+                M2C_FIELD(arg0, u16 *, 0x4A) = (u16) M2C_FIELD(ownerData, s32 *, 0xC);
+                M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(ownerData, s32 *, 0x10);
             }
         }
-        if (M2C_FIELD(actor, u16 *, 0x4A) == 0) {
-            M2C_FIELD(actor, u16 *, 0x4A) = 0x3CU;
+        if (M2C_FIELD(arg0, u16 *, 0x4A) == 0) {
+            M2C_FIELD(arg0, u16 *, 0x4A) = 0x3CU;
         }
-        if (M2C_FIELD(actor, s32 *, 0x50) == 0) {
-            M2C_FIELD(actor, s32 *, 0x50) = 0x3C;
+        if (M2C_FIELD(arg0, s32 *, 0x50) == 0) {
+            M2C_FIELD(arg0, s32 *, 0x50) = 0x3C;
         }
     }
 }

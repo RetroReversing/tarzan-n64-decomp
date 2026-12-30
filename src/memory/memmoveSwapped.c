@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800AC35C in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to mem_move_swapped in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to mtx_concat (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ M2C_UNK memmove(M2C_UNK, s32);                /* extern */
 /* Calls memmove with its two arguments swapped: the first parameter is the source and the second is the destination. */ /* Calls memmove with its two arguments swapped: the first parameter is the source and the second is the destination. */ void memmoveSwapped(s32 src, M2C_UNK dst) {
     memmove(dst, src);
 }
-

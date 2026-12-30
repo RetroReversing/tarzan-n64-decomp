@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 u32 playerFacesAwayFromCamera(void);
 void easeCameraAngles(void);
 void updatePlayerGrabTarget(void);
@@ -23,12 +23,12 @@ typedef struct {
 extern StateEntry updatePlayerTagStateOverlay[];
 
 /* Per-frame player control: applies a pending mode change, sets the button masks from the camera mode, runs the current mode's handler and eases the camera. */
-void updatePlayerControlFrame(void) {
+/* Per-frame player control: applies a pending mode change, sets the button masks from the camera mode, runs the current mode's handler and eases the camera. */ void updatePlayerControlFrame(void) {
     u16 prevMode;
     s32 newMode;
     s32 held;
     s32 heldNoUp;
-    s32 *latched;
+    s32 *latchPtr;
     u16 mask;
 
     prevMode = playerMode;
@@ -59,17 +59,17 @@ void updatePlayerControlFrame(void) {
     if (heldNoUp & targetButtonMask) {
         mask = toggleButtonMask;
         if (held & mask) {
-            latched = &buttonLatchFlags;
+            latchPtr = &buttonLatchFlags;
             toggleButtonMask = 0;
-            *latched &= ~mask;
+            *latchPtr &= ~mask;
         }
     }
     {
-        s32 *latchedAlias = &buttonLatchFlags;
-        u16 releasedMask = targetButtonMask;
-        u16 modeNow = playerMode;
-        *latchedAlias &= ~releasedMask;
-        ((StateEntry *)((u8 *)updatePlayerTagStateOverlay + 0xDC))[modeNow].fn();
+        s32 *latchFlags = &buttonLatchFlags;
+        u16 releaseMask = targetButtonMask;
+        u16 currentMode = playerMode;
+        *latchFlags &= ~releaseMask;
+        ((StateEntry *)((u8 *)updatePlayerTagStateOverlay + 0xDC))[currentMode].fn();
     }
     easeCameraAngles();
     if (playerMode == 0) {
@@ -78,4 +78,3 @@ void updatePlayerControlFrame(void) {
         D_80192268 = 0;
     }
 }
-

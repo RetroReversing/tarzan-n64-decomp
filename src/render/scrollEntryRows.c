@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern char quadBlockHeap[];
 void *heapAllocOrCompact(s32 arg0, void *arg1);
 u32 memmove(u32 arg0, u32 arg1, s32 arg2);

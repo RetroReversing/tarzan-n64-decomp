@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EB19C.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,17 +18,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8000AEF8(void *); /* matched callee */
-M2C_UNK func_80001530(M2C_UNK, M2C_UNK, s32);       /* extern */
-M2C_UNK func_80242060(s32);                         /* extern */
+void freeActorWithLinkedFlag(void *); /* matched callee */
+void * playSfxAt(s32, void **, void *); /* matched callee */
+M2C_UNK func_80242060_code_80240000_E91A0(s32);     /* extern */
+extern s32 D_802499F0;
 
-/* When the actor has a linked component and the global flag at 0x802499F0 is set, plays the destroy sound at the component and frees the actor. */ void destroyActorWithSfx(void *actor) {
-    s32 linked;
+void destroyActorWithSfx(void *arg0) {
+    s32 temp_s0;
 
-    linked = M2C_FIELD(actor, s32 *, 0x38);
-    if ((linked != 0) && (*(s32 *)0x802499F0 != 0)) {
-        func_80242060(linked);
-        func_80001530(0x16A, 0, linked + 0x14);
-        func_8000AEF8(actor);
+    temp_s0 = M2C_FIELD(arg0, s32 *, 0x38);
+    if ((temp_s0 != 0) && (D_802499F0 != 0)) {
+        func_80242060_code_80240000_E91A0(temp_s0);
+        playSfxAt(0x16A, NULL, temp_s0 + 0x14);
+        freeActorWithLinkedFlag(arg0);
     }
 }

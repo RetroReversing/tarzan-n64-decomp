@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct KeyVal {
     s32 key;
     s32 val;
@@ -102,4 +102,3 @@ extern Node *D_800FE56C;
     }
     noopNodePoolInit();
 }
-

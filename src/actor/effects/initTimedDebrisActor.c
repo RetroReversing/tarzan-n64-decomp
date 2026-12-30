@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EA9D8.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,33 +17,59 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern s32 assetBlockBase;
-extern char D_8009ED00[];
-extern char D_802481C0[];
 
-u32 Rand_Range(u32); /* matched callee */
-void func_8000B3E8(void **, void *); /* matched callee */
-void func_8000BEA4(void *); /* matched callee */
-void * func_8000E9FC(s32, void *); /* matched callee */
-/* Sets up a short-lived debris actor: copies the parent's record, configures its child component, adds it to the active list and gives it a random 20-69 frame timer. */ void initTimedDebrisActor(void *arg0) {
+extern s32 activeActorList;
+extern s32 assetBlockBase;
+u32 Rand_Range(u32 range);
+void addToListHead(void **listHead, void *node);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+extern s32 updateBouncingDebris;
+
+typedef struct {
+    char pad0[0x34];
+    void *m34;
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+    s32 m4C;
+    s32 m50;
+} Rec_initTimedDebrisActor_arg0;
+typedef struct {
+    char pad0[0x10];
+    void *m10;
+} Rec_initTimedDebrisActor_temp_v0;
+typedef struct {
+    char pad0[0x10];
+    s32 m10;
+    char pad14[0x61];
+    u8 m75;
+    char pad76[0x30];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_initTimedDebrisActor_temp_s0;
+
+void initTimedDebrisActor(void *arg0) {
     void *temp_s0;
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x34);
+    temp_v0 = (((Rec_initTimedDebrisActor_arg0 *) arg0)->m34);
     if (temp_v0 != NULL) {
-        M2C_FIELD(arg0, s16 *, 0x4A) = (s16) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x10), s32 *, 4);
+        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m4A) = (s16) M2C_FIELD((((Rec_initTimedDebrisActor_temp_v0 *) temp_v0)->m10), s32 *, 4);
     }
-    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    temp_s0 = (((Rec_initTimedDebrisActor_arg0 *) arg0)->m38);
     if (temp_s0 != NULL) {
-        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x1B00);
-        func_8000BEA4(temp_s0);
-        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
-        M2C_FIELD(temp_s0, s16 *, 0x140) = 0x130;
-        M2C_FIELD(temp_s0, u8 *, 0x75) = 0xFF;
-        func_8000B3E8(D_8009ED00, arg0);
-        func_8000E9FC((s32) arg0, D_802481C0);
-        M2C_FIELD(arg0, s16 *, 0x48) = 0;
-        M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (Rand_Range(0x32U) + 0x14);
-        M2C_FIELD(arg0, s32 *, 0x50) = 0;
+        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m10) = (s32) (assetBlockBase + 0x1B00);
+        attachToOwner(temp_s0);
+        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->mA6) = 1;
+        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m140) = 0x130;
+        (((Rec_initTimedDebrisActor_temp_s0 *) temp_s0)->m75) = 0xFF;
+        addToListHead((void **) &activeActorList, arg0);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&updateBouncingDebris) + 0x78);
+        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m48) = 0;
+        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m4C) = (s32) (Rand_Range(0x32U) + 0x14);
+        (((Rec_initTimedDebrisActor_arg0 *) arg0)->m50) = 0;
     }
 }

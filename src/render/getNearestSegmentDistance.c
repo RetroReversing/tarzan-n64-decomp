@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
     s32 t[3];
@@ -51,4 +51,3 @@ void angleToRotMatrixOrder0(SVECTOR *, MATRIX *);
     }
     return minDist;
 }
-

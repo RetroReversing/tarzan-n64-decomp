@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E9FE4.h"
+
+/* adapted from similar verified C in activateActorEntryAlt in TARZAN (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +21,7 @@ extern f32 m2c_fbits;
 
 void func_8000B3E8(void **, void *); /* matched callee */
 M2C_UNK func_8000AD60(void *);                      /* extern */
-extern s32 cameraState;
+extern s32 D_8008A780;
 extern void *D_8009ED00;
 
 typedef struct {
@@ -30,7 +31,7 @@ typedef struct {
     u16 m44;
     char pad46[0x4];
     s16 m4A;
-} Rec_func_801D0AD4_arg0;
+} Rec_func_801F9F80_arg0;
 typedef struct {
     char pad0[0xC];
     s16 mC;
@@ -38,22 +39,20 @@ typedef struct {
     s32 m10;
     char pad14[0xA0];
     s32 mB4;
-} Rec_func_801D0AD4_temp_a0;
+} Rec_func_801F9F80_temp_a0;
 
-/* Resets an actor's attached block (if any) to its startup values, clears the actor's counter and adds the actor to the active list; frees it if its flag is set. */ void activateActorEntry(void *actor) {
+/* Same as activateActorEntry but sets the attached block's mode to 0x2013; resets the actor's counter, adds it to the active list, and frees it if its flag is set. */ void activateActorEntry(void *actor) {
     void *attachedBlock;
 
-    attachedBlock = (((Rec_func_801D0AD4_arg0 *) actor)->m38);
+    attachedBlock = (((Rec_func_801F9F80_arg0 *) actor)->m38);
     if (attachedBlock != NULL) {
-        (((Rec_func_801D0AD4_temp_a0 *) attachedBlock)->mC) = 0x2012;
-        (((Rec_func_801D0AD4_temp_a0 *) attachedBlock)->mB4) = 1;
-        (((Rec_func_801D0AD4_temp_a0 *) attachedBlock)->m10) = (s32) cameraState;
+        (((Rec_func_801F9F80_temp_a0 *) attachedBlock)->mC) = 8210;
+        (((Rec_func_801F9F80_temp_a0 *) attachedBlock)->mB4) = 1;
+        (((Rec_func_801F9F80_temp_a0 *) attachedBlock)->m10) = (s32) D_8008A780;
     }
-    (((Rec_func_801D0AD4_arg0 *) actor)->m4A) = 0;
+    (((Rec_func_801F9F80_arg0 *) actor)->m4A) = 0;
     func_8000B3E8(&D_8009ED00, actor);
-    if ((((Rec_func_801D0AD4_arg0 *) actor)->m44) != 0) {
+    if ((((Rec_func_801F9F80_arg0 *) actor)->m44) != 0) {
         func_8000AD60(actor);
     }
 }
-
-

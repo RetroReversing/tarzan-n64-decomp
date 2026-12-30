@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 clearResourceEntry();
 s32 heapFreeBlock();
 s32 releaseQuadBlockEntry();
@@ -40,4 +40,3 @@ extern s32 *D_8008A7B0;
         *(s32 *)(slot + 0xC) = -1;
     }
 }
-

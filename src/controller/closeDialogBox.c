@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern s32 playDialogClip();
 extern s32 resetRenderBuffers();
 extern s32 initSoundEmitterPool();
@@ -24,7 +24,7 @@ extern s32 startupConfigVariant;
 extern s32 D_800DD1F0;
 extern u16 D_800DD22C;
 extern u16 dialHoldFlags;
-extern s8 D_800DD253;
+extern s8 bonusTickCounter;
 
 /* Closes the dialog box when its hold flag is set, resets the box, and plays the voice clip for a pressed button combo if no dialog is busy. */ void closeDialogBox(void) {
     char *boxConfig;
@@ -44,7 +44,7 @@ extern s8 D_800DD253;
         unloadCurrentAnimBlockWrapper();
         resetRenderBuffers(D_8005A154, (char *)groupFirstSlot + 0x100);
         if (D_800DD1F0 == 0) {
-            dialogEntry = (D_800DD253 * 0x3C) + D_80049A74;
+            dialogEntry = (bonusTickCounter * 0x3C) + D_80049A74;
             if ((D_800DD22C & 0x8001) == 0x8001) {
                 playDialogClip(*(s32 *)(dialogEntry + 0x28), 0x5A, 0, 0xFFFF);
                 goto block_8;

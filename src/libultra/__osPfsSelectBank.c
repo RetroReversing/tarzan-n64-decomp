@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to __osPfsSelectBank in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80045370 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80079EC0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -25,4 +25,3 @@ int __osContRamWrite(int a, int b, int c, char *d, int e);
         pakState[0x65] = bank;
     }
 }
-

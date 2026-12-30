@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -42,4 +42,3 @@ extern s32 func_80238548;
     M2C_FIELD(playerMeter, s32 *, 0x20) = 0xC8;
     M2C_FIELD(playerMeter, s32 *, 0x10) = 0;
 }
-

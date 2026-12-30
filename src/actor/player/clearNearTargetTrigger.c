@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_122398.h"
+
+/* identical to resetSparkEffect (matched), with its names changed by decompdecomp */
 /* identical to func_801138E4_packed_overlay_EE2870 in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008748 in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800042E4 in NFL BLITZ (local match library) (matched), with its names changed by decompdecomp */
@@ -21,11 +22,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK D_80240058();                            /* extern */
+M2C_UNK func_80208EA8();                            /* extern */
 extern s32 nearTargetTriggered;
 
-/* Clears the near-target trigger flag, then calls the routine that follows it. */ void clearNearTargetTrigger(void) {
+/* Resets the spray id counter to 0, then restarts the spark effect state. */ void clearNearTargetTrigger(void) {
     nearTargetTriggered = 0;
-    D_80240058();
+    func_80208EA8();
 }
-

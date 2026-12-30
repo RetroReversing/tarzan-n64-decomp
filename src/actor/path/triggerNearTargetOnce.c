@@ -1,24 +1,40 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-void func_8000AD60(void *);
-s32 func_8000E880(void *);
-void func_80001530(s32, s32, s32);
-s32 func_801607C0(void *, s32, s32, s32);
+#include "common_code_80202EB0_125908.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 freeActor(void *); /* matched callee */
+s32 isActorOutOfBounds(void *); /* matched callee */
+void * playSfxAt(s32, void **, void *); /* matched callee */
+s32 func_801607C0_code_8015C000(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern s32 nearTargetTriggered;
-typedef struct { char pad0[0xC]; s16 mC; } Sub;
-typedef struct { char pad0[0x38]; Sub *m38; char pad3C[0xC]; s16 m48; } Obj;
 
-/* When the actor first comes near the target, sets nearTargetTriggered, plays the sound effect, and sets the sub-state; frees the actor once it is out of bounds. */ void triggerNearTargetOnce(Obj *arg0) {
-    Sub *sub = arg0->m38;
+void triggerNearTargetOnce(void *arg0) {
+    void *temp_s1;
 
-    if (sub != 0 && nearTargetTriggered == 0 && func_801607C0(sub, 0xF0, 0, 0) != 0) {
+    temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if ((temp_s1 != NULL) && (nearTargetTriggered == 0) && (func_801607C0_code_8015C000(temp_s1, 0xF0, 0, 0) != 0)) {
         nearTargetTriggered = 1;
-        func_80001530(0x184, 0, 0);
-        arg0->m48 = nearTargetTriggered;
-        sub->mC = 0x2010;
+        playSfxAt(0x184, NULL, NULL);
+        M2C_FIELD(arg0, s16 *, 0x48) = (s16) nearTargetTriggered;
+        M2C_FIELD(temp_s1, s16 *, 0xC) = 0x2010;
     }
-    if (func_8000E880(arg0) != 0) {
-        func_8000AD60(arg0);
+    if (isActorOutOfBounds(arg0) != 0) {
+        freeActor(arg0);
     }
 }
-

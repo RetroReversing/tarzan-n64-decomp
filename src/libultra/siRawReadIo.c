@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80047B10 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003B940 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A4970 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */

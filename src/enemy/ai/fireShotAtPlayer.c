@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E4340.h"
+
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char p[0xC]; s16 objType; char p1[2]; s32 dataPtr; Vec3 pos; char p2[0x86]; s16 mA6; } ShotObject;
 typedef struct { char p[0x38]; ShotObject *object; } Shooter;
@@ -11,8 +11,8 @@ extern SinCos angleCosTable[];
 extern s32 assetBlockBase;
 void *func_8000B464(void *, s32, s32);
 /* Fires a shot from the shooter's object toward the player, leading the shot by the player's facing angle. */
-void fireShotAtPlayer(Shooter *shooter) {
-    Projectile *shot;
+/* Fires a shot from the shooter's object toward the player, leading the shot by the player's facing angle. */ void fireShotAtPlayer(Shooter *shooter) {
+    Projectile *projectile;
     PlayerNode *player;
     s32 facingAngle, cosFacing, sinFacing;
     s32 playerX, playerY, playerZ;
@@ -21,8 +21,8 @@ void fireShotAtPlayer(Shooter *shooter) {
     s32 leadX, leadZ;
     int pad[2];
     shooter->object->mA6 = 0;
-    shot = func_8000B464(shooter, 0x1E8, 0x10000000);
-    if (shot != NULL) {
+    projectile = func_8000B464(shooter, 0x1E8, 0x10000000);
+    if (projectile != NULL) {
         player = playerNode;
         facingAngle = player->facing & 0xFFF;
         cosFacing = angleCosTable[facingAngle].cos;
@@ -35,22 +35,21 @@ void fireShotAtPlayer(Shooter *shooter) {
         playerX = player->pos.x;
         playerY = player->pos.y;
         playerZ = player->pos.z;
-        shot->framesToTravel = 0x20;
-        scaleStep = 0x100 / shot->framesToTravel;
+        projectile->framesToTravel = 0x20;
+        scaleStep = 0x100 / projectile->framesToTravel;
         leadX = (cosFacing * 137) >> 8;
-        velX = (objX - playerX + leadX) / shot->framesToTravel;
+        velX = (objX - playerX + leadX) / projectile->framesToTravel;
         leadZ = (sinFacing * 137) >> 8;
-        velZ = (objZ - playerZ + leadZ) / shot->framesToTravel;
-        velY = (objY - playerY) / shot->framesToTravel;
-        shot->m1C = 0;
-        shot->m2C = 0;
-        shot->m20 = scaleStep;
-        shot->velX = velX;
-        shot->velZ = velZ;
-        shot->velY = velY;
-        shot->m30 = shooter->object->pos.y + 0x40;
-        shot->state = 7;
-        shot->pos = shooter->object->pos;
+        velZ = (objZ - playerZ + leadZ) / projectile->framesToTravel;
+        velY = (objY - playerY) / projectile->framesToTravel;
+        projectile->m1C = 0;
+        projectile->m2C = 0;
+        projectile->m20 = scaleStep;
+        projectile->velX = velX;
+        projectile->velZ = velZ;
+        projectile->velY = velY;
+        projectile->m30 = shooter->object->pos.y + 0x40;
+        projectile->state = 7;
+        projectile->pos = shooter->object->pos;
     }
 }
-

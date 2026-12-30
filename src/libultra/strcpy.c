@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800A2570 in EARTHWORM JIM 3D (matched), with its names changed by decompdecomp */
 /* identical to func_80071100 in NITRO64 (matched), with its names changed by decompdecomp */
 /* identical to func_8003D0F0 in Waialae Country Club (matched), with its names changed by decompdecomp */
@@ -73,4 +73,3 @@
         }
     }
 }
-

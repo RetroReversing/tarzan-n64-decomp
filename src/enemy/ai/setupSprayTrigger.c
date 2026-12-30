@@ -4,7 +4,7 @@ u32 Rand_Range(u32);
 void *findComponentByTag(void *owner, s32 tag);
 void setSequenceIndex(void *, s32);
 void updateMirroredComponent(void *, s32);
-void func_802428CC_code_80240008(void *);
+void initSpawnedItemActorCopy2(void *);
 void triggerSprayIfPlayerNear(void *, void *);
 
 /* Resets an enemy's spray attack: sets the spray trigger callback and timers, picks a random cooldown, maps the trigger's type to a spray state, and starts the sequence component if present. */ void setupSprayTrigger(void *enemy) {
@@ -12,7 +12,7 @@ void triggerSprayIfPlayerNear(void *, void *);
     void *sprayTrigger;
     void *sequenceComponent;
 
-    func_802428CC_code_80240008(enemy);
+    initSpawnedItemActorCopy2(enemy);
     updateMirroredComponent(enemy, 0);
     sprayState = *(void **)((char *)enemy + 0x38);
     if (sprayState == NULL) {

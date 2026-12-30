@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 buttonsHeld;
-extern char D_80086670[];
+extern char cameraAngles[];
 extern u16 toggleButtonMask;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
@@ -22,28 +22,28 @@ s32 updatePlayerTargetInput(void) {
         if (targetMode == 1) {
             buttons = buttonsHeld;
             if (buttons & 0x100) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0xC00;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0xC00;
             }
             if (buttons & 0x200) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0x400;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0x400;
             }
             if (buttons & 0x800) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0x800;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0x800;
             }
             if (buttons & 0x400) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32);
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32);
             }
             if ((buttons & 0xA00) == 0xA00) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0x600;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0x600;
             }
             if ((buttons & 0x900) == 0x900) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0xA00;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0xA00;
             }
             if ((buttons & 0x600) == 0x600) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0x200;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0x200;
             }
             if ((buttons & 0x500) == 0x500) {
-                playerTargetHeading = -*(u16 *)(D_80086670 + 0x32) + 0xE00;
+                playerTargetHeading = -*(u16 *)(cameraAngles + 0x32) + 0xE00;
             }
             return 0;
         }

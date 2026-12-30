@@ -1,5 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EC980.h"
+
+/* identical to initEnemyDelays (matched), with its names changed by decompdecomp */
+/* identical to initSpawnedEnemyComponent (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,32 +19,31 @@ typedef s32 M2C_UNK32;
 M2C_UNK attachToOwner(void *);                      /* extern */
 extern s32 assetBlockBase;
 
-/* Sets up the child sub-object at +0x38: points it at the asset block, attaches it, and copies two extents from the parent's record, using 0x3C for each when the parent has none. */
-void initSubObjectLayout(void *object) {
-    void *child;
-    void *parent;
-    void *parentRecord;
+/* Sets up an enemy's component and copies its two delay values from the spawn record's params (0x3C frames when zero). The component's 0x8000 flag is cleared. */
+void initSubObjectLayout(void *enemy) {
+    void *component;
+    void *record;
+    void *params;
 
-    child = M2C_FIELD(object, void **, 0x38);
-    if (child != NULL) {
-        M2C_FIELD(child, s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
-        attachToOwner(child);
-        M2C_FIELD(child, u16 *, 0xE) = (u16) (M2C_FIELD(child, u16 *, 0xE) & 0x7FFF);
-        parent = M2C_FIELD(object, void **, 0x34);
-        M2C_FIELD(object, s32 *, 0x4C) = 0;
-        if (parent != NULL) {
-            parentRecord = M2C_FIELD(parent, void **, 0x10);
-            if (parentRecord != NULL) {
-                M2C_FIELD(object, u16 *, 0x4A) = (u16) M2C_FIELD(parentRecord, s32 *, 0xC);
-                M2C_FIELD(object, s32 *, 0x50) = (s32) M2C_FIELD(parentRecord, s32 *, 0x10);
+    component = M2C_FIELD(enemy, void **, 0x38);
+    if (component != NULL) {
+        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);
+        attachToOwner(component);
+        M2C_FIELD(component, u16 *, 0xE) = (u16) (M2C_FIELD(component, u16 *, 0xE) & 0x7FFF);
+        record = M2C_FIELD(enemy, void **, 0x34);
+        M2C_FIELD(enemy, s32 *, 0x4C) = 0;
+        if (record != NULL) {
+            params = M2C_FIELD(record, void **, 0x10);
+            if (params != NULL) {
+                M2C_FIELD(enemy, u16 *, 0x4A) = (u16) M2C_FIELD(params, s32 *, 0xC);
+                M2C_FIELD(enemy, s32 *, 0x50) = (s32) M2C_FIELD(params, s32 *, 0x10);
             }
         }
-        if (M2C_FIELD(object, u16 *, 0x4A) == 0) {
-            M2C_FIELD(object, u16 *, 0x4A) = 0x3CU;
+        if (M2C_FIELD(enemy, u16 *, 0x4A) == 0) {
+            M2C_FIELD(enemy, u16 *, 0x4A) = 0x3CU;
         }
-        if (M2C_FIELD(object, s32 *, 0x50) == 0) {
-            M2C_FIELD(object, s32 *, 0x50) = 0x3C;
+        if (M2C_FIELD(enemy, s32 *, 0x50) == 0) {
+            M2C_FIELD(enemy, s32 *, 0x50) = 0x3C;
         }
     }
 }
-

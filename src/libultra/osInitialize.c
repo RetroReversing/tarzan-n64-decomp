@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osInitialize in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { u32 words[4]; } ExceptionPreamble;
 #define MMIO32(address) (*(volatile u32 *)(address))
@@ -86,4 +86,3 @@ extern u8 D_800A622C, D_800A622D, D_800A622E, D_800A622F, D_800A6230;
     MMIO32(0xA4500010) = 0x3FFF;
     MMIO32(0xA4500014) = 0xF;
 }
-

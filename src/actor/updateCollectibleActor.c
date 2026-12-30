@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -11,7 +11,7 @@ void stepActorTrack(void *);
 s32 canPlayerCollect(void *);
 s32 isActorNearTarget(void *, u16, s16, M2C_UNK);
 s32 updateBouncingActor(void *);
-extern u16 D_800DD230;
+extern u16 bonusCount;
 extern s32 score[];
 extern u16 collectSpeedTable[];
 extern M2C_UNK collectSpriteTemplate;
@@ -32,7 +32,7 @@ void updateCollectibleActor(void *actor) {
             if ((isActorNearTarget(body, pickupRange, M2C_FIELD(playerNode, s16 *, 0x142), 0) != 0) && (canPlayerCollect(actor) != 0)) {
                 score[0]++;
                 if (M2C_FIELD(actor, s32 *, 0x28) & 8) {
-                    D_800DD230++;
+                    bonusCount++;
                 }
                 if (hudTimer < 0x50) {
                     hudTimer = 0x50;
@@ -57,4 +57,3 @@ void updateCollectibleActor(void *actor) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FD168.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -9,31 +9,33 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK freeActor(void *);                      /* extern */
-M2C_UNK freeActorWithLinkedFlag(void *);                      /* extern */
-s32 isActorOutOfBounds(void *);                          /* extern */
-M2C_UNK stepActorTrack();                            /* extern */
+s32 freeActor(void *); /* matched callee */
+void freeActorWithLinkedFlag(void *); /* matched callee */
+s32 isActorOutOfBounds(void *); /* matched callee */
+s16 stepActorTrack(void *); /* matched callee */
+void updateTimedActor(void *arg0) {
+    void *temp_s0;
 
-/* Per-frame actor update: steps its track, advances the body timer in state 2, frees the actor when the timer ends or it leaves the level bounds. */ void updateTimedActor(void *actor) {
-    void *body;
-
-    body = M2C_FIELD(actor, void **, 0x38);
-    if (body != NULL) {
-        stepActorTrack();
-        if (M2C_FIELD(actor, u16 *, 0x48) == 2) {
-            M2C_FIELD(body, s32 *, 0x18) = (s32) (M2C_FIELD(body, s32 *, 0x18) + 0x90);
+    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if (temp_s0 != NULL) {
+        stepActorTrack(arg0);
+        if (M2C_FIELD(arg0, u16 *, 0x48) == 2) {
+            M2C_FIELD(temp_s0, s32 *, 0x18) = (s32) (M2C_FIELD(temp_s0, s32 *, 0x18) + 0x90);
         }
-        if (M2C_FIELD(body, s32 *, 0x18) >= 0x801) {
-            freeActorWithLinkedFlag(actor);
+        if (M2C_FIELD(temp_s0, s32 *, 0x18) >= 0x801) {
+            freeActorWithLinkedFlag(arg0);
         }
     }
-    if (isActorOutOfBounds(actor) != 0) {
-        freeActor(actor);
+    if (isActorOutOfBounds(arg0) != 0) {
+        freeActor(arg0);
     }
 }
-

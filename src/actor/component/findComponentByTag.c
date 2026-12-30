@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Walks the owner's component list (head at +8, next at +8 of each node) and returns the first component whose flags share a bit with the mask and whose low byte matches the tag (any tag if zero), or NULL. */ void *findComponentByTag(void *owner, s32 flagsAndTag) {
     void *comp;
     s32 tag;
@@ -19,4 +19,3 @@
     }
     return NULL;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 extern s32 frameCounter;
 extern s32 viewSetupFrame;
@@ -83,4 +83,3 @@ typedef struct {
         frameCounter += 1;
     }
 }
-

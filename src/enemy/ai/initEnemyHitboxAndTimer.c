@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_1214CC.h"
+
+/* identical to setEnemyHitboxStateOverlay (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -19,13 +20,13 @@ extern f32 m2c_fbits;
 
 u32 Rand_Range(u32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
-M2C_UNK func_802446C0();                            /* extern */
+M2C_UNK initSpawnedItemActorCopy10();                            /* extern */
 
-/* Sets up an enemy's hitbox size and flags, and picks a random timer for the enemy. */ void initEnemyHitboxAndTimer(void *enemy) {
+/* Resizes the enemy's hitbox component, starts a 100-349 frame timer and adjusts the box for the enemy's flags and parent type. */ void initEnemyHitboxAndTimer(void *enemy) {
     void *parent;
     void *hitbox;
 
-    func_802446C0();
+    initSpawnedItemActorCopy10();
     hitbox = findComponentByTag(enemy, 0x10000000);
     if (hitbox != NULL) {
         M2C_FIELD(hitbox, s16 *, 0x10) = 0x28;

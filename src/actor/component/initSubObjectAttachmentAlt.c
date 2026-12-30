@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DCAE0.h"
+
+/* identical to attachChildWithTimers (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,31 +19,31 @@ extern f32 m2c_fbits;
 #endif
 
 void attachToOwner(void *); /* matched callee */
-
-/* Same as initSubObjectAttachment, but the template is read before the child check and the
- * extent at +0x4A is stored as 16 bits. Missing extents default to 0x3C. */
-void initSubObjectAttachmentAlt(void *actor) {
-    s32 extentA;
-    s32 extentB;
+/**
+ * Child attach plus timer setup from parent timing data.
+ */
+void initSubObjectAttachmentAlt(void *owner) {
+    s32 timer;
+    s32 duration;
     void *child;
-    void *templateData;
+    void *parentTiming;
 
-    child = M2C_FIELD(actor, M2C_UNK **, 0x38);
-    templateData = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x34), M2C_UNK **, 0x10);
+    child = M2C_FIELD(owner, M2C_UNK **, 0x38);
+    parentTiming = M2C_FIELD(M2C_FIELD(owner, M2C_UNK **, 0x34), M2C_UNK **, 0x10);
     if (child != NULL) {
         M2C_FIELD(child, s32 *, 0x10) = (s32) (*(s32 *)0x800E18A4 + 0xCA8);
         attachToOwner(child);
         M2C_FIELD(child, u16 *, 0xE) = (u16) (M2C_FIELD(child, u16 *, 0xE) & 0x7FFF);
-        M2C_FIELD(actor, s32 *, 0x4C) = 0;
-        extentA = M2C_FIELD(templateData, s32 *, 0xC);
-        M2C_FIELD(actor, s16 *, 0x4A) = (s16) extentA;
-        if (!(extentA & 0xFFFF)) {
-            M2C_FIELD(actor, s16 *, 0x4A) = 0x3C;
+        M2C_FIELD(owner, s32 *, 0x4C) = 0;
+        timer = M2C_FIELD(parentTiming, s32 *, 0xC);
+        M2C_FIELD(owner, s16 *, 0x4A) = (s16) timer;
+        if (!(timer & 0xFFFF)) {
+            M2C_FIELD(owner, s16 *, 0x4A) = 0x3C;
         }
-        extentB = M2C_FIELD(templateData, s32 *, 0x10);
-        M2C_FIELD(actor, s32 *, 0x50) = extentB;
-        if (extentB == 0) {
-            M2C_FIELD(actor, s32 *, 0x50) = 0x3C;
+        duration = M2C_FIELD(parentTiming, s32 *, 0x10);
+        M2C_FIELD(owner, s32 *, 0x50) = duration;
+        if (duration == 0) {
+            M2C_FIELD(owner, s32 *, 0x50) = 0x3C;
         }
     }
 }

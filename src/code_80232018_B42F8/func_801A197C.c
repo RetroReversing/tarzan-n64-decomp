@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* fitted from the matched look-alike resetPlayerTagState (97% similar) by autopilot */
 void tryPlayerHurtFlash(void);
 void *findComponentByTag(void *, s32);
@@ -97,4 +97,3 @@ extern void *playerTaggedActor;
     *(s32 *)(meterState + 0x20) = 0;
     *(s32 *)(meterState + 0x24) = 0;
 }
-

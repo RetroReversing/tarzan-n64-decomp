@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Copies a width x height block of 5-5-5 pixels from src to dst, swapping the red and blue
  * fields and flipping the rows vertically. dims[2] is the width and dims[3] the height. */
 void flipImageSwapRb(u16 *src, u16 *dst, s16 *dims) {

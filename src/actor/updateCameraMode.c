@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -25,7 +25,7 @@ typedef struct {
 
 extern u8 arcTanTable[];
 extern Vec3i camTargetPosX[];
-extern s32 D_80086670;
+extern s32 cameraAngles;
 extern GlobalPtr cameraFollowList;
 extern u8 D_80173D30[];
 extern u16 targetButtonMask;
@@ -116,7 +116,7 @@ void updateCameraMode(s32 playerIdx) {
         func_80240E68();
         break;
     case 5:
-        D_80086670 = 0x140;
+        cameraAngles = 0x140;
         break;
     case 17:
         func_80240610();
@@ -129,4 +129,3 @@ void updateCameraMode(s32 playerIdx) {
         break;
     }
 }
-

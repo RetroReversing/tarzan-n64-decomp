@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 extern void *func_8000B464(void *, s32, s32);
 extern s32 func_8000E9FC(void *, char *);
 extern void func_8000EBA4(s32, s32);
@@ -31,4 +31,3 @@ void initSequenceActor(void *actor) {
         }
     }
 }
-

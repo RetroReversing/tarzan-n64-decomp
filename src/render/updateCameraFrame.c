@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef s32 M2C_UNK;
 
 typedef struct {
@@ -30,7 +30,7 @@ extern void *activeViewDesc;
 extern s8 camTargetPosX[];
 extern s32 D_80086668;
 extern s32 D_8008666C;
-extern s32 D_80086670;
+extern s32 cameraAngles;
 extern Vec3i D_800866CC;
 extern s32 D_80086700;
 extern void *cameraViewportPtr;
@@ -62,7 +62,7 @@ extern E20Struct lastActorPosX;
         D_8005B4AC = stateWord0;
         D_8005B4D3 = 0;
         setScreenPos(D_80086668, D_8008666C);
-        setScreenDepth(D_80086670);
+        setScreenDepth(cameraAngles);
         blendSourcePtr = camData + 0xB4;
         blendWeight = 0x1000 - D_80086700;
         updateObjectTransform((M2C_UNK *)camData);
@@ -94,4 +94,3 @@ extern E20Struct lastActorPosX;
         *(s8 *)(*(s8 **)((s8 *)activeViewDesc + 0x1C) + 0x5A) = 0;
     }
 }
-

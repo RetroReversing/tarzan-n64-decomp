@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 updateMovingObject();
 struct Trig { s16 a; s16 b; };
 extern struct Trig angleCosTable[];
@@ -24,4 +24,3 @@ extern struct Trig angleCosTable[];
         *(s32 *)((s8 *)actor + 0x44) = (s32)((*(s16 *)((s8 *)bounce + 0x1A) * trig->a) >> 0xC);
     }
 }
-

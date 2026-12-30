@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102E80.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -63,4 +63,3 @@ s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
         freeActor(arg0);
     }
 }
-

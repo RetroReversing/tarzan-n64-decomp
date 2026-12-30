@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to mixAudioBuffer in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80237BEC in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to mixAudioBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -79,4 +79,3 @@ void updateAudioVoice(u8 *, s32, s32);
         *(u16 *)((*audioFrameIdx * 0xA10) + audioFrameBase) = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct Sub {
     /* 0x00 */ s32 pad0[3];
     /* 0x0C */ s32 fC;
@@ -41,4 +41,3 @@ s32 stepTrackCursor(Obj *, s32, s32);
     }
     return stepTrackCursor(track, arg1, arg2);
 }
-

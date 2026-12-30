@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11F934.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,26 +18,27 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8000B464(s32, s32, s32);
-extern s32 D_800E18A4;
-void func_80169EA8(void *); /* matched callee */
-/* Spawns a 0x70-byte child, points the actor's component at the asset block, and sets the child's offset from the ground probe. */ void spawnGroundedChild(s32 actor) {
-    void *child;
-    void *component;
+void * spawnComponent(void *, s32, s32); /* matched callee */
+M2C_UNK func_80169EA8_code_8015C000(void *);        /* extern */
+extern s32 assetBlockBase;
 
-    child = func_8000B464(actor, 0x70, 0x10000000);
-    if (child != NULL) {
-        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (D_800E18A4 + 0x57C);
-        M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200F;
-        M2C_FIELD(child, s32 *, 0x1C) = 3;
-        M2C_FIELD(child, s32 *, 0x3C) = 1;
-        M2C_FIELD(child, s32 *, 0xC) = 0;
-        M2C_FIELD(child, s32 *, 0x50) = 0;
-        M2C_FIELD(child, s32 *, 0x54) = 0;
-        M2C_FIELD(child, s32 *, 0x20) = 0;
-        M2C_FIELD(child, s32 *, 0x28) = -0x18;
-        func_80169EA8(M2C_FIELD(actor, M2C_UNK **, 0x38));
-        component = M2C_FIELD(actor, M2C_UNK **, 0x38);
-        M2C_FIELD(child, s32 *, 0x34) = (s32) ((M2C_FIELD(component, s32 *, 0x18) - M2C_FIELD(component, s32 *, 0x58)) - 0x40);
+void spawnGroundedChild(void *arg0) {
+    void *temp_v0;
+    void *temp_v1;
+
+    temp_v0 = spawnComponent(arg0, 0x70, 0x10000000);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x57C);
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 0x200F;
+        M2C_FIELD(temp_v0, s32 *, 0x1C) = 3;
+        M2C_FIELD(temp_v0, s32 *, 0x3C) = 1;
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x50) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x54) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x20) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x28) = -0x18;
+        func_80169EA8_code_8015C000(M2C_FIELD(arg0, M2C_UNK **, 0x38));
+        temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+        M2C_FIELD(temp_v0, s32 *, 0x34) = (s32) ((M2C_FIELD(temp_v1, s32 *, 0x18) - M2C_FIELD(temp_v1, s32 *, 0x58)) - 0x40);
     }
 }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad00[0xE];
     s16 f0E;
@@ -107,4 +107,3 @@ void initHudTallyState(void);
 
     initHudState();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ M2C_UNK freeObjectSlot(s32, s32);                    /* extern */
 /* Frees the object slot named by a resource entry (slot table at +0, slot index at +8). */ void releaseResourceEntry(void *entry) {
     freeObjectSlot(M2C_FIELD(entry, s32 *, 0), M2C_FIELD(entry, s32 *, 8));
 }
-

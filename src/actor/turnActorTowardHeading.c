@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 angleDelta(s32, s32);
 extern s32 actorTargetHeading;
 typedef struct { s32 a; s32 b; s32 c; } Tri3;
@@ -62,4 +62,3 @@ typedef struct {
         actorTargetHeading = -(((Rec_func_80007C2C_arg1 *) owner)->mA2) + 0x800;
     }
 }
-

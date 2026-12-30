@@ -1,0 +1,12 @@
+name: TARZAN
+platform: n64
+versions:
+- name: original
+  fullname: TARZAN
+  sha1: 44c63a89e1e8f9eeee0aa4b45442822feb3cc579
+  paths:
+    target: baserom.z64
+    build_dir: build
+    asm: asm
+    nonmatchings: asm/nonmatchings
+    compiled_target: build/game.z64

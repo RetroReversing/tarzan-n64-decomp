@@ -1,5 +1,8 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_103EC4.h"
+
+/* identical to removeActorIfOutOfBounds (matched), with its names changed by decompdecomp */
+/* identical to func_80090848 in ARMYMENAIRCOMBAT (local match library) (matched), with its names changed by decompdecomp */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,10 +19,8 @@ typedef s32 M2C_UNK32;
 s32 isActorOutOfBounds();                                /* extern */
 M2C_UNK freeActor(s32);                         /* extern */
 
-/* Frees the actor when it is out of bounds. */
-void freeActorWhenOutOfBounds(s32 actor) {
+/* Frees the actor if it has moved outside the play area. */ void freeActorWhenOutOfBounds(s32 actor) {
     if (isActorOutOfBounds() != 0) {
         freeActor(actor);
     }
 }
-

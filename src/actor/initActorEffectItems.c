@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0EB878.h"
+
 void *resolveEntryList(void *);
 void func_8000B3E8(void *, void *);
 void *func_8000B9E8(void *, s32);

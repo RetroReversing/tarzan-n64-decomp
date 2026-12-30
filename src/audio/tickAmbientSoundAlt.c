@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 /* identical to tickCameraFrame (matched), with its names changed by decompdecomp */
 /* identical to updateProbeSceneFrame (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
@@ -21,4 +21,3 @@ M2C_UNK updateAmbientSound();                            /* extern */
 /* Second copy of tickAmbientSound (identical code at 0x801B112C); forwards to updateAmbientSound. */ /* Second copy of tickAmbientSound, used by the overlay at 0x80240000; forwards to updateAmbientSound. */ void tickAmbientSoundAlt(void) {
     updateAmbientSound();
 }
-

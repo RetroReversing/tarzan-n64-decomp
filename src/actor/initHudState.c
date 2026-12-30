@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 w[4];
 } Sub16;
@@ -105,4 +105,3 @@ extern MenuList D_801920A0;
     D_80191A64[0].unk10 = assetBlockBase + 0x57C;
     D_80191A64[1].unk10 = assetBlockBase + 0x6C;
 }
-

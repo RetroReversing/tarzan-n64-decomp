@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s16 sin;
     s16 cos;
@@ -152,5 +152,3 @@ extern s32 (*D_8024EB38)(s32);
         func_8000AD60(arg0);
     }
 }
-
-

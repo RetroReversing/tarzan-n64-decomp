@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     s16 cos;
     s16 sin;
@@ -24,7 +24,7 @@ typedef struct {
     s32 m28;
     s32 m2C;
 } Global80086670;
-extern Global80086670 D_80086670;
+extern Global80086670 cameraAngles;
 
 typedef struct {
     char pad0[0xC];
@@ -107,8 +107,8 @@ typedef struct {
             break;
         case 1:
             coin->data->mE &= 0x7FFF;
-            D_80086670.m28 = 0x10;
-            D_80086670.m2C = 0x14;
+            cameraAngles.m28 = 0x10;
+            cameraAngles.m2C = 0x14;
             startPadRumble(0, 2, 0xF);
             coinsCollected += 1;
             spawnActor(coin->data->x, coin->data->y + 0x4B0, coin->data->z, 0x177, 0x11);
@@ -152,4 +152,3 @@ typedef struct {
         freeActor(coin);
     }
 }
-

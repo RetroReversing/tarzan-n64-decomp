@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,4 +26,3 @@ void startPlayerHitFeedback(void) {
     recordHitScore(0, 6);
     startPadRumble(0, 2, 0x10);
 }
-

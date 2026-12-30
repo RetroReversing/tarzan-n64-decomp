@@ -1,40 +1,59 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-typedef struct {
-    u8 pad0[0x10];
-    s32 assetPtr;
-    u8 pad14[0x92];
-    s16 flagA6;
-} ActorComponentRecord;
+#include "common_code_801E38B8_102F6C.h"
 
-typedef struct {
-    u8 pad0[0x38];
-    ActorComponentRecord *componentRecord;
-    u8 pad3C[0x8];
-    u16 freeWhenDone;
-    u8 pad46[0xA];
-    s32 unk50;
-} ActorComponentObj;
-
-s32 freeActor(void *);
-void attachToOwner(void *);
-void *initTaggedComponent(s32, void *);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct Obj {
+    s32 flags;
+    u8 pad04[8];
+    struct Obj *next;
+    struct Obj *prev;
+    u8 pad14[6];
+    u16 stateFlags;
+    u8 pad1C[0xC];
+    s32 callbackFlags;
+    void (*onFree)(struct Obj *);
+    u8 pad30[4];
+    struct Obj *parent;
+    struct Obj *childList;
+    u8 pad3C[6];
+    u16 statusFlags;
+} Obj;
+typedef struct Node {
+    u8 pad0[0x34];
+    struct Node *next;
+    u8 pad38[0x28];
+    struct Node *link;
+    s32 pendingA;
+    s32 pendingB;
+} Node;
 extern s32 assetBlockBase;
-extern s32 func_80247084_code_80240000_112060;
+void attachToOwner(void *node);
+s32 freeActor(Obj *arg0);
+void * initTaggedComponent(s32 owner, void *desc);
+extern s32 setupEffectActor;
 
-/* Attaches an asset-backed component to the actor and initialises it, then frees the actor if freeWhenDone is set. */
-void attachAssetComponent(ActorComponentObj *actor) {
-    ActorComponentRecord *component;
+typedef struct {
+    char pad0[0xA6];
+    s16 mA6;
+} Rec_attachAssetComponent_temp_a0;
+typedef struct {
+    char pad0[0x44];
+    u16 m44;
+    char pad46[0xA];
+    s32 m50;
+} Rec_attachAssetComponent_arg0;
 
-    component = actor->componentRecord;
-    if (component != NULL) {
-        component->flagA6 = 1;
-        component->assetPtr = assetBlockBase + 0x5E8;
-        attachToOwner(component);
-        initTaggedComponent((s32)actor, (u8 *)&func_80247084_code_80240000_112060 + 0x114);
-        actor->unk50 = 0;
+void attachAssetComponent(Obj *arg0) {
+    Obj *temp_a0;
+
+    temp_a0 = arg0->childList;
+    if (temp_a0 != NULL) {
+        (((Rec_attachAssetComponent_temp_a0 *) temp_a0)->mA6) = 1;
+        temp_a0->prev = assetBlockBase + 0x5E8;
+        attachToOwner(temp_a0);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&setupEffectActor) + 0x50);
+        (((Rec_attachAssetComponent_arg0 *) arg0)->m50) = 0;
     }
-    if (actor->freeWhenDone != 0) {
-        freeActor(actor);
+    if ((((Rec_attachAssetComponent_arg0 *) arg0)->m44) != 0) {
+        freeActor(arg0);
     }
 }

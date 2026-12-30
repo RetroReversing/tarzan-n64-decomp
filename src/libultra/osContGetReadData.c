@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80008918 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetReadData in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003FCF8 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -34,4 +34,3 @@ void osContGetReadData(OSContPad *pad) {
         pad->stick_y = readEntry.stick_y;
     }
 }
-

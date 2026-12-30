@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 angleDelta(s32, s32);
 void updateMovingObject(s32, s32, void *);
 /* Moves the linked sub-object at object+0x38 and eases its two angles toward targets derived from the object's own angle, mirrored when the linked flag is set. */ void updateLinkedObjectMotion(char *object, s32 speed)
@@ -65,5 +65,3 @@ void updateMovingObject(s32, s32, void *);
     }
   }
 }
-
-

@@ -1,47 +1,88 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-u32 Rand_Range(u32);
-void addToListHead(void **, void *);
-void attachToOwner(void *);
-void *initTaggedComponent(s32, void *);
-extern void *activeActorList;
+#include "common_code_801AC9D8_0CD8DC.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern char activeActorList[];
 extern s32 assetBlockBase;
-extern char func_80246FE0_code_80240000[];
+u32 Rand_Range(u32 range);
+void addToListHead(void **listHead, void *node);
+void attachToOwner(void *node);
+void * initTaggedComponent(s32 owner, void *desc);
+extern s32 initEffectEmitter;
 
-extern char D_80246DC4[];
-/* Sets up a newly spawned actor and its component, copies the owner's flag into the actor, and adds it to the active actor list. */ void initActorWithComponent(void *actor) {
-    s32 kind;
-    s32 randomFlag;
-    void *component;
-    void *ownerActor;
+typedef struct {
+    char pad0[0x28];
+    s32 m28;
+    char pad2C[0x8];
+    void *m34;
+    void *m38;
+    char pad3C[0xC];
+    s16 m48;
+    s16 m4A;
+} Rec_initActorWithComponent_arg0;
+typedef struct {
+    char pad0[0xE];
+    u16 mE;
+    s32 m10;
+    char pad14[0x5C];
+    s32 m70;
+    char pad74[0x32];
+    s16 mA6;
+    char padA8[0x98];
+    s16 m140;
+} Rec_initActorWithComponent_temp_s1;
+typedef struct {
+    char pad0[0x10];
+    void *m10;
+} Rec_initActorWithComponent_temp_v0;
 
-    component = *(void **)((s8 *)actor + 0x38);
-    *(s32 *)((s8 *)actor + 0x28) = *(s32 *)((s8 *)actor + 0x28) | 0x1000;
-    if (component != NULL) {
-        *(s32 *)((s8 *)component + 0x10) = assetBlockBase + 0x654;
-        *(s16 *)((s8 *)component + 0xA6) = 1;
-        *(s16 *)((s8 *)component + 0x140) = 0;
-        attachToOwner(component);
-        initTaggedComponent((s32)actor, D_80246DC4);
-        ownerActor = *(void **)((s8 *)actor + 0x34);
-        *(s16 *)((s8 *)actor + 0x48) = 0;
-        *(s16 *)((s8 *)actor + 0x4A) = 0;
-        if (ownerActor != NULL) {
-            if (*(u16 *)((s8 *)*(void **)((s8 *)ownerActor + 0x10) + 2) & 0x100) {
-                *(s16 *)((s8 *)actor + 0x4A) = 0x80;
+void initActorWithComponent(void *arg0) {
+    s32 temp_v1;
+    s32 var_a0;
+    void *temp_s1;
+    void *temp_v0;
+
+    temp_s1 = (((Rec_initActorWithComponent_arg0 *) arg0)->m38);
+    (((Rec_initActorWithComponent_arg0 *) arg0)->m28) |= 0x1000;
+    if (temp_s1 != NULL) {
+        (((Rec_initActorWithComponent_temp_s1 *) temp_s1)->mA6) = 1;
+        (((Rec_initActorWithComponent_temp_s1 *) temp_s1)->m140) = 0;
+        (((Rec_initActorWithComponent_temp_s1 *) temp_s1)->m10) = (s32) (assetBlockBase + 0x654);
+        attachToOwner(temp_s1);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&initEffectEmitter) + 0x6C);
+        temp_v0 = (((Rec_initActorWithComponent_arg0 *) arg0)->m34);
+        (((Rec_initActorWithComponent_arg0 *) arg0)->m48) = 0;
+        (((Rec_initActorWithComponent_arg0 *) arg0)->m4A) = 0;
+        if (temp_v0 != NULL) {
+            if (M2C_FIELD((((Rec_initActorWithComponent_temp_v0 *) temp_v0)->m10), u16 *, 2) & 0x100) {
+                (((Rec_initActorWithComponent_arg0 *) arg0)->m4A) = 0x80;
             }
-            kind = *(s32 *)((s8 *)*(void **)((s8 *)*(void **)((s8 *)actor + 0x34) + 0x10) + 4);
-            randomFlag = kind & 1;
-            if (kind == 0x63) {
-                randomFlag = Rand_Range(8) & 1;
+            temp_v1 = M2C_FIELD(M2C_FIELD((((Rec_initActorWithComponent_arg0 *) arg0)->m34), s32 **, 0x10), s32 *, 4);
+            var_a0 = temp_v1 & 1;
+            if (temp_v1 == 0x63) {
+                var_a0 = Rand_Range(8U) & 1;
             }
-            if (randomFlag & 0xFF) {
-                *(s32 *)((s8 *)component + 0x70) = 1;
-                *(u16 *)((s8 *)component + 0xE) = *(u16 *)((s8 *)component + 0xE) | 0x200;
+            if (var_a0 & 0xFF) {
+                (((Rec_initActorWithComponent_temp_s1 *) temp_s1)->m70) = 1;
+                (((Rec_initActorWithComponent_temp_s1 *) temp_s1)->mE) |= 0x200;
             }
         }
     }
-    addToListHead(&activeActorList, actor);
+    addToListHead((void **) activeActorList, arg0);
 }
-
-

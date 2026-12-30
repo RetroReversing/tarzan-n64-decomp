@@ -1,122 +1,124 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
-void *func_8000B464(void *, s32, s32);
-void *attachActorDataBlock(void *, s32);
+#include "common_code_801C0380_0E5B3C.h"
+
+void *spawnComponent(void *owner, s32 size, s32 nodeType);
+void *attachActorDataBlock(void *owner, s32 blockFlags);
 extern s32 cameraState;
 extern s32 assetBlockBase;
-typedef struct { char pad0[0xC]; s16 mC; u16 mE; s32 m10, m14, m18, m1C; char pad20[0x4C]; s32 m6C; char pad70[0x36]; s16 mA6; char padA8[0xC]; s32 mB4; } Sub;
-typedef struct { char pad0[0x34]; char *m34; Sub *m38; } Obj;
-typedef struct { s32 m0, m4; } Info;
-typedef struct { s32 m0, m4, m8, mC, m10, m14, m18, m1C, m20, m24, m28, m2C; char pad30[0x10]; s32 m40, m44; char pad48[0x18]; } Part;
-typedef struct { s32 m0, m4, m8, mC, m10; Sub *m14[3]; } W;
 
-/* Spawns the owner's icon group: a parent object plus three child icons, each positioned, given its art id and offsets, and set up with a different sprite per index, using a different set of art ids depending on info->m4. */ void spawnIconGroup(Obj *owner) {
-    Info *info;
-    W *group;
-    Sub *icon;
-    Part *part;
+typedef struct { char pad0[0xC]; s16 spriteId; u16 flags; s32 texture; s32 posX; s32 posY; s32 posZ; char pad20[0x4C]; s32 unk6C; char pad70[0x36]; s16 unkA6; char padA8[0xC]; s32 enabled; } IconActor;
+typedef struct { char pad0[0x34]; char *record; IconActor *ownIcon; } IconOwner;
+typedef struct { s32 unk0; s32 variant; } IconInfo;
+typedef struct { s32 x, y, z, unk0C; } IconOffset;
+typedef struct { s32 unk0, unk4, unk8, unkC, unk10, unk14, unk18, unk1C, unk20, unk24, unk28, unk2C; char pad30[0x10]; s32 offsetX, offsetY; char pad48[0x18]; } IconPart;
+typedef struct { s32 unk0, unk4, unk8; s32 type; s32 unk10; IconActor *icons[3]; IconPart parts[3]; IconOffset offsets[3]; s32 unk170[3]; } IconGroup;
+
+/* Spawns the owner's icon group: a group object with three child icons placed left, centre and right of the owner's icon. Each icon gets an art id and texture chosen by info->variant. */
+void spawnIconGroup(IconOwner *owner) {
+    IconInfo *info;
+    IconGroup *group;
+    IconActor *icon;
+    IconPart *part;
     s32 index;
 
     info = 0;
-    owner->m38->mE |= 0x800;
-    if (owner->m34 != 0) {
-        info = *(Info **)(owner->m34 + 0x10);
-        if (info->m4 == 0) {
-            owner->m38->m10 = cameraState;
-            owner->m38->mC = 0x2007;
+    owner->ownIcon->flags |= 0x800;
+    if (owner->record != 0) {
+        info = *(IconInfo **)(owner->record + 0x10);
+        if (info->variant == 0) {
+            owner->ownIcon->texture = cameraState;
+            owner->ownIcon->spriteId = 0x2007;
         }
-        if (info->m4 == 1) {
-            owner->m38->m10 = assetBlockBase + 0x2E68;
-            owner->m38->mC = 0x2056;
+        if (info->variant == 1) {
+            owner->ownIcon->texture = assetBlockBase + 0x2E68;
+            owner->ownIcon->spriteId = 0x2056;
         }
     }
-    owner->m38->mA6 = 0;
-    group = func_8000B464(owner, 0x17C, 0x10000000);
+    owner->ownIcon->unkA6 = 0;
+    group = spawnComponent(owner, 0x17C, 0x10000000);
     if (group != 0) {
         index = 0;
-        group->mC = 7;
+        group->type = 7;
         for (; index < 3; index++) {
             icon = attachActorDataBlock(owner, index + 4);
             if (icon != 0) {
-                group->m14[index] = icon;
-                group->m10 = 0;
-                icon->mA6 = 0;
-                if (index == 0) icon->m14 = owner->m38->m14 - 0x12C;
-                if (index == 1) icon->m14 = owner->m38->m14;
-                if (index == 2) icon->m14 = owner->m38->m14 + 0x12C;
-                icon->mB4 = 1;
+                group->icons[index] = icon;
+                group->unk10 = 0;
+                icon->unkA6 = 0;
+                if (index == 0) icon->posX = owner->ownIcon->posX - 0x12C;
+                if (index == 1) icon->posX = owner->ownIcon->posX;
+                if (index == 2) icon->posX = owner->ownIcon->posX + 0x12C;
+                icon->enabled = 1;
                 *(s32 *)((char *)group + 0x170 + index * 4) = 0;
-                icon->m18 = owner->m38->m18 - 0x80;
-                icon->m1C = owner->m38->m1C;
+                icon->posY = owner->ownIcon->posY - 0x80;
+                icon->posZ = owner->ownIcon->posZ;
                 if (index == 0) {
-                    if (info->m4 == 1) {
-                        icon->mC = 0x2051;
-                        icon->m10 = assetBlockBase + 0x2E68;
+                    if (info->variant == 1) {
+                        icon->spriteId = 0x2051;
+                        icon->texture = assetBlockBase + 0x2E68;
                     }
-                    if (info->m4 == 0) {
-                        icon->mC = 0x2008;
-                        icon->m10 = cameraState;
+                    if (info->variant == 0) {
+                        icon->spriteId = 0x2008;
+                        icon->texture = cameraState;
                     }
                 }
                 if (index == 1) {
-                    if (info->m4 == 1) {
-                        icon->mC = 0x2052;
-                        icon->m10 = assetBlockBase + 0x2E68;
+                    if (info->variant == 1) {
+                        icon->spriteId = 0x2052;
+                        icon->texture = assetBlockBase + 0x2E68;
                     }
-                    if (info->m4 == 0) {
-                        icon->mC = 0x2009;
-                        icon->m10 = cameraState;
+                    if (info->variant == 0) {
+                        icon->spriteId = 0x2009;
+                        icon->texture = cameraState;
                     }
                 }
                 if (index == 2) {
-                    if (info->m4 == 1) {
-                        icon->mC = 0x2053;
-                        icon->m10 = assetBlockBase + 0x2E68;
+                    if (info->variant == 1) {
+                        icon->spriteId = 0x2053;
+                        icon->texture = assetBlockBase + 0x2E68;
                     }
-                    if (info->m4 == 0) {
-                        icon->mC = 0x200A;
-                        icon->m10 = cameraState;
+                    if (info->variant == 0) {
+                        icon->spriteId = 0x200A;
+                        icon->texture = cameraState;
                     }
                 }
                 if (index == 0) {
-                    *(s32 *)((char *)group + 0x140) = -0x20;
-                    *(s32 *)((char *)group + 0x144) = 4;
-                    *(s32 *)((char *)group + 0x148) = -0x40;
+                    group->offsets[0].x = -0x20;
+                    group->offsets[0].y = 4;
+                    group->offsets[0].z = -0x40;
                 }
                 if (index == 1) {
-                    *(s32 *)((char *)group + 0x150) = -0x20;
-                    *(s32 *)((char *)group + 0x154) = 6;
-                    *(s32 *)((char *)group + 0x158) = -0x20;
+                    group->offsets[1].x = -0x20;
+                    group->offsets[1].y = 6;
+                    group->offsets[1].z = -0x20;
                 }
                 if (index == 2) {
-                    *(s32 *)((char *)group + 0x160) = 0x20;
-                    *(s32 *)((char *)group + 0x164) = 0x13;
-                    *(s32 *)((char *)group + 0x168) = 0x50;
+                    group->offsets[2].x = 0x20;
+                    group->offsets[2].y = 0x13;
+                    group->offsets[2].z = 0x50;
                 }
-                icon->m6C = -0x80;
-                icon->mE &= 0x7FFF;
-                part = (Part *)((char *)group + (index * 0x60 + 0x20));
+                icon->unk6C = -0x80;
+                icon->flags &= 0x7FFF;
+                part = &group->parts[index];
                 if (index == 0) {
-                    part->m40 = -0x14;
-                    part->m44 = -0x14;
+                    part->offsetX = -0x14;
+                    part->offsetY = -0x14;
                 }
                 if (index == 1) {
-                    part->m40 = -0x12;
-                    part->m44 = -0x28;
+                    part->offsetX = -0x12;
+                    part->offsetY = -0x28;
                 }
                 if (index == 2) {
-                    part->m40 = 0;
-                    part->m44 = -0x3C;
+                    part->offsetX = 0;
+                    part->offsetY = -0x3C;
                 }
-                part->mC = 4;
-                part->m10 = 0;
-                part->m2C = 2;
-                if (index == 0) part->m18 = 0x64;
-                if (index == 1) part->m18 = 0x69;
-                if (index == 2) part->m18 = 0x6E;
-                part->m24 = owner->m38->m18;
+                part->unkC = 4;
+                part->unk10 = 0;
+                part->unk2C = 2;
+                if (index == 0) part->unk18 = 0x64;
+                if (index == 1) part->unk18 = 0x69;
+                if (index == 2) part->unk18 = 0x6E;
+                part->unk24 = owner->ownIcon->posY;
             }
         }
     }
 }
-

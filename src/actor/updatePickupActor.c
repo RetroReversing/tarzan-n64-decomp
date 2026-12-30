@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct Obj {
     s32 m00;
     u8 pad04[8];
@@ -167,4 +167,3 @@ void updatePickupActor(Obj *actor) {
         freeActor(actor);
     }
 }
-

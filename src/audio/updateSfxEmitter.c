@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E9F04.h"
+
 s32 func_8000AD60(void *);
 void func_80001530(u16, void *, void *);
 extern u16 D_80248170[];
@@ -25,5 +25,3 @@ typedef struct { char pad0[0x34]; Info *m34; Actor *m38; char pad3C[8]; u16 m44;
     }
     func_8000AD60(emitter);
 }
-
-

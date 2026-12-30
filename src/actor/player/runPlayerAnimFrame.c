@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 advanceAnimScript(void); /* matched callee */
 void updatePlayerTargetFeedback(void); /* matched callee */
 void updatePlayerMeter(s32); /* matched callee */
@@ -58,4 +58,3 @@ void runPlayerAnimFrame(void) {
         ((void (*)(void)) onPlayerSnapped)();
     }
 }
-

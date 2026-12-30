@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e61a61766bc5d6b96b1.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Allocates a free audio voice, resets it and links it into the given group. Returns the voice index, or -1 if none is free. */
 s32 audioVoiceIsActive();
 s32 stopAudioVoice();
@@ -33,4 +33,3 @@ s32 acquireAudioVoice(s32 group) {
     }
     return voiceIndex;
 }
-

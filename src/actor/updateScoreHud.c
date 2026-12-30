@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern u16 D_800DD22E;
-extern u16 D_800DD230;
+extern u16 bonusCount;
 extern u16 dialHoldFlags;
 extern s32 timeBonusTier;
 extern u8 coinCount;
-extern u8 D_800DD253;
+extern u8 bonusTickCounter;
 extern s32 score;
 extern u16 coinScoreStepTable[];
 extern s32 D_80190524;
@@ -49,8 +49,8 @@ void updateScoreHud(void) {
         collectCoin();
     }
     if (D_801905F4 != NULL) {
-        if (!(D_800DD253 & 1) && (D_800DD230 >= D_800DD22E)) {
-            D_800DD230 = D_800DD22E;
+        if (!(bonusTickCounter & 1) && (bonusCount >= D_800DD22E)) {
+            bonusCount = D_800DD22E;
             if (D_80192168 == 0) {
                 hudTimer = 0xA0;
                 D_80192168 = 1;
@@ -187,4 +187,3 @@ void updateScoreHud(void) {
         }
     }
 }
-

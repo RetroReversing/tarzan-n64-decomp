@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 void playSfxAt(s32, s32, void *);
 s32 advanceAnimScript(void);
 void func_80245578_code_80240000(s32);

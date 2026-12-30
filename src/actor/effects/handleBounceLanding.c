@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA198.h"
+
 typedef struct { char p[0x14]; s32 m14, m18, m1C; } G_;
 typedef struct { char p[0x38]; G_ *m38; } O_;
 typedef struct { char p[0x30]; s32 m30, m34; } V_;
@@ -31,4 +31,3 @@ void freeActorWithLinkedFlag(void *);
         }
     }
 }
-

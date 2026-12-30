@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240008.h"
+
 /* identical to startTurretAttackCycle (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 
 s32 Rand_Range(M2C_UNK);                         /* extern */
 void *findComponentByTag(void *, M2C_UNK);               /* extern */
-M2C_UNK func_802428CC_code_80240008();                            /* extern */
+M2C_UNK initSpawnedItemActorCopy2();                            /* extern */
 
 /* Sets up the actor's hitbox component: sizes it, sets flag 0x1 with a random 100-349 frame timer, and adjusts the size for flags 0x20, 0x200, and a linked actor of type 0x10. */ void startTurretAttackCycleAlt(void *actor) {
     void *linkedActor;
     void *hitbox;
 
-    func_802428CC_code_80240008();
+    initSpawnedItemActorCopy2();
     hitbox = findComponentByTag(actor, 0x10000000);
     if (hitbox != NULL) {
         M2C_FIELD(hitbox, s16 *, 0x10) = 0x28;
@@ -45,4 +45,3 @@ M2C_UNK func_802428CC_code_80240008();                            /* extern */
         }
     }
 }
-

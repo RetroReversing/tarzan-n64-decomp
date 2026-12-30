@@ -1,5 +1,6 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_120208.h"
+
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,36 +18,36 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8000B9E8(void *, s32); /* matched callee */
-M2C_UNK func_80001530(M2C_UNK, M2C_UNK, void *);    /* extern */
-
+void * findComponentByTag(void *, s32); /* matched callee */
+void * playSfxAt(s32, void **, void *); /* matched callee */
 extern void *D_80245950;
-/* For each enemy in the list (other than enemy) whose component is within range, marks its tagged component as alerted once and plays sfx 0x173. */ s32 alertNearbyEnemies(void *enemy) {
-    s32 dz;
-    s32 dx;
-    void *comp;
-    void *otherComp;
-    void *tagged;
-    void *node;
 
-    node = D_80245950;
-    if (node != NULL) {
+s32 alertNearbyEnemies(void *arg0) {
+    s32 temp_v0;
+    s32 temp_v1;
+    void *temp_a0;
+    void *temp_a1;
+    void *temp_v0_2;
+    void *var_s0;
+
+    var_s0 = D_80245950;
+    if (var_s0 != NULL) {
         do {
-            otherComp = M2C_FIELD(node, M2C_UNK **, 0x38);
-            comp = M2C_FIELD(enemy, M2C_UNK **, 0x38);
-            if (otherComp != comp) {
-                dx = M2C_FIELD(comp, s32 *, 0x14) - M2C_FIELD(otherComp, s32 *, 0x14);
-                dz = M2C_FIELD(comp, s32 *, 0x1C) - M2C_FIELD(otherComp, s32 *, 0x1C);
-                if ((u32) (((dx * dx) + (dz * dz)) - 1) <= 0xD070EU) {
-                    tagged = func_8000B9E8(node, 0x10000000);
-                    if ((tagged != NULL) && (M2C_FIELD(tagged, s32 *, 0xC) == 0)) {
-                        M2C_FIELD(tagged, s32 *, 0xC) = 1;
-                        func_80001530(0x173, 0, M2C_FIELD(node, s8 **, 0x38) + 0x14);
+            temp_a1 = M2C_FIELD(var_s0, M2C_UNK **, 0x38);
+            temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+            if (temp_a1 != temp_a0) {
+                temp_v1 = M2C_FIELD(temp_a0, s32 *, 0x14) - M2C_FIELD(temp_a1, s32 *, 0x14);
+                temp_v0 = M2C_FIELD(temp_a0, s32 *, 0x1C) - M2C_FIELD(temp_a1, s32 *, 0x1C);
+                if ((u32) (((temp_v1 * temp_v1) + (temp_v0 * temp_v0)) - 1) <= 0xD070EU) {
+                    temp_v0_2 = findComponentByTag(var_s0, 0x10000000);
+                    if ((temp_v0_2 != NULL) && (M2C_FIELD(temp_v0_2, s32 *, 0xC) == 0)) {
+                        M2C_FIELD(temp_v0_2, s32 *, 0xC) = 1;
+                        playSfxAt(0x173, NULL, (unsigned char *)(M2C_FIELD(var_s0, M2C_UNK **, 0x38)) + 0x14);
                     }
                 }
             }
-            node = M2C_FIELD(node, M2C_UNK **, 0x20);
-        } while (node != NULL);
+            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0x20);
+        } while (var_s0 != NULL);
     }
     return 0;
 }

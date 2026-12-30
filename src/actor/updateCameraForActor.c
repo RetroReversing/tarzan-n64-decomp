@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -58,7 +58,7 @@ extern void updatePathCameraFromRecord(void *, void *, Vec3i *, CamState *, s32,
 extern u8 D_8005A190[];
 extern u8 arcTanTable[];
 extern u8 camTargetPosX[];
-extern Struct86670 D_80086670;
+extern Struct86670 cameraAngles;
 extern u8 D_80173E28[];
 extern u16 targetButtonMask;
 extern CamState D_80190528;
@@ -125,7 +125,6 @@ extern u8 updatePlayerInvulnFlash[];
         }
         break;
     }
-    D_80086670.unk10 = 0;
-    D_80086670.unk14 = *(s32 *)(updatePlayerInvulnFlash + 0x84) & 0xFFF;
+    cameraAngles.unk10 = 0;
+    cameraAngles.unk14 = *(s32 *)(updatePlayerInvulnFlash + 0x84) & 0xFFF;
 }
-
