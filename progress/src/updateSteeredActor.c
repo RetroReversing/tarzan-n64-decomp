@@ -24,7 +24,7 @@ s32 isActorOutOfBounds(void *); /* matched callee */
 void steerActorMotion(char *, s32); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
 M2C_UNK recordHitScore(s8 *, M2C_UNK); /* extern */
-s32 func_80172110_code_8015C000(void *);            /* extern */
+s32 isTouchingPlayer(void *);            /* extern */
 extern void *contactActor;
 
 /* Per-frame update for an actor steered through a linked partner: applies steering while its 0x400 component is present, ticks the partner's countdown and flips its flag when the contact fires, and frees the actor once it leaves bounds. */ void updateSteeredActor(s8 *actor) {
@@ -42,7 +42,7 @@ extern void *contactActor;
             if (countdown != 0) {
                 M2C_FIELD(partner, u8 *, 0x74) = (u8) (countdown - 1);
             }
-            if (func_80172110_code_8015C000(partner) != 0) {
+            if (isTouchingPlayer(partner) != 0) {
                 recordHitScore(actor, 7);
                 contactActor = partner;
                 if (M2C_FIELD(partner, u8 *, 0x74) == 0) {

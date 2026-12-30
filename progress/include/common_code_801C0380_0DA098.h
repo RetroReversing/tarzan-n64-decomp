@@ -62,11 +62,19 @@ typedef struct SpawnRecord {
 
 /* Component attached to a spawned enemy through +0x38. */
 typedef struct SpawnComponent {
-    char pad0[0x10];
+    char pad0[0xC];
+    s16 unkC;
+    u16 unkE;
     s32 unk10;
-    char pad14[0x92];
+    char pad14[0x1C];
+    s32 unk30;
+    char pad34[0x72];
     s16 unkA6;
-    char padA8[0x98];
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+    s32 unkB4;
+    char padB8[0x88];
     s16 unk140;
 } SpawnComponent;
 
@@ -86,3 +94,23 @@ typedef struct SpawnedEnemy {
     char pad4C[0x4];
     s32 unk50;
 } SpawnedEnemy;
+
+/* Small effect node allocated by spawnComponent (0x4C bytes); used by initBurstEffectActor. */
+typedef struct EffectNodeSmall {
+    char pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+} EffectNodeSmall;
+
+/* Particle node allocated by spawnComponent (0x60 bytes): a burst of random velocity. */
+typedef struct BurstParticleNode {
+    char pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+    s32 unk14;
+    char pad18[0x10];
+    s32 unk28;
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+} BurstParticleNode;

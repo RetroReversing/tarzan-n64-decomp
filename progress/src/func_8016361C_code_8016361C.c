@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 void drawActorTree(void *); /* matched callee */
 M2C_UNK updateTitleIdleActions(s32);           /* extern */
 M2C_UNK func_801636A8_code_801636A8();              /* extern */
-M2C_UNK func_80163B9C_code_80163B9C();              /* extern */
+M2C_UNK teardownBlendedEntry();              /* extern */
 extern M2C_UNK D_801748A8;
 
 void func_8016361C_code_8016361C(s32 arg0) {
-    func_80163B9C_code_80163B9C();
+    teardownBlendedEntry();
     updateTitleIdleActions(arg0);
     func_801636A8_code_801636A8();
     drawActorTree(&D_801748A8);

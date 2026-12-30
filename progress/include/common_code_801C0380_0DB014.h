@@ -62,11 +62,22 @@ typedef struct SpawnRecord {
 
 /* Component attached to a spawned enemy through +0x38. */
 typedef struct SpawnComponent {
-    char pad0[0x10];
+    char pad0[0xC];
+    s16 unkC;
+    u16 unkE;
     s32 unk10;
-    char pad14[0x92];
+    s32 unk14;
+    s32 unk18;
+    s32 unk1C;
+    char pad20[0x10];
+    s32 unk30;
+    char pad34[0x72];
     s16 unkA6;
-    char padA8[0x98];
+    s32 unkA8;
+    s32 unkAC;
+    s32 unkB0;
+    s32 unkB4;
+    char padB8[0x88];
     s16 unk140;
 } SpawnComponent;
 
@@ -86,3 +97,10 @@ typedef struct SpawnedEnemy {
     char pad4C[0x4];
     s32 unk50;
 } SpawnedEnemy;
+
+/* Flash node allocated by spawnComponent (0x18 bytes). */
+typedef struct FlashNode {
+    char pad0[0xC];
+    s32 unkC;
+    s32 unk10;
+} FlashNode;

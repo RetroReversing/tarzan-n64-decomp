@@ -16,7 +16,7 @@ The compiler and flags each function is built with today. Matched functions are 
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -ffast-math` | 2: [computeSourceAttenuation](../src/audio/computeSourceAttenuation.c "[[computeSourceAttenuation]]"), [normalizeVec3](../src/math/normalizeVec3.c "[[normalizeVec3]]") | 2 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -msoft-float` | 1: [flushDrawEntries](../src/render/flushDrawEntries.c "[[flushDrawEntries]]") | 1 |
 | KMC GCC 2.7.2 | `-G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns -g3` | 1: [audioCmdNoteOn](../src/audio/audioCmdNoteOn.c "[[audioCmdNoteOn]]") | 1 |
-| KMC GCC 2.7.2 | `-G8 -mips3 -mgp32 -mfp32 -O2` | 1: [func\_801643AC\_code\_801643AC](../src/code_801643AC/func_801643AC_code_801643AC.c "[[func_801643AC_code_801643AC]]") | 1 |
+| KMC GCC 2.7.2 | `-G8 -mips3 -mgp32 -mfp32 -O2` | 1: `func_801643AC_code_801643AC` | 1 |
 
 ## Habits that rule a compiler out
 

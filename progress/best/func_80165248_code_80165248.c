@@ -20,7 +20,7 @@ void *playSfxAt(s32, void **, void *);
 void releaseStaleEntries(u8 *, s32);
 void startScreenFade(u16, s16);
 M2C_UNK func_801646E0_code_801646E0(void *, M2C_UNK, M2C_UNK);
-M2C_UNK func_80164720_code_80164720(void *, s32, s32);
+M2C_UNK setNumberDigits(void *, s32, s32);
 M2C_UNK initParticleBurst(void *, void *);
 M2C_UNK updateHudRow(s32);
 M2C_UNK func_801651EC_code_801651EC(s32);
@@ -83,14 +83,14 @@ void func_80165248_code_80165248(void) {
     func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x144, 4, 0x380);
     D_8016B962 = (frameCounter * 0x1E) & 0xFFF;
     D_8016B8CC = (s16) M2C_FIELD(((unsigned char *)(&D_80169030) + (((s8) M2C_FIELD(&hudRowState, u8 *, 6) % 3) * 4)), s32 *, 0);
-    func_80164720_code_80164720((unsigned char *)(temp_s0) + 0x288, D_8016B76C, 0x2000);
-    func_80164720_code_80164720((unsigned char *)(temp_s0) + 0x8DC, D_8016B740 - D_80172144, 0x2000);
+    setNumberDigits((unsigned char *)(temp_s0) + 0x288, D_8016B76C, 0x2000);
+    setNumberDigits((unsigned char *)(temp_s0) + 0x8DC, D_8016B740 - D_80172144, 0x2000);
     func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x654, 1, 0x294);
     func_801646E0_code_801646E0((unsigned char *)(temp_s0) + 0x798, 4, 0x380);
     D_8016BFB6 = (frameCounter * 0x32) & 0xFFF;
     if (D_80171EDC == 0) {
-        func_80164720_code_80164720((unsigned char *)(temp_s0) + 0xCA8, func_80165A84(), 0x2000);
-        func_80164720_code_80164720((unsigned char *)(temp_s0) + 0x11B8, computeBonusItemValue(), 0x2000);
+        setNumberDigits((unsigned char *)(temp_s0) + 0xCA8, func_80165A84(), 0x2000);
+        setNumberDigits((unsigned char *)(temp_s0) + 0x11B8, computeBonusItemValue(), 0x2000);
     }
     if (!(screenFadeFlags & 0x8000) || (screenFadeTimer == 0)) {
         if (inputSlotMask & 0xC000) {

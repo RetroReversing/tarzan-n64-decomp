@@ -16,8 +16,8 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 <!-- decompdecomp:details:end -->
 
 <!-- decompdecomp:progress:start -->
-- **Completion:** 2,731 / 2,742 functions (99.6%) match byte for byte.
-- **Left:** 11 functions, 11 with an attempt saved.
+- **Completion:** 2,732 / 2,742 functions (99.6%) match byte for byte.
+- **Left:** 10 functions, 10 with an attempt saved.
 - **Set aside:** 90 that aren't counted, such as hand-written assembly and SDK code.
 <!-- decompdecomp:progress:end -->
 
@@ -36,7 +36,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 
 | Step | Status | Detail |
 | :-- | :-- | :-- |
-| The game's code in C | ⬜ in progress | 2,730 in C, 102 not in C (open or set aside) |
+| The game's code in C | ⬜ in progress | 2,732 in C, 100 not in C (open or set aside) |
 | Compiles for a PC | ⬜ not checked |  |
 | Links for a PC | ⬜ not checked |  |
 | Assets extracted | ⬜ not checked |  |
@@ -105,6 +105,13 @@ A good build ends with a line that starts `identical: build/game.z64 matches`. A
 
 The easiest way is [decompdecomp](https://github.com/RetroReversing/decompdecomp): choose **New project → Open a saved
 project**, give it this repository's address or folder, and pick your own copy of the game. Any other editor works too.
+
+## Kept as assembly
+
+These have matching C that this build can't use yet:
+
+- `linkTrackPathNode`: no longer matches
+- `trackPathState`: no longer matches
 
 ## How it was made
 

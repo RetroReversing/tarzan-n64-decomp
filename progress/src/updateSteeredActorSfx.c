@@ -5,7 +5,7 @@ void *playSfxAt(s32, void **, void *);
 void steerActorMotion(char *, s32);
 s16 stepActorTrack(void *);
 s32 recordHitScore(void *, s32);
-s32 func_80172110_code_8015C000(void *);
+s32 isTouchingPlayer(void *);
 extern void *contactActor;
 
 /* Steers the actor along its track and, every 40 frames, plays a random sound from its component. Sets the component's timer from its info when the info flags allow it. Records a hit when the component reports contact, and frees the actor when the component is marked done or the actor leaves the bounds. */
@@ -41,7 +41,7 @@ void updateSteeredActorSfx(s8 *actor) {
         }
         stepActorTrack(actor);
         steerActorMotion(actor, 0x40);
-        if (func_80172110_code_8015C000(component) != 0) {
+        if (isTouchingPlayer(component) != 0) {
             recordHitScore(actor, 7);
             contactActor = component;
         }

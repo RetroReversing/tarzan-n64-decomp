@@ -8,7 +8,7 @@ typedef struct {
 } Pos;
 
 u8 drawFontGlyph(Sprite *, Pos, s32, s32);
-s32 func_80165B74_code_80165B74(s32);
+s32 getBonusProgressPercent(s32);
 
 extern s32 D_80166F28[];
 extern s32 D_80166F50;
@@ -23,7 +23,7 @@ void func_80160F50_code_80160F50(u8 *arg0) {
     s32 flag;
     s32 d;
 
-    val = func_80165B74_code_80165B74((s32)(arg0 + 0x220));
+    val = getBonusProgressPercent((s32)(arg0 + 0x220));
     flag = 0;
     val2 = *(s32 *)(arg0 + 0x268);
     pos.x = 0x128;

@@ -2,7 +2,7 @@ void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 void setActorMoveSpeed(void *, void *, s32, s32);
 void applyActorCommand(void *, void *, s16);
-s32 func_80172110_code_8015C000(void *);
+s32 isTouchingPlayer(void *);
 s32 func_80163F64_code_8015C000(void *);
 void func_80167498_code_8015C000(void *, s32);
 void setSequenceIndex(void *, s32);
@@ -34,7 +34,7 @@ extern s32 trackPathTable;
             posX = *(s32 *)((s8 *)body + 0x10C);
             pathOffset = *(s32 *)((s8 *)pathEntry + 4);
             pathEndX = *(s32 *)((s8 *)pathEntry + pathOffset + 8);
-            if (func_80172110_code_8015C000(body) != 0) {
+            if (isTouchingPlayer(body) != 0) {
                 contactActor = body;
             }
             if (func_80163F64_code_8015C000(actor) != 0) {

@@ -45,15 +45,15 @@ extern s32 D_80236604;
 extern s32 D_80236608;
 extern s32 D_80236610;
 
-void func_80234DB0_code_80232008(void);
+void easePlayerSpeedScale(void);
 void *playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
 void releaseSoundEmitterSlot(s32 *emitterSlot);
 s32 func_8016DF24_code_8015C000(void);
 void func_801701DC_code_8015C000(s32);
 s32 func_80171928_code_8015C000(void);
 s32 tryEnterMode7Move(s32);
-s32 func_802351E0_code_80232008(s32);
-s32 func_802352F8_code_80232008(s32);
+s32 handlePlayerSpeedMoveKind(s32);
+s32 handlePlayerMoveKind(s32);
 
 static inline s32 tryHurt(void) {
     if (!(playerStatusFlags & 0x2000)) {
@@ -106,11 +106,11 @@ static inline s32 tryMode4(void) {
     switch (playerMode) {
     case 2:
         if (!tryEnterMode7Move(moveKind) &&
-            !func_802351E0_code_80232008(moveKind) &&
-            !func_802352F8_code_80232008(moveKind) &&
+            !handlePlayerSpeedMoveKind(moveKind) &&
+            !handlePlayerMoveKind(moveKind) &&
             !tryHurt() &&
             !tryMode4()) {
-            func_80234DB0_code_80232008();
+            easePlayerSpeedScale();
 
             if (!(buttonsHeld & 0x400)) {
                 D_8023673C = 0;
@@ -179,8 +179,8 @@ static inline s32 tryMode4(void) {
         }
         break;
     case 4:
-        if (!func_802351E0_code_80232008(moveKind)) {
-            func_802352F8_code_80232008(moveKind);
+        if (!handlePlayerSpeedMoveKind(moveKind)) {
+            handlePlayerMoveKind(moveKind);
         }
         break;
     case 6:
@@ -193,12 +193,12 @@ static inline s32 tryMode4(void) {
         break;
     case 3:
         if (tryEnterMode7Move(moveKind) ||
-            func_802351E0_code_80232008(moveKind) ||
+            handlePlayerSpeedMoveKind(moveKind) ||
             tryHurt() ||
             tryMode4()) {
             break;
         }
-        func_80234DB0_code_80232008();
+        easePlayerSpeedScale();
         D_8019223C -= 0x10;
         if (D_8019223C < 0x60) {
             D_8019223C = 0x60;
