@@ -18,10 +18,8 @@ extern f32 m2c_fbits;
 #endif
 
 void * findComponentByTag(void *, s32); /* matched callee */
-M2C_UNK func_802419A4_code_80240000_112060(void *);    /* extern */
 extern M2C_UNK angleSinTable;
 
-int abs(int);
 void func_801C1C00(void *arg0) {
     s16 var_v0;
     s32 temp_v1;
@@ -37,18 +35,21 @@ void func_801C1C00(void *arg0) {
     temp_v0 = findComponentByTag(arg0, 0x10000000);
     if (temp_v0 != NULL) {
         temp_v1 = M2C_FIELD(temp_v0, s32 *, 0xC);
-        if (temp_v1 != 0) {
-            if (temp_v1 != 1) {
-if ((*(short *) ((char *) ((((*(int *) ((char *) temp_v0 + 0x10)) & 0xFFF) * 4) + (char *) (&angleSinTable)) + 0x0)) >= 0) {
-*(int *) ((char *) temp_v1_2 + 0xac) = *(short *) ((char *) ((((*(int *) ((char *) temp_v0 + 0x10)) & 0xFFF) * 4) + (char *) (&angleSinTable)) + 0x0);
-if ((*(int *) ((char *) temp_v1_2 + 0xac)) == 0x1000) {
-}
-*(int *) ((char *) temp_v1_2 + 0xc) = 1;
-}
-*(int *) ((char *) temp_v0 + 0x10) = ((*(int *) ((char *) temp_v0 + 0x10)) + 128) & 0xFFF;
+        switch ((s32)(temp_v1)) {                   /* irregular */
+        case 0:
+            var_v0 = M2C_FIELD(((unsigned char *)(&angleSinTable) + ((M2C_FIELD(temp_v0, s32 *, 0x10) & 0xFFF) * 4)), s16 *, 0);
+            if (var_v0 < 0) {
 
-                return;
             }
+else if ((*(short *) ((char *) ((((*(int *) ((char *) temp_v0 + 0x10)) & 0xFFF) * 4) + (char *) (&angleSinTable)) + 0x0)) >= 0) {
+M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) = *(short *) ((char *) ((((*(int *) ((char *) temp_v0 + 0x10)) & 0xFFF) * 4) + (char *) (&angleSinTable)) + 0x0);
+}
+            if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) == 0x1000) {
+                M2C_FIELD(temp_v0, s32 *, 0xC) = 1;
+            }
+            M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) ((M2C_FIELD(temp_v0, s32 *, 0x10) + 0x80) & 0xFFF);
+            return;
+        case 1:
             temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
             M2C_FIELD(temp_v1_2, s32 *, 0xAC) = (s32) (M2C_FIELD(temp_v1_2, s32 *, 0xAC) - 0x80);
             temp_v1_3 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
@@ -72,12 +73,7 @@ if ((*(int *) ((char *) temp_v1_2 + 0xac)) == 0x1000) {
             if (M2C_FIELD(temp_a0, s32 *, 0x30) < 0) {
                 M2C_FIELD(temp_a0, s32 *, 0x30) = 0;
             }
-        }
- else {
-
-
-
-
+            break;
         }
     }
 }

@@ -1,59 +1,118 @@
-typedef struct { char p[0xE]; u16 mE; s32 m10; s32 m14; s32 m18; s32 m1C; char p2[0x4C]; s32 m6C; char p3[0x36]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; } G_;
-typedef struct { char p[0x38]; G_ *m38; } O_;
-typedef struct { char p[0xC]; s32 mC; s32 m10; s32 m14; s32 m18; char p2[4]; s32 m20; s32 m24; char p3[8]; s32 m30; s32 m34; } S_;
-typedef struct { char p[0x10]; s32 m10; } T_;
-typedef struct { char p[0x14]; s32 m14; s32 m18; s32 m1C; } H_;
-typedef struct { char c[28]; } E2;
-typedef struct { char p[0x30]; E2 t[1]; } E3;
-extern s32 D_800E18A4;
-extern H_ *D_801921C8;
-extern char D_80245A30[];
-extern O_ *D_8024594C;
-extern T_ * volatile D_8008A7A8;
-void func_8000E9FC(void *, void *);
-void func_80001530(s32, void *, void *);
-S_ *func_8000B9E8(void *, s32);
-void func_8000B464(void *, s32, s32);
-s32 findPathSegmentForPoint(s32, void *);
-void updatePathFollower(void *);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-// Sets up the owner's sub-object from the player node and the track data, and
-// registers the owner as the shared owner (D_8024594C) when none is set yet.
-void initSharedOwnerNode(O_ *owner) {
-    S_ *anim;
-    H_ *player;
-    G_ *sub;
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3i;
+typedef struct {
+    u8 pad0[0x54];
+    Vec3i pos;
+} Glob1C8;
+extern s32 *trackPathTable[];
+extern s32 assetBlockBase;
+extern Glob1C8 *playerNode;
+void * findComponentByTag(void *owner, s32 flagsAndTag);
+void * initTaggedComponent(s32 owner, void *desc);
+void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
+void * spawnComponent(void *owner, s32 size, s32 nodeType);
+s32 func_80168658_code_8015C000();
+s32 func_80168858_code_8015C000();
+extern void *D_8024594C;
+extern s32 resetPlayerIdleState;
 
-    owner->m38->m10 = D_800E18A4 + 0x4A4;
-    player = D_801921C8;
-    owner->m38->m14 = player->m14;
-    owner->m38->m18 = player->m18;
-    owner->m38->m1C = player->m1C + 0x7D0;
-    func_8000E9FC(owner, D_80245A30);
-    owner->m38->mE |= 0x800;
+typedef struct {
+    char pad0[0x38];
+    void *m38;
+} Rec_initSharedOwnerNode_arg0;
+typedef struct {
+    char pad0[0x14];
+    s32 m14;
+    s32 m18;
+    s32 m1C;
+} Rec_initSharedOwnerNode_playerNode;
+typedef struct {
+    char pad0[0xE];
+    u16 mE;
+} Rec_initSharedOwnerNode_temp_v1;
+typedef struct {
+    char pad0[0xC];
+    void *mC;
+    s32 m10;
+    void *m14;
+    s32 m18;
+    char pad1C[0x4];
+    s32 m20;
+    s32 m24;
+    char pad28[0x8];
+    s32 m30;
+    s32 m34;
+} Rec_initSharedOwnerNode_temp_v0;
+typedef struct {
+    char pad0[0x14];
+    s32 m14;
+} Rec_initSharedOwnerNode_temp_a0_2;
+
+void initSharedOwnerNode(void *arg0) {
+    s32 temp_a1;
+    s32 temp_v0_2;
+    void *temp_a0;
+    void *temp_a0_2;
+    void *temp_a2;
+    void *temp_v0;
+    void *temp_v1;
+
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x10) = (s32) (assetBlockBase + 0x4A4);
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x14) = (s32) (((Rec_initSharedOwnerNode_playerNode *) playerNode)->m14);
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x18) = (s32) (((Rec_initSharedOwnerNode_playerNode *) playerNode)->m18);
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x1C) = (s32) ((((Rec_initSharedOwnerNode_playerNode *) playerNode)->m1C) + 0x7D0);
+    initTaggedComponent((s32) arg0, (unsigned char *)(&resetPlayerIdleState) + 0x24);
+    temp_v1 = (((Rec_initSharedOwnerNode_arg0 *) arg0)->m38);
+    (((Rec_initSharedOwnerNode_temp_v1 *) temp_v1)->mE) |= 0x800;
     if (D_8024594C == NULL) {
-        owner->m38->mA6 = 0;
-        owner->m38->mB4 = 1;
-        D_8024594C = owner;
-        owner->m38->m6C = -0x80;
+        M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s16 *, 0xA6) = 0;
+        M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0xB4) = 1;
+        D_8024594C = arg0;
+        M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x6C) = -0x80;
     }
-    owner->m38->mA8 = 0x1400;
-    owner->m38->mAC = 0x1400;
-    owner->m38->mB0 = 0x1400;
-    sub = owner->m38;
-    func_80001530(0xDD, (char *) sub + 0x104, (char *) sub + 0x14);
-    if (func_8000B9E8(owner, 0x40000000) == NULL) {
-        func_8000B464(owner, 0x38, 0x40000000);
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0xA8) = 0x1400;
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0xAC) = 0x1400;
+    M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0xB0) = 0x1400;
+    temp_a2 = (((Rec_initSharedOwnerNode_arg0 *) arg0)->m38);
+    playSfxAt(0xDD, (unsigned char *)(temp_a2) + 0x104, (unsigned char *)(temp_a2) + 0x14);
+    if (findComponentByTag(arg0, 0x40000000) == NULL) {
+        spawnComponent(arg0, 0x38, 0x40000000);
     }
-    anim = func_8000B9E8(owner, 0x40000000);
-    if (anim != NULL) {
-        anim->m10 = findPathSegmentForPoint(anim->mC = (s32) D_8008A7A8 + 0x10 + D_8008A7A8->m10, D_801921C8);
-        anim->m14 = (s32) (((E2 *) (anim->mC + 0x30)) + anim->m10);
-        anim->m18 = anim->m10;
-        anim->m30 = 0;
-        anim->m34 = 0;
-        updatePathFollower(owner);
-        owner->m38->m14 += anim->m20;
-        owner->m38->m18 = anim->m24;
+    temp_v0 = findComponentByTag(arg0, 0x40000000);
+    if (temp_v0 != NULL) {
+        temp_a0 = (s32 *)((unsigned char *)*trackPathTable + (M2C_FIELD(*trackPathTable, s32 *, 0x10) + 0x10));
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->mC) = temp_a0;
+        temp_v0_2 = func_80168858_code_8015C000(temp_a0, playerNode);
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m10) = temp_v0_2;
+        temp_a1 = (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m10);
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m30) = 0;
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m34) = 0;
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m14) = (void *) ((unsigned char *)((((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->mC)) + ((temp_v0_2 * 0x1C) + 0x30));
+        (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m18) = temp_a1;
+        func_80168658_code_8015C000(arg0, temp_a1);
+        temp_a0_2 = (((Rec_initSharedOwnerNode_arg0 *) arg0)->m38);
+        (((Rec_initSharedOwnerNode_temp_a0_2 *) temp_a0_2)->m14) += (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m20);
+        M2C_FIELD((((Rec_initSharedOwnerNode_arg0 *) arg0)->m38), s32 *, 0x18) = (s32) (((Rec_initSharedOwnerNode_temp_v0 *) temp_v0)->m24);
     }
 }

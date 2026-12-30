@@ -5935,6 +5935,14 @@
   "score_after": 9835
  },
  {
+  "function": "updateTrackCameraTarget",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft is rough: it uses an m2c_initial_frame union for the func_80004554 out-params, and it treats D_8008A7A8 offsets and &func_80235F70 as data. Next step: get_function(section=\"brief\") for the struct layouts of D_8008A7A8 and D_801921E0, then redraft with those types before any compile.",
+  "by": "claude-haiku-135",
+  "created_at": 1797912411.3078961,
+  "score_before": 4590,
+  "score_after": 4590
+ },
+ {
   "function": "resetPlayerMeterAnimAlt",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft has duplicated return arms and a repeated 0x20..0x2C store block that should collapse into one tail. Next step: merge the duplicated tails into a single shared block, then compile. Check the callee declarations func_80233528 and func_80237188 first.",
   "by": "claude-haiku-135",
@@ -6214,6 +6222,15 @@
   "score_before": 2380,
   "score_after": 2380,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:843e85033ac74bdf32daefd2326ca8607e07f7f58b509ffbab490978d25112fc"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Best in this claim: 6380 (61.3%) from the provided m2c-based candidate; my restructurings were worse (6680 and 5040-class). Structure in the ROM: the first branch is `D_801921B8 == 2` (beq to the case-2 block), the second is `== 9`, then the default. The 0x19 threshold belongs to the ==2 arm and 0x41 to the ==9 arm and the fallback arm. Two D_80190008 jump-table entries differ, so the switch labels (case 3/2/6/4/5/9/default) also need checking.\n\nNext step: keep the 6380 candidate and fix the arm order and the ==2 / ==9 chain first (layout of the first arm, beq vs bne), then the switch-case block order. Do not repeat the swapped-arm version (6680) or the first nested version (6380 with bne 0x88).",
+  "by": "claude-haiku-134",
+  "created_at": 1797915931.0498612,
+  "score_before": 6380,
+  "score_after": 6380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  },
  {
   "function": "updatePathFollow",
@@ -6785,6 +6802,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:90bc1f2c16e50b28b83580609b04fd94d0b5c2d55c4e83132832359baccb1c3d"
  },
  {
+  "function": "updateCameraTrack",
+  "text": "Not matched. Best saved candidate (historical 7363; rechecks at 9628 with current inputs) is 156 differing rows from the target. Local repairs (global_scalar_type, staged_narrow_store, field_struct_view) changed nothing. My one measured compile was a quick hand stub (score 27471, 13 insns vs 277), not an improvement; the saved best remains the reference. Target frame is 0x50 and saves s4-s7 and ra. It loads D_8008A7A8 first, and the m2c draft's M2C_FIELD artifacts (`&func_802363E4 + 0x31C`, `&func_80235F70` as struct views) make the data layout unreliable. Next step: rewrite from get_assembly with explicit struct types for D_8008A7A8 (fields 0x64, 0x94, 0x98) and the D_80086650/D_80086670/func_802363E4/func_80235F70 globals, keeping the target's prologue and load order, then compile.\ntry_local_repairs compare=true (3 families); hand stub compile\nno local-repair improvement (9628 all variants); hand stub 27471",
+  "by": "claude-haiku-134",
+  "created_at": 1797920935.145739,
+  "score_before": 7363,
+  "score_after": 7363,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
+ },
+ {
   "function": "func_801BCAF0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data, not C. The function is 301 insns with two jr-through-table switches (state word at 0x48, cases 0..8; second switch on rand 0..6 at +0x200 in the draft). The draft's table symbols point at 0x80247900 and 0x80247928, but those bytes are ordinary code of func_80247728, not a jump table, so the real .rodata tables are not in the project. Without their addresses and contents the lui/%lo table loads cannot match, and the candidate (score 22213) has the switch cut out. Also: Rand_Range, func_8000B9E8, func_8000EC54, func_80166568, func_8016644C, func_80172110 are matched callees. Next step: import the real jump table (memory_regions.json or equivalent) at its rodata address, then regenerate the draft and rewrite the switches as C switch statements.",
   "by": "claude-haiku-134",
@@ -7354,6 +7380,14 @@
   "created_at": 1797924861.187998,
   "score_before": 117946,
   "score_after": 117946
+ },
+ {
+  "function": "func_801A9528",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 5396 bytes (code_801A62F8 unit). The machine draft has a switch whose jump table is not in the project (cut at the jump; its cases are not drafted). Next step: import the table bytes for this overlay, regenerate the switch, then compile once and read the first mismatch.",
+  "by": "claude-haiku-135",
+  "created_at": 1797924978.2626,
+  "score_before": 129695,
+  "score_after": 129695
  },
  {
   "function": "func_802138A0",
@@ -7973,6 +8007,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:d2c4f19e0fab9ca5364a248000a4879a4ebdc3ee06140af372b59a7a1b425975"
  },
  {
+  "function": "updateTrackCameraTarget",
+  "text": "Stalled at 5475 (66.6%) with my rewrite (revision 74b8fac69191167777d9); the inherited saved best is 4590 and still scores better, so restore it before continuing. Fixes from the inherited draft that helped: func_80017AB8 takes one argument (the sum of squares), not four; func_80004554 gets a 3-word local array sp10 as its out pointer; the 0x31C stores into func_802363E4 come after the D_80086650 copy; &func_80235F70 offsets are 0x3C/0x40/0x44/0x30. Reassociating `D_8008A7A8 + (p->0x94 + 0x94)` helped (6035 to 5475). A local pointer `dst = &D_80086650` changed nothing (same 5475). Remaining: the target loads D_8008A7A8 twice (once for the 0x94 field, once for the base) and reloads D_80192214 for the 0x38 field; the compiler CSEs both. Next step: break the CSE by reading D_8008A7A8 into a local after the first store (the 0xC store through temp_v0 can alias the global), and recheck the head of the function against the assembly before tuning registers.",
+  "by": "claude-haiku-134",
+  "created_at": 1797929545.3446121,
+  "score_before": 4590,
+  "score_after": 4590,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6ed23576dcafbe42b6fce8a3782910d5727c2c9aca606bd84343021d5787d5ed"
+ },
+ {
   "function": "updateRaceInputState",
   "text": "Start-boundary warning: first 2 words (0x80241FA8) may be padding or dead; suggested start is +8 (0x80241FB0), and func_801F9FEC points there. Needs boundary review before C tuning. Compiled once: score 620 (93.1%), worse than saved best 260. Remaining diff: the indirect call target. Target computes the table index from D_8024A28A as lh, sll 2, then addu into a lui $at base, and loads the pointer with lw at %lo; the draft does not index by D_8024A28A.\none-shot C from the autopilot draft with extern decls\nscore 620 (93.1%); diff is the indexed function-pointer call through D_802494E0 + D_8024A28A*4",
   "by": "claude-haiku-135",
@@ -8350,6 +8393,15 @@
   "created_at": 1797931958.908799,
   "score_before": 117946,
   "score_after": 117946
+ },
+ {
+  "function": "func_801A9528",
+  "text": "Not matched. Measured on candidate revision e3a64e8011c21110339b (the switch case returns 0 instead of the table dispatch): score 129815, 63 candidate instructions vs 1349 target. The target is far larger than the C stub, so the assigned extent likely covers several functions (the 5396-byte unit). The first real mismatch is the missing body: the target starts with `lui $v1, %hi(D_801921C8)` / `lw $v1` and reuses $v1 as the base pointer for the D_801921C8 and D_80192188 stores. The jump table is still unresolved: `lui $at, %hi(...+0x130)` points at code in read_data, not table words. Next step: resolve the overlay's jump-table bytes, or report the boundary if the body is several functions, then regenerate the switch and recompile. Do not tune registers until the control flow matches.",
+  "by": "claude-haiku-135",
+  "created_at": 1797931984.44363,
+  "score_before": 129695,
+  "score_after": 129695,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
  },
  {
   "function": "func_802138A0",
@@ -9022,6 +9074,15 @@
   "score_before": 2830,
   "score_after": 2240,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3dcec7e4f95b2e3642601c9fdd53b3a54df039d24f0360f4b495910558834d60"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: this saved C scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (7 functions of this project were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797953100.756939,
+  "score_before": 6380,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  },
  {
   "function": "updateMovingObject",
@@ -9703,6 +9764,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:3dcec7e4f95b2e3642601c9fdd53b3a54df039d24f0360f4b495910558834d60"
  },
  {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798129961.371639,
+  "score_before": 6380,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
   "function": "updateMovingObject",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8049 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), 9230 under its own settings (the saved C: 7499); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -10205,6 +10275,15 @@
   "score_before": 6912,
   "score_after": 8049,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:580c46c24a0cfe6cc2e353d1dc0fdc490a255f1fc0a43202212508ca69f624ef"
+ },
+ {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798324771.1628108,
+  "score_before": 4655,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
  },
  {
   "function": "updateHealthBarHud",
@@ -11525,6 +11604,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:15bda4539923e870ad3a1ddeb248a8fe268a6532aec2e19cb1e87c24a860c3fa"
  },
  {
+  "function": "updatePlayerMeter",
+  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (13 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798362763.825374,
+  "score_before": 4655,
+  "score_after": 3200,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+ },
+ {
   "function": "tryPlayerHitReaction",
   "text": "Profile probe: the attempt kept under another profile scores 8820 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (13 functions of this project were built with it), the saved C scores 10270 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -12216,6 +12304,15 @@
   "score_before": 7295,
   "score_after": 0,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:fc8a365dcaf8b1b6a3fe89e14a72ba5b9074b5ae3f24645b4052f697b292da89"
+ },
+ {
+  "function": "updateCameraTrack",
+  "text": "Matched byte-identically (7363 -> 9628 recheck -> 4733 -> 3025 -> 1910 -> 1230 -> 482 -> 380 -> 240 -> 0, 277 insns, 1108 B) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Decisive fixes from matched neighbour func_801ACA54 and target asm: (1) typed rewrite using Vec3/Track/Head/Cam/Target/SegEntry/CamOut structs and D_80235F98/F9C/FA0/FAC/FB0/FB4/D_80236700/D_80086650/D_800866A0/D_800866A2; (2) h = *(Head **)&D_8008A7A8 to reload D_8008A7A8 twice; (3) local s = 270 assigned before func_8000B9E8 so 0x10E hoists to $s6 in beqz delay slot; (4) local CamOut *cam = &D_80086650 inside if (t != NULL) so $s7 holds &D_80086650 for the trailing m14/m10 zero stores; (5) lerp deltas into x/y/z in x,y,z order then assign D_80236700 in x,z,y order; (6) separate yaw/pitch locals before func_80002630 calls; (7) static inline void change_state(s32 state) for D_801922C0 = D_801921BC; D_801921BC = state; D_80235F1C(); (reuses $s3 in jalr delay slot instead of addiu $v0,1); (8) local s32 off = D_80235FB4 + 2500 before r = ((v * s) >> 8) + off.",
+  "by": "manual-7b31cc33d6344735",
+  "created_at": 1798372351.077003,
+  "score_before": 7363,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
  },
  {
   "function": "updateProjectileActor",
@@ -15863,6 +15960,14 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5aa5f952496e8ea73d05404bc3efe4e37b7a8880804e6f7e7c2ac8c12c8fb976:2b9d1a20ee495f2fd9147859ec1ba24856ad1ab61a7c23899a6175df245a2bc9"
  },
  {
+  "function": "restartPlayerAnimScript",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable. The polish draft was refused: the target at 0x801AD8E8 uses playerMeter and 0x10/0x60 constants, not the draft's animation script reset. Rename to resetPlayerAnimScript failed because that name is already at 0x80204468. Check the address and the claimed target before retrying.",
+  "by": "claude-haiku-277",
+  "created_at": 1798539197.46508,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
   "function": "updateCoinPickup",
   "text": "Matched byte-identical (6051 -> 0, 219 insns) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Note: the start-boundary warning (func_801EB7D0 points at +0x8) is a false positive; 0x802433A0 is the real prologue (addiu $sp, $sp, -0x58; sw $s3, 0x44($sp)). Key edits from clean typed rewrite (twin: spawnArrivalBurst): (1) stale column-0 func_80169B08() call removed and mangled state-0/state-1 control flow restored (switch on comp->state); (2) angleSinTable/angleCosTable: (angleSinTable[(comp->m18 & 0xFFF) * 2] * 0x80) >> 12 instead of >> 5 (eliminates KMC lhu; sll 16; sra 21 and emits lh; sra 5, 538 -> 78); (3) separate Actor *smoke in case 1 so it stays in $a0 instead of stealing $s1; (4) inline arg0->data->x/y/z in case 1 calls; (5) hoist cosTab = (u32)angleCosTable before loop and place i = 0 before cosTab/angle (78 -> 18); (6) s32 pushOut[4]; s32 outcode; for checkSegmentPairCollision gives exact -0x58 frame (18 -> 0).",
   "by": "manual-5a72e7bfc3094189",
@@ -16395,6 +16500,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a7986362fde63fae58bfcfd6e42cfcae652afd1b9e7fc5942658177235b0c39f"
  },
  {
+  "function": "func_80235DE0_code_80232018_BF808",
+  "text": "Matched 0 (byte-identical) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from twin updatePlayerHoldModes (inlined as static inline s32 checkHoldModes(void)) followed by the playerSideFlag animation setup and meter clears. Key edit: duplicating playerAnimScript->f14 = -1; playerAnimScript->f16 = -1; into both arms dropped 740 -> 0 (one alone 650). Extended JSON rule arm_tail_stores_and_call_into_both_arms in RetroReversing/decomp-repair#8216.",
+  "by": "manual-42288b68e5fa4c7c",
+  "created_at": 1798562354.635044,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
+ },
+ {
   "function": "func_802357FC_code_80232018_BF808",
   "text": "Matched byte-identical (0, 238 insns) with default profile gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from matched overlay neighbours (func_80232E34, updatePlayerStateFrame, func_8023491C) with tryHurt/tryState6/tryState3/tryState1/tryStateD inline helpers -> 290 on first compile. Two decisive fixes: (1) inlining setAnim(0x1A, M2C_FIELD(&updateTaggedPlayerFrame, s32 *, 0x68)) directly swapped playerAnimScript load before script table load (290 -> 250); (2) binding constant 8 inside the mode != 8 guard (via static inline enterState(8, fn) or local s32 st = 8;) kept playerMode != 8 as a constant compare (emitting andi 0xFFFF), moved 8 into $a0 with nop in beq delay slot, and avoided duplicating addiu $v0, $zero, 8 (250 -> 0). Also confirmed tryHurt() return value is unused (falls straight into tryState6) and the tail calls if (tryStateD()) setAnim(0x1A, ...). No scaffolding.",
   "by": "manual-359dd3fe749d453c",
@@ -16511,117 +16625,485 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:58a9bb9be02573caebabe23098f7ff1950cb396f790907e693341a024a7a4cbd:104daaab85571a2f025816a6e53a19dd41c357f1dc6f99c195cfafc77f4bc4cd"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Best in this claim: 6380 (61.3%) from the provided m2c-based candidate; my restructurings were worse (6680 and 5040-class). Structure in the ROM: the first branch is `D_801921B8 == 2` (beq to the case-2 block), the second is `== 9`, then the default. The 0x19 threshold belongs to the ==2 arm and 0x41 to the ==9 arm and the fallback arm. Two D_80190008 jump-table entries differ, so the switch labels (case 3/2/6/4/5/9/default) also need checking.\n\nNext step: keep the 6380 candidate and fix the arm order and the ==2 / ==9 chain first (layout of the first arm, beq vs bne), then the switch-case block order. Do not repeat the swapped-arm version (6680) or the first nested version (6380 with bne 0x88).",
-  "by": "claude-haiku-134",
-  "created_at": 1797915931.0498612,
-  "score_before": 6380,
-  "score_after": 6380,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+  "function": "func_801B39D8",
+  "text": "[func_801B39D8 before reimport: saved C]\n/* identical to updateTrackEnemyOverlay (matched), with its names changed by decompdecomp */\nvoid *findComponentByTag(void *, s32);\ns16 stepActorTrack(void *);\nvoid setActorMoveSpeed(void *, void *, s32, s32);\nvoid applyActorCommand(void *, void *, s16);\ns32 isTouchingPlayer(void *);\nvoid recordHitScore(void *, s32);\nvoid checkActorHitBoxes(void *);\nvoid explodeActor(void *, s32);\nvoid playSfxAt(s32, s32, void *);\ns32 Rand_Range(s32);\nvoid setSequenceIndex(void *, s32);\ns32 isActorOutOfBounds(void *);\nvoid freeActor(void *);\nvoid freeActorWithLinkedFlag(void *);\nextern s32 trackPathTable;\nextern s32 D_802469B4[];\n\nvoid func_801B39D8(void *arg0) {\n    void *temp_s2;\n    void *temp_v0;\n    s32 temp_s0;\n    s32 temp_s0_2;\n    s32 temp_s4;\n    s32 temp_v0_3;\n    s32 temp_v0_4;\n    s32 t;\n    s32 t2;\n    u8 temp_a0;\n\n    temp_s2 = *(void **)((s8 *)arg0 + 0x38);\n    if ((temp_s2 != NULL) && (temp_v0 = findComponentByTag(arg0, 0x400), (temp_v0 != NULL))) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x50, 0x50);\n        applyActorCommand(arg0, temp_s2, temp_s0);\n        t = *(s32 *)((s8 *)temp_s2 + 0x110) * 4 + trackPathTable;\n        temp_s0_2 = *(s32 *)((s8 *)temp_s2 + 0x10C);\n        t2 = *(s32 *)((s8 *)t + 4);\n        temp_s4 = *(s32 *)((s8 *)t + t2 + 8);\n        if (isTouchingPlayer(temp_s2) != 0) {\n            recordHitScore(arg0, 2);\n        }\n        checkActorHitBoxes(arg0);\n        if (*(s16 *)((s8 *)arg0 + 0x3E) <= 0) {\n            explodeActor(arg0, 3);\n            playSfxAt(0x96, 0, (s8 *)temp_s2 + 0x14);\n            freeActorWithLinkedFlag(arg0);\n            return;\n        }\n        switch (*(u16 *)((s8 *)arg0 + 0x48)) {\n        case 0:\n            *(s32 *)((s8 *)arg0 + 0x4C) = Rand_Range(0xC) + 2;\n            *(u16 *)((s8 *)arg0 + 0x48) = 1;\n            setSequenceIndex(temp_v0, 0);\n            break;\n        case 1:\n            temp_a0 = *(u8 *)((s8 *)temp_s2 + 0x75);\n            if (temp_a0 != 0 && temp_s0_2 < 0x201) {\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else if (temp_a0 == 0 && (temp_s4 - temp_s0_2) < 0x201) {\n                if (*(u16 *)((s8 *)arg0 + 0x4A) & 0x200) {\n                    freeActorWithLinkedFlag(arg0);\n                    return;\n                }\n                *(u8 *)((s8 *)temp_s2 + 0x75) = ~temp_a0;\n            } else {\n                temp_v0_3 = *(s32 *)((s8 *)arg0 + 0x4C) - 1;\n                *(s32 *)((s8 *)arg0 + 0x4C) = temp_v0_3;\n                if (temp_v0_3 <= 0) {\n                    setSequenceIndex(temp_v0, 1);\n                    *(u16 *)((s8 *)arg0 + 0x48) = 2;\n                    *(s32 *)((s8 *)arg0 + 0x50) = 0;\n                    playSfxAt(0x98, 0, (s8 *)temp_s2 + 0x14);\n                }\n            }\n            break;\n        case 2:\n            if (*(u16 *)((s8 *)arg0 + 0x4A) & 2) {\n                temp_v0_4 = *(s32 *)((s8 *)arg0 + 0x50);\n                *(s32 *)((s8 *)arg0 + 0x50) = temp_v0_4 + 1;\n                *(s32 *)((s8 *)temp_s2 + 0x40) = -D_802469B4[temp_v0_4] * 8;\n            } else {\n                *(s32 *)((s8 *)temp_s2 + 0x40) = 0;\n            }\n            if (*(s16 *)((s8 *)temp_v0 + 0x18) == 0) {\n                *(u16 *)((s8 *)arg0 + 0x48) = 0;\n            }\n            break;\n        }\n    } else {\n        if (isActorOutOfBounds(arg0) != 0) {\n            freeActor(arg0);\n        }\n        return;\n    }\n    if (isActorOutOfBounds(arg0) != 0) {\n        freeActor(arg0);\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588682.637592,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: this saved C scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (7 functions of this project were built with it), 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "function": "initEnemyDelaysOverlay",
+  "text": "[initEnemyDelaysOverlay before reimport: saved C]\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK attachToOwner(void *);                      /* extern */\nextern s32 assetBlockBase;\n\n/* Same as initEnemyDelays: sets up an enemy's component and copies its two delay values from the spawn record's params (0x3C frames when zero). */\nvoid initEnemyDelaysOverlay(void *enemy) {\n    void *component;\n    void *record;\n    void *params;\n\n    component = M2C_FIELD(enemy, void **, 0x38);\n    if (component != NULL) {\n        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBlockBase + 0x5E8);\n        attachToOwner(component);\n        M2C_FIELD(component, u16 *, 0xE) = (u16) (M2C_FIELD(component, u16 *, 0xE) & 0x7FFF);\n        record = M2C_FIELD(enemy, void **, 0x34);\n        M2C_FIELD(enemy, s32 *, 0x4C) = 0;\n        if (record != NULL) {\n            params = M2C_FIELD(record, void **, 0x10);\n            if (params != NULL) {\n                M2C_FIELD(enemy, u16 *, 0x4A) = (u16) M2C_FIELD(params, s32 *, 0xC);\n                M2C_FIELD(enemy, s32 *, 0x50) = (s32) M2C_FIELD(params, s32 *, 0x10);\n            }\n        }\n        if (M2C_FIELD(enemy, u16 *, 0x4A) == 0) {\n            M2C_FIELD(enemy, u16 *, 0x4A) = 0x3CU;\n        }\n        if (M2C_FIELD(enemy, s32 *, 0x50) == 0) {\n            M2C_FIELD(enemy, s32 *, 0x50) = 0x3C;\n        }\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588683.071533,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "activateTaggedActor",
+  "text": "[activateTaggedActor before reimport: saved C]\n/* identical to initActiveActorAlt (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid addToListHead(void **, void *); /* matched callee */\nvoid attachToOwner(void *); /* matched callee */\nvoid setActorTimerBlock(void *, s32); /* matched callee */\nM2C_UNK initTaggedComponent(void *, M2C_UNK *);           /* extern */\nextern void *activeActorList;\nextern s32 assetBlockBase;\nextern M2C_UNK D_80246B4C;\n\ntypedef struct {\n    char pad0[0x28];\n    s32 m28;\n    char pad2C[0x8];\n    void *m34;\n    void *m38;\n    char pad3C[0x2];\n    s16 m3E;\n    char pad40[0x8];\n    s16 m48;\n    s16 m4A;\n} Rec_func_80246F38_arg0;\ntypedef struct {\n    char pad0[0x10];\n    s32 m10;\n    char pad14[0x92];\n    s16 mA6;\n    char padA8[0x98];\n    s16 m140;\n} Rec_func_80246F38_temp_s1;\ntypedef struct {\n    char pad0[0x10];\n    void *m10;\n} Rec_func_80246F38_temp_v1;\n\n/* Activates a tagged actor: marks it, sets up its child component, adds it to the active actor list, tags it, clears its timers and, when it has a linked actor, passes that actor's value to the child. */ void activateTaggedActor(void *actor) {\n    void *child;\n    void *linked;\n\n    child = (((Rec_func_80246F38_arg0 *) actor)->m38);\n    (((Rec_func_80246F38_arg0 *) actor)->m28) = (s32) ((((Rec_func_80246F38_arg0 *) actor)->m28) | 0x1000);\n    if (child != NULL) {\n        (((Rec_func_80246F38_temp_s1 *) child)->mA6) = 1;\n        (((Rec_func_80246F38_temp_s1 *) child)->m140) = 0;\n        (((Rec_func_80246F38_temp_s1 *) child)->m10) = (s32) (assetBlockBase + 0x5E8);\n        attachToOwner(child);\n        addToListHead(&activeActorList, actor);\n        initTaggedComponent(actor, &D_80246B4C);\n        linked = (((Rec_func_80246F38_arg0 *) actor)->m34);\n        (((Rec_func_80246F38_arg0 *) actor)->m4A) = 0;\n        (((Rec_func_80246F38_arg0 *) actor)->m48) = 0;\n        (((Rec_func_80246F38_arg0 *) actor)->m3E) = 0x200;\n        if (linked != NULL) {\n            setActorTimerBlock(child, M2C_FIELD((((Rec_func_80246F38_temp_v1 *) linked)->m10), s32 *, 0x10));\n        }\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588723.4767969,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801B3EC0",
+  "text": "[func_801B3EC0 before reimport: saved C]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 Rand_Range(u32); /* matched callee */\ns32 checkActorHitBoxes(void *); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\ns32 freeActor(void *); /* matched callee */\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\ns16 stepActorTrack(void *); /* matched callee */\nvoid explodeActor(void *); /* matched callee */\ns32 applyActorCommand(void *, void *, s32); /* matched callee */\nvoid setActorMoveSpeed(void *, s32, s32, s32); /* matched callee */\nvoid recordHitScore(s32, s32); /* matched callee */\ns32 getSignedPlayerDistance(void *); /* matched callee */\ns32 isActorOutOfBounds(void *); /* matched callee */\ns32 isTouchingPlayer(void *); /* matched callee */\nvoid * playSfxAt(s32, void **, void *); /* matched callee */\nvoid setSequenceIndex(void *, s32); /* matched callee */\n/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */\ns32 func_802430F0();                                /* extern */\nextern M2C_UNK func_80247688_code_80240000_F2B90;\nextern s32 contactActor;\n\ns32 func_801B3EC0(void *arg0) {\n    s16 temp_s0;\n    s32 temp_s2;\n    s32 var_v0;\n    u16 temp_v1;\n\n    temp_s2 = M2C_FIELD(arg0, s32 *, 0x38);\n    if ((temp_s2 != 0) && (findComponentByTag(arg0, 0x400) != NULL)) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x28, 0x1E);\n        applyActorCommand(arg0, (void *) temp_s2, (s32) temp_s0);\n        if (isTouchingPlayer((void *) temp_s2) != 0) {\n            recordHitScore((s32) arg0, 7);\n            contactActor = temp_s2;\n            if (M2C_FIELD(arg0, u16 *, 0x48) != 1) {\n                M2C_FIELD(arg0, u16 *, 0x48) = 0U;\n                M2C_FIELD(arg0, u16 *, 0x4A) = (u16) (M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFC);\n            }\n        }\n        if (checkActorHitBoxes(arg0) != 0) {\n            playSfxAt(0xB1, NULL, temp_s2 + 0x14);\n            if (M2C_FIELD(arg0, u16 *, 0x4A) & 8) {\n                applyActorCommand(arg0, (void *) temp_s2, 0x107);\n            }\n            M2C_FIELD(arg0, u16 *, 0x48) = 6U;\n        }\n        if (M2C_FIELD(arg0, s16 *, 0x3E) <= 0) {\n            explodeActor(arg0);\n            return func_802430F0();\n        }\n        temp_v1 = M2C_FIELD(arg0, u16 *, 0x48);\n        if (temp_v1 < 9U) {\n            return M2C_FIELD(((unsigned char *)(&func_80247688_code_80240000_F2B90) + (temp_v1 * 4)), s32 *, 0);\n        }\n    }\n    var_v0 = isActorOutOfBounds(arg0);\n    if (var_v0 != 0) {\n        var_v0 = freeActor(arg0);\n    }\n    return var_v0;\n}",
+  "by": "",
+  "created_at": 1798588723.860511,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "initAttachedChildTimers",
+  "text": "[initAttachedChildTimers before reimport: saved C]\ntypedef struct AttachChild {\n    char pad0[0xE];\n    u16 flags;\n    s32 unk10;\n} AttachChild;\n\ntypedef struct AttachParams {\n    char pad0[0xC];\n    s32 timerA;\n    s32 timerB;\n} AttachParams;\n\ntypedef struct AttachActor {\n    char pad0[0x10];\n    AttachParams *params;\n    char pad14[0x20];\n    struct AttachActor *parent;\n    AttachChild *child;\n    char pad3C[0xE];\n    u16 timerA;\n    s32 unk4C;\n    s32 timerB;\n} AttachActor;\n\nvoid attachToOwner(void *);\nextern s32 assetBlockBase;\n\n/* Sets up this actor's attached child: points it into the asset block, attaches it, clears its 0x8000 flag, copies the parent's two timers, and defaults each timer to 60 when zero. */\nvoid initAttachedChildTimers(AttachActor *self) {\n    AttachChild *child = self->child;\n    if (child != NULL) {\n        AttachActor *parent;\n        AttachParams *params;\n        child->unk10 = assetBlockBase + 0x654;\n        attachToOwner(child);\n        child->flags &= 0x7FFF;\n        parent = self->parent;\n        self->unk4C = 0;\n        if (parent != NULL) {\n            params = parent->params;\n            self->timerA = params->timerA;\n            self->timerB = params->timerB;\n        }\n        if (self->timerA == 0) {\n            self->timerA = 0x3C;\n        }\n        if (self->timerB == 0) {\n            self->timerB = 0x3C;\n        }\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588724.077364,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "initActorWithComponent",
+  "text": "[initActorWithComponent before reimport: saved C]\nu32 Rand_Range(u32);\nvoid addToListHead(void **, void *);\nvoid attachToOwner(void *);\nvoid *initTaggedComponent(s32, void *);\nextern void *activeActorList;\nextern s32 assetBlockBase;\nextern char func_80246FE0_code_80240000[];\n\nextern char D_80246DC4[];\n/* Sets up a newly spawned actor and its component, copies the owner's flag into the actor, and adds it to the active actor list. */ void initActorWithComponent(void *actor) {\n    s32 kind;\n    s32 randomFlag;\n    void *component;\n    void *ownerActor;\n\n    component = *(void **)((s8 *)actor + 0x38);\n    *(s32 *)((s8 *)actor + 0x28) = *(s32 *)((s8 *)actor + 0x28) | 0x1000;\n    if (component != NULL) {\n        *(s32 *)((s8 *)component + 0x10) = assetBlockBase + 0x654;\n        *(s16 *)((s8 *)component + 0xA6) = 1;\n        *(s16 *)((s8 *)component + 0x140) = 0;\n        attachToOwner(component);\n        initTaggedComponent((s32)actor, D_80246DC4);\n        ownerActor = *(void **)((s8 *)actor + 0x34);\n        *(s16 *)((s8 *)actor + 0x48) = 0;\n        *(s16 *)((s8 *)actor + 0x4A) = 0;\n        if (ownerActor != NULL) {\n            if (*(u16 *)((s8 *)*(void **)((s8 *)ownerActor + 0x10) + 2) & 0x100) {\n                *(s16 *)((s8 *)actor + 0x4A) = 0x80;\n            }\n            kind = *(s32 *)((s8 *)*(void **)((s8 *)*(void **)((s8 *)actor + 0x34) + 0x10) + 4);\n            randomFlag = kind & 1;\n            if (kind == 0x63) {\n                randomFlag = Rand_Range(8) & 1;\n            }\n            if (randomFlag & 0xFF) {\n                *(s32 *)((s8 *)component + 0x70) = 1;\n                *(u16 *)((s8 *)component + 0xE) = *(u16 *)((s8 *)component + 0xE) | 0x200;\n            }\n        }\n    }\n    addToListHead(&activeActorList, actor);\n}\n\n",
+  "by": "",
+  "created_at": 1798588741.678625,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801B44B4",
+  "text": "[func_801B44B4 before reimport: saved C]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 Rand_Range(u32); /* matched callee */\ns32 checkActorHitBoxes(void *); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\ns32 freeActor(void *); /* matched callee */\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\ns16 stepActorTrack(void *); /* matched callee */\nvoid explodeActor(void *); /* matched callee */\ns32 applyActorCommand(void *, void *, s32); /* matched callee */\nvoid setActorMoveSpeed(void *, s32, s32, s32); /* matched callee */\nvoid recordHitScore(s32, s32); /* matched callee */\ns32 getSignedPlayerDistance(void *); /* matched callee */\ns32 isActorOutOfBounds(void *); /* matched callee */\ns32 isTouchingPlayer(void *); /* matched callee */\nvoid * playSfxAt(s32, void **, void *); /* matched callee */\nvoid setSequenceIndex(void *, s32); /* matched callee */\n/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */\ns32 func_802434F4();                                /* extern */\ns32 func_80243870();                                /* extern */\nextern M2C_UNK func_802476B0_code_80240000_F2B90;\nextern s32 contactActor;\n\ns32 func_801B44B4(void *arg0) {\n    s16 temp_s0;\n    s32 temp_s2;\n    s32 var_v0;\n    u16 temp_v1;\n    u16 temp_v1_2;\n\n    temp_s2 = M2C_FIELD(arg0, s32 *, 0x38);\n    if ((temp_s2 != 0) && (findComponentByTag(arg0, 0x400) != NULL)) {\n        temp_s0 = stepActorTrack(arg0);\n        setActorMoveSpeed(arg0, temp_s2, 0x14, 0xA);\n        applyActorCommand(arg0, (void *) temp_s2, (s32) temp_s0);\n        if (isTouchingPlayer((void *) temp_s2) != 0) {\n            contactActor = temp_s2;\n            if (M2C_FIELD(arg0, u16 *, 0x4A) & 0x100) {\n                recordHitScore((s32) arg0, 0x1007);\n                return func_802434F4();\n            }\n            recordHitScore((s32) arg0, 7);\n            temp_v1_2 = M2C_FIELD(arg0, u16 *, 0x48);\n            if (((s32) temp_v1_2 < 6) && ((s32) temp_v1_2 >= 3)) {\n                M2C_FIELD(arg0, u16 *, 0x48) = 0U;\n                M2C_FIELD(arg0, u16 *, 0x4A) = (u16) (M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFC);\n            }\n        }\n        if (checkActorHitBoxes(arg0) != 0) {\n            playSfxAt(0xDF, NULL, temp_s2 + 0x14);\n            if (M2C_FIELD(arg0, u16 *, 0x4A) & 8) {\n                applyActorCommand(arg0, (void *) temp_s2, 0x107);\n            }\n            M2C_FIELD(arg0, u16 *, 0x48) = 6U;\n        }\n        if (M2C_FIELD(arg0, s16 *, 0x3E) < 0) {\n            explodeActor(arg0);\n            return func_80243870();\n        }\n        temp_v1 = M2C_FIELD(arg0, u16 *, 0x48);\n        if (temp_v1 < 9U) {\n            return M2C_FIELD(((unsigned char *)(&func_802476B0_code_80240000_F2B90) + (temp_v1 * 4)), s32 *, 0);\n        }\n    }\n    var_v0 = isActorOutOfBounds(arg0);\n    if (var_v0 != 0) {\n        var_v0 = freeActor(arg0);\n    }\n    return var_v0;\n}",
+  "by": "",
+  "created_at": 1798588741.799766,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "initEnemyRandomTimer",
+  "text": "[initEnemyRandomTimer before reimport: saved C]\nextern unsigned int Rand_Range(unsigned int);\nextern void attachToOwner();\nextern void initTaggedComponent();\nextern int assetBlockBase;\nextern char D_80246DC4[];\n\n/* If the enemy has a component, sets up the component against the asset block and attaches it to its owner. Clears the enemy's state word and sets a random timer of 10 to 59 frames. */ void initEnemyRandomTimer(void *enemy) {\n    char *component;\n    int assetBase;\n\n    component = *(char **)((char *)enemy + 0x38);\n    if (component != 0) {\n        assetBase = assetBlockBase;\n        *(short *)(component + 0xA6) = 1;\n        *(short *)(component + 0x140) = 0;\n        *(int *)(component + 0x10) = assetBase + 0x654;\n        attachToOwner(component);\n        initTaggedComponent(enemy, D_80246DC4);\n        *(short *)((char *)enemy + 0x48) = 0;\n        *(int *)((char *)enemy + 0x4C) = Rand_Range(0x32) + 0xA;\n        *(int *)((char *)enemy + 0x50) = 0;\n    }\n}\n\n",
+  "by": "",
+  "created_at": 1798588741.825242,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801B49D8",
+  "text": "[func_801B49D8 before reimport: saved C]\n/* draft from the matched look-alike tickEnemyPatrol (100% similar), tried by autopilot */\ns32 Rand_Range();\nvoid *findComponentByTag();\ns32 steerActorMotion();\ns32 setSequenceIndex();\ns16 stepActorTrack();\ns32 isTouchingPlayer();\ns32 recordHitScore();\ns32 checkActorHitBoxes();\nvoid *playSfxAt();\ns32 isActorOutOfBounds();\ns32 freeActor();\nextern void *assetBlockBase;\n\ntypedef struct ActorSub {\n    char pad0[0x14];\n    s32 flags;\n} ActorSub;\n\ntypedef struct ActorComp {\n    char pad0[0x14];\n    u8 pos[0x100];\n    ActorSub *sub;\n} ActorComp;\n\ntypedef struct MyActor {\n    char pad0[0x38];\n    ActorComp *comp;\n    char pad3C[0xC];\n    u16 state;\n    char pad4A[0x2];\n    s32 timer;\n    s32 speed;\n} MyActor;\n\n/* Per-frame AI for a patrolling enemy: idles or steers based on its sub-flags, picks random wait times, follows its track, and records a hit when it touches the player. Frees the actor once it leaves the bounds. */\nvoid func_801B49D8(MyActor *actor) {\n    void *seqObj;\n    ActorComp *comp;\n    ActorSub *sub;\n\n    comp = actor->comp;\n    if (comp != NULL) {\n        seqObj = findComponentByTag(actor, 0x400);\n        if (seqObj != NULL) {\n            sub = comp->sub;\n            switch (actor->state) {\n            case 1:\n                if (sub->flags & 1) {\n                    actor->state = 0;\n                    actor->timer = Rand_Range(0x32) + 0xA;\n                    setSequenceIndex(seqObj, 0);\n                } else {\n                    steerActorMotion(actor, actor->speed);\n                }\n                break;\n            case 2:\n                if (!(sub->flags & 1)) {\n                    actor->state = 1;\n                }\n                steerActorMotion(actor, actor->speed);\n                break;\n            default:\n                actor->timer -= 1;\n                break;\n            }\n            switch (stepActorTrack(actor)) {\n            case 4:\n                actor->speed = 0;\n                break;\n            case 0x105:\n                actor->speed = 0xA;\n                break;\n            case 8:\n                if (actor->timer < 0) {\n                    actor->state = 2;\n                    setSequenceIndex(seqObj, 4);\n                } else if (Rand_Range(4) == 0) {\n                    setSequenceIndex(seqObj, 1);\n                }\n                break;\n            }\n            if (isTouchingPlayer(comp)) {\n                recordHitScore(actor, 7);\n            }\n            if (checkActorHitBoxes(actor)) {\n                playSfxAt(0xDF, 0, comp->pos);\n            }\n        }\n    }\n    if ((*(s32 *)((u8 *)assetBlockBase + 0x660) != 0) && isActorOutOfBounds(actor)) {\n        freeActor(actor);\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588742.4190211,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "initPathEnemy",
+  "text": "[initPathEnemy before reimport: saved C]\nextern char enemyList[];\nextern char D_80246EE8[];\nextern int assetBlockBase;\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid addToListHead(void **, void *); /* matched callee */\nvoid attachToOwner(void *); /* matched callee */\nvoid * initTaggedComponent(s32, void *); /* matched callee */\nvoid advancePathFollower(u8 *, u8 *, s32, s32); /* matched callee */\n/* Sets up an enemy that follows a path: links its component, applies default timers and path data, starts it at the path's first point, and adds it to enemyList. */ void initPathEnemy(u8 *enemy) {\n    u8 *component;\n\n    component = M2C_FIELD(enemy, u8 **, 0x38);\n    if (component != NULL) {\n        s32 assetBase = assetBlockBase;\n        M2C_FIELD(component, s16 *, 0xA6) = 2;\n        M2C_FIELD(component, s16 *, 0x140) = 0;\n        M2C_FIELD(component, s32 *, 0x10) = (s32) (assetBase + 0x798);\n        attachToOwner(component);\n        M2C_FIELD(component, s16 *, 0xA0) = 0x400;\n        initTaggedComponent((s32) enemy, (void *)D_80246EE8);\n        M2C_FIELD(enemy, s16 *, 0x48) = 0;\n        M2C_FIELD(enemy, s16 *, 0x4A) = 0;\n        M2C_FIELD(enemy, s32 *, 0x50) = (s32) M2C_FIELD(M2C_FIELD(component, char **, 0x114), s32 *, 0xC);\n        advancePathFollower(enemy, component, 0, 0x40);\n    }\n    addToListHead((void **)enemyList, enemy);\n}",
+  "by": "",
+  "created_at": 1798588743.178139,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801B4C34",
+  "text": "[func_801B4C34 before reimport: saved C]\n/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu32 Rand_Range(u32); /* matched callee */\nvoid advanceSequence(void *); /* matched callee */\ns32 arcTan2(s32, s32); /* matched callee */\ns32 checkActorHitBoxes(void *); /* matched callee */\nvoid * findComponentByTag(void *, s32); /* matched callee */\ns32 freeActor(void *); /* matched callee */\nvoid actorUpdateTransform(void *); /* matched callee */\nvoid freeActorWithLinkedFlag(void *); /* matched callee */\nvoid addToListHead(void **, void *); /* matched callee */\nvoid * initTaggedComponent(s32, void *); /* matched callee */\ns16 stepActorTrack(void *); /* matched callee */\nvoid updateMirroredComponent(void *, s32); /* matched callee */\nvoid steerActorMotion(char *, s32); /* matched callee */\nvoid explodeActor(void *); /* matched callee */\ns32 applyActorCommand(void *, void *, s32); /* matched callee */\nvoid setActorMoveSpeed(void *, s32, s32, s32); /* matched callee */\nvoid updateMirroredAndMoveActor(s32, s32); /* matched callee */\nvoid faceActorAlongPath(s32, void *); /* matched callee */\nvoid advancePathFollower(u8 *, u8 *, s32, s32); /* matched callee */\nvoid getPositionDistance(void *, void *); /* matched callee */\ns32 countActorsWithId(void *, s32); /* matched callee */\nu32 isTargetBehindActor(void *, void *); /* matched callee */\nvoid setEnemyVariant(s32, void *, s32); /* matched callee */\nvoid deactivateEntryById(s32); /* matched callee */\n/* the jump table's data is not in the project: the switch below is cut where its jump was and its cases are not drafted (import the table's bytes, e.g. memory_regions.json for an overlay, and regenerate) */\ns32 func_80243C58();                                /* extern */\ns32 isActorOutOfBounds(u8 *);                       /* extern */\nextern M2C_UNK func_802476F8_code_80240000_112060;\n\ns32 func_801B4C34(u8 *arg0) {\n    s32 unset_v0;\n    s16 temp_s3;\n    s32 var_v0;\n    u16 temp_v1;\n    u8 *temp_s2;\n\n    temp_s2 = M2C_FIELD(arg0, u8 **, 0x38);\n    if ((temp_s2 != NULL) && (findComponentByTag(arg0, 0x400) != NULL)) {\n        temp_s3 = stepActorTrack(arg0);\n        if (M2C_FIELD(arg0, u16 *, 0x4A) & 1) {\n            advancePathFollower(arg0, temp_s2, 8, 8);\n            M2C_FIELD(arg0, s32 *, 0x50) = (s32) unset_v0;\n        }\n        if (temp_s3 != 0x105) {\n            if (temp_s3 < 0x106) {\n                if (temp_s3 != 4) {\n                    return func_80243C58();\n                }\n                return func_80243C58();\n            }\n            if (temp_s3 != 0x107) {\n                return func_80243C58(arg0);\n            }\n            M2C_FIELD(temp_s2, u8 *, 0x75) = (u8) ~M2C_FIELD(temp_s2, u8 *, 0x75);\n            advancePathFollower(arg0, temp_s2, 0, 0x40);\n            temp_v1 = M2C_FIELD(arg0, u16 *, 0x48);\n            if (temp_v1 < 8U) {\n                return M2C_FIELD(((unsigned char *)(&func_802476F8_code_80240000_112060) + (temp_v1 * 4)), s32 *, 0);\n            }\n            goto block_44;\n        }\n        return func_80243C58();\n    }\nblock_44:\n    var_v0 = isActorOutOfBounds(arg0);\n    if (var_v0 != 0) {\n        var_v0 = freeActor(arg0);\n    }\n    return var_v0;\n}",
+  "by": "",
+  "created_at": 1798588743.360229,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "registerSpawnedEnemy",
+  "text": "[registerSpawnedEnemy before reimport: saved C]\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid addToListHead(void **, void *); /* matched callee */\nvoid attachToOwner(void *); /* matched callee */\nM2C_UNK initTaggedComponent(void *, M2C_UNK *);           /* extern */\nextern void *activeActorList;\nextern s32 assetBlockBase;\nextern M2C_UNK D_80247508;\n\n/* Turns a spawned enemy on: sets flag 0x1000, sets up its component if it has one, initialises the\n * tagged component from D_80247508, clears its state timers, then links it into the active actor list. */\nvoid registerSpawnedEnemy(SpawnedEnemy *enemy) {\n    SpawnComponent *component;\n\n    enemy->flags28 |= 0x1000;\n    component = enemy->component;\n    if (component != NULL) {\n        component->unkA6 = 1;\n        component->unk140 = 0;\n        component->unk10 = (s32) (assetBlockBase + 0x804);\n        attachToOwner(component);\n        initTaggedComponent(enemy, &D_80247508);\n        enemy->stateParam = 0;\n        enemy->stateTimer = 0;\n    }\n    addToListHead(&activeActorList, enemy);\n}\n",
+  "by": "",
+  "created_at": 1798588743.3682802,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80164694_code_80164694",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 830 under its own settings (the saved C: 110); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
-  "created_at": 1797953100.756939,
-  "score_before": 6380,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+  "created_at": 1798588830.023607,
+  "score_before": 110,
+  "score_after": 380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:8acaffa39be91bcae66a0634b13f8633b7bb2a2ecf18934bc767b7ec7fc8b09e"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 6380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "function": "func_801646E0_code_801646E0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1400 under its own settings (the saved C: 50); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
-  "created_at": 1798129961.371639,
-  "score_before": 6380,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+  "created_at": 1798588830.075287,
+  "score_before": 50,
+  "score_after": 240,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:93ba4a10c9d527bb96af3b700730991032eceaee7b0e205eecb49582ba3f0323"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (11 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "function": "func_80161600_code_80161600",
+  "text": "Profile probe: this saved C scores 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 475 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
-  "created_at": 1798324771.1628108,
-  "score_before": 4655,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+  "created_at": 1798588830.088419,
+  "score_before": 475,
+  "score_after": 400,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:8b26305b1cfac0a6e46988d5057c66b5ba5ae4377b5800841c48859ea6eb0548"
  },
  {
-  "function": "updatePlayerMeter",
-  "text": "Profile probe: the attempt kept under another profile scores 3200 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (13 functions of this project were built with it), the saved C scores 4655 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "function": "func_801632DC_code_801632DC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 422 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), 500 under its own settings (the saved C: 20); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
-  "created_at": 1798362763.825374,
-  "score_before": 4655,
-  "score_after": 3200,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:219ecb450d197ab6e608b9bdb54c22a6ddc702d4f4573f5e17bba6d0834cbea7"
+  "created_at": 1798588833.464491,
+  "score_before": 20,
+  "score_after": 422,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:655ef58669df74fed86e23a998ff6b7329f2cb60c2577700c26c2cbcfa6b6d1c"
  },
  {
-  "function": "func_801A9528",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled; ending the session. Target is 5396 bytes (code_801A62F8 unit). The machine draft has a switch whose jump table is not in the project (cut at the jump; its cases are not drafted). Next step: import the table bytes for this overlay, regenerate the switch, then compile once and read the first mismatch.",
-  "by": "claude-haiku-135",
-  "created_at": 1797924978.2626,
-  "score_before": 129695,
-  "score_after": 129695
+  "function": "func_801636B0_code_801636B0",
+  "text": "Profile probe: this saved C scores 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 185 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588835.2958028,
+  "score_before": 185,
+  "score_after": 165,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:d6da804fadcf7199a8ba5fed05575cca1178715c4d86e09067154def0ea589f8"
  },
  {
-  "function": "func_801A9528",
-  "text": "Not matched. Measured on candidate revision e3a64e8011c21110339b (the switch case returns 0 instead of the table dispatch): score 129815, 63 candidate instructions vs 1349 target. The target is far larger than the C stub, so the assigned extent likely covers several functions (the 5396-byte unit). The first real mismatch is the missing body: the target starts with `lui $v1, %hi(D_801921C8)` / `lw $v1` and reuses $v1 as the base pointer for the D_801921C8 and D_80192188 stores. The jump table is still unresolved: `lui $at, %hi(...+0x130)` points at code in read_data, not table words. Next step: resolve the overlay's jump-table bytes, or report the boundary if the body is several functions, then regenerate the switch and recompile. Do not tune registers until the control flow matches.",
-  "by": "claude-haiku-135",
-  "created_at": 1797931984.44363,
-  "score_before": 129695,
-  "score_after": 129695,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:b05687fa2ebb3ec82b7740b8cefbd499af665845856e63b808fe8123cc540d92"
+  "function": "func_80240F44_code_80240000_E1400",
+  "text": "Profile probe: this saved C scores 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 830 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588855.425544,
+  "score_before": 830,
+  "score_after": 475,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:7cf7634fb0c03b63711088e9a7479f9910a9ac8267b962018b4d5360e1a85a26"
  },
  {
-  "function": "func_80235DE0_code_80232018_BF808",
-  "text": "Matched 0 (byte-identical) under default gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Built from twin updatePlayerHoldModes (inlined as static inline s32 checkHoldModes(void)) followed by the playerSideFlag animation setup and meter clears. Key edit: duplicating playerAnimScript->f14 = -1; playerAnimScript->f16 = -1; into both arms dropped 740 -> 0 (one alone 650). Extended JSON rule arm_tail_stores_and_call_into_both_arms in RetroReversing/decomp-repair#8216.",
-  "by": "manual-42288b68e5fa4c7c",
-  "created_at": 1798562354.635044,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a78d16b543a8ad75841338c16cb346657a3e9de0e760702c08aa4edbf917fb"
+  "function": "func_801644F0_code_801644F0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1230 under its own settings (the saved C: 260); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588858.701098,
+  "score_before": 260,
+  "score_after": 810,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:0312d46acdd35ed21c66fb769a0f680cd1eb838a0bab718726efef762690294f"
  },
  {
-  "function": "updateTrackCameraTarget",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C. The machine draft is rough: it uses an m2c_initial_frame union for the func_80004554 out-params, and it treats D_8008A7A8 offsets and &func_80235F70 as data. Next step: get_function(section=\"brief\") for the struct layouts of D_8008A7A8 and D_801921E0, then redraft with those types before any compile.",
-  "by": "claude-haiku-135",
-  "created_at": 1797912411.3078961,
-  "score_before": 4590,
-  "score_after": 4590
+  "function": "func_80241540_code_80240000_D1E20",
+  "text": "[func_80241540_code_80240000_D1E20 before reimport: saved C]\ntypedef struct {\n    u8 pad0[0x2];\n    u16 m02;\n    s32 m04;\n    s32 m08;\n    s32 m0C;\n} Data10;\n\ntypedef struct {\n    u8 pad0[0x10];\n    Data10 *m10;\n} Sub34;\n\ntypedef struct {\n    u8 pad0[0xE];\n    u16 m0E;\n    s32 m10;\n    u8 pad14[0x2C];\n    s32 m40;\n    u8 pad44[0x2C];\n    s32 m70;\n    u8 pad74[0x32];\n    s16 mA6;\n} Sub38;\n\ntypedef struct {\n    u8 pad0[0x34];\n    Sub34 *m34;\n    Sub38 *m38;\n    u8 pad3C[0xC];\n    s16 m48;\n    u16 m4A;\n    s32 m4C;\n} Obj7308;\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 m0C;\n    s16 m10;\n    s16 m12;\n    u16 m14;\n    s16 m16;\n    s16 m18;\n    u8 pad1A[2];\n    s32 m1C;\n    s16 m20;\n    s16 m22;\n    s32 m24;\n    s32 m28;\n} Node2C;\n\ntypedef struct {\n    u8 pad0[0x16];\n    s16 m16;\n} E9FCRes;\n\nextern s32 assetBlockBase;\nextern u8 func_80246B34_code_80240000[];\nextern s32 func_80246B84_code_80240000_112060;\nextern s32 func_80246B9C_code_80240000_112060;\nextern s32 func_80246BA8_code_80240000_F2B90;\n\nu32 Rand_Range(u32);\ns32 freeActor(Obj7308 *);\nNode2C *spawnComponent(Obj7308 *, s32, s32);\nE9FCRes *initTaggedComponent(Obj7308 *, void *);\n\nvoid func_80241540_code_80240000_D1E20(Obj7308 *enemy) {\n    Data10 *params = NULL;\n    s32 attackType = 0;\n    E9FCRes *res;\n    Sub38 *state;\n    Node2C *effect;\n    s32 roll;\n\n    if (enemy->m34 != NULL) {\n        params = enemy->m34->m10;\n        if (params != NULL) {\n            attackType = params->m04;\n        }\n    }\n\n    switch (attackType) {\n    case 0x61:\n        attackType = Rand_Range(4);\n        break;\n    case 0x62:\n        attackType = Rand_Range(4) + 4;\n        break;\n    case 0x63:\n        attackType = Rand_Range(8);\n        break;\n    }\n\n    state = enemy->m38;\n    enemy->m4A = 0;\n    if (state == NULL) {\n        return;\n    }\n\n    switch (attackType) {\n    case 0:\n        state->m10 = assetBlockBase + 0x948;\n        res = initTaggedComponent(enemy, &func_80246B84_code_80240000_112060);\n        break;\n    case 1:\n        state->m10 = assetBlockBase + 0x948;\n        res = initTaggedComponent(enemy, &func_80246B84_code_80240000_112060);\n        state->m70 = 2;\n        state->m0E |= 0x200;\n        break;\n    case 3:\n        state->m10 = assetBlockBase + 0x870;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x5C);\n        state->m70 = 2;\n        state->m0E |= 0x200;\n        break;\n    case 4:\n        state->m10 = assetBlockBase + 0x8DC;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x44);\n        enemy->m4A |= 0x10;\n        break;\n    case 6:\n        state->m10 = assetBlockBase + 0x8DC;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x44);\n        enemy->m4A |= 0x10;\n        state->m70 = 2;\n        state->m0E |= 0x200;\n        break;\n    case 7:\n        state->m10 = assetBlockBase + 0x8DC;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x44);\n        enemy->m4A |= 0x10;\n        state->m70 = 3;\n        state->m0E |= 0x200;\n        break;\n    case 5:\n        state->m10 = assetBlockBase + 0x9B4;\n        res = initTaggedComponent(enemy, &func_80246B9C_code_80240000_112060);\n        enemy->m4A |= 0x10;\n        break;\n    case 0x10:\n        state->m10 = assetBlockBase + 0xAF8;\n        res = initTaggedComponent(enemy, &func_80246BA8_code_80240000_F2B90);\n        enemy->m4A |= 0x10;\n        break;\n    case 0x11:\n        state->m10 = assetBlockBase + 0xA20;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x80);\n        break;\n    default:\n        state->m10 = assetBlockBase + 0x870;\n        res = initTaggedComponent(enemy, func_80246B34_code_80240000 + 0x5C);\n        break;\n    }\n\n    state->mA6 = 2;\n    state->m40 = 0;\n\n    do { if (res != NULL) {\n        if (attackType == 0x10) {\n            roll = Rand_Range(16);\n            res->m16 = roll;\n            if ((s16)roll >= 8) {\n                res->m16 = roll + 2;\n            }\n        } else if (attackType != 0x11) {\n            roll = Rand_Range(8);\n            res->m16 = roll;\n            if ((s16)roll >= 5) {\n                res->m16 = roll + 2;\n            }\n        }\n\n        effect = spawnComponent(enemy, 0x2C, 0x10000000);\n        if (effect != NULL) {\n            effect->m1C = 0x3E8;\n            effect->m14 = 0x10;\n            effect->m20 = attackType;\n            effect->m0C = 0;\n            effect->m10 = 0;\n            effect->m12 = 1;\n            effect->m16 = 0;\n            effect->m18 = 0;\n            effect->m28 = 0;\n            effect->m22 = 0xFA;\n            effect->m24 = 0;\n            enemy->m48 = 1;\n            enemy->m4C = 0;\n\n            if (enemy->m34 != NULL) {\n                if (enemy->m34->m10->m02 & 0x100) {\n                    enemy->m4A |= 8;\n                }\n                if (enemy->m34->m10->m02 & 0x20) {\n                    enemy->m4A |= 0x200;\n                }\n                if (enemy->m34->m10->m02 & 0x40) {\n                    enemy->m4A |= 0x20;\n                }\n            }\n\n            effect->m1C = 0x3E8;\n            if (params != NULL) {\n                effect->m14 = params->m08;\n                effect->m1C = params->m0C;\n                if (params->m0C == 0) {\n                    effect->m1C = 0x3E8;\n                }\n                if (params->m0C == 1) {\n                    effect->m1C = 0x186A0;\n                }\n            }\n            if (effect->m14 == 0) {\n                effect->m14 = 0x10;\n            }\n            return;\n        }\n    }\n    } while (0);\n    freeActor(enemy);\n}\n",
+  "by": "",
+  "created_at": 1798588866.178314,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "updateTrackCameraTarget",
-  "text": "Stalled at 5475 (66.6%) with my rewrite (revision 74b8fac69191167777d9); the inherited saved best is 4590 and still scores better, so restore it before continuing. Fixes from the inherited draft that helped: func_80017AB8 takes one argument (the sum of squares), not four; func_80004554 gets a 3-word local array sp10 as its out pointer; the 0x31C stores into func_802363E4 come after the D_80086650 copy; &func_80235F70 offsets are 0x3C/0x40/0x44/0x30. Reassociating `D_8008A7A8 + (p->0x94 + 0x94)` helped (6035 to 5475). A local pointer `dst = &D_80086650` changed nothing (same 5475). Remaining: the target loads D_8008A7A8 twice (once for the 0x94 field, once for the base) and reloads D_80192214 for the 0x38 field; the compiler CSEs both. Next step: break the CSE by reading D_8008A7A8 into a local after the first store (the 0xC store through temp_v0 can alias the global), and recheck the head of the function against the assembly before tuning registers.",
-  "by": "claude-haiku-134",
-  "created_at": 1797929545.3446121,
-  "score_before": 4590,
-  "score_after": 4590,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:6ed23576dcafbe42b6fce8a3782910d5727c2c9aca606bd84343021d5787d5ed"
+  "function": "func_80164524_code_80164524",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1230 under its own settings (the saved C: 260); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588869.190612,
+  "score_before": 260,
+  "score_after": 810,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:524375857f209d955d938bf170a0c67db6746b1e3eaff95c3eb5d58ffd07825c"
  },
  {
-  "function": "updateCameraTrack",
-  "text": "Not matched. Best saved candidate (historical 7363; rechecks at 9628 with current inputs) is 156 differing rows from the target. Local repairs (global_scalar_type, staged_narrow_store, field_struct_view) changed nothing. My one measured compile was a quick hand stub (score 27471, 13 insns vs 277), not an improvement; the saved best remains the reference. Target frame is 0x50 and saves s4-s7 and ra. It loads D_8008A7A8 first, and the m2c draft's M2C_FIELD artifacts (`&func_802363E4 + 0x31C`, `&func_80235F70` as struct views) make the data layout unreliable. Next step: rewrite from get_assembly with explicit struct types for D_8008A7A8 (fields 0x64, 0x94, 0x98) and the D_80086650/D_80086670/func_802363E4/func_80235F70 globals, keeping the target's prologue and load order, then compile.\ntry_local_repairs compare=true (3 families); hand stub compile\nno local-repair improvement (9628 all variants); hand stub 27471",
-  "by": "claude-haiku-134",
-  "created_at": 1797920935.145739,
-  "score_before": 7363,
-  "score_after": 7363,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
+  "function": "func_80233B8C_code_80232008",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), the saved C scores 960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588869.293841,
+  "score_before": 960,
+  "score_after": 355,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:5fc5cffe4cd81b1c0248908d214ee9c23afb739b71a411642084c2583e64eb98"
  },
  {
-  "function": "updateCameraTrack",
-  "text": "Matched byte-identically (7363 -> 9628 recheck -> 4733 -> 3025 -> 1910 -> 1230 -> 482 -> 380 -> 240 -> 0, 277 insns, 1108 B) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 (no profile change). Decisive fixes from matched neighbour func_801ACA54 and target asm: (1) typed rewrite using Vec3/Track/Head/Cam/Target/SegEntry/CamOut structs and D_80235F98/F9C/FA0/FAC/FB0/FB4/D_80236700/D_80086650/D_800866A0/D_800866A2; (2) h = *(Head **)&D_8008A7A8 to reload D_8008A7A8 twice; (3) local s = 270 assigned before func_8000B9E8 so 0x10E hoists to $s6 in beqz delay slot; (4) local CamOut *cam = &D_80086650 inside if (t != NULL) so $s7 holds &D_80086650 for the trailing m14/m10 zero stores; (5) lerp deltas into x/y/z in x,y,z order then assign D_80236700 in x,z,y order; (6) separate yaw/pitch locals before func_80002630 calls; (7) static inline void change_state(s32 state) for D_801922C0 = D_801921BC; D_801921BC = state; D_80235F1C(); (reuses $s3 in jalr delay slot instead of addiu $v0,1); (8) local s32 off = D_80235FB4 + 2500 before r = ((v * s) >> 8) + off.",
-  "by": "manual-7b31cc33d6344735",
-  "created_at": 1798372351.077003,
-  "score_before": 7363,
-  "score_after": 0,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:97c936ec6b99b721e0bab2754f0572ed983f6cdaae03ad7a8720829eccc6906c:728634eb6a1c55fabb620ebdd951a0095811e9ae1b394f049274882194a70d94"
+  "function": "resetEffectActor",
+  "text": "[resetEffectActor before reimport: saved C]\nvoid func_8000BEA4(void *);\ns32 func_8000E9FC(void *, void *);\nextern s8 D_800DD251;\nextern s32 assetBlockBase;\nextern char func_80246F38_code_80240000[];\n\n/* Resets an effect actor: flags it, clears the component's timer, and points it at the effect block; the probe mode check skips the component step when set to 0xA. */ void resetEffectActor(void *actor) {\n    s8 *component;\n    s32 assetBase;\n\n    component = *(s8 **)((s8 *)actor + 0x38);\n    *(s32 *)((s8 *)actor + 0x28) |= 0x1000;\n    if (component != NULL) {\n        assetBase = assetBlockBase;\n        *(s16 *)(component + 0xA6) = 1;\n        *(s16 *)(component + 0x140) = 0;\n        *(s32 *)(component + 0x10) = assetBase + 0xEC4;\n        if (D_800DD251 != 0xA) {\n            func_8000BEA4(component);\n        }\n        func_8000E9FC(actor, func_80246F38_code_80240000 + 4);\n        *(s16 *)((s8 *)actor + 0x48) = 0;\n        *(s16 *)((s8 *)actor + 0x4A) = 0;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798588869.7499268,
+  "score_before": null,
+  "score_after": null
  },
  {
-  "function": "restartPlayerAnimScript",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not made readable. The polish draft was refused: the target at 0x801AD8E8 uses playerMeter and 0x10/0x60 constants, not the draft's animation script reset. Rename to resetPlayerAnimScript failed because that name is already at 0x80204468. Check the address and the claimed target before retrying.",
-  "by": "claude-haiku-277",
-  "created_at": 1798539197.46508,
-  "score_before": 0,
-  "score_after": 0
+  "function": "func_80241B24_code_80240000_E1400",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), the saved C scores 960 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588876.260535,
+  "score_before": 960,
+  "score_after": 380,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:11cba0ffa06f1295b3435052436b3eec38c5f2e105aee4bf766eb8f44447f7a1"
+ },
+ {
+  "function": "initTrackFollowerData",
+  "text": "Profile probe: the attempt kept under another profile scores 460 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), the saved C scores 730 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588890.354303,
+  "score_before": 730,
+  "score_after": 460,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:ecb397f6ccdb24de4b32cf8a0ebc84c6d1c966ee3ed2ed86e65286940cba2e2f"
+ },
+ {
+  "function": "func_802338B8_code_80232008",
+  "text": "Profile probe: this saved C scores 1425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 1770 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588899.277807,
+  "score_before": 1770,
+  "score_after": 1425,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:f9167f38792a7edd8b83666ab438ae4cfea617fd7b34372f4e4da07658980773"
+ },
+ {
+  "function": "updateActorPlayerCollision",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 443 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 857 under its own settings (the saved C: 120); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588900.48499,
+  "score_before": 120,
+  "score_after": 443,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:cf96869f2368e06c88bebeb0e2ba8688faea7ea333b6488e9bf2e0777bb96fe5"
+ },
+ {
+  "function": "func_80161454_code_80161454",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588901.938463,
+  "score_before": 3225,
+  "score_after": 2040,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:a592e5f5b23fd5bf842cf0f76260ae1e2e96cf6eb4d463824b15a7d1c5da0164"
+ },
+ {
+  "function": "func_80241A30_code_80240008_FCDC8",
+  "text": "Profile probe: this saved C scores 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588916.0227442,
+  "score_before": 925,
+  "score_after": 725,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:36d9d4394295d3081a596551884cbf92f95d7386a76ea535d9e9808e0800e044"
+ },
+ {
+  "function": "func_801613B4_code_801613B4",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1810 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fforce-addr (the target reads offsets off a register holding a symbol's address), the saved C scores 4255 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588929.2944598,
+  "score_before": 4255,
+  "score_after": 1810,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:60d781fdd55e32e770fca4267b9ed61c3a9722ef0549e14af7672372c58edfeb"
+ },
+ {
+  "function": "func_80163B9C_code_80163B9C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1187 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 1326 under its own settings (the saved C: 1001); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588942.578889,
+  "score_before": 1001,
+  "score_after": 1187,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:80ba212b40d94f0c704088020eb4893c73c2ff994462c8ab429d0e814ee91fb4"
+ },
+ {
+  "function": "initComponentOwnerActor",
+  "text": "Profile probe: this saved C scores 660 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 895 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588950.3607,
+  "score_before": 895,
+  "score_after": 660,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:b24d002c9356c07337c9c935edd5f624734d08f6b40e158ba99447042e61069b"
+ },
+ {
+  "function": "func_802341DC_code_80232008",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1050 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 1310 under its own settings (the saved C: 761); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588982.9112692,
+  "score_before": 761,
+  "score_after": 1050,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:5436afc602516c1edff596b11e435638d0873bc4fd63f42b2bf27d67ea979605"
+ },
+ {
+  "function": "func_801614E0_code_801614E0",
+  "text": "Profile probe: this saved C scores 2476 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 2921 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798588994.07006,
+  "score_before": 2921,
+  "score_after": 2476,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53a1ee185073201ab19d13e0ed9a2213f0dd121b56ef3198506a2f21fb07693c"
+ },
+ {
+  "function": "func_8024067C_code_80240008_FCDC8",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 2685 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589002.79902,
+  "score_before": 2685,
+  "score_after": 2375,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e3fa93ab6a0aa45e5ee4f66aecbed10133b5cba6d76c0774e38f33e36aec3896"
+ },
+ {
+  "function": "updateAmbientSoundTick",
+  "text": "[updateAmbientSoundTick before reimport: saved C]\nvoid updateAmbientSound(void); /* matched callee */\n/* Per-frame entry point for ambient sound; forwards to updateAmbientSound. */ void updateAmbientSoundTick(void) {\n    updateAmbientSound();\n}",
+  "by": "",
+  "created_at": 1798589035.192767,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80165BF0_code_80165BF0",
+  "text": "Profile probe: this saved C scores 2674 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 3059 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589040.785561,
+  "score_before": 3059,
+  "score_after": 2674,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:4221695fa683ec289b4c4eeed5e0a0e82e935e5af8628ad9951be12f60027efa"
+ },
+ {
+  "function": "func_80164820_code_80164820",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4415 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 5587 under its own settings (the saved C: 810); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589041.022451,
+  "score_before": 810,
+  "score_after": 4415,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:e68cf0239bf2ea4ae961c3c7333387d0a6d6a9762546dcb58f6692197e2d7b86"
+ },
+ {
+  "function": "func_801C08AC",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2137 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 2502 under its own settings (the saved C: 1027); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589056.3237,
+  "score_before": 1027,
+  "score_after": 2137,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:06fb1895e8eba235691885ad179df8d4e4c5154f618ab3414a5845f8049bfb9b"
+ },
+ {
+  "function": "func_80164E54_code_80164E54",
+  "text": "Profile probe: this saved C scores 1265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations (the target builds a call's address argument again after the call), 1845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589069.15949,
+  "score_before": 1845,
+  "score_after": 1265,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:bdfd5071316713b1f2135de3a55811b4ea6d30b59ec92935e1420f8e38f84915"
+ },
+ {
+  "function": "spawnPartBurst",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2575 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), the saved C scores 3268 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589132.890079,
+  "score_before": 3268,
+  "score_after": 2575,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:9e7173757395e7cd0379dadfa43c37942ff5ada7aeedf0561ee7d9033566fc90"
+ },
+ {
+  "function": "func_802430B0_code_80240000_109C50",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 5890 under its own settings (the saved C: 3545); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589143.00269,
+  "score_before": 3545,
+  "score_after": 5045,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:55feb30db6c3a2869ffbd37f45b5abbbed0ce86f579e512bb6d3fdb7f2cbe2f4"
+ },
+ {
+  "function": "func_802445F0_code_80240000_101A70",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 5890 under its own settings (the saved C: 4476); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589149.07542,
+  "score_before": 4476,
+  "score_after": 5045,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:895a0a24060879c2f8a8cc43b8a3c6b9b89ea234dbd7db2f3c9466e55f2bfe3b"
+ },
+ {
+  "function": "func_801E5F6C",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8135 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 10540 under its own settings (the saved C: 3403); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589159.537569,
+  "score_before": 3403,
+  "score_after": 8135,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:201e684b40b742539c9b8faa8e01cbdcecffeca947c982761969645d48e08b2b"
+ },
+ {
+  "function": "func_802339E4_code_80232008",
+  "text": "Profile probe: this saved C scores 4938 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 5638 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589196.100733,
+  "score_before": 5638,
+  "score_after": 4938,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:85a89704531ff1193b5024d8f5df6085aab9318ed293da84362e8ac5fcd96a61"
+ },
+ {
+  "function": "func_80164B74_code_80164B74",
+  "text": "Profile probe: this saved C scores 7789 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 8893 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589228.369376,
+  "score_before": 8893,
+  "score_after": 7789,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:53c45fb4a7d97cc2ebe723e34e8b53501296dd0da79fb67b73584c39176702a5"
+ },
+ {
+  "function": "releaseActorIfOutOfBounds",
+  "text": "[releaseActorIfOutOfBounds before reimport: saved C]\ns32 freeActor(void *); /* matched callee */\ns32 isActorOutOfBounds(void *); /* matched callee */\n/* Frees the actor once it is out of bounds. */ void releaseActorIfOutOfBounds(void *actor) {\n    if (isActorOutOfBounds(actor) != 0) {\n        freeActor(actor);\n    }\n}",
+  "by": "",
+  "created_at": 1798589311.7531378,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "noopOverlayCallbackB",
+  "text": "[noopOverlayCallbackB before reimport: saved C]\n/* identical to noopPlayerHandler (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n/* Empty placeholder callback; the overlay table points here where no action is needed. */ void noopOverlayCallbackB(void) {\n\n}\n",
+  "by": "",
+  "created_at": 1798589314.3022752,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "noopOverlayCallbackC",
+  "text": "[noopOverlayCallbackC before reimport: saved C]\n/* identical to noopPlayerHandler (matched), with its names changed by decompdecomp */\n/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n/* Empty placeholder callback; a table points here where no action is needed. */ void noopOverlayCallbackC(void) {\n\n}\n",
+  "by": "",
+  "created_at": 1798589315.940156,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801CD810",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 5932 under its own settings (the saved C: 1626); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589320.84017,
+  "score_before": 1626,
+  "score_after": 4830,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:1473ce008d804437b8fafa564bff64c575638268f878078ab855f1ab329a206f"
+ },
+ {
+  "function": "initDecayingActor",
+  "text": "[initDecayingActor before reimport: saved C]\n/* Decay component layout used by initDecayingActor. */\ntypedef struct { char pad0[0xC]; s16 unkC; u16 unkE; s32 unk10; char pad14[0x1C]; s32 unk30; char pad34[0x72]; s16 unkA6; char padA8[0xC]; s32 unkB4; } DecayComponent;\ntypedef struct { char pad0[0x38]; DecayComponent *component; } DecayActor;\ntypedef struct { char pad0[0xC]; s16 unkC, unkE, unk10, unk12; } DecayRecord;\nextern s32 assetBlockBase;\nvoid *spawnComponent(void *, s32, s32);\n/* Spawns the decay record for an actor, fills in its defaults, then sets the actor's component fields. */\nvoid initDecayingActor(DecayActor *actor) {\n    DecayRecord *record = spawnComponent(actor, 0x14, 0x10000000);\n    s32 assetBase;\n\n    if (record != NULL) {\n        record->unkE = 0x480;\n        record->unk10 = 0x4000;\n        record->unk12 = 0xF0;\n        assetBase = assetBlockBase;\n        record->unkC = 0;\n        actor->component->unk10 = assetBase + 0x14AC;\n        actor->component->unkC = 0x2002;\n        actor->component->unkE |= 0xC21;\n        actor->component->unkA6 = 3;\n        actor->component->unkB4 = 1;\n        actor->component->unk30 = 0xFFF;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798589324.243736,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "updateDecayingActor",
+  "text": "[updateDecayingActor before reimport: saved C]\ntypedef struct { char pad0[0x30]; s32 health; char pad34[0x74]; s32 unkA8, unkAC, unkB0; } ActorBody;\ntypedef struct { char pad0[0x38]; ActorBody *body; } ActorBase;\ntypedef struct { char pad0[0xC]; s16 value; s16 rate; s16 maxValue; s16 decay; } TimedComponent;\nTimedComponent *findComponentByTag(void *, s32);\nvoid freeActorWithLinkedFlag(void *);\n\n/* Advances the actor's timed component by its rate up to its max, copies the value into three body fields, subtracts the decay from the body's health, and frees the actor once health runs out. */\nvoid updateDecayingActor(ActorBase *actor) {\n    TimedComponent *component = findComponentByTag(actor, 0x10000000);\n    if (component != NULL) {\n        component->value += (u16) component->rate;\n        if (component->maxValue < component->value) {\n            component->value = component->maxValue;\n        }\n        actor->body->unkA8 = component->value + 0x1000;\n        actor->body->unkAC = component->value + 0x1000;\n        actor->body->unkB0 = component->value + 0x1000;\n        actor->body->health -= component->decay;\n        if (actor->body->health <= 0) {\n            freeActorWithLinkedFlag(actor);\n        }\n    }\n}",
+  "by": "",
+  "created_at": 1798589342.822,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "setupActorWithComponent",
+  "text": "[setupActorWithComponent before reimport: saved C]\ntypedef struct { char pad[0xC]; s16 mC; u16 mE; s32 m10; char pad2[0x1C]; s32 m30; char pad3[0x72]; s16 mA6; char pad4[0xC]; s32 mB4; } ActorBody;\ntypedef struct { char pad[0x38]; ActorBody *body; } ActorRec;\ntypedef struct { char pad[0xC]; s16 mC, mE, m10, m12; } SpawnedComp;\nextern s32 assetBlockBase;\nvoid *spawnComponent(void *, s32, s32);\n\n/* Spawns a component on the actor and sets its fields, then configures the actor's body\n * (sprite-style defaults and an asset-relative pointer). */\nvoid setupActorWithComponent(ActorRec *actor) {\n    SpawnedComp *comp = spawnComponent(actor, 0x14, 0x10000000);\n    s32 assetBase;\n    if (comp != NULL) {\n        comp->mE = 0x240;\n        comp->m10 = 0x4000;\n        comp->m12 = 0x78;\n        assetBase = assetBlockBase;\n        comp->mC = 0;\n        actor->body->m10 = assetBase + 0x14AC;\n        actor->body->mC = 0x2002;\n        actor->body->mE |= 0xC21;\n        actor->body->mA6 = 3;\n        actor->body->mB4 = 1;\n        actor->body->m30 = 0xFFF;\n    }\n}\n",
+  "by": "",
+  "created_at": 1798589348.563688,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801C06DC",
+  "text": "[func_801C06DC before reimport: saved C]\n/* identical to updateFadeTimerActor (matched), with its names changed by decompdecomp */\ntypedef struct { char p[0x30]; s32 m30; char p2[0x74]; s32 mA8, mAC, mB0; } G_;\ntypedef struct { char p[0x38]; G_ *m38; } O_;\ntypedef struct { char p[0xC]; s16 mC, mE, m10, m12; } H_;\nH_ *findComponentByTag(void *, s32);\nvoid freeActorWithLinkedFlag(void *);\n\nvoid func_801C06DC(O_ *arg0) {\n    H_ *t = findComponentByTag(arg0, 0x10000000);\n    if (t != NULL) {\n        t->mC += (u16) t->mE;\n        if (t->mC > t->m10) {\n            t->mC = t->m10;\n        }\n        arg0->m38->mA8 = t->mC + 0x1000;\n        arg0->m38->mAC = t->mC + 0x1000;\n        arg0->m38->mB0 = t->mC + 0x1000;\n        if (arg0->m38->m30 <= 0) {\n            freeActorWithLinkedFlag(arg0);\n        } else {\n            arg0->m38->m30 -= t->m12;\n        }\n    }\n}\n",
+  "by": "",
+  "created_at": 1798589360.904732,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_801D0C74",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7336 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-schedule-insns (17 functions of this project were built with it), 8255 under its own settings (the saved C: 400); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589381.532581,
+  "score_before": 400,
+  "score_after": 7336,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:c0aceb8135e083a2f6e3ded7f4d16bd758acdef4f0ae608fbecf54d1c1b34616"
+ },
+ {
+  "function": "func_80205524",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 23005 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (another optimisation level of its compiler), 26693 under its own settings (the saved C: 24602); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798589402.982477,
+  "score_before": 24602,
+  "score_after": 23005,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:59dd0769f7bd1fcefca39041b290aae44aa221faceb7fea8ef19b1a203538905:77f6ab456faaeaf05840d970c0c547c0e4b882e675207df4c019f775756f0608"
  }
 ]

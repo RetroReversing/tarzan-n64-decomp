@@ -22,12 +22,10 @@ void * getNodeWorldPos(void *, u16, void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 s16 stepActorTrack(void *); /* matched callee */
-M2C_UNK func_80241B34_code_80240000_F2B90();           /* extern */
-M2C_UNK func_80241CF0(s32 *);                       /* extern */
-extern M2C_UNK updateBouncingDebris;
+M2C_UNK func_80241CF0_code_80240000_101A70(s32 *);  /* extern */
+extern s32 *D_802481EC;
+extern s32 *D_802481F0;
 
-extern M2C_UNK updateTurretFire;
-extern M2C_UNK D_8024814C;
 void func_801E9F70(void *arg0) {
     s32 sp18[3];
     s32 sp28[3];
@@ -44,34 +42,31 @@ void func_801E9F70(void *arg0) {
         temp_s3 = getNodeWorldPos(temp_s0, 2U, sp28) != NULL;
         temp_v0 = stepActorTrack(arg0);
         if (temp_v0 != 8) {
-            if (temp_v0 == 9) {
+            if (temp_v0 != 9) {
 
-                return;
+            } else {
+                if (D_802481F0 != NULL) {
+                    func_80241CF0_code_80240000_101A70(D_802481F0);
+                    freeActor(D_802481F0);
+                    D_802481F0 = NULL;
+                }
+                if (temp_s3 != 0) {
+                    D_802481EC = spawnActor(sp28[0], sp28[1], sp28[2], 0xF8U, 0x11U);
+                }
             }
-            if (M2C_FIELD(&updateTurretFire, s32 **, 0xA8) != NULL) {
-                func_80241CF0(M2C_FIELD(&updateTurretFire, s32 **, 0xA8));
-                freeActor(M2C_FIELD(&updateTurretFire, s32 **, 0xA8));
-                M2C_FIELD(&updateTurretFire, s32 **, 0xA8) = NULL;
+        } else {
+            if (D_802481EC != NULL) {
+                func_80241CF0_code_80240000_101A70(D_802481EC);
+                freeActor(D_802481EC);
+                D_802481EC = NULL;
             }
-            if (temp_s3 != 0) {
-                M2C_FIELD(&D_8024814C, s32 **, 0xA4) = spawnActor(sp28[0], sp28[1], sp28[2], 0xF8U, 0x11U);
+            if (temp_s2 != 0) {
+                D_802481F0 = spawnActor(sp28[0], sp28[1], sp28[2], 0xF8U, 0x11U);
             }
-            goto block_14;
         }
-        if (M2C_FIELD(&D_8024814C, s32 **, 0xA4) != NULL) {
-            func_80241CF0(M2C_FIELD(&D_8024814C, s32 **, 0xA4));
-            freeActor(M2C_FIELD(&D_8024814C, s32 **, 0xA4));
-            M2C_FIELD(&D_8024814C, s32 **, 0xA4) = NULL;
-        }
-        if (temp_s2 != 0) {
-            spawnActor(sp18[0], sp18[1], sp18[2], 0xF8U, 0x11U);
-
-            return;
-        }
-block_14:
-        if (M2C_FIELD(&updateBouncingDebris, s32 **, 0xA8) != NULL) {
-            temp_a2 = M2C_FIELD(M2C_FIELD(&updateBouncingDebris, s32 **, 0xA8), M2C_UNK **, 0x38);
-            if (temp_a2 == NULL) {
+        if (D_802481F0 != NULL) {
+            temp_a2 = M2C_FIELD(D_802481F0, M2C_UNK **, 0x38);
+            if (temp_a2 != NULL) {
                 if (temp_s2 != 0) {
                     M2C_FIELD(temp_a2, s32 *, 0x14) = sp18[0];
                     M2C_FIELD(temp_a2, s32 *, 0x18) = sp18[1];
@@ -82,12 +77,12 @@ block_14:
                 M2C_FIELD(temp_a2, s32 *, 0x10C) = (s32) M2C_FIELD(temp_s0, s32 *, 0x10C);
             }
         }
-        if (M2C_FIELD(&updateBouncingDebris, s32 **, 0xA4) != NULL) {
-            temp_a2_2 = M2C_FIELD(M2C_FIELD(&updateBouncingDebris, s32 **, 0xA4), M2C_UNK **, 0x38);
-            if (temp_a2_2 == NULL) {
+        if (D_802481EC != NULL) {
+            temp_a2_2 = M2C_FIELD(D_802481EC, M2C_UNK **, 0x38);
+            if (temp_a2_2 != NULL) {
                 if (temp_s3 != 0) {
                     M2C_FIELD(temp_a2_2, s32 *, 0x14) = sp28[0];
-                    M2C_FIELD(temp_a2_2, s32 *, 0x14) = sp28[1];
+                    M2C_FIELD(temp_a2_2, s32 *, 0x18) = sp28[1];
                     M2C_FIELD(temp_a2_2, s32 *, 0x1C) = sp28[2];
                 }
                 M2C_FIELD(temp_a2_2, u16 *, 0xA2) = (u16) M2C_FIELD(temp_s0, u16 *, 0xA2);
@@ -97,11 +92,11 @@ block_14:
         }
     }
     if (isActorOutOfBounds(arg0) != 0) {
-        if (M2C_FIELD(&updateBouncingDebris, s32 **, 0xA8) != NULL) {
-            freeActor(M2C_FIELD(&updateBouncingDebris, s32 **, 0xA8));
+        if (D_802481F0 != NULL) {
+            freeActor(D_802481F0);
         }
-        if (M2C_FIELD(&updateBouncingDebris, s32 **, 0xA4) != NULL) {
-            freeActor(M2C_FIELD(&updateBouncingDebris, s32 **, 0xA4));
+        if (D_802481EC != NULL) {
+            freeActor(D_802481EC);
         }
         freeActor(arg0);
     }

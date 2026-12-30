@@ -1,3 +1,4 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,29 +15,30 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern s32 D_8008A7A8;
 
-void func_8000AEF8(void *); /* matched callee */
-void * func_8000B9E8(void *, s32); /* matched callee */
+void * findComponentByTag(void *, s32); /* matched callee */
+void freeActorWithLinkedFlag(void *); /* matched callee */
 s32 getFloorDistance(void *); /* matched callee */
-void updateLinkedObjectMotion(char *, s32); /* matched callee */
-M2C_UNK func_8000EC54(s8 *);                        /* extern */
+s16 stepActorTrack(void *); /* matched callee */
+M2C_UNK func_8016AAB0_code_8015C000(void *, M2C_UNK); /* extern */
+extern s32 trackPathTable;
 
-/* Advances an actor along its path track while its tag component is idle, and frees it once it passes the end of the current track segment. */ void updateTrackPathActor(s8 *actor) {
-    s32 prevPathPos;
+void updateTrackPathActor(void *arg0) {
+    s32 temp_s0;
     void *temp_a0;
-    void *tagComponent;
+    void *temp_v0;
     void *temp_v0_2;
 
-    tagComponent = func_8000B9E8(actor, 0x10000000);
-    if ((tagComponent != NULL) && (M2C_FIELD(tagComponent, s32 *, 0xC) == 0)) {
-        prevPathPos = M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x10C);
-        func_8000EC54(actor);
-        updateLinkedObjectMotion(actor, 0x10);
-        M2C_FIELD(M2C_FIELD(actor, s32 **, 0x38), s32 *, 0x18) += getFloorDistance(M2C_FIELD(actor, M2C_UNK **, 0x38));
-        temp_v0_2 = (M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x110) * 4) + D_8008A7A8;
-        if (prevPathPos >= (M2C_FIELD((temp_v0_2 + M2C_FIELD(temp_v0_2, s32 *, 4)), s32 *, 8) - 0x200)) {
-            func_8000AEF8(actor);
+    temp_v0 = findComponentByTag(arg0, 0x10000000);
+    if ((temp_v0 != NULL) && (M2C_FIELD(temp_v0, s32 *, 0xC) == 0)) {
+        temp_s0 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10C);
+        stepActorTrack(arg0);
+        func_8016AAB0_code_8015C000(arg0, 0x10);
+        temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+        M2C_FIELD(temp_a0, s32 *, 0x18) = (s32) (M2C_FIELD(temp_a0, s32 *, 0x18) + getFloorDistance(M2C_FIELD(arg0, M2C_UNK **, 0x38)));
+        temp_v0_2 = (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x110) * 4) + trackPathTable;
+        if (temp_s0 >= (M2C_FIELD(((unsigned char *)(temp_v0_2) + M2C_FIELD(temp_v0_2, s32 *, 4)), s32 *, 8) - 0x200)) {
+            freeActorWithLinkedFlag(arg0);
         }
     }
 }

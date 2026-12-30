@@ -1,30 +1,44 @@
-void *spawnComponent(void *, s32, s32);
-void *initTaggedComponent(void *, void *);
-void setSequenceIndex(void *, s32);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void * initTaggedComponent(s32, void *); /* matched callee */
+void setSequenceIndex(void *, s32); /* matched callee */
+void * spawnComponent(void *, s32, s32); /* matched callee */
 extern s32 assetBlockBase;
-extern char D_80247640[];
-typedef struct { char pad0[0xC]; s16 mC; s16 mE; s32 m10; char pad14[0x92]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; } Sub;
-typedef struct { char pad0[0x38]; Sub *m38; } Obj;
-typedef struct { char pad0[0xC]; s32 mC; void *m10; } Ret;
-extern Sub *playerNode;
+extern M2C_UNK func_801D7244;
+extern void *playerNode;
 
-/* Spawns a child component on the actor and sets up its sequence and tuning values. Also marks the player node so it knows the child is active. */
-void initPlayerSpawnChild(Obj *arg0) {
-    Ret *v;
-    void *m;
+void initPlayerSpawnChild(void *arg0) {
+    void *temp_v0;
+    void *temp_v0_2;
 
-    v = spawnComponent(arg0, 0x14, 0x10000000);
-    if (v != 0) {
-        arg0->m38->m10 = assetBlockBase + 0x2FAC;
-        arg0->m38->mC = 2;
-        m = initTaggedComponent(arg0, D_80247640);
-        v->m10 = m;
-        setSequenceIndex(m, 1);
-        v->mC = 0;
-        arg0->m38->mA6 = 0;
-        playerNode->mB4 = 1;
-        arg0->m38->mA8 = 0x1800;
-        arg0->m38->mAC = 0x1800;
-        arg0->m38->mB0 = 0x1800;
+    temp_v0 = spawnComponent(arg0, 0x14, 0x10000000);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2FAC);
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xC) = 2;
+        temp_v0_2 = initTaggedComponent((s32) arg0, (unsigned char *)(&func_801D7244) + 0x8C);
+        M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = temp_v0_2;
+        setSequenceIndex(temp_v0_2, 1);
+        M2C_FIELD(temp_v0, s32 *, 0xC) = 0;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 0;
+        M2C_FIELD(playerNode, s32 *, 0xB4) = 1;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x1800;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) = 0x1800;
+        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x1800;
     }
 }

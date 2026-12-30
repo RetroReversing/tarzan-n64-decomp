@@ -1,29 +1,43 @@
-void attachToOwner(void *);
-void initTaggedComponent(void *, void *);
-void freeActor(void *);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void attachToOwner(void *); /* matched callee */
+s32 freeActor(void *); /* matched callee */
+void * initTaggedComponent(s32, void *); /* matched callee */
+extern M2C_UNK D_8005C352;
+extern M2C_UNK activateActorForCameraAlt;
 extern s32 assetBlockBase;
-extern u8 D_8005C352[];
-extern u8 func_80246FE0[];
 
-/* Gives the actor a child component at +0x38 (asset pointer, scaled speed values, tag descriptor), then frees the actor if its dead flag is set. */ void initComponentOwnerActor(void *actor) {
-    void *component;
-    s16 *speedPair;
+void initComponentOwnerActor(void *arg0) {
+    void *temp_s0;
 
-    component = *(void **)((s8 *)actor + 0x38);
-    if (component != NULL) {
-        *(s32 *)((s8 *)component + 0x10) = assetBlockBase + 0x19BC;
-        attachToOwner(component);
-        do {
-            *(s16 *)((s8 *)component + 0xA6) = 1;
-        } while (0);
-        *(s16 *)((s8 *)component + 0xA2) = -0x98E;
-        speedPair = (s16 *)(D_8005C352 + 0x31C6);
-        *(s32 *)((s8 *)component + 0x3C) = (*speedPair++ * 0x23) >> 8;
-        *(s32 *)((s8 *)component + 0x44) = (*speedPair * 0x23) >> 8;
-        *(s32 *)((s8 *)component + 0x6C) = -0x12C;
-        initTaggedComponent(actor, func_80246FE0 + 0x64);
+    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    if (temp_s0 != NULL) {
+        M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x19BC);
+        attachToOwner(temp_s0);
+        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
+        M2C_FIELD(temp_s0, s16 *, 0xA2) = -0x98E;
+        M2C_FIELD(temp_s0, s32 *, 0x3C) = (s32) ((s32) (M2C_FIELD(&D_8005C352, s16 *, 0x31C6) * 0x23) >> 8);
+        M2C_FIELD(temp_s0, s32 *, 0x6C) = -0x12C;
+        M2C_FIELD(temp_s0, s32 *, 0x44) = (s32) ((s32) (M2C_FIELD(((unsigned char *)(&D_8005C352) + 0x31C6), s16 *, 2) * 0x23) >> 8);
+        initTaggedComponent((s32) arg0, (unsigned char *)(&activateActorForCameraAlt) + 0x4C);
     }
-    if (*(u16 *)((s8 *)actor + 0x44) != 0) {
-        freeActor(actor);
+    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
+        freeActor(arg0);
     }
 }

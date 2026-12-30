@@ -1,45 +1,62 @@
-typedef struct { char p[0xA2]; s16 mA2; } E_;
-typedef struct { char p[0x1C]; s32 m1C; } F_;
-typedef struct { char p[0xC]; s32 mC; } V_;
-extern void *cameraActor;
-extern E_ *D_801921C8;
-extern V_ *D_801921E0;
-extern s32 D_80247434;
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+typedef struct {
+    s32 x;
+    s32 y;
+    s32 z;
+} Vec3i;
+typedef struct {
+    u8 pad0[0x54];
+    Vec3i pos;
+} Glob1C8;
+typedef struct {
+    u8 pad0[0x08];
+    Vec3i pos;
+} Glob1E0;
 extern u16 D_801921BC;
-extern s16 D_801922C0;
-extern void (*D_802473B4)(void);
-s32 func_80002630(s32, s32);
-F_ *func_8000B9E8(void *, s32);
-void func_80241B24(void *);
-void func_80241BAC(void);
-void func_80169EA8(void *);
-s32 tryAnchorStep(void);
-s32 func_8016DF24(void);
+extern Glob1C8 *playerNode;
+extern Glob1E0 *playerAnchorNode;
+s32 angleDelta(s32 fromAngle, s32 toAngle);
+void * findComponentByTag(void *owner, s32 flagsAndTag);
+s32 func_80169EA8_code_8015C000();
+s32 func_8016DF24_code_8015C000();
+s32 func_80171928_code_8015C000();
+s32 func_80241B24_code_80240000_E1400();
+s32 func_80241BAC_code_80240000_E1400();
+extern s32 (*D_802473B4)(s32);
+extern s32 D_80247434;
+extern void *cameraActor;
+extern u16 prevPlayerMode;
 
-/* While the camera component is present, turns the player node toward the camera's yaw by a fraction of
- * the difference and advances the anchor. Once func_8016DF24 reports a result, switches the player
- * to mode 1 and calls the callback. */
+typedef struct {
+    char pad0[0x1C];
+    s32 m1C;
+} Rec_followCameraYawStep_temp_v0;
+typedef struct {
+    char pad0[0xA2];
+    s16 mA2;
+} Rec_followCameraYawStep_playerNode;
+
 void followCameraYawStep(void) {
-    F_ *cam = func_8000B9E8(cameraActor, 0x40000000);
-    if (cam != NULL) {
-        s32 yaw = (-cam->m1C + 0x800) & 0xFFF;
-        s32 yawStep;
-        E_ *player;
-        D_80247434 = yaw;
-        yawStep = func_80002630(D_801921C8->mA2, yaw);
-        player = D_801921C8;
-        player->mA2 = (u16) player->mA2 + (yawStep >> 4);
-        func_80241B24(player);
-        func_80241BAC();
-        func_80169EA8(D_801921C8);
-        if (tryAnchorStep() == 0) {
-            D_801921E0->mC += 0x20;
+    s32 temp_a1;
+    u16 temp_v0_2;
+    void *temp_v0;
+
+    temp_v0 = findComponentByTag(cameraActor, 0x40000000);
+    if (temp_v0 != NULL) {
+        temp_a1 = (-(((Rec_followCameraYawStep_temp_v0 *) temp_v0)->m1C) + 0x800) & 0xFFF;
+        D_80247434 = temp_a1;
+        (((Rec_followCameraYawStep_playerNode *) playerNode)->mA2) = (s16) ((u16) (((Rec_followCameraYawStep_playerNode *) playerNode)->mA2) + (angleDelta((s32) (((Rec_followCameraYawStep_playerNode *) playerNode)->mA2), temp_a1) >> 4));
+        func_80241B24_code_80240000_E1400(playerNode);
+        func_80241BAC_code_80240000_E1400();
+        func_80169EA8_code_8015C000(playerNode);
+        if (func_80171928_code_8015C000() == 0) {
+            playerAnchorNode->pos.y += 0x20;
         }
     }
-    if (func_8016DF24() != 0) {
-        u16 prevMode = D_801921BC;
+    if (func_8016DF24_code_8015C000() != 0) {
+        temp_v0_2 = D_801921BC;
         D_801921BC = 1;
-        D_801922C0 = prevMode;
-        D_802473B4();
+        prevPlayerMode = temp_v0_2;
+        D_802473B4(D_802473B4);
     }
 }

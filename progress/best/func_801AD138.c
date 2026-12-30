@@ -1,13 +1,14 @@
+/* its saved C fitted to the target by autopilot */
 typedef struct {
-    s32 m0, m4, m8, mC;
+    s32 m0; s32 m4; s32 m8; s32 mC;
     u8 *m10, *m14;
     s32 m18;
     s32 pad1C[3];
-    s32 m28, m2C, m30, m34, m38;
+    s32 m28; s32 m2C; s32 m30; s32 m34; s32 m38;
     char pad3C[0x10];
-    s32 m4C, m50, m54;
+    s32 m4C; s32 m50; s32 m54;
     char pad58[0xC];
-    s32 m64, m68;
+    s32 m64; s32 m68;
 } Node;
 
 typedef struct {
@@ -17,7 +18,7 @@ typedef struct {
     u8 *m14;
     s32 m18;
     char pad1C[0x14];
-    s32 m30, m34;
+    s32 m30; s32 m34;
 } Anim;
 
 typedef struct {
@@ -186,7 +187,7 @@ void func_801AD138(void) {
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x40) = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x44) = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x48) = 0;
-    (*(s32 *)0x80235FC4) = 0;
+D_80235FC4 = 0;
     playerHurtActive = 0;
     *(s32 *)((u8 *)&resetPlayerIdleMeter + 0x20) = 0;
     playerHurtActive = 0;

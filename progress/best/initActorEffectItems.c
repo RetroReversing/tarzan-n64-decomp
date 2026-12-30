@@ -1,103 +1,101 @@
-void *resolveEntryList(void *);
-void func_8000B3E8(void *, void *);
-void *func_8000B9E8(void *, s32);
-void setEffectItemIndex(void *, s32);
-void *attachActorDataBlock(void *, s32);
-void *allocEffectElements(void *, s32, u16);
+/* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+void addToListHead(void **, void *); /* matched callee */
+void * allocEffectElements(s32 *, s32, s32); /* matched callee */
+void * attachActorDataBlock(void *, s32); /* matched callee */
+void * findComponentByTag(void *, s32); /* matched callee */
+void * resolveEntryList(void *); /* matched callee */
+void setEffectItemIndex(u8 *, s32); /* matched callee */
 extern s32 assetBlockBase;
-extern u16 D_80248220[];
-extern char D_8024835C[];
-extern char cameraFollowList[];
+extern void *cameraFollowList;
+extern M2C_UNK spawnBouncingSpark;
+extern M2C_UNK updateBouncingDebris;
 
-typedef struct { s32 x; s32 y; s32 z; } Vec3;
-typedef struct { char pad0[4]; s32 id; } AnimInfo;
-typedef struct { char pad0[0x10]; AnimInfo *anim; } ActorInfo;
-typedef struct {
-    char pad0[0x34];
-    ActorInfo *info;
-    char pad38[5];
-    u8 lifeTimer;
-    char pad3E[0xA];
-    s16 state;
-    char pad4A[6];
-    s32 animId;
-} EffectActor;
-typedef struct {
-    char pad0[0xC];
-    Vec3 pos;
-    void *effectData;
-    char pad1C[8];
-    void *callbackData;
-} EffectWork;
-typedef struct { s16 x; s16 y; s16 z; s16 w; } SpriteVec;
-typedef struct { s16 count; s16 pad; SpriteVec points[1]; } SpriteData;
-typedef struct {
-    s16 h;
-    u16 flags;
-    s32 assetRef;
-    s32 x;
-    s32 y;
-    s32 z;
-    char pad14[0x14];
-} EffectItem;
-typedef struct { char pad0[0x10]; EffectItem items[1]; } EffectItemList;
-typedef struct { char pad0[0xE]; s16 slot; s32 assetRef; Vec3 pos; } EffectNode;
+void initActorEffectItems(s32 *arg0) {
+    int pad[2];
+    s16 *temp_v0_4;
+    s16 temp_a2;
+    s32 var_a1;
+    s32 var_a2;
+    u16 *var_a3;
+    u16 *var_t0;
+    u8 *temp_v0_2;
+    void *temp_s2;
+    void *temp_v0;
+    void *temp_v0_3;
+    void *temp_v0_5;
+    void *temp_v1;
+    void *var_a0;
 
-/* Spawns the effect for an actor: copies its anim id, creates an effect work item with its
- * callback, then for each sprite point in the effect data creates a matching effect item. */
-void initActorEffectItems(EffectActor *arg0) {
-    EffectWork *w;
-    void *s2;
-    EffectNode *n;
-    SpriteData *d;
-    EffectItemList *q;
-
-    if (arg0->info != 0) {
-        arg0->animId = arg0->info->anim->id;
+    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x34);
+    if (temp_v0 != NULL) {
+        M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x10), s32 *, 4);
     }
-    arg0->state = 1;
-    w = func_8000B9E8(arg0, 0x200);
-    if (w != 0) {
-        w->callbackData = D_8024835C;
-        setEffectItemIndex(w, 0);
-        s2 = w->effectData;
-        if (s2 != 0) {
-            n = attachActorDataBlock(arg0, 1);
-            if (n != 0) {
-                n->pos = w->pos;
-                n->slot = 0;
-                n->assetRef = assetBlockBase + 0x57C;
-                d = resolveEntryList(s2);
-                if (d != 0) {
-                    s32 c;
-                    c = d->count;
-
-                    if (c > 0) {
-                        q = allocEffectElements(arg0, 1, c);
-                        if (q != 0) {
-                            {
-                                EffectItem *it;
-                                it = q->items;
-                                c = 0;
-                                while (c < d->count) {
-                                    SpriteVec *sv;
-                                    sv = &d->points[c];
-                                    it->assetRef = assetBlockBase + 0x57C;
-                                    it->h = D_80248220[c];
-                                    it->flags |= 0x8000;
-                                    it->x = sv->x;
-                                    it->y = sv->y;
-                                    it->z = sv->z;
-                                    it++;
-                                    c++;
+    M2C_FIELD(arg0, s16 *, 0x48) = 1;
+    temp_v0_2 = findComponentByTag(arg0, 0x200);
+    if (temp_v0_2 != NULL) {
+        M2C_FIELD(temp_v0_2, M2C_UNK **, 0x24) = (void *) ((unsigned char *)(&spawnBouncingSpark) + 0xA8);
+        setEffectItemIndex(temp_v0_2, 0);
+        temp_s2 = M2C_FIELD(temp_v0_2, M2C_UNK **, 0x18);
+        if (temp_s2 != NULL) {
+            temp_v0_3 = attachActorDataBlock(arg0, 1);
+            if (temp_v0_3 != NULL) {
+                M2C_FIELD(temp_v0_3, s32 *, 0x14) = (s32) M2C_FIELD(temp_v0_2, s32 *, 0xC);
+                M2C_FIELD(temp_v0_3, s32 *, 0x18) = (s32) M2C_FIELD(temp_v0_2, s32 *, 0x10);
+                M2C_FIELD(temp_v0_3, s32 *, 0x1C) = (s32) M2C_FIELD(temp_v0_2, s32 *, 0x14);
+                M2C_FIELD(temp_v0_3, s16 *, 0xE) = 0;
+                M2C_FIELD(temp_v0_3, s32 *, 0x10) = (s32) (assetBlockBase + 0x57C);
+                temp_v0_4 = resolveEntryList(temp_s2);
+                if (temp_v0_4 != NULL) {
+                    temp_a2 = *temp_v0_4;
+                    if (temp_a2 > 0) {
+                        temp_v0_5 = allocEffectElements(arg0, 1, temp_a2 & 0xFFFF);
+                        var_t0 = (unsigned char *)(temp_v0_5) + 0x10;
+                        if (temp_v0_5 != NULL) {
+                            var_a2 = 0;
+                            if (*temp_v0_4 > 0) {
+                                var_a3 = (unsigned char *)(&updateBouncingDebris) + 0xD8;
+                                var_a1 = 4;
+                                var_a0 = (unsigned char *)(temp_v0_5) + 0x20;
+                                __repair_rows: {
+                                    M2C_FIELD(var_a0, s32 *, -0xC) = (s32) (assetBlockBase + 0x57C);
+                                    *var_t0 = *var_a3;
+                                    temp_v1 = (s16 *)((unsigned char *)temp_v0_4 + var_a1);
+                                    M2C_FIELD(var_a0, u16 *, -0xE) = (u16) (M2C_FIELD(var_a0, u16 *, -0xE) | 0x8000);
+                                    M2C_FIELD(var_a0, s32 *, -8) = (s32) M2C_FIELD(temp_v1, s16 *, 0);
+                                    var_a3 += 1;
+                                    M2C_FIELD(var_a0, s32 *, -4) = (s32) M2C_FIELD(temp_v1, s16 *, 2);
+                                    var_a1 += 8;
+                                    var_a2 += 1;
+                                    M2C_FIELD(var_a0, s32 *, 0) = (s32) M2C_FIELD(temp_v1, s16 *, 4);
+                                    var_t0 += 0x14;
+                                    var_a0 += 0x28;
                                 }
+if (var_a2 < *temp_v0_4) goto __repair_rows;
                             }
                         }
                     }
                 }
             }
-            arg0->lifeTimer = 0x50;
-            func_8000B3E8(cameraFollowList, arg0);
+            M2C_FIELD(arg0, s8 *, 0x3D) = 0x50;
+            addToListHead(&cameraFollowList, arg0);
         }
     }
 }

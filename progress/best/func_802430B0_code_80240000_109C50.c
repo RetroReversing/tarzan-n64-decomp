@@ -1,103 +1,119 @@
-u32 Rand_Range(u32);
-void *initTaggedComponent(void *, void *);
-extern s32 func_8024842C_code_80240000_F2B90;
+/* its saved C fitted to the target by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+u32 Rand_Range(u32); /* matched callee */
+void * initTaggedComponent(s32, void *); /* matched callee */
+extern s32 D_8024842C;
 extern s32 assetBlockBase;
-extern u8 initChildActorState[];
+extern M2C_UNK initChildActorState;
 
-typedef struct {
-    u8 pad0[0xE];
-    u16 flags;
-    s32 model;
-    u8 pad14[0x5C];
-    s32 dir;
-    u8 pad74[0x32];
-    s16 unkA6;
-    u8 padA8[0x98];
-    s16 unk140;
-} SubObj;
+void func_802430B0_code_80240000_109C50(void *arg0) {
+    s32 temp_a1;
+    s32 temp_a3;
+    s32 temp_v1;
+    s32 temp_v1_2;
+    s32 temp_v1_3;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_3;
+    u16 var_v1;
+    void *temp_s0;
+    void *temp_v0;
+    void *var_a1;
+    void *var_s1;
 
-typedef struct {
-    u8 pad0[0x10];
-    void *unk10;
-} ParentUnk10;
-
-typedef struct {
-    u8 pad0[0x34];
-    ParentUnk10 *unk34;
-    SubObj *unk38;
-    u8 pad3C[0xE];
-    u16 unk4A;
-    u8 pad4C[0x4];
-    s32 unk50;
-} Actor;
-
-void func_802430B0_code_80240000_109C50(Actor *arg0) {
-    SubObj *s0;
-    void *s1;
-    s32 cnt;
-
-    if (arg0->unk34 != NULL) {
-        if (*(u16 *)((s8 *)arg0->unk34->unk10 + 2) & 0x100) {
-            arg0->unk4A = 1;
-        } else {
-            arg0->unk4A = 0;
+    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x34);
+    if (temp_v0 != NULL) {
+        if (M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x10), u16 *, 2) & 0x100) {
+            M2C_FIELD(arg0, u16 *, 0x4A) = 1U;
+        }
+ else {
+            M2C_FIELD(arg0, u16 *, 0x4A) = 0U;
         }
     }
-    s0 = arg0->unk38;
-    arg0->unk50 = 0;
-    if (s0 != NULL) {
-        s0->unkA6 = 1;
-        s0->unk140 = 0;
-        s0->model = assetBlockBase + 0x870;
-        cnt = ++func_8024842C_code_80240000_F2B90;
-        if (arg0->unk4A & 1) {
-            switch (cnt % 3) {
-            case 0:
-                s0->model = assetBlockBase + 0x8DC;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x7C);
-                s0->flags &= ~0x200;
+    temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    M2C_FIELD(arg0, s32 *, 0x50) = 0;
+    if (temp_s0 != NULL) {
+        temp_v1 = assetBlockBase;
+        M2C_FIELD(temp_s0, s16 *, 0xA6) = 1;
+        M2C_FIELD(temp_s0, s16 *, 0x140) = 0;
+        temp_a3 = assetBlockBase + 0x870;
+        M2C_FIELD(temp_s0, s32 *, 0x10) = temp_a3;
+        temp_a1 = temp_v1 + 1;
+        D_8024842C = temp_a1;
+        if (M2C_FIELD(arg0, u16 *, 0x4A) & 1) {
+            temp_v1_2 = (temp_v1 + 1) % 3;
+            switch (temp_v1_2) {                    /* switch 1; irregular */
+            case 0:                                 /* switch 1 */
+                M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x8DC);
+                var_s1 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x7C);
+                var_v1 = M2C_FIELD(temp_s0, u16 *, 0xE) & 0xFDFF;
                 break;
-            case 1:
-                s0->model = assetBlockBase + 0x8DC;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x7C);
-                s0->dir = 2;
-                s0->flags |= 0x200;
-                break;
-            default:
-                s0->model = assetBlockBase + 0x8DC;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x7C);
-                s0->dir = 3;
-                s0->flags |= 0x200;
-                break;
-            }
-        } else {
-            switch (cnt % 4) {
-            case 0:
-                s0->model = assetBlockBase + 0x948;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x70);
-                s0->flags &= ~0x200;
-                break;
-            case 1:
-                s0->model = assetBlockBase + 0x948;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x70);
-                s0->dir = 2;
-                s0->flags |= 0x200;
-                break;
-            case 2:
-                s0->model = assetBlockBase + 0x870;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x64);
-                s0->flags &= ~0x200;
-                break;
-            default:
-                s0->model = assetBlockBase + 0x870;
-                s1 = initTaggedComponent(arg0, initChildActorState + 0x64);
-                s0->dir = 2;
-                s0->flags |= 0x200;
-                break;
+            case 1:                                 /* switch 1 */
+                var_a1 = (unsigned char *)(&initChildActorState) + 0x7C;
+                var_v0 = assetBlockBase + 0x8DC;
+                goto block_26;
+            default:                                /* switch 1 */
+                M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x8DC);
+                var_s1 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x7C);
+                var_v0_2 = 3;
+                goto block_27;
             }
         }
-        if (s1 != NULL) {
-            *(s16 *)((s8 *)s1 + 0x16) = Rand_Range(9);
+ else {
+            var_v0_3 = temp_a1;
+            if (temp_a1 < 0) {
+                var_v0_3 = temp_v1 + 4;
+            }
+            temp_v1_3 = temp_a1 - ((var_v0_3 >> 2) * 4);
+            switch (temp_v1_3) {                    /* switch 2; irregular */
+            case 0:                                 /* switch 2 */
+                M2C_FIELD(temp_s0, s32 *, 0x10) = (s32) (assetBlockBase + 0x948);
+                var_s1 = initTaggedComponent((s32) arg0, (unsigned char *)(&initChildActorState) + 0x70);
+*(int *) ((char *) temp_s0 + 0x10) = temp_v1 + 0x948;
+                var_v1 = M2C_FIELD(temp_s0, u16 *, 0xE) & 0xFDFF;
+                break;
+            case 1:                                 /* switch 2 */
+                var_a1 = (unsigned char *)(&initChildActorState) + 0x70;
+                var_v0 = assetBlockBase + 0x948;
+block_26:
+                M2C_FIELD(temp_s0, s32 *, 0x10) = var_v0;
+                var_s1 = initTaggedComponent((s32) arg0, var_a1);
+                var_v0_2 = 2;
+block_27:
+                M2C_FIELD(temp_s0, s32 *, 0x70) = var_v0_2;
+                var_v1 = M2C_FIELD(temp_s0, u16 *, 0xE) | 0x200;
+                break;
+            case 2:                                 /* switch 2 */
+
+
+                var_v1 = M2C_FIELD(temp_s0, u16 *, 0xE) & 0xFDFF;
+                break;
+            default:                                /* switch 2 */
+                var_a1 = (unsigned char *)(&initChildActorState) + 0x64;
+                var_v0 = assetBlockBase + 0x870;
+                goto block_26;
+            }
+        }
+        M2C_FIELD(temp_s0, u16 *, 0xE) = var_v1;
+        if (var_s1 != NULL) {
+            M2C_FIELD(temp_s0, s16 *, 0x16) = Rand_Range(9U);
         }
     }
 }

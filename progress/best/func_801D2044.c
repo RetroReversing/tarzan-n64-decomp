@@ -25,9 +25,6 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 void * resolveEntryList(void *); /* matched callee */
 s16 stepCmdStream(void *); /* matched callee */
 void transformOffsetByMatrix(void *, void *, void *); /* matched callee */
-M2C_UNK func_802425B4();                            /* extern */
-M2C_UNK func_802425E0();                            /* extern */
-M2C_UNK func_802425EC();                            /* extern */
 extern void *D_801921EC;
 extern s32 D_80192220;
 extern M2C_UNK (*D_8023C8B8)(M2C_UNK, M2C_UNK);
@@ -42,14 +39,15 @@ void func_801D2044(void *arg0) {
     s16 *temp_v0_3;
     s32 temp_a0;
     s32 temp_a0_2;
-    s32 temp_s0;
-    s32 temp_s0_2;
+    s32 temp_v1_2;
     s32 var_s0;
+    s32 var_s0_2;
     s32 var_s1;
     s32 var_s2;
     u16 temp_s1;
     u16 temp_v1;
-    u16 temp_v1_2;
+    u16 temp_v1_3;
+    u16 var_v0;
     u32 temp_v0_2;
     void *temp_s5;
     void *temp_v0;
@@ -60,70 +58,63 @@ void func_801D2044(void *arg0) {
         temp_s1 = M2C_FIELD(arg0, u16 *, 0x48);
         if (temp_s1 == 2) {
             temp_v1 = M2C_FIELD(arg0, u16 *, 0x42);
-            temp_s0 = M2C_FIELD(arg0, s32 *, 0x4C);
-            if (!(temp_v1 & 0x80)) {
-                if (temp_v1 & 0x40) {
-
-                    return;
+            var_s0 = M2C_FIELD(arg0, s32 *, 0x4C);
+            if (temp_v1 & 0x80) {
+                M2C_FIELD(temp_v0, M2C_UNK **, 0x1C) = (void *) D_801921EC;
+                if (D_801921EC != NULL) {
+                    temp_a0 = M2C_FIELD(D_801921EC, s32 *, 0x90);
+                    temp_v1_2 = temp_a0 - M2C_FIELD(D_801921EC, s32 *, 0x74);
+                    if ((((s32)((s32)playerEventSource - (s32)0xFFFFFFD0) - (s32)D_801921EC) / 28) < 3) {
+                        temp_a0_2 = temp_a0 - M2C_FIELD(playerNode, s32 *, 0x10C);
+                        if (temp_a0_2 >= temp_v1_2) {
+                            var_s0 = 4;
+                            if (M2C_FIELD(arg0, u16 *, 0x4A) & 1) {
+                                temp_v0_2 = Rand_Range(4U);
+                                temp_v1_3 = playerMode;
+                                playerMode = 0x30;
+                                prevPlayerMode = temp_v1_3;
+                                D_8023C8B8(0x30, D_8023C8B8);
+                                playSfxAt(0x22F, NULL, (unsigned char *)(temp_v0) + 0xC);
+                                if (temp_v0_2 == 0) {
+                                    playSfxAt(0x185, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                }
+                                if (temp_v0_2 == 1) {
+                                    playSfxAt(0x186, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                }
+                                if (temp_v0_2 == temp_s1) {
+                                    playSfxAt(0x187, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                }
+                                if (temp_v0_2 == 3) {
+                                    playSfxAt(0x188, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
+                                }
+                                M2C_FIELD(arg0, u16 *, 0x48) = 4U;
+                                var_s0 = 4;
+                            }
+                        }
+ else {
+                            var_s0 = (s32) (temp_a0_2 * 4) / temp_v1_2;
+                        }
+                    }
+ else {
+                        var_s0 = 0;
+                    }
                 }
                 M2C_FIELD(arg0, u16 *, 0x4A) = (u16) (M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFE);
-                temp_s0_2 = temp_s0 - (temp_s0 > 0);
-*(short *) ((char *) arg0 + 0x4a) = (*(unsigned short *) ((char *) arg0 + 0x4a)) & 0xFFFE;
-
-
-
-                goto block_28;
             }
-            M2C_FIELD(temp_v0, M2C_UNK **, 0x1C) = (void *) D_801921EC;
-            if (D_801921EC != NULL) {
-                temp_a0 = M2C_FIELD(D_801921EC, s32 *, 0x90);
-                if ((((s32)((s32)playerEventSource - (s32)0xFFFFFFD0) - (s32)D_801921EC) / 28) < 3) {
-                    temp_a0_2 = temp_a0 - M2C_FIELD(playerNode, s32 *, 0x10C);
-                    if (temp_a0_2 >= (temp_a0 - M2C_FIELD(D_801921EC, s32 *, 0x74))) {
-                        if (M2C_FIELD(arg0, u16 *, 0x4A) & 1) {
-                            temp_v0_2 = Rand_Range(4U);
-                            temp_v1_2 = playerMode;
-                            playerMode = 0x30;
-                            prevPlayerMode = temp_v1_2;
-                            D_8023C8B8(0x30, D_8023C8B8);
-                            playSfxAt(0x22F, NULL, (unsigned char *)(temp_v0) + 0xC);
-                            if (temp_v0_2 == 0) {
-                                playSfxAt(0x185, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
-                            }
-                            if (temp_v0_2 == 1) {
-                                playSfxAt(0x186, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
-                            }
-                            if (temp_v0_2 == temp_s1) {
-                                playSfxAt(0x187, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
-                            }
-                            if (temp_v0_2 == 3) {
-                                playSfxAt(0x188, (unsigned char *)(playerNode) + 0x104, (unsigned char *)(playerNode) + 0x14);
-                            }
-                            M2C_FIELD(arg0, u16 *, 0x48) = 4U;
-
-                            return;
-                        }
-                        /* Duplicate return node #22. Try simplifying control flow for better match */
-                        func_802425EC();
-                        return;
-                    }
-
-                    return;
-                }
-                /* Duplicate return node #22. Try simplifying control flow for better match */
-                func_802425EC();
-                return;
-            }
-
-            return;
-        }
  else {
-*(short *) ((char *) arg0 + 0x4a) = (*(unsigned short *) ((char *) arg0 + 0x4a)) & 0xFFFE;
-}
-block_28:
-M2C_FIELD(arg0, s32 *, 0x4C) = (M2C_FIELD(arg0, s32 *, 0x4C)) - ((M2C_FIELD(arg0, s32 *, 0x4C)) > 0);
-M2C_FIELD(temp_v0, s16 *, 0x2A) = (s16) (temp_s0_2 >> 1);
-M2C_FIELD(temp_v0, s16 *, 0x28) = -1;
+                if (temp_v1 & 0x40) {
+                    var_v0 = M2C_FIELD(arg0, u16 *, 0x4A) | 1;
+                }
+ else {
+                    var_v0 = M2C_FIELD(arg0, u16 *, 0x4A) & 0xFFFE;
+                }
+                M2C_FIELD(arg0, u16 *, 0x4A) = var_v0;
+                var_s0 -= var_s0 > 0;
+            }
+            M2C_FIELD(arg0, s32 *, 0x4C) = var_s0;
+            M2C_FIELD(temp_v0, s16 *, 0x2A) = (s16) (var_s0 >> 1);
+            M2C_FIELD(temp_v0, s16 *, 0x28) = -1;
+        }
         if ((stepCmdStream(temp_v0) << 0x10) != 0) {
             M2C_FIELD(arg0, u16 *, 0x48) = 2U;
         }
@@ -131,7 +122,7 @@ M2C_FIELD(temp_v0, s16 *, 0x28) = -1;
         if (temp_s5 != NULL) {
             temp_v0_3 = resolveEntryList(temp_s5);
             if (temp_v0_3 != NULL) {
-                var_s0 = 0;
+                var_s0_2 = 0;
                 if (*temp_v0_3 > 0) {
                     var_s2 = 0;
                     var_s1 = 4;
@@ -142,9 +133,9 @@ M2C_FIELD(temp_v0, s16 *, 0x28) = -1;
                             M2C_FIELD(((unsigned char *)(temp_v0_4) + var_s2), s32 *, 0x34) = (s32) D_80192220;
                         }
                         var_s2 += 0x1C;
-                        var_s0 += 1;
+                        var_s0_2 += 1;
                         var_s1 += 8;
-                    } while (var_s0 < *temp_v0_3);
+                    } while (var_s0_2 < *temp_v0_3);
                 }
             }
         }

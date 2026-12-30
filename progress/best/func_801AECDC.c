@@ -16,10 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 advanceAnimScript(void); /* matched callee */
-void * playSfxAt(s32, void **, void *); /* matched callee */
-s32 func_8023435C();                                /* extern */
-extern M2C_UNK (*func_8023659C_code_80232010)(M2C_UNK);
+extern M2C_UNK (*D_8023659C)(M2C_UNK);
 extern s32 buttonsPressed;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -29,12 +26,12 @@ s32 func_801AECDC(void) {
     u16 temp_v0;
 
     if (!(buttonsPressed & 0x200000)) {
-        ret = func_8023435C();
+        ret = 0;
     } else {
         temp_v0 = playerMode;
         playerMode = 4;
         prevPlayerMode = temp_v0;
-        func_8023659C_code_80232010(func_8023659C_code_80232010);
+        D_8023659C(D_8023659C);
         ret = 1;
     }
     return ret;

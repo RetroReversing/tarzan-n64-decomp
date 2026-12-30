@@ -1,0 +1,35 @@
+/* fitted from the matched look-alike resetPlayerAndHud (78% similar) by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK loadAssetObjectFromRecord();                            /* extern */
+M2C_UNK func_8016303C_code_8016303C();                            /* extern */
+M2C_UNK func_80163780_code_80163780();                            /* extern */
+M2C_UNK func_8016303C_code_8016303C();                            /* extern */
+extern s8 D_8016873C;
+extern s32 D_80172148;
+extern s32 D_8019081C;
+
+extern char D_80168588[];
+extern char D_801685AC[];
+extern char D_80167710[];
+void func_80163D14_code_80163D14(void) {
+    D_80172148 = 0;
+    D_8016873C = 0;
+    loadAssetObjectFromRecord(&D_80168588);
+    loadAssetObjectFromRecord(&D_801685AC);
+    func_80163780_code_80163780();
+    func_8016303C_code_8016303C();
+    releaseSlotObject(&D_80167710);
+}

@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,10 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void recordHitScore(s32, s32); /* matched callee */
-void startPadRumble(s32, s32, s8); /* matched callee */
-s32 func_80232D68();                                /* extern */
-extern M2C_UNK (*func_80235F2C_code_80232018_B42F8)(M2C_UNK);
+extern M2C_UNK (*D_80235F2C)(M2C_UNK);
 extern s32 buttonsPressed;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -30,14 +26,12 @@ s32 func_801AD6E8(void) {
     u16 temp_v0;
 
     if (!(buttonsPressed & 0x200000)) {
-
-    }
- else {
+        ret = 0;
+    } else {
         temp_v0 = playerMode;
         playerMode = 3;
-
-        func_80235F2C_code_80232018_B42F8(func_80235F2C_code_80232018_B42F8);
-prevPlayerMode = temp_v0;
+        prevPlayerMode = temp_v0;
+        D_80235F2C(D_80235F2C);
         ret = 1;
     }
     return ret;

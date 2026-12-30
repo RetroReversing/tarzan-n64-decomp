@@ -1,4 +1,3 @@
-/* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,93 +16,63 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct {
-    s32 pad0[3];
-    u32 unkC;
-} Unk1C;
-typedef struct {
-    s32 pad0[7];
-    Unk1C *unk1C;
-} UnkTbl;
-typedef struct {
-    s32 x;
-    s32 y;
-    s32 z;
-} Vec3i;
-typedef struct {
-    s32 pad0;
-    s32 pad4;
-    u32 flags;
-    s32 key;
-} Entry;
-typedef struct {
-    s32 unk0;
-    s32 unk4[1];
-} Rec_item1;
-typedef struct {
-    u8 pad0[4];
-    u8 unk4[1][4][1];
-} Rec_base;
+void * playSfxAt(s32, void **, void *); /* matched callee */
+s32 trackFindIndex(s32); /* matched callee */
 extern s32 D_8005B110;
-extern UnkTbl D_80060100;
-extern UnkTbl D_80060100;
-extern s32 *trackPathTable[];
-extern s32 startupConfigVariant;
+extern s32 D_8006011C;
+extern s32 D_8006032C;
+extern u16 D_80246240;
+extern s16 D_80246242;
+extern s16 D_80246248;
+extern s32 D_8024624C;
+extern s32 D_80246250;
+extern s32 D_80246258;
+extern s32 D_8024625C;
+extern s16 D_80246264;
+extern s32 D_80246268;
+extern s16 D_8024626C;
+extern s32 D_80246270;
+extern s16 D_80246274;
 extern s32 hudRowState;
 extern s32 nearTargetTriggered;
-void * playSfxAt(s32 sfxId, void **owner, Vec3i *pos);
-s32 trackFindIndex(s32 wantedKey);
-s32 noopActorHandler();
-extern s32 func_80246268_code_80240000_112060;
-extern s32 func_80246270_code_80240000_D1E20;
-extern s16 D_80246264;
-extern s16 D_80246240;
-extern s16 D_80246248;
+extern s32 startupConfigVariant;
+extern s32 trackPathTable;
 
 typedef struct {
-    char pad0[0x38];
-    s32 m38;
-    s32 m3C;
-    char pad40[0x4];
-    s32 m44;
-    s32 m48;
-} Rec_func_80208EA8_updateArcProjectile;
-extern Rec_func_80208EA8_updateArcProjectile updateArcProjectile;
-typedef struct {
-    u16 m0;
-    s16 m2;
-} Rec_func_80208EA8_func_80246240_code_80240000_109C50;
-extern Rec_func_80208EA8_func_80246240_code_80240000_109C50 func_80246240_code_80240000_109C50;
+    char pad0[0x14];
+    s32 m14;
+} Rec_func_80208EA8_var_v0;
 typedef struct {
     char pad0[0x4];
     s32 m4;
 } Rec_func_80208EA8_temp_v1;
 
 void func_80208EA8(void) {
-    s32 *temp_v1;
+    void *temp_v1;
+    void *var_v0;
 
     if (startupConfigVariant == 0) {
-
-        return;
+        var_v0 = D_8006011C + 0x40;
+    } else {
+        var_v0 = D_8006032C + 0x40;
     }
-    M2C_FIELD(((s8 *)D_80060100.unk1C + 4), s32 *, 0x14) = 0;
-    updateArcProjectile.m44 = 0;
+    (((Rec_func_80208EA8_var_v0 *) var_v0)->m14) = 0;
+    D_80246258 = 0;
     playSfxAt(0, NULL, NULL);
     if (hudRowState != 0) {
         nearTargetTriggered = 1;
     }
     D_8005B110 = 1;
-    func_80246270_code_80240000_D1E20 = 0;
-    func_80246268_code_80240000_112060 = 0;
-    updateArcProjectile.m3C = 0;
-    updateArcProjectile.m48 = 0;
-    updateArcProjectile.m38 = 1;
-    func_80246240_code_80240000_109C50.m0 = trackFindIndex(0x46);
-
-trackFindIndex(71);
-    temp_v1 = &(*trackPathTable)[func_80246240_code_80240000_109C50.m0];
-
-
-    D_80246264 = (s16) M2C_FIELD(((s32 *)((unsigned char *)(s8 *)temp_v1 + (((Rec_func_80208EA8_temp_v1 *) temp_v1)->m4))), s32 *, 8);
-    D_80246248 = (s16) M2C_FIELD(((s32 *)((unsigned char *)(s8 *)temp_v1 + (((Rec_func_80208EA8_temp_v1 *) temp_v1)->m4))), s32 *, 8);
+    D_80246270 = 0;
+    D_80246268 = 0;
+    D_80246250 = 0;
+    D_8024625C = 0;
+    D_8024624C = 1;
+    D_80246240 = trackFindIndex(0x46);
+    D_8024626C = trackFindIndex(0x47);
+    temp_v1 = (D_80246240 * 4) + trackPathTable;
+    D_80246248 = trackFindIndex(0x48);
+    D_80246242 = (s16) M2C_FIELD(((unsigned char *)(temp_v1) + (((Rec_func_80208EA8_temp_v1 *) temp_v1)->m4)), s32 *, 8);
+    D_80246264 = (s16) M2C_FIELD(((unsigned char *)(temp_v1) + (((Rec_func_80208EA8_temp_v1 *) temp_v1)->m4)), s32 *, 8);
+    D_80246274 = (s16) M2C_FIELD(((unsigned char *)(temp_v1) + (((Rec_func_80208EA8_temp_v1 *) temp_v1)->m4)), s32 *, 8);
 }

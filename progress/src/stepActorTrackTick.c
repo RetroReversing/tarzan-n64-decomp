@@ -1,0 +1,5 @@
+/* identical to tickAmbientSound (matched), with its names changed by decompdecomp */
+void stepActorTrack(void); /* matched callee */
+/* Per-frame tick for the ambient sound; forwards to stepActorTrack. */ /* Updates the ambient sound once per frame. */ /* Per-frame tick for the ambient sound; forwards to stepActorTrack. */ void stepActorTrackTick(void) {
+    stepActorTrack();
+}

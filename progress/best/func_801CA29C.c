@@ -1,111 +1,138 @@
 /* its saved C fitted to the target by autopilot */
-typedef struct G_ G_;
-struct G_ { char p[0xC]; u16 mC; u16 mE; s32 m10; G_ *m14; s32 m18; s32 m1C; char p2[0x86]; s16 mA6; s32 mA8; s32 mAC; s32 mB0; s32 mB4; };
-typedef struct { char p[0x38]; G_ *m38; } O_;
-typedef struct { s32 m10, *m14; } X_;
-typedef struct { s32 m14; s32 x; s32 y; s32 z; } Dummy_;
-typedef struct { s32 m0; s32 m4; s32 m8; s32 mC; s32 m10; } D_;
-typedef struct { s32 m14; s32 pos; s32 m1C; s32 m20; s32 m24; } E2_;
-typedef struct { s32 m10; s32 m12; s32 m14; s32 m18; s32 m1C; s32 m20; char p[0x10]; } Q_;
-typedef struct { s32 pad0[4]; u16 m10; u16 m12; s32 m14; s32 m18; s32 m1C; s32 m20; s32 pad[1]; } R_;
-typedef struct { s32 p[5]; s32 m14; s32 m18; R_ *m1C; s32 m20[8]; s32 m40[4]; } S_;
-typedef struct { s32 v[4]; } V4_;
-typedef struct { s32 m0; s32 m4; s32 m8; } V3_;
-extern u8 * volatile D_8008A7A8;
-extern s32 hudRowState[];
-typedef struct { s32 x; s32 y; s32 z; s32 pad[6]; } T_;
-extern T_ D_8024701C[];
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+u32 Rand_Range(u32); /* matched callee */
+void * allocEffectElements(s32 *, s32, s32); /* matched callee */
+void * attachActorDataBlock(void *, s32); /* matched callee */
+void * findComponentByTag(void *, s32); /* matched callee */
+void * initTaggedComponent(s32, void *); /* matched callee */
+void * spawnComponent(void *, s32, s32); /* matched callee */
+s16 stepActorTrack(void *); /* matched callee */
+s32 func_80168858_code_8015C000(void *, void *);    /* extern */
+M2C_UNK func_80169348_code_8015C000(void *, void *); /* extern */
+extern void *D_80246FCC;
+extern M2C_UNK D_8024701C;
+extern M2C_UNK D_80247020;
+extern M2C_UNK D_80247024;
+extern M2C_UNK D_8024743C;
+extern M2C_UNK D_80247440;
+extern M2C_UNK D_80247444;
 extern s32 assetBlockBase;
-extern O_ *trackedActor;
-extern s32 *D_80246FCC;
-extern char D_802473A0[];
-extern V4_ D_8024743C[];
-void func_8000E9FC(O_ *, void *);
-void func_8000EC54(O_ *);
-void *func_8000B464(O_ *, s32, s32);
-void *attachActorDataBlock(O_ *, s32);
-void *allocEffectElements(O_ *, s32, s32);
-s32 Rand_Range(s32);
-void *func_8000B9E8(O_ *, s32);
-void findNearestPathSegment(void *, void *);
-s32 findPathSegmentForPoint(s32, void *);
-typedef struct { char c[28]; } E28_;
-void func_801CA29C(O_ *arg0) {
-    s32 a, b;
-    s32 *p;
-    G_ *c;
-    R_ *r;
-    s32 i;
-    s32 *q;
-    s32 h;
-    volatile D_ *d = (volatile D_ *)D_8008A7A8;
-    s32 idx = hudRowState[0];
-    u8 *base = D_8008A7A8;
-    a = (s32)(base + (d->m8 + 8));
-    b = (s32)(d->mC + 0xC) + (s32)base;
-    arg0->m38->m1C = D_8024701C[idx].z + 0xBB8;
-    arg0->m38->m14 = (G_ *) D_8024701C[hudRowState[0]].x;
-    arg0->m38->m18 = D_8024701C[hudRowState[0]].y;
-    arg0->m38->mE |= 0x1800;
-    arg0->m38->mE &= 0x7FFF;
-    arg0->m38->mA6 = 3;
-    arg0->m38->m10 = assetBlockBase + 0x1008;
-    arg0->m38->mB4 = 1;
-    arg0->m38->mA8 = 0x1800;
+extern M2C_UNK func_801FFEBC;
+extern void *trackPathTable;
+extern s32 *trackedActor;
+
+void func_801CA29C(s32 *arg0) {
+    s32 temp_s0;
+    s32 temp_v0_6;
+    s32 var_s2;
+    s32 var_s3;
+    void *temp_a0;
+    void *temp_s6;
+    void *temp_s7;
+    void *temp_v0;
+    void *temp_v0_2;
+    void *temp_v0_3;
+    void *temp_v0_4;
+    void *temp_v0_5;
+    void *temp_v1;
+    void *temp_v1_2;
+    void *var_s1;
+
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x1C) = (s32) (M2C_FIELD(((unsigned char *)(&D_80247024) + (((s32 *) trackPathTable)[0] * 0x24)), s32 *, 0) + 0xBB8);
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x14) = (s32) M2C_FIELD(((unsigned char *)(&D_8024701C) + (((s32 *) trackPathTable)[0] * 0x24)), s32 *, 0);
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x18) = (s32) M2C_FIELD(((unsigned char *)(&D_80247020) + (((s32 *) trackPathTable)[0] * 0x24)), s32 *, 0);
+    temp_v1 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    M2C_FIELD(temp_v1, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1, u16 *, 0xE) | 0x1800);
+    temp_v1_2 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+    M2C_FIELD(temp_v1_2, u16 *, 0xE) = (u16) (M2C_FIELD(temp_v1_2, u16 *, 0xE) & 0x7FFF);
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s16 *, 0xA6) = 3;
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x1008);
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB4) = 1;
+    temp_s6 = (unsigned char *)(trackPathTable) + (M2C_FIELD(trackPathTable, s32 *, 8) + 8);
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xA8) = 0x1800;
+    temp_s7 = (unsigned char *)(trackPathTable) + (M2C_FIELD(trackPathTable, s32 *, 0xC) + 0xC);
     trackedActor = arg0;
-    arg0->m38->mAC = 0x1800;
-    arg0->m38->mB0 = 0x1800;
-    func_8000E9FC(arg0, D_802473A0);
-    func_8000EC54(arg0);
-    p = func_8000B464(arg0, 0x148, 0x10000000);
-    D_80246FCC = p;
-    if (p != NULL) {
-        p[6] = 0x25;
-        p[5] = 0;
-        p[4] = 4;
-        c = attachActorDataBlock(arg0, 3);
-        if (c != NULL) {
-            D_80246FCC[5] = (s32) c;
-            *(V3_ *) &c->m14 = *(V3_ *) &arg0->m38->m14;
-            ((G_ *) D_80246FCC[5])->mC = arg0->m38->mC;
-            ((G_ *) D_80246FCC[5])->mE = 0x8800;
-            ((G_ *) D_80246FCC[5])->mA6 = 0;
-            ((G_ *) D_80246FCC[5])->m10 = assetBlockBase + 0x2E68;
-            ((G_ *) D_80246FCC[5])->mB4 = 1;
-            ((G_ *) D_80246FCC[5])->mA8 = 0x1800;
-            ((G_ *) D_80246FCC[5])->mAC = 0x1800;
-            ((G_ *) D_80246FCC[5])->mB0 = 0x1800;
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xAC) = 0x1800;
+    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), s32 *, 0xB0) = 0x1800;
+    initTaggedComponent((s32) arg0, (unsigned char *)(&func_801FFEBC) + 0x34);
+    stepActorTrack(arg0);
+    temp_v0 = spawnComponent(arg0, 0x148, 0x10000000);
+    D_80246FCC = temp_v0;
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, s32 *, 0x18) = 0x25;
+        M2C_FIELD(temp_v0, s32 *, 0x14) = 0;
+        M2C_FIELD(temp_v0, s32 *, 0x10) = 4;
+        temp_v0_2 = attachActorDataBlock(arg0, 3);
+        if (temp_v0_2 != NULL) {
+            M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14) = temp_v0_2;
+            temp_v0_3 = M2C_FIELD(arg0, M2C_UNK **, 0x38);
+            M2C_FIELD(temp_v0_2, s32 *, 0x14) = (s32) M2C_FIELD(temp_v0_3, s32 *, 0x14);
+            M2C_FIELD(temp_v0_2, s32 *, 0x18) = (s32) M2C_FIELD(temp_v0_3, s32 *, 0x18);
+            M2C_FIELD(temp_v0_2, s32 *, 0x1C) = (s32) M2C_FIELD(temp_v0_3, s32 *, 0x1C);
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), u16 *, 0xC) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x38), u16 *, 0xC);
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s16 *, 0xE) = 0x8800;
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s16 *, 0xA6) = 0;
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s32 *, 0x10) = (s32) (assetBlockBase + 0x2E68);
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s32 *, 0xB4) = 1;
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s32 *, 0xA8) = 0x1800;
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s32 *, 0xAC) = 0x1800;
+            M2C_FIELD(M2C_FIELD(D_80246FCC, M2C_UNK **, 0x14), s32 *, 0xB0) = 0x1800;
         }
-        r = allocEffectElements(arg0, 0x20000000, 4);
-        if (r != NULL) {
-            D_80246FCC[7] = (s32) r;
-            for (i = 0; i < 4; i++) {
-                r[i].m14 = assetBlockBase + 0x2E68;
-                r[i].m10 = Rand_Range(0x10) + 0x2010;
-                r[i].m18 = D_8024743C[i].v[0] << 2;
-                r[i].m1C = D_8024743C[i].v[1];
-                r[i].m20 = D_8024743C[i].v[2];
-                r[i].m12 = 0x9800;
-                D_80246FCC[8 + i] = r[i].m10;
-                h = Rand_Range(0x2000);
-                *(s32 *)((s32)D_80246FCC + (i << 2) + 0x40) = h;
-            }
+        temp_v0_4 = allocEffectElements(arg0, 0x20000000, 4);
+        if (temp_v0_4 != NULL) {
+            var_s3 = 0;
+            var_s2 = 0;
+            var_s1 = temp_v0_4;
+            M2C_FIELD(D_80246FCC, M2C_UNK **, 0x1C) = temp_v0_4;
+            do {
+                M2C_FIELD(var_s1, s32 *, 0x14) = (s32) (assetBlockBase + 0x2E68);
+                M2C_FIELD(var_s1, u16 *, 0x10) = (u16) (Rand_Range(0x10U) + 0x2010);
+                M2C_FIELD(var_s1, s32 *, 0x18) = (s32) (M2C_FIELD(((unsigned char *)(&D_8024743C) + var_s2), s32 *, 0) * 4);
+                temp_s0 = var_s3 * 4;
+                M2C_FIELD(var_s1, s32 *, 0x1C) = (s32) M2C_FIELD(((unsigned char *)(&D_80247440) + var_s2), s32 *, 0);
+                var_s3 += 1;
+                M2C_FIELD(var_s1, s16 *, 0x12) = 0x9800;
+                M2C_FIELD(var_s1, s32 *, 0x20) = (s32) M2C_FIELD(((unsigned char *)(&D_80247444) + var_s2), s32 *, 0);
+                M2C_FIELD(((unsigned char *)(D_80246FCC) + temp_s0), s32 *, 0x20) = (s32) M2C_FIELD(var_s1, u16 *, 0x10);
+                var_s2 += 0x10;
+                M2C_FIELD(((unsigned char *)(D_80246FCC) + temp_s0), u32 *, 0x40) = Rand_Range(0x2000U);
+                var_s1 += 0x28;
+            } while (var_s3 < 4);
         }
     }
-    if (func_8000B9E8(arg0, 0x40000000) == NULL) {
-        func_8000B464(arg0, 0x38, 0x40000000);
+    if (findComponentByTag(arg0, 0x40000000) == NULL) {
+        spawnComponent(arg0, 0x38, 0x40000000);
     }
-    D_80246FCC[0xE4 / 4] = a;
-    findNearestPathSegment((char *) D_80246FCC + 0xD8, &arg0->m38->m14);
-    D_80246FCC[0x74 / 4] = b;
-    findNearestPathSegment((char *) D_80246FCC + 0x68, &arg0->m38->m14);
-    q = func_8000B9E8(arg0, 0x40000000);
-    if (q != NULL) {
-        q[4] = findPathSegmentForPoint(q[3] = (s32) D_8008A7A8 + 0x10 + ((D_ *)D_8008A7A8)->m10, arg0->m38);
-        q[5] = (s32) (((E28_ *) (q[3] + 0x30)) + q[4]);
-        q[6] = q[4];
-        q[0xC] = 0;
-        q[0xD] = 0;
+    M2C_FIELD(D_80246FCC, M2C_UNK **, 0xE4) = temp_s6;
+    func_80169348_code_8015C000((unsigned char *)(D_80246FCC) + 0xD8, (unsigned char *)(M2C_FIELD(arg0, M2C_UNK **, 0x38)) + 0x14);
+    M2C_FIELD(D_80246FCC, M2C_UNK **, 0x74) = temp_s7;
+    func_80169348_code_8015C000((unsigned char *)(D_80246FCC) + 0x68, (unsigned char *)(M2C_FIELD(arg0, M2C_UNK **, 0x38)) + 0x14);
+    temp_v0_5 = findComponentByTag(arg0, 0x40000000);
+    if (temp_v0_5 != NULL) {
+        temp_a0 = (unsigned char *)(trackPathTable) + (M2C_FIELD(trackPathTable, s32 *, 0x10) + 0x10);
+        M2C_FIELD(temp_v0_5, M2C_UNK **, 0xC) = temp_a0;
+        temp_v0_6 = func_80168858_code_8015C000(temp_a0, M2C_FIELD(arg0, M2C_UNK **, 0x38));
+        M2C_FIELD(temp_v0_5, s32 *, 0x10) = temp_v0_6;
+        M2C_FIELD(temp_v0_5, s32 *, 0x30) = 0;
+        M2C_FIELD(temp_v0_5, s32 *, 0x34) = 0;
+        M2C_FIELD(temp_v0_5, M2C_UNK **, 0x14) = (void *) ((unsigned char *)(M2C_FIELD(temp_v0_5, M2C_UNK **, 0xC)) + ((temp_v0_6 * 0x1C) + 0x30));
+        M2C_FIELD(temp_v0_5, s32 *, 0x18) = (s32) M2C_FIELD(temp_v0_5, s32 *, 0x10);
     }
 }
-
