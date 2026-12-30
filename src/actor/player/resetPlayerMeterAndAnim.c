@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void releaseSoundEmitterSlot(void *arg0);
 s32 setPlayerAnimState(s32);
 extern s32 buttonsPressed;
@@ -25,3 +25,4 @@ extern char playerHitSoundHandle[];
     *(s32 *)((s8 *)playerMeter + 0x20) = 0xD0;
     *(s32 *)((s8 *)playerMeter + 0x10) = 0;
 }
+

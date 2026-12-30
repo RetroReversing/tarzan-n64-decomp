@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800113F0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006C0F0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A7C50 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -37,3 +37,4 @@
     }
     return result;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u16 viewportWidth;
 extern u16 viewportHeight;
 extern s32 screenCenterX;
@@ -20,3 +20,4 @@ extern s32 screenCenterY;
     screenCenterX = (s32) x;
     screenCenterY = (s32) y;
 }
+

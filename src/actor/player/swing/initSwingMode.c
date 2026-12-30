@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     void *path;
@@ -145,3 +145,4 @@ void initSwingMode(void) {
         cameraTargetDataBlock->unk10 = assetBlockBase + 0x57C;
     }
 }
+

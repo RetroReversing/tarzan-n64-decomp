@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 lastActorPos;
 extern s32 lastActorPosY;
 extern s32 lastActorPosZ;
@@ -79,3 +79,4 @@ extern s32 screenPosY;
     screenPosX = screenCenterX + ((s32) (x3 * projectionScale) / z3);
     screenPosY = screenCenterY + ((s32) (y3 * projectionScale) / z3);
 }
+

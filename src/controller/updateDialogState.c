@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 extern unsigned char D_800DD224;
 s32 startScreenFade();
 s32 fadeOutDialogScene();
@@ -88,3 +88,4 @@ set_1e:
         break;
     }
 }
+

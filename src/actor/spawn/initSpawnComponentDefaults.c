@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     s16 unkC;
@@ -21,3 +21,4 @@ extern s32 D_800E18A4;
     actor->unk38->unk10 = D_800E18A4 + 0x2298;
     actor->unk38->unkC = 0x2004;
 }
+

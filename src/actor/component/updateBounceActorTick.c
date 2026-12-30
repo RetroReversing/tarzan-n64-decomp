@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 #define FLD(p, T, off) (*(T *)((u8 *)(p) + (off)))
 
@@ -43,3 +43,4 @@ FLD(spawned, s32, 0x524) = 0x100;
         freeActor(arg0);
     }
 }
+

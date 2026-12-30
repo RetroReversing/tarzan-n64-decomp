@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct DialogStep {
     s32 id;
     u8 pad[0x74];
@@ -28,3 +28,4 @@ s32 getBonusProgressPercent(s32 base) {
     }
     return percent;
 }
+

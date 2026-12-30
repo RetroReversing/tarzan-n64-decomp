@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -28,3 +28,4 @@ void toggleSpawnFollowState(void *actor) {
     setCameraStateValue(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x118));
     menuIdleFrames = 0;
 }
+

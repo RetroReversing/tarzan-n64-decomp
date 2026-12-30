@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x1C]; s32 unk1C; } TrackComp;
 typedef struct { u8 pad0[0x20]; s32 unk20; s32 unk24; } Meter;
 typedef struct { u8 pad0[0xA2]; s16 heading; u16 swingRate; } Node;
@@ -73,3 +73,4 @@ void updateSwingAim(void) {
     advanceSwingAnchor();
     advanceAnimScript();
 }
+

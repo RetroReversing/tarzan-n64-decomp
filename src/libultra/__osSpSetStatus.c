@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800663B0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007FBF0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000FEC0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
@@ -38,3 +38,4 @@
 /* Writes the RSP status register (SP_STATUS at 0xA4040010); the value sets or clears RSP control bits. */ void __osSpSetStatus(s32 status) {
     *(volatile s32 *)0xA4040010 = status;
 }
+

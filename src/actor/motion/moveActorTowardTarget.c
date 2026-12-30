@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3;
 s32 getFloorDistance(void *arg0);
 
@@ -33,3 +33,4 @@ s32 getFloorDistance(void *arg0);
     *(s32 *)((char *)actor + 0x18) += stepAmount;
     return 1;
 }
+

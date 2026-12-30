@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
 extern s32 playerGrabBaseY;
@@ -34,3 +34,4 @@ extern u16 prevPlayerMode;
     }
     return 0;
 }
+

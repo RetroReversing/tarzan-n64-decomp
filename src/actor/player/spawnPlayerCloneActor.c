@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -90,3 +90,4 @@ extern s16 D_80192278;
     recordHitScore(0, 0x200);
     D_80192278 = 0x1E;
 }
+

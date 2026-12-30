@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Inserts a free heap block into the list's free chain, keeping the chain in ascending size order by linking the block before the first larger-or-equal block, or at the end. */ void heapInsertFreeBlock(void *block, void *list) {
     void *neighbor;
     void *cur;
@@ -34,3 +34,4 @@
         }
     }
 }
+

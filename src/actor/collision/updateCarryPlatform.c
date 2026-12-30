@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { s32 x; s32 z; } Vec2;
 typedef struct {

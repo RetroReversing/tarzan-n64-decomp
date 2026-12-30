@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 moveWithPathCollision(s32, s32, s32 *, s32);
 extern char angleCosTable[];
 
@@ -18,3 +18,4 @@ extern char angleCosTable[];
     step[2] = -(zStep >> 12);
     moveWithPathCollision(arg0, arg1, step, arg4);
 }
+

@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 
 extern u8 *playerAnimScript; extern u8 setupSpawnedChild[]; extern s16 playerAnimId;
 void advanceAnimScript(void *a);

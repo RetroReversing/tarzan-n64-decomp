@@ -1,4 +1,5 @@
-#include "common.h"
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 
 typedef struct { u8 pad0[0x54]; s32 a; u8 pad58[0xC]; s32 b; } S;
 extern S setupSpawnedChild[];

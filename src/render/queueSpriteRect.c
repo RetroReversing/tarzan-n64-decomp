@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u32 w0;
     u32 w1;
@@ -53,3 +53,4 @@ typedef struct Pool {
         pool->count++;
     }
 }
+

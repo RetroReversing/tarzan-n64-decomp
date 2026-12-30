@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80004460 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osDequeueThread in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -23,3 +23,4 @@
 /* identical to __osDequeueThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* Remove thread from its queue. */
 /* Removes a thread from a thread queue: walks the linked list and unlinks the thread if it is found. */ void __osDequeueThread(void **queue, void *thread) { void *node = *queue; while (node) { if (node == thread) { *queue = *(void **)node; return; } queue = node; node = *(void **)node; } }
+

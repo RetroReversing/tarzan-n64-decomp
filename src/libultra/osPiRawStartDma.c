@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800134D0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006CB30 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A9340 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -56,3 +56,4 @@ extern s32 osVirtualToPhysical(void *);
     *lenReg = length - 1;
     return 0;
 }
+

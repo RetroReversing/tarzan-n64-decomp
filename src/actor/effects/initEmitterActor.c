@@ -1,5 +1,5 @@
-#include "common_code_80240000_D1E20.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 freeActor(void *);
 void *spawnComponent(void *, s32, s32);
 void attachToOwner(void *);
@@ -35,3 +35,4 @@ extern u8 initEffectEmitter[];
     }
     freeActor(owner);
 }
+

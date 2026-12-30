@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void drawActorTree(void *);
 void updateFollowCameraEffects(void);
 void releaseStaleEntries(u8 *, s32);
@@ -28,3 +28,4 @@ extern u8 D_80168A94[];
         releaseStaleEntries(D_80168A94, 2);
     }
 }
+

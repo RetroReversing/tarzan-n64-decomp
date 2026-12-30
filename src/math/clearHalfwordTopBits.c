@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Clears the top bit (0x8000) of each of count u16 entries starting at entries. */ void clearHalfwordTopBits(u16 *entries, s32 count) {
     u8 frame[8];
     s32 remaining;
@@ -15,3 +15,4 @@
         } while (remaining != -1);
     }
 }
+

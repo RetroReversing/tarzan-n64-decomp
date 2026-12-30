@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 *assetBlockBase;
 void *spawnComponent(void *, s32, s32);
 void func_80167D1C_code_8015C000(void *);
@@ -30,3 +30,4 @@ void resetTrackRacerState(void *actor) {
     *(s32 *)(steerComp + 0x10) = 0;
     *(s32 *)(steerComp + 0x20) = 0;
 }
+

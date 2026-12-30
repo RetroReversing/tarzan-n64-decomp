@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to updateAudioVoice in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023724C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateAudioVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -381,3 +381,5 @@ temp_s1->m44 = 0;
   advanceLoopPosition(arg0, 0xC0);
   arg0->m0 = nextState;
 }
+
+

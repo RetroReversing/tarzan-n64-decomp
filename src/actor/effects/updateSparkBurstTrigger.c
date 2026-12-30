@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11DE74.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -336,3 +336,4 @@ extern PlayerNodeObj *playerNode;
     }
     func_802419F0_code_80240000_11C3C0(arg0);
 }
+

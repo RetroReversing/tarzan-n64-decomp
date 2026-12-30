@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 requestDialogClose();
 s32 getContButtonsForSlot();
@@ -48,3 +48,4 @@ extern s32 controlSchemeIndex;
     inputSlotRaw = prevLatch ^ inputBits;
     contRawButtonsChanged = prevPadBits ^ padBits;
 }
+

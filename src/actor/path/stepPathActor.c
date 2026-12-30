@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DCA04.h"
-
+#include "decompdecomp_sync_fe81986bbf45f480ad0b.h"
+#line 1 "func.c"
 extern s32 trackPathTable;
 /* Steers a path-following actor along its track each frame: steps the track, sets its speed,
  * flips its direction when it nears either end of the path, and frees it once it leaves the

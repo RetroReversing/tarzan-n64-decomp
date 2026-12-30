@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void attachToOwner(void *);
 void initTaggedComponent(void *, void *);
 void freeActor(void *);
@@ -29,3 +29,4 @@ extern u8 func_80246FE0[];
         freeActor(actor);
     }
 }
+

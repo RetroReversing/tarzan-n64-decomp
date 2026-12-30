@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void setPlayerAnimState(s32);
 extern char *playerMeter;
 extern char *playerNode;
@@ -14,3 +14,4 @@ extern u16 prevPlayerMode;
     *(u8 *)(playerNode + 0x75) = ~*(u8 *)(playerNode + 0x75);
     *(s32 *)(playerMeter + 0x1C) = 0;
 }
+

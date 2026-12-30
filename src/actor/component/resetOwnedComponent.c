@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_8000AD60();
 void attachToOwner();
 void func_8000E9FC();
@@ -26,3 +26,4 @@ extern s32 func_80247308;
         func_8000AD60(actor);
     }
 }
+

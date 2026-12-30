@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #define SQR(x) ((x) * (x))
 typedef struct {
     s32 vx, vy, vz, pad;
@@ -224,3 +224,4 @@ s32 getSphereBoxOverlap(Obj *sphereOwner, Sphere *sphere, Obj *boxOwner, BBox *b
     }
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 u16 *heapAllocBlock(s32 size, s32 type);
 s32 sumFlaggedHeapBytes(void);
 void loadRomBlock(u16 *dst, u32 romStart, s32 size);
@@ -46,3 +46,4 @@ void loadSceneAssets(void) {
     startAudioIfSceneReady(sceneAudioStreamParams);
     sumFlaggedHeapBytes();
 }
+

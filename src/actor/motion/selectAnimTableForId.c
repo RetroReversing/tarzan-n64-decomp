@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void setAnimTable(s32);
 extern u16 dialogInputFlags;
 extern s8 bonusTickCounter;
@@ -13,3 +13,4 @@ extern s32 animTableId;
         setAnimTable(0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0;
     s32 f4;
@@ -83,3 +83,4 @@ void initCoinHud(void) {
     coinGoalReached = 0;
     coinHudSavedX = coinHudBaseX;
 }
+

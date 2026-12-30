@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 void requestDialogClose(void);
 void playSfxAt(s32, s32, s32);
 void stopAnimSceneSfx(void);
@@ -167,3 +167,4 @@ s32 updateDialogMenu(void) {
     }
     return closed;
 }
+

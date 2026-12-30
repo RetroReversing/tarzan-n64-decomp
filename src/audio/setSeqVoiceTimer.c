@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 sSeqVoiceTimers;
 /* Stores a converted timer value in the slot for a voice mode; mode 0xFF uses the spare slot 8. */
 void setSeqVoiceTimer(s32 timerValue, s32 voiceMode) {

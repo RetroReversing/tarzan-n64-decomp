@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to randomU32Next in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern u32 randSeedA;
 extern u32 randSeedB;

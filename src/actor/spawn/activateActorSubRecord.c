@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1259A8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct Obj {
     s32 flags;
     u8 pad04[8];

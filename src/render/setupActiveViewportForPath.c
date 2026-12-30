@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -27,3 +27,4 @@ extern M2C_UNK updatePathSegmentProgress;
 void setupActiveViewportForPath(void) {
     setupEntryViewport(D_80168824 + 4, (s32) ((unsigned char *)(&updatePathSegmentProgress) + 0x58), D_80168828, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x40, 0);
 }
+

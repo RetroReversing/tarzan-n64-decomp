@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to computePitchStep in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* Converts a voice's current pitch toward a target note into a 16.16 output step, scaled by the audio output rate. */
 extern s32 semitoneRatioUp;
@@ -52,3 +52,4 @@ s32 computePitchStep(s32 targetNote, u32 pitch) {
     stepCount = (u32) stepF32;
     return stepCount;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 s32 arcTan2(s32, s32);
 typedef struct { s32 w[3]; } Vec3;
 /* Copies the parent's position into the child, sets a launch speed and lifetime, and aims the child's heading from the parent's angle. */ void initChildFromParent(void *child, void *parent) {
@@ -18,3 +18,4 @@ typedef struct { s32 w[3]; } Vec3;
     }
     *(s16 *)((s8 *)child + 0x50) = (s16) (angle + 0x111);
 }
+

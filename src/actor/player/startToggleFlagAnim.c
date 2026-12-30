@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void func_80233528_code_80232018_B42F8(s32);
 extern u8 *playerNode;
 extern s32 playerAnimEntryIndex;
@@ -16,3 +16,4 @@ extern Entry playerAnimEntries[];
         func_80233528_code_80232018_B42F8(0x92);
     }
 }
+

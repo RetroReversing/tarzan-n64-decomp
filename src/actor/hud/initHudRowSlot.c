@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x3C];
     s32 f3C;
@@ -25,3 +25,4 @@ extern u8 syncObjectSlots[];
     slot->f40 = 0;
     slot->f44 = 0;
 }
+

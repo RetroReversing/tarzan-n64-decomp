@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 s32 allocFlaggedBlock(s32 *); /* matched callee */
 void appendActorChild(void *, void *); /* matched callee */
 s32 freeActor(void *); /* matched callee */
@@ -79,3 +79,4 @@ typedef struct {
         }
     }
 }
+

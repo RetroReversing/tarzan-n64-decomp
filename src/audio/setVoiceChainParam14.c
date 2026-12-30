@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8003B6A8 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023B4D8 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to setVoiceChainParam14Alt in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -44,3 +44,4 @@ extern unsigned char voiceSlotIds[];
   }
   return result;
 }
+

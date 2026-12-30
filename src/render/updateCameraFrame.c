@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
 
 typedef struct {
@@ -94,3 +94,4 @@ extern E20Struct lastActorPos;
         *(s8 *)(*(s8 **)((s8 *)activeViewDesc + 0x1C) + 0x5A) = 0;
     }
 }
+

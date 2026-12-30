@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 Rand_Range(s32);
 void setPlayerAnimState(s32);
 extern s16 playerIdleTimer;
@@ -23,3 +23,4 @@ extern void (*D_8023C940)(void);
     playerIdleTimer = Rand_Range(0xA) + 5;
     D_80192310 = 0;
 }
+

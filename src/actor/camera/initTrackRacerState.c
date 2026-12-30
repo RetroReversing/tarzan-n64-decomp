@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 *assetBlockBase;
 void *spawnComponent(void *, s32, s32);
 s32 Rand_Range(s32);
@@ -28,3 +28,4 @@ void initTrackRacerState(void *actor) {
     *(s32 *)(node + 0xAC) = 0x1000;
     *(s32 *)(node + 0xB0) = 0x1000;
 }
+

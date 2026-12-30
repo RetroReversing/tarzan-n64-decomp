@@ -1,5 +1,5 @@
-#include "common_code_80240000_1285A0.h"
-
+#include "decompdecomp_sync_50d655fce53936df324a.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3;
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -62,3 +62,4 @@ extern char componentTemplate[];
         M2C_FIELD(M2C_FIELD(arg0, void **, 0x38), s16 *, 0xA6) = 0;
     }
 }
+

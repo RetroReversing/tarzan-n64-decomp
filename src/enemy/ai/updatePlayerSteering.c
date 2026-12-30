@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern s32 playerSpeedScale;
 extern s32 playerNode;
 extern s32 playerHurtReactionPending;
@@ -101,3 +101,5 @@ typedef struct {
     ((Rec_D_801921E0 *)playerAnchorNode)->m8 += REC->m54;
     func_802455D4_code_80240000(playerAnchorNode);
 }
+
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike func_801D58E4 in Command&Conquer (85% similar) by autopilot */
 /* fitted from the matched look-alike func_801D61F8 (90% similar) by autopilot */
 /* fitted from the matched look-alike drawMenuTextRecords in BRUNSWICKBOWLING (87% similar) by autopilot */
@@ -32,3 +32,4 @@ extern char D_80166CB0[];
     queueIdleLoadAndDrain(&D_80166950);
     resetTextStateFont3(&D_80166950);
 }
+

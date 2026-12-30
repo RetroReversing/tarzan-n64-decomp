@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,3 +23,4 @@ extern s32 timeBonusTier;
 /* Stores the current time bonus tier, modulo 3, in the entry's +0x24 field. */ void setTimeBonusSlot(void *entry) {
     M2C_FIELD(entry, s32 *, 0x24) = (s32) (timeBonusTier % 3);
 }
+

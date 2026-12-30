@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_103480.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -83,3 +83,4 @@ extern s32 *linkedChildActorB;
         freeActor(actor);
     }
 }
+

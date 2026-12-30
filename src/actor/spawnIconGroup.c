@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E5B3C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void *spawnComponent(void *owner, s32 size, s32 nodeType);
 void *attachActorDataBlock(void *owner, s32 blockFlags);
 extern s32 cameraState;

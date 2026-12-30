@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* draft from the matched look-alike updatePlayerMeterValue (100% similar), tried by autopilot */
 typedef struct PlayerMeter {
     char pad0[0x10];
@@ -33,3 +33,4 @@ extern void *playerMeter;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to func_801D5434_code_80132000 in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075EA8 in READY 2 RUMBLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AB840 in POLARISSNOCROSS (local match library) (matched), with its names changed by decompdecomp */
@@ -36,3 +36,4 @@ extern M2C_UNK cameraViewMenuScreen;
     setAnimIndexAndRefreshSound();
     enterMenuScreen((s32) &cameraViewMenuScreen);
 }
+

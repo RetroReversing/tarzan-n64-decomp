@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 s32 angleDelta(s32, s32); /* matched callee */
 void * findComponentByTag(void *, s32); /* matched callee */
 void func_80169EA8_code_8015C000(void *);        /* extern */
@@ -88,3 +88,4 @@ block_17:
         }
     }
 }
+

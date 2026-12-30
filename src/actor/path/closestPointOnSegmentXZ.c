@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -47,3 +47,4 @@ s32 closestPointOnSegmentXZ(Vec3 *segA, Vec3 *segB, Vec3 *point, Vec3 *outPos) {
     }
     return 1;
 }
+

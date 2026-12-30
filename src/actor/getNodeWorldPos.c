@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 findActorSegmentRecord(void);
 void *findEntryByMask(s32, s32);
 void angleToRotMatrixOrder0(void *, void *);
@@ -55,3 +55,4 @@ static __inline__ void mat_mul(s16 *m, s16 *v, s16 *o) {
     }
     return NULL;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike pollPakChecksum (71% similar) by autopilot */
 extern unsigned char rumblePakState;
 s32 computeSaveChecksum();
@@ -35,3 +35,4 @@ s32 stepRumblePakInit(void) {
     }
     return ret;
 }
+

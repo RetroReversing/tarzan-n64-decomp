@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u8 pakManagerState;
 s32 isRumbleSlotReady();
 s8 getRumbleSlotPakState();
@@ -207,3 +207,4 @@ s32 updatePakManager(void) {
     pakTimeout--;
     return ret;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u8 rumbleSetupState;
 extern u8 rumblePakInitDone;
 extern s32 rumblePakMsg1;

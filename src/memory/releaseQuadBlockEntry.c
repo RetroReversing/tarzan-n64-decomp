@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 *quadBlockTable;
 
 /* Releases a quad block entry: clears its slot in quadBlockTable and zeroes the block's flag word if it is set. */ void releaseQuadBlockEntry(void *entry) {
@@ -20,3 +20,4 @@ extern s32 *quadBlockTable;
         }
     }
 }
+

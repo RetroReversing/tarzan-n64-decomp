@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 typedef struct {
     u32 w0;
@@ -143,3 +143,5 @@ typedef struct {
     sFrameEndGfx = cmdEnd;
     cmdEnd->words.w1 = (u32) &frameTailDisplayList;
 }
+
+

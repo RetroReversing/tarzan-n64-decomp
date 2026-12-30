@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,3 +17,4 @@ typedef s32 M2C_UNK32;
 /* Sort/search comparator: returns the difference of the u16 id fields (+4) of two table entries. */ s32 compareSceneGroupKeys(void *entryA, void *entryB) {
     return M2C_FIELD(entryA, u16 *, 4) - M2C_FIELD(entryB, u16 *, 4);
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_296352746144.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 dialogVoiceSuppressed;
 extern s32 hudRowFlags;
 extern s8 bonusTickCounter;

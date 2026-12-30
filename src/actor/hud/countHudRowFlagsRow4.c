@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 hudRowFlags[];
 
 /* Counts the set bits (0-3) in the fifth hudRowFlags entry. */ s32 countHudRowFlagsRow4(void) {
@@ -15,3 +15,4 @@ extern u8 hudRowFlags[];
     }
     return setCount;
 }
+

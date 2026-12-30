@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -167,3 +167,4 @@ s32 probeGroundDistance(Arg0 *objList, Vec3i *probePos, s32 radius) {
     }
     return bestDist - radius;
 }
+

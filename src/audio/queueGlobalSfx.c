@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void clearQueuedSfx(void);
 extern s32 queuedSfxBlockTimer;
 extern s32 queuedSfxDelay;
@@ -16,3 +16,4 @@ extern s32 queuedSfxIdWord;
     queuedSfxIdWord = sfxId;
     queuedSfxBlockTimer = 0x64;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { u8 pad0[0x14]; s32 x, y, z; u8 pad20[0x88]; s32 a8, ac, b0; } Node;
 extern Node *cameraTargetDataBlock; extern Node *playerNode; extern u8 initCyclingChildActorAlt[];
 /* Snaps the camera target to the player's position, raised by a height value read from initCyclingChildActorAlt+0x38, and sets its three fixed fields to 0x157C. Does nothing if there is no camera target block. */
@@ -18,3 +18,4 @@ do {
 } while (0);
 }
 }
+

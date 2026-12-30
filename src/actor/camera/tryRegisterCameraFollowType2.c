@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0DA2EC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -41,3 +41,4 @@ void tryRegisterCameraFollowType2(void *actor) {
         addToListHead(cameraFollowList, actor);
     }
 }
+

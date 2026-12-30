@@ -1,5 +1,5 @@
-#include "common_code_801AC9D8_0C5F64.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { s32 x; s32 y; s32 z; } Vec3;
 typedef struct { char pad0[0xC]; void *mC; char pad10[4]; Vec3 pos; } Node;
 typedef struct { char pad0[0x18]; s32 m18; char pad1C[0xC]; s32 m28; } Track;
@@ -81,3 +81,4 @@ extern Vec3 D_80236700;
         D_80235FA0 = 0;
     }
 }
+

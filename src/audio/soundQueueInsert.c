@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s8 soundQueueGroups;
 extern s8 soundQueueNodePool;
 /* Adds a sound slot to its group's priority-ordered queue (groups are keyed by slot key).
@@ -98,3 +98,4 @@ loop_11:
     *((f32 *)(&soundQueueNodePool + 4 + newNodeOffset)) = priority;
     return 1;
 }
+

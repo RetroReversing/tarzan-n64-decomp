@@ -1,5 +1,5 @@
-#include "common_local_source_296352743443.h"
-
+#include "decompdecomp_sync_7452ed0a93d5659c85e9.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -34,3 +34,4 @@ extern M2C_UNK angleSinTable;
     *(int *)((char *)outPos + 0x4) = (*(int *)((char *)src + 0x4)) + (yOffset >> 12);
     *(int *)((char *)outPos + 0x8) = (*(int *)((char *)src + 0x8)) + (((0 - yawSin) * (horizDist >> 12)) >> 12);
 }
+

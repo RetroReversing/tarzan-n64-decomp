@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 advanceAnimScript(void);
 extern s32 func_8023232C_code_80232010(void);
 extern s32 func_80232A20_code_80232010(void);
@@ -172,3 +172,4 @@ static __inline__ s32 helper_3(void) {
         D_8023C748();
     }
 }
+

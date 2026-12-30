@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 getSegmentEntries();
 s32 sphereVsRotatedBox(s32, void *, s32, void *, s32, s32);
 
@@ -39,3 +39,4 @@ phase2:
     }
     return 0;
 }
+

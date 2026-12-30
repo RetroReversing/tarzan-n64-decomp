@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to vec3Cross in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to vec3Cross in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to vec3Cross in TWINE (local match library) (matched), with its names changed by decompdecomp */

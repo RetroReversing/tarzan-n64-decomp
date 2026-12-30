@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 resolveSegmentAddr();
 s32 keyTableRegister();
 s32 acquireResourceEntry();
@@ -19,3 +19,4 @@ void acquireResourceList(u16 *idList, s32 resource, s32 table) {
         }
     }
 }
+

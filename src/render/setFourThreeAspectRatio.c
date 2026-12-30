@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s32 a;
     s32 b;
@@ -14,3 +14,4 @@ extern s32 gAspectRatioWidth;
     p.b = 3;
     *(Pair *)&gAspectRatioWidth = p;
 }
+

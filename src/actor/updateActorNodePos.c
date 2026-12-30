@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -20,3 +20,4 @@ s32 getNodeWorldPos(Struct8000C0F0 *, u16, Vec3 *);
         actor->unk14 = worldPos;
     }
 }
+

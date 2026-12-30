@@ -1,7 +1,8 @@
-#include "common_code_801AC9D8_0CA63C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 void updateAmbientSound(void); /* matched callee */
 /* Per-frame tick for the ambient sound: forwards to updateAmbientSound. */
 void tickAmbientSound(void) {
     updateAmbientSound();
 }
+

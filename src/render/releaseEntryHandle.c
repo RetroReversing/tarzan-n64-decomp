@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* adapted from similar verified C in releaseVertexArrayEntry in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to func_80052ED8 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in func_8003EA18 in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
@@ -28,3 +28,4 @@ M2C_UNK releasePoolNode(s32);                         /* extern */
         M2C_FIELD(entry, s32 *, 28) = 0;
     }
 }
+

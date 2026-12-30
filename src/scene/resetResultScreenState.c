@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void initFontSystem(s32);
 void setEntryListMode(s32);
 s32 showHighScoreResult(s32);
@@ -22,3 +22,4 @@ extern s32 textFontId;
     showHighScoreResult(1);
     *(s32 *)((u8 *)&camTargetSlots + 0xC) = 0x280;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_126150.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to stepActorAndCullOutOfBounds (matched), with its names changed by decompdecomp */
 /* identical to freeActorIfOutOfBounds (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES

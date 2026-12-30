@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,3 +21,4 @@ void playAmbientSfxAndResetTimer(void) {
     playSfxAt(0x95, NULL, NULL);
     resetAmbientSoundTimer();
 }
+

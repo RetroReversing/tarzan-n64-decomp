@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to initEmitterActor (matched), with its names changed by decompdecomp */
 s32 freeActor(void *);
 void *spawnComponent(void *, s32, s32);
@@ -36,3 +36,4 @@ extern u8 initSpriteEffectActor[];
     }
     freeActor(actor);
 }
+

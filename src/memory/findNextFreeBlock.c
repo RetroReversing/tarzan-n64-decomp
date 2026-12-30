@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Walks the heap block list from block and returns the next block whose in-use flag is clear, or NULL at the end. */
 void *findNextFreeBlock(void *block) {
     s32 sizeWords;

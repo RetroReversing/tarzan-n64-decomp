@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u16 bonusCountLimit;
 extern u16 bonusCount;
 
@@ -9,3 +9,4 @@ extern u16 bonusCount;
     }
     return (bonusCount * 100) / bonusCountLimit;
 }
+

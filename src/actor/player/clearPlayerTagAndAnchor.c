@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     s16 f0;
 } PlayerAnchor;
@@ -25,3 +25,4 @@ extern void *playerTaggedActor;
     playerAnchorNode->f0 = 0;
     *(s16 *)((s8 *)playerNode + 0x142) = 0x100;
 }
+

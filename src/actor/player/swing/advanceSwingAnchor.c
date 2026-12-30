@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s16 sin; s16 cos; } TrigPair;
 extern u8 *playerNode;
 extern u8 *playerMeter;
@@ -13,3 +13,4 @@ extern TrigPair angleSinTable[];
     *(s32 *)(playerAnchorNode + 0x10) += swingSpeed;
     *(s32 *)(playerAnchorNode + 0x08) -= (swingSpeed * angleSin) >> 12;
 }
+

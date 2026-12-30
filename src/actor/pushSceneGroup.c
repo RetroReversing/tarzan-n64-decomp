@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #define WORD(p) (*(s32 *)(p))
 #define HALF(p) (*(u16 *)(p))
 #define CALL_FOR_KEYS(off,tab,call)     keyPtr = keyTableAt((u16 *)((u32)WORD(sceneGroup + off) + (u32)sceneGroup) + 4);     while ((lookupKey = *keyPtr) != 0xffff) {         tableEntry = dataBase + WORD(dataBase + tab);         while (WORD(tableEntry) != -1) { if (HALF(tableEntry + 4) == (u16)lookupKey) { foundEntry = tableEntry; goto done##off; } tableEntry += WORD(tableEntry); } foundEntry = 0; done##off:;         if (foundEntry) { call; }         keyPtr++;     }
@@ -68,3 +68,4 @@ s32 pushSceneGroup(u8 *groupList, short groupId, s32 resourceId, s32 tableIndex,
   }
   return 0;
 }
+

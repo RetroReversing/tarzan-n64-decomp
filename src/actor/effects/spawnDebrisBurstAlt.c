@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern s32 assetBlockBase;
 extern u8 debrisComponentDescAlt[];
 extern u8 debrisDescAlt2[];
@@ -58,3 +58,5 @@ void spawnDebrisBurstAlt(void *actor) {
         freeActor(actor);
     }
 }
+
+

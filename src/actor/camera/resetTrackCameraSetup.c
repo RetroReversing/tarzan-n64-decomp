@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s32 m0, m4, m8, mC; u8 *m10, *m14; s32 m18; s32 pad1C[3]; s32 m28, m2C, m30, m34, m38; char pad3C[0x10]; s32 m4C, m50, m54; char pad58[0xC]; s32 m64, m68; } Node;
 typedef struct { char pad0[0xC]; u8 *mC; s32 m10; u8 *m14; s32 m18; char pad1C[0x14]; s32 m30, m34; } Anim;
 typedef struct { s32 m0, m4, m8, mC, m10; } Head;
@@ -131,3 +131,4 @@ extern u8 *cellEntryOffsets[];
     updateCameraOnTrack();
     launchObject->mE &= 0x7FFF;
 }
+

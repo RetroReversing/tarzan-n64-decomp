@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_80008890 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartReadData in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003FC70 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -33,3 +33,4 @@ s32 __osSiRawStartDma(s32, void *);
     piAccessRelease();
     return dmaResult;
 }
+

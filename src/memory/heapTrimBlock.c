@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct Block {
     s16 flags;
     s16 unk2;
@@ -38,3 +38,4 @@ void heapFreeBlock(void *, void *);
     }
     return ptr;
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80240000_109C50.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 getNodeWorldPos(void *, s32, s32 *);
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
@@ -117,3 +117,4 @@ typedef struct Actor801F085C {
         freeActor(actor);
     }
 }
+

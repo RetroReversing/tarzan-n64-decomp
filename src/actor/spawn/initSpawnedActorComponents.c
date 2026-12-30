@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s8 pad0[0xC];
     s16 unkC;
@@ -60,3 +60,4 @@ void initSpawnedActorComponents(Actor2A1C *arg0) {
         secondComp->unk34 = -(s32)Rand_Range(0x1000) + (s32)Rand_Range(0x1000);
     }
 }
+

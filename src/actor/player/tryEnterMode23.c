@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 extern u16 playerMode;
 extern s32 playerTagCooldown;
 extern u16 prevPlayerMode;
@@ -17,3 +17,4 @@ extern void (*D_8023C7F0)(void);
     }
     return 0;
 }
+

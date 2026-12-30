@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 fileLoadQueueHead;
 extern s32 fileLoadQueueCount;
 extern s32 resourceSlotTable;
@@ -19,3 +19,4 @@ extern s32 resourceSlotTable;
     fileLoadQueueCount += 1;
     return slot;
 }
+

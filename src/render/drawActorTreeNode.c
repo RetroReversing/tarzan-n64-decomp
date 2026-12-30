@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x8];
     u16 type;
@@ -71,3 +71,4 @@ void drawActorTreeNode(Arg0 *node) {
     }
     buildActorModelDisplayList(entry, 0, 0x70000000, drawFlags);
 }
+

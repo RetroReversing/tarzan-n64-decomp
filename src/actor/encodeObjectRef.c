@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern struct {
     u8 pad[0xC];
     u8 *unkC;
@@ -30,3 +30,4 @@ typedef struct {
             return -1;
     }
 }
+

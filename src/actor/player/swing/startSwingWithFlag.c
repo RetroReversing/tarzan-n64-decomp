@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 *playerNode;
 void initSwingPlayerState(void);
 
@@ -7,3 +7,4 @@ void initSwingPlayerState(void);
     initSwingPlayerState();
     *(u16 *)(playerNode + 0xA2) = 0x800;
 }
+

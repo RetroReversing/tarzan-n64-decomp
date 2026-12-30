@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s8 freeChannelHead; extern char D_8008918A[]; extern u8 groupFirstSlot[]; extern u16 activeGroupHead; extern s8 activeVoiceCountA; extern s8 activeVoiceCountB; extern s8 freeChannelTail; typedef struct { u8 prev; u8 next; u16 active; } Links;
 extern Links channelRecs[]; extern u8 ringVoiceCount;
 /* Resets the voice allocator: links every voice into a doubly linked list (0xFF ends each end),

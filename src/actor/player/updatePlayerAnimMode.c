@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 s32 advanceAnimScript(void); /* matched callee */
 s32 func_80232644_code_80232010();                     /* extern */
 s32 func_80232F9C_code_80232018_B42F8();        /* extern */
@@ -34,3 +34,4 @@ extern void (*D_8023C860)(void);
         func_80232F9C_code_80232018_B42F8();
     }
 }
+

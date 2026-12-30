@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Swaps the high and low nibbles of each of the size bytes in buf. */ void swapBufferNibbles(volatile u8 *buf, s32 size) {
     u8 frame[8];
     s32 remaining;
@@ -15,3 +15,4 @@
         } while (remaining != -1);
     }
 }
+

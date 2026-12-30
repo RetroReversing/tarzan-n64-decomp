@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct { u8 used; u8 name[17]; char code[5]; } PakEntry;
 
 s32 decodePakName(u8 *arg0, u8 *arg1, s32 arg2);
@@ -148,3 +148,4 @@ s32 updatePakIndex(void) {
 
     return done;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 int abs(int);
 /* Returns 1 when two type-1 links share a group and their 0x10C values differ by less than owner's range limit at +6. */ s32 isLinkInRange(void *owner, void *link, void *other) {
     s32 delta;
@@ -16,3 +16,4 @@ int abs(int);
     }
     return 0;
 }
+

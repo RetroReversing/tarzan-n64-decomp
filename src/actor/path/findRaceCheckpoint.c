@@ -1,5 +1,5 @@
-#include "common_code_80240000_F2B90.h"
-
+#include "decompdecomp_sync_08b0940f744d65d9e994.h"
+#line 1 "func.c"
 extern void *cameraActor;
 extern s32 D_80249478[];
 extern s32 D_80249484[];
@@ -20,3 +20,4 @@ extern s16 checkpointIndex;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0EA934.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct SubNode {
     u8 pad0[0xC];
     u16 frame;
@@ -50,3 +50,4 @@ void updateActorChildTimers(Obj *actor) {
         freeActor(actor);
     }
 }
+

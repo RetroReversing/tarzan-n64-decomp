@@ -1,5 +1,5 @@
-#include "common_local_source_296352743643.h"
-
+#include "decompdecomp_sync_ec47390c61979808d2f8.h"
+#line 1 "func.c"
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
@@ -91,3 +91,4 @@ done:
         activeObjectSlotSel = rowValue;
     }
 }
+

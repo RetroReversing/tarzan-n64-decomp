@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to registerWorkerEntry in TWINE (local match library) (matched), with its names changed by decompdecomp */
 s32 workerLockAcquire();
 s32 workerLockRelease();
@@ -63,3 +63,4 @@ s32 __repair_phase_var_v1_2;
     }
     return 0;
 }
+

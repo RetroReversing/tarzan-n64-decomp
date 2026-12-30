@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -30,3 +30,4 @@ s32 syncGfxTask(s32 skipSync) {
         gGfxTaskFrameRatio = (s32)(gfxTaskDoneTime - sGfxTaskStartTime) / (s32)(viFrameTicksHi / 0x100);
     }
 }
+

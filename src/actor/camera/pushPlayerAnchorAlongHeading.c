@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike updateCameraTargetBehindPlayer (90% similar) by autopilot */
 typedef struct {
     s32 x;
@@ -47,3 +47,4 @@ extern CamTarget *playerAnchorNode;
         target->z -= moveZ >> 12;
     
 }
+

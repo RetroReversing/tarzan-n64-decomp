@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 cullBoundsMinX;
 extern s32 boundsMinZ;
 extern s32 boundsMaxX;
@@ -33,3 +33,4 @@ extern void *itemCallbacks;
     __shared_return_0:
     return 0;
 }
+

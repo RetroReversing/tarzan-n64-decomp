@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 fileLoadQueue;
 extern s32 fileLoadBuffer;
 extern s32 fileLoadQueueCount;
@@ -16,3 +16,4 @@ extern s32 fileLoadQueueCount;
     }
     return baseCount + (pendingPlusOne = pendingCount + 1);
 }
+

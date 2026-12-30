@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* adapted from similar verified C in tryEnterMode34OnPress (matched), with its names changed by decompdecomp */
 extern s32 buttonsHeld;
 extern u16 playerStatusFlags;
@@ -19,3 +19,4 @@ extern void (*D_802384FC)(void);
     D_802384FC();
     return 1;
 }
+

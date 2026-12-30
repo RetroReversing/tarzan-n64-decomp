@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* Picks the player's meter-reset animation from the current animation id, then resets the meter's fields and timer. Alternate of the matching reset routine in the same file. */
 void startPlayerAnim(s32);
 extern s32 playerMeterTimer;

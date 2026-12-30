@@ -1,5 +1,5 @@
-#include "common_local_source_296352745062.h"
-
+#include "decompdecomp_sync_3918ccea2c563d3811d6.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0x75];
     u8 dir;
@@ -46,3 +46,4 @@ s32 moveActorTowardTarget(Pos *);
     moveActorTowardTarget(pos);
     return ret;
 }
+

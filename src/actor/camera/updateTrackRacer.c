@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct { u8 pad0[0x14]; Vec3i pos; u8 pad20[0x82]; u16 unkA2; } Node38;
 typedef struct { u8 pad0[0x38]; Node38 *unk38; } Actor;
@@ -126,3 +126,4 @@ void updateTrackRacer(Actor *arg0) {
         func_8000AD60(arg0);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct S_Node {
     u8 pad0[0x14];
     s32 f14;
@@ -79,3 +79,4 @@ extern S_E0 *playerAnchorNode;
         }
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80232010.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* identical to tryEnterAnchoredMode (matched), with its names changed by decompdecomp */
 s32 tryAnchorStep(void);
 extern u16 playerMode;
@@ -18,3 +18,4 @@ extern void (*playerIdleEnterHook)(void);
     }
     return 0;
 }
+

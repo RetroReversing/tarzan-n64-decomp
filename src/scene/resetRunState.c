@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern u16 gStartingCoins;
 extern s32 displayConfigVariant;
 extern s32 gCheatFlags;
@@ -41,3 +41,4 @@ void resetRunState(void) {
     }
     timerFrameRate = timerStart;
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -47,3 +47,4 @@ typedef s32 M2C_UNK32;
     M2C_FIELD(matrix, s16 *, 0xE) = (s16) ((s32) (M2C_FIELD(matrix, s16 *, 0xE) * rowScale) >> 0xC);
     M2C_FIELD(matrix, s16 *, 0x10) = (s16) ((s32) (M2C_FIELD(matrix, s16 *, 0x10) * rowScale) >> 0xC);
 }
+

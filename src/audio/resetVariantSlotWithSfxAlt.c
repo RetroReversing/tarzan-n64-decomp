@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to resetVariantSlotWithSfx (matched), with its names changed by decompdecomp */
 extern void playSfxAt(int, int, int);
 extern void resetAmbientSoundTimer(void);
@@ -18,3 +18,4 @@ extern int displayConfigVariant;
     }
     *(int *)(entry + 0x14) = 0;
 }
+

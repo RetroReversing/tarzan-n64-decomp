@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct { s32 w[0x51]; } Blk324;
 typedef struct Obj {
     s32 flags;          /* 0x00 */
@@ -38,3 +38,4 @@ extern Blk324 defaultActorDataTemplate;
     }
     return block;
 }
+

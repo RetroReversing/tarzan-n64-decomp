@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s32 value;
     u16 field4;
@@ -33,3 +33,4 @@ s32 findSceneGroupByKey(u16 groupKey, u16 *outField6) {
     }
     return value;
 }
+

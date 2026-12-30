@@ -1,5 +1,5 @@
-#include "common_code_801C0380_0E9F04.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[4];
     s32 index;
@@ -47,3 +47,4 @@ void updateSfxEmitter(void *obj) {
     }
     freeActor(obj);
 }
+

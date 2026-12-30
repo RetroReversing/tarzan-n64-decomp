@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 /* identical to func_801C4FF4_code_80132000 in MORTAL KOMBAT 4 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006D220 in THPS2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006EF78 in THPS3 (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern M2C_UNK menuAssetRecordA;
     releaseSlotObject((s32) &menuAssetRecordA);
     releaseSlotObject((s32) &menuAssetRecordB);
 }
+

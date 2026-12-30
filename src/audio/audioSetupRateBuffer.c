@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to audioSetupRateBuffer in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern volatile u16 audioBufFrameCount;
 extern u32 audioBufferBytes;
@@ -37,3 +37,4 @@ void audioSetupRateBuffer(u16 rate, u32 freq, u8 index) {
     audioInitSlotPool(audioBufFrameCount);
     audioInitBufferPool(audioPoolScaleTable[index] * rate);
 }
+

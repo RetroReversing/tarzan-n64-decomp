@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void *cameraSpeedOverride;
 extern s32 cameraSpeedOverrideFrames;
 s32 angleDelta(s16, s16);
@@ -57,3 +57,4 @@ typedef struct {
         cameraSpeedOverrideFrames = 0;
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_1260E8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct {
     char pad0[0xC];
     s16 soundMode;
@@ -36,3 +36,4 @@ void linkActorComponent(void *actor) {
         freeActor(actor);
     }
 }
+

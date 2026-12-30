@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Returns the first usable entry of the block attached at owner+8, or NULL if there is no block or the entry is unused. */ void *getBlockEntry(void *owner) {
     s32 *block;
     s32 *entry;
@@ -16,3 +16,4 @@
     }
     return entry;
 }
+

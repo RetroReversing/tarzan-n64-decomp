@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void setTrackHeading(void *, void *);
 s32 followTrackPath(s32, s32, void *, void *);
 s32 sampleSegmentAtTime(s32, void *, void *);
@@ -66,3 +66,4 @@ s32 moveAlongTrack(TrackMover *mover, TrackRef *track, s32 reverse, s32 distance
     delta->z = 0;
     return 0;
 }
+

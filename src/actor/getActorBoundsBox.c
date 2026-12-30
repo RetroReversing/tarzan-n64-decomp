@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 s32 resolvePackedEntryAddress(void *, void *, s32);
 
 /* Returns the address of the actor's bounds box: the entry at the actor's

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern unsigned char sceneGroupsReady;
 
 /* Returns bit 0 of the entry's u16 flags at +8, or 0 until the scene groups are ready; called through a table. */
@@ -9,3 +9,4 @@ int isSceneGroupEntryFlagSet(void *entry) {
     }
     return 0;
 }
+

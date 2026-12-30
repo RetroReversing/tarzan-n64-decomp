@@ -1,5 +1,5 @@
-#include "common_code_80232018_B42F8.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 /* fitted from the matched look-alike exitPlayerMeterMode (94% similar) by autopilot */
 s32 D_80233528(s32);
 extern s32 buttonsHeld;
@@ -44,3 +44,4 @@ extern void (*D_8023C880)();
     *(s32 *)((s8 *)playerMeter + 0x1C) = 0;
     *(s32 *)((s8 *)playerMeter + 0x14) = 4;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void refreshViewEntryAndRelease(void *);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 extern s32 D_801687E4;

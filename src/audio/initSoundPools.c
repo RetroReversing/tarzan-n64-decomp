@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_800926E8 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct N9 { struct N9 *next; struct N9 *prev; s32 pad[4]; } N9;
 typedef struct S9 { u8 a; u8 b; u8 pad[0xFF6]; } S9;
@@ -33,3 +33,4 @@ extern s32 sNextEntityId;
     prev->next = NULL;
     sNextEntityId = 0;
 }
+

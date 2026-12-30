@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to order_write_request in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_8009D750[];
 
@@ -28,3 +28,4 @@ typedef struct {
     *(Blk12 *)cursor = request;
     cursor[12] = 0xFE;
 }
+

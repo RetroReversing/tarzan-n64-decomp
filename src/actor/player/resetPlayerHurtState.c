@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     s32 unkC;
@@ -92,3 +92,4 @@ void resetPlayerHurtState(void) {
     }
     D_8024676C = 0;
 }
+

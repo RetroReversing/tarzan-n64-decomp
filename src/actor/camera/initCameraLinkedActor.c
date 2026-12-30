@@ -1,5 +1,5 @@
-#include "common_code_801E38B8_1023CC.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct CameraLinkedComponent {
     char pad0[0xC];
     s16 flags;
@@ -40,3 +40,4 @@ void initCameraLinkedActor(CameraLinkedActor *actor) {
         freeActor(actor);
     }
 }
+

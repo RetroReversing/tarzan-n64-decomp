@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     s8 pad0[0x28];
     s32 flags28;
@@ -51,3 +51,4 @@ void beginActorDeathSequence(Actor616C *actor) {
         }
     }
 }
+

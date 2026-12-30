@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to pakQueryStatus in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s16 type; u8 status; u8 eepType; } EepStatus;
 extern u8 D_8009D750[],D_800A3E22[];
@@ -40,3 +40,4 @@ s32 __osEepStatus(s32 msgQueue, EepStatus *status) {
     }
     return ret;
 }
+

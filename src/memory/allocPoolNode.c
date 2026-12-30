@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct PoolNode {
     struct PoolNode *next;
     s32 f04;
@@ -69,3 +69,4 @@ PoolNode *allocPoolNode(PoolNode **outNode, s16 kind) {
     node->next = activeHead;
     return node;
 }
+

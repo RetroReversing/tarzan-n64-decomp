@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Empty pool callback reached only through a function pointer; nothing to do in this build. */
 void noopPoolCallbackC(void) {
 

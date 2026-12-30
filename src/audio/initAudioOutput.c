@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8008BBFC in TWINE (local match library) (matched), with its names changed by decompdecomp */
 void initAudioMixer(s32 *, u16, u16, s32);
 void initAudioMesgQueue(void);
@@ -27,3 +27,4 @@ extern s32 audioOutputRateScale;
     initAudioMixer(sampleRatePtr, maxVoices, streamBufferMs, rateMode);
     return 0;
 }
+

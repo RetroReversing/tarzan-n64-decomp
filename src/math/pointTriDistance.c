@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 typedef struct {
     s16 x, y, z, pad;
 } TriVert;
@@ -173,3 +173,4 @@ s32 pointTriDistance(Vec3i *point, TriVert *tri) {
              toPointLenSqH;
     return (distSq < 0 ? -distSq : distSq) * 4;
 }
+

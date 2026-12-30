@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 void addToListHead(void **, void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 s32 countActorsWithId(void *, s32); /* matched callee */
@@ -49,3 +49,4 @@ void activateLinkedSpawn(SpawnedEnemy *actor) {
         addToListHead(&activeActorList, actor);
     }
 }
+

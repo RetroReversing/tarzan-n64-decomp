@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct { s32 x, y, z; } Vec3i;
 extern u8 *playerAnchorNode;
 extern Vec3i camTargetPosX;
@@ -11,3 +11,4 @@ extern u8 initCyclingChildActorAlt[];
     *(s16 *)(cameraAngles + 0x34) = 0;
     *(s32 *)(initCyclingChildActorAlt + 0x54) = 0;
 }
+

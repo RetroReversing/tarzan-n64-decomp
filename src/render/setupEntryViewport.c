@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -40,3 +40,4 @@ void setupEntryViewport(void *table, s32 arg1, s32 entryIdx, void *vp, s32 biasD
         func_8001C27C(x, table, M2C_FIELD(table, s32 *, 0x10), arg1);
     }
 }
+

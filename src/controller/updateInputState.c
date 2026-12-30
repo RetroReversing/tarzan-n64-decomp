@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 void updateControllerInput(void); /* matched callee */
 extern s32 inputCurSlotIndex;
 extern s32 inputPrevSlotIndex;
@@ -30,3 +30,4 @@ extern s32 prevButtonsSample;
     prevButtonsSample = *((s32 *)((s8 *)&inputSlotRaw + prevOffset)) & *((s32 *)((s8 *)&inputSlotMask + prevOffset));
     prevButtonsHeld = *((s32 *)((s8 *)&inputSlotMask + prevOffset));
 }
+

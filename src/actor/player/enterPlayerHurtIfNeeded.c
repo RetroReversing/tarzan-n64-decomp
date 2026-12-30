@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void startPadRumble(s32, s32, s8); /* matched callee */
 void recordHitScore(s32, s32); /* extern */
 extern s32 playerHoldMode;
@@ -34,3 +34,4 @@ static inline void setPlayerMode(s32 mode) {
     }
     return 0;
 }
+

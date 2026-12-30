@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 typedef struct {
     u16 color;
     u8 pad[0x142];
@@ -14,3 +14,4 @@ extern Row hudRows[];
         hudRows[rowIndex + 0x18].color = 0x8521;
     }
 }
+

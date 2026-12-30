@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8006FD10 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800431E0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007A0C0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
@@ -43,3 +43,4 @@ void osInvalDCache(void *, s32);
     }
     return 0;
 }
+

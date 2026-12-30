@@ -1,5 +1,5 @@
-#include "common_code_80232018_BF808.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -37,3 +37,4 @@ void resetPlayerMeterForAnim1D(void) {
     M2C_FIELD(playerMeter, s32 *, 0x20) = 0;
     M2C_FIELD(playerMeter, s32 *, 0x24) = 0;
 }
+

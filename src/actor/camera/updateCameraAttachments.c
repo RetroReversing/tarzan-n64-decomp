@@ -1,5 +1,5 @@
-#include "common_code_80202EB0_11D10C.h"
-
+#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
+#line 1 "func.c"
 typedef struct { char p[0x10]; s32 m10; char p2[4]; char m18[4]; } CameraAttachment;
 typedef struct { char p[0x14]; char m14[4]; } ActorBody;
 typedef struct { char p[0x38]; ActorBody *m38; } CameraActor;
@@ -41,3 +41,4 @@ void updateCameraAttachments(void) {
         applyPushbackOffset(D_801921C8, attachment->m10, 0, attachment->m18, entryLimit);
     }
 }
+

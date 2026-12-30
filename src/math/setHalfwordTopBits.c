@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* Sets bit 0x8000 on each of the first count halfwords at dst. */ void setHalfwordTopBits(u16 *dst, s32 count) {
     u8 buf[8];
     s32 remaining;
@@ -15,3 +15,4 @@
         } while (remaining != -1);
     }
 }
+

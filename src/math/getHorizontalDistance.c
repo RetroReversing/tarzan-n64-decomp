@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     s32 x;
     s32 y;
@@ -14,3 +14,4 @@ s32 intSqrt(s32);
     diff.z = from.z - to.z;
     return intSqrt(diff.x * diff.x + diff.z * diff.z) >> 6;
 }
+

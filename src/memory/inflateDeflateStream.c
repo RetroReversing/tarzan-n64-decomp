@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* its saved C fitted to the target by autopilot */
 /* its saved C fitted to the target by autopilot */
 /* fitted from the matched look-alike decompressHuffmanLz in TWINE (92% similar) by autopilot */
@@ -397,3 +397,9 @@ src = out - y_n29 - 1;
 RD(a, 1, 1);
   } while (a == 0);
 }
+
+
+
+
+
+

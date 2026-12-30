@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 u32 Rand_Range(u32);
 void *findComponentByTag(void *, s32);
 s32 freeActor(void *);
@@ -274,3 +274,4 @@ extern AnchorNode *playerAnchorNode;
         freeActor(actor);
     }
 }
+

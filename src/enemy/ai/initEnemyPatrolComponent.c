@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 void attachToOwner(void *);
 void *initTaggedComponent(s32, void *);
 void *playSfxAt(s32, void **, void *);
@@ -45,3 +45,4 @@ extern s32 updateEnemyPatrolAlt2;
         }
     }
 }
+

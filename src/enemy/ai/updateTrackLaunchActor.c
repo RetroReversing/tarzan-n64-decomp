@@ -1,5 +1,5 @@
-#include "common_code_80240000_112060.h"
-
+#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
+#line 1 "func.c"
 typedef struct {
     s32 trackKey;
     s32 pathIndex;
@@ -99,3 +99,4 @@ void updateTrackLaunchActor(void *actor) {
         freeActor(actor);
     }
 }
+

@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern s32 angleCosTable[];
 
 // Builds a 3x3 rotation matrix (4096 = 1.0) from Euler angles x, y, z.

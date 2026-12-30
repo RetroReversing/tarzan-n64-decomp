@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 /* identical to func_8000D490 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800777D0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046600 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -32,3 +32,4 @@ extern s32 __osGlobalIntMask;
     __osGlobalIntMask |= mask;
     __osRestoreInt(savedInt);
 }
+

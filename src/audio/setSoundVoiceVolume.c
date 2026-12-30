@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 extern void clipIndexToFixed(u32 *);
 extern u8 seqPlayerStates, D_8009E809;
 extern s32 D_8009E804;
@@ -145,3 +145,4 @@ block_18: {
     }
     }
 }
+

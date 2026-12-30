@@ -1,5 +1,5 @@
-#include "common_main.h"
-
+#include "decompdecomp_sync_accd36b25aa1444969c8.h"
+#line 1 "func.c"
 struct Pair {
     s32 a;
     s32 b;
@@ -46,3 +46,4 @@ extern int bucketLevelFinest;
     bucket->owner = block;
     return bucket;
 }
+

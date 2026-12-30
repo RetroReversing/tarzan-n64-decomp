@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 extern u8 effectTagDesc[];
 extern u8 gEffectMotionTemplate[];
 void *initTaggedComponent(void *, void *);
@@ -38,3 +38,4 @@ void initEffectMotionActor(u8 *actor) {
     *(s32 *)(effectComp + 0xB0) = 0x1000;
     *(s16 *)(actor + 0x4A) = 0;
 }
+

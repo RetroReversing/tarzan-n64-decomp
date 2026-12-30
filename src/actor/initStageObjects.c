@@ -1,5 +1,5 @@
-#include "common_code_8015C000.h"
-
+#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad[0x54];
 } Elem54;
@@ -98,3 +98,4 @@ extern s32 D_80190654;
         }
     }
 }
+

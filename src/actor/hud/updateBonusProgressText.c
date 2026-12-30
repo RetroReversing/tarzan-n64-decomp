@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
+#line 1 "func.c"
 s32 sprintf(s32, s32, ...);
 s32 noopBonusProgressHook(s32, void *);
 s32 resetBonusProgressRecord(void *);
@@ -26,3 +26,4 @@ extern char D_8016B264[];
     noopBonusProgressHook(D_80166EE0, pushPlayerFromWalls + 0x158);
     bonusMenuState = 4;
 }
+
