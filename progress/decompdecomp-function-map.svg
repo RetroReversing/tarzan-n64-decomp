@@ -983,7 +983,7 @@
 <g><title>func_80015314: {&#x27;attempt&#x27;: 1}</title>
 <rect x="30.000" y="200" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80015CC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>buildActorModelDisplayList: {&#x27;matched&#x27;: 1}</title>
 <rect x="40.000" y="200" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>projectToScreen: {&#x27;matched&#x27;: 1}</title>
@@ -1256,7 +1256,7 @@
 <g><title>noopTileCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001D6B4: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawTiledLayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>noopDialogClipHook: {&#x27;matched&#x27;: 1}</title>
@@ -1298,7 +1298,7 @@
 <g><title>copyEdlPayload: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8001EA18: {&#x27;matched&#x27;: 1}</title>
+<g><title>inflateDeflateStream: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="210" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>processEdlBlock: {&#x27;matched&#x27;: 1}</title>
@@ -1760,7 +1760,7 @@
 <g><title>updatePakSaveState: {&#x27;matched&#x27;: 1}</title>
 <rect x="220.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80026D50: {&#x27;matched&#x27;: 1}</title>
+<g><title>pakMenuUpdate: {&#x27;matched&#x27;: 1}</title>
 <rect x="230.000" y="230" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>allocPakEntry: {&#x27;matched&#x27;: 1}</title>
@@ -3185,7 +3185,7 @@
 <g><title>explodeActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015C874_code_8015C874: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopAnimCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateChildSpawnerActor: {&#x27;matched&#x27;: 1}</title>
@@ -3221,34 +3221,34 @@
 <g><title>runEmptyViewHooks: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CBB4_code_8015CBB4: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetSceneInputHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CBD0_code_8015CBD0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopViewHookB: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CBD8_code_8015CBD8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSceneInputHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateHudFrame: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC28_code_8015CC28: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopZeroCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="340.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC30_code_8015CC30: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopBonusMenuCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC38_code_8015CC38: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopBonusEntryCheck: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC40_code_8015CC40: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopStageViewHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC48_code_8015CC48: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopBonusProgressHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015CC50_code_8015CC50: {&#x27;matched&#x27;: 1}</title>
+<g><title>runBonusTableSlideshow: {&#x27;matched&#x27;: 1}</title>
 <rect x="390.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetHealthBarSegments: {&#x27;matched&#x27;: 1}</title>
@@ -3284,7 +3284,7 @@
 <g><title>updateCompassHud: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015E3DC_code_8015E3DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSceneFlowStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="510.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupMenuScreenViewports: {&#x27;matched&#x27;: 1}</title>
@@ -3314,7 +3314,7 @@
 <g><title>areAllBonusItemsMaxed: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015ECC0_code_8015ECC0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateSceneFlowState: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSmoothedHudMeter: {&#x27;matched&#x27;: 1}</title>
@@ -3347,10 +3347,10 @@
 <g><title>stepTimedScript: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015FC14_code_8015FC14: {&#x27;matched&#x27;: 1}</title>
+<g><title>setObjectWordAt4: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015FC1C_code_8015FC1C: {&#x27;matched&#x27;: 1}</title>
+<g><title>setCameraStateValue: {&#x27;matched&#x27;: 1}</title>
 <rect x="730.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadSceneSlotsAndFont: {&#x27;matched&#x27;: 1}</title>
@@ -3362,7 +3362,7 @@
 <g><title>closeDialogBox: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8015FCC8_code_8015FCC8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="290" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>handleSlotSelectInput: {&#x27;matched&#x27;: 1}</title>
@@ -3380,7 +3380,7 @@
 <g><title>drawLabelValueText: {&#x27;matched&#x27;: 1}</title>
 <rect x="20.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80160260_code_80160260: {&#x27;matched&#x27;: 1}</title>
+<g><title>drawSlotMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="30.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTaggedActorAnim: {&#x27;matched&#x27;: 1}</title>
@@ -3506,7 +3506,7 @@
 <g><title>beginResultFade: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801627D8_code_801627D8: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetResultScreenState: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateHazardActor: {&#x27;matched&#x27;: 1}</title>
@@ -3536,13 +3536,13 @@
 <g><title>findNearestVineTarget: {&#x27;matched&#x27;: 1}</title>
 <rect x="540.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80162FA8_code_80162FA8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80162FB0_code_80162FB0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTableCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80162FB8_code_80162FB8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopBonusMenuHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>loadSlotScreenAssets: {&#x27;matched&#x27;: 1}</title>
@@ -3563,22 +3563,22 @@
 <g><title>setTimeBonusSlot: {&#x27;matched&#x27;: 1}</title>
 <rect x="630.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80163174_code_80163174: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTableCallbackC: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8016317C_code_8016317C: {&#x27;matched&#x27;: 1}</title>
+<g><title>tickListMenuDpad: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80163198_code_80163198: {&#x27;matched&#x27;: 1}</title>
+<g><title>resetRumbleEntryCountAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTitleIdleActions: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801632DC_code_801632DC: {&#x27;matched&#x27;: 1}</title>
+<g><title>emptyTableCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801632F0_code_801632F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>requestViewportReset: {&#x27;matched&#x27;: 1}</title>
 <rect x="690.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>openTimeBonusMenu: {&#x27;matched&#x27;: 1}</title>
@@ -3596,13 +3596,13 @@
 <g><title>hos05CurtainCallbackNarration: {&#x27;matched&#x27;: 1}</title>
 <rect x="740.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801635C0_code_801635C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>setMirroredAnimIndex: {&#x27;matched&#x27;: 1}</title>
 <rect x="750.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>enterCameraViewScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="760.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80163608_code_80163608: {&#x27;matched&#x27;: 1}</title>
+<g><title>syncCameraViewModeFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="770.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTitleScreenFrame: {&#x27;matched&#x27;: 1}</title>
@@ -3611,7 +3611,7 @@
 <g><title>toggleSpawnFollowState: {&#x27;matched&#x27;: 1}</title>
 <rect x="790.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801636A8_code_801636A8: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTitleScreenStep: {&#x27;matched&#x27;: 1}</title>
 <rect x="800.000" y="300" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>enterMenuScreen: {&#x27;matched&#x27;: 1}</title>
@@ -3629,13 +3629,13 @@
 <g><title>initStageScreenState: {&#x27;matched&#x27;: 1}</title>
 <rect x="50.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80163870_code_80163870: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopSlotCallbackC: {&#x27;matched&#x27;: 1}</title>
 <rect x="60.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>requestMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="70.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801638F0_code_801638F0: {&#x27;matched&#x27;: 1}</title>
+<g><title>queueMenuScreen: {&#x27;matched&#x27;: 1}</title>
 <rect x="80.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateMenuChildObject: {&#x27;matched&#x27;: 1}</title>
@@ -3698,7 +3698,7 @@
 <g><title>collectItemsNear: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801644AC_code_801644AC: {&#x27;matched&#x27;: 1}</title>
+<g><title>teardownBlendedEntryCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="290.000" y="310" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnHitBurst: {&#x27;matched&#x27;: 1}</title>
@@ -4703,7 +4703,7 @@
 <g><title>playSfxWithCooldown: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802334F0_code_80232008: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopPlayerSlotCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="350" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetPlayerMeterAnimState: {&#x27;matched&#x27;: 1}</title>
@@ -5666,13 +5666,13 @@
 <g><title>pushOutOfNearestWall: {&#x27;attempt&#x27;: 1}</title>
 <rect x="440.000" y="390" width="8.000" height="8" fill="#bf8700"/>
 </g>
-<g><title>func_80240000_code_80240000_13E820: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopCode80240000Callback: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>pushOutOfTrackColliders: {&#x27;matched&#x27;: 1}</title>
 <rect x="460.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240000_code_80240000_149D50: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlayEntryCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="470.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>resetVariantSlotWithSfxAlt: {&#x27;matched&#x27;: 1}</title>
@@ -5681,7 +5681,7 @@
 <g><title>resetVariantSlotWithSfx: {&#x27;matched&#x27;: 1}</title>
 <rect x="490.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240000_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="500.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateEnemySpawnGateOverlayAlt3: {&#x27;matched&#x27;: 1}</title>
@@ -5699,7 +5699,7 @@
 <g><title>initSwingMode: {&#x27;matched&#x27;: 1}</title>
 <rect x="550.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240008_code_80240000_149D50: {&#x27;matched&#x27;: 1}</title>
+<g><title>setupRaceTimerDisplay: {&#x27;matched&#x27;: 1}</title>
 <rect x="560.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>emptyEnemyResetStub: {&#x27;matched&#x27;: 1}</title>
@@ -5714,7 +5714,7 @@
 <g><title>initSparkEffectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240024_code_80240000_149D50: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackF: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="390" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateAmbientSoundSlot: {&#x27;matched&#x27;: 1}</title>
@@ -5885,7 +5885,7 @@
 <g><title>updateCoinPickupActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240394_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackSlotCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="380.000" y="400" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateCameraOnTrack: {&#x27;matched&#x27;: 1}</title>
@@ -6119,10 +6119,10 @@
 <g><title>tickBurstEmitter: {&#x27;matched&#x27;: 1}</title>
 <rect x="350.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240AC8_code_80240000_11C3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackHookCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="360.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240AD0_code_80240000_11C3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackD: {&#x27;matched&#x27;: 1}</title>
 <rect x="370.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackCameraFollow: {&#x27;matched&#x27;: 1}</title>
@@ -6206,7 +6206,7 @@
 <g><title>countEnemiesOfType150: {&#x27;matched&#x27;: 1}</title>
 <rect x="640.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240C78_code_80240000_122360: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackE: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="410" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateSidestepSpawner: {&#x27;matched&#x27;: 1}</title>
@@ -6281,7 +6281,7 @@
 <g><title>initLobShooterEnemy: {&#x27;matched&#x27;: 1}</title>
 <rect x="90.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80240E60_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackG: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="420" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>playActorDespawnSfx: {&#x27;matched&#x27;: 1}</title>
@@ -6614,7 +6614,7 @@
 <g><title>updateSwingAttachmentOverlay: {&#x27;matched&#x27;: 1}</title>
 <rect x="400.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80241714_code_80240000_11C3C0: {&#x27;matched&#x27;: 1}</title>
+<g><title>advanceCamAnchorWithPlayer: {&#x27;matched&#x27;: 1}</title>
 <rect x="410.000" y="430" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applyCameraBlockAnchorOffset: {&#x27;matched&#x27;: 1}</title>
@@ -6776,7 +6776,7 @@
 <g><title>initSprayActorState: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80241C10_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlayTableCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="150.000" y="440" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initHudRowAnimStateAlt: {&#x27;matched&#x27;: 1}</title>
@@ -7004,7 +7004,7 @@
 <g><title>updateEnemyPatrolRoute: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024235C_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlayTableCallback2: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackBoundActor: {&#x27;matched&#x27;: 1}</title>
@@ -7145,10 +7145,10 @@
 <g><title>clampSwingState: {&#x27;matched&#x27;: 1}</title>
 <rect x="570.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802427E8_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopProximityCueHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="580.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802427F0_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlayTableCallback3: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>applySpawnParamsToComponent: {&#x27;matched&#x27;: 1}</title>
@@ -7169,13 +7169,13 @@
 <g><title>updateProximityCue: {&#x27;matched&#x27;: 1}</title>
 <rect x="650.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802428CC_code_80240000_13E820: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopCameraPathEndCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="660.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initSpawnedItemActorCopy2: {&#x27;matched&#x27;: 1}</title>
 <rect x="670.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802428D4_code_80240000_13E820: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopPlayerTrackFrameHook: {&#x27;matched&#x27;: 1}</title>
 <rect x="680.000" y="450" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>drainSwingMeter: {&#x27;matched&#x27;: 1}</title>
@@ -7262,16 +7262,16 @@
 <g><title>initEnemyDelaysOverlay: {&#x27;matched&#x27;: 1}</title>
 <rect x="160.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80242BA4_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackB: {&#x27;matched&#x27;: 1}</title>
 <rect x="170.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80242BAC_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackAnimCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="180.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupSpriteFrameActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="190.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80242BEC_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>enableTrackOverlayFlag: {&#x27;matched&#x27;: 1}</title>
 <rect x="200.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updatePlayerAnchorOffset: {&#x27;matched&#x27;: 1}</title>
@@ -7427,7 +7427,7 @@
 <g><title>updateArcingObjectState: {&#x27;matched&#x27;: 1}</title>
 <rect x="710.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_801C34F4: {&#x27;matched&#x27;: 1}</title>
+<g><title>stepPathActor: {&#x27;matched&#x27;: 1}</title>
 <rect x="720.000" y="460" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEffectComponentActor: {&#x27;matched&#x27;: 1}</title>
@@ -7493,7 +7493,7 @@
 <g><title>updateEnemyPatrolWalkAlt: {&#x27;matched&#x27;: 1}</title>
 <rect x="130.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_802433F4_code_80240000_13E820: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackH: {&#x27;matched&#x27;: 1}</title>
 <rect x="140.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateTrackActorReveal: {&#x27;matched&#x27;: 1}</title>
@@ -7532,10 +7532,10 @@
 <g><title>armEnemyAttackWithTimer: {&#x27;matched&#x27;: 1}</title>
 <rect x="260.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_8024353C_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackIdleCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="270.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243544_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackC: {&#x27;matched&#x27;: 1}</title>
 <rect x="280.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnOwnerFollowEffect: {&#x27;matched&#x27;: 1}</title>
@@ -7631,13 +7631,13 @@
 <g><title>startEnemyThrowAttack: {&#x27;matched&#x27;: 1}</title>
 <rect x="590.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243878_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlaySlotCallbackI: {&#x27;matched&#x27;: 1}</title>
 <rect x="600.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>updateRespawningSpawnerE: {&#x27;matched&#x27;: 1}</title>
 <rect x="610.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243880_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopOverlayTableCallback4: {&#x27;matched&#x27;: 1}</title>
 <rect x="620.000" y="470" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>spawnPulseEffectSet: {&#x27;matched&#x27;: 1}</title>
@@ -7823,10 +7823,10 @@
 <g><title>updateTrackChaserAi5: {&#x27;matched&#x27;: 1}</title>
 <rect x="430.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243EEC_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackEndCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="440.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80243EF4_code_80240000_E1400: {&#x27;matched&#x27;: 1}</title>
+<g><title>noopTrackResetCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="450.000" y="480" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>setupEnemyComponentAsset: {&#x27;matched&#x27;: 1}</title>
@@ -8024,13 +8024,13 @@
 <g><title>updateEnemyFireAttack: {&#x27;matched&#x27;: 1}</title>
 <rect x="300.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244874_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>nopTrackCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="310.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initTimedHitbox: {&#x27;matched&#x27;: 1}</title>
 <rect x="320.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80244880_code_80240000_142EF0: {&#x27;matched&#x27;: 1}</title>
+<g><title>emptyTrackCallback: {&#x27;matched&#x27;: 1}</title>
 <rect x="330.000" y="490" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initPathFollowerActor: {&#x27;matched&#x27;: 1}</title>
@@ -8204,7 +8204,7 @@
 <g><title>runEnemyShooterAi2: {&#x27;matched&#x27;: 1}</title>
 <rect x="100.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
-<g><title>func_80245220_code_80240000_1285A0: {&#x27;matched&#x27;: 1}</title>
+<g><title>updateTrackPursuitEnemyAi: {&#x27;matched&#x27;: 1}</title>
 <rect x="110.000" y="500" width="8.000" height="8" fill="#238636"/>
 </g>
 <g><title>initFlaggedComponentActor: {&#x27;matched&#x27;: 1}</title>

@@ -64,9 +64,14 @@ typedef struct SpawnRecord {
 typedef struct SpawnComponent {
     char pad0[0x10];
     s32 unk10;
-    char pad14[0x92];
+    char pad14[0x61];
+    u8 pathDirection; /* 0x75: 0 forward, 0xFF reversed; toggled at path ends */
+    char pad76[0x30];
     s16 unkA6;
-    char padA8[0x98];
+    char padA8[0x64];
+    s32 pathPos; /* 0x10C */
+    s32 pathIndex; /* 0x110: index into trackPathTable */
+    char pad114[0x2C];
     s16 unk140;
 } SpawnComponent;
 

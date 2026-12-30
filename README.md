@@ -110,11 +110,6 @@ project**, give it this repository's address or folder, and pick your own copy o
 
 These have matching C that this build can't use yet:
 
-- `updatePakSaveState`: no longer matches
-- `initSoundHandlePool`: no longer matches
-- `audioSetupRateBuffer`: no longer matches
-- `initAudioMesgQueue`: no longer matches
-- `soundQueueInsert`: no longer matches
 - `linkTrackPathNode`: no longer matches
 - `trackPathState`: no longer matches
 
