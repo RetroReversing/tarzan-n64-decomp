@@ -245,7 +245,7 @@ Guessed from the loads and stores the game makes through pointers. Fields read i
 | `S_updatePathFollow_arg1` | 3 | 12 bytes | 0 | 2: [updatePathFollow](../src/actor/updatePathFollow.c "[[updatePathFollow]]"), [distToPathSegment](../src/actor/distToPathSegment.c "[[distToPathSegment]]") |
 | `S_stepFallingBody_arg0` | 3 | 32 bytes | 0 | 2: [updateFallingActor](../src/enemy/ai/updateFallingActor.c "[[updateFallingActor]]"), [stepFallingBody](../src/actor/motion/stepFallingBody.c "[[stepFallingBody]]") |
 | `S_spawnActorAtEnemyOffset_arg0` | 3 | 80 bytes | 0 | 2: [spawnActorAtEnemyOffset](../src/actor/spawn/spawnActorAtEnemyOffset.c "[[spawnActorAtEnemyOffset]]"), [updateTriggerSpawnActor](../src/actor/spawn/updateTriggerSpawnActor.c "[[updateTriggerSpawnActor]]") |
-| `S_D_8024F4E0` | 3 | 12 bytes | 0 | 2: [updateCameraTrackFollow](../src/actor/camera/updateCameraTrackFollow.c "[[updateCameraTrackFollow]]"), [func\_80219288](../src/code_80240000_1285A0/func_80219288.c "[[func_80219288]]") |
+| `S_D_8024F4E0` | 3 | 12 bytes | 0 | 2: [updateCameraTrackFollow](../src/actor/camera/updateCameraTrackFollow.c "[[updateCameraTrackFollow]]"), `func_80219288` |
 | `S_D_8005B4D4` | 2 | 52 bytes | 0 | 2: [walkTransformStack](../src/actor/transform/walkTransformStack.c "[[walkTransformStack]]"), `func_80014FA0` |
 | `S_releaseEntryHandle_arg0` | 2 | 52 bytes | 0 | 2: [releaseEntryHandle](../src/render/releaseEntryHandle.c "[[releaseEntryHandle]]"), [releaseStaleEntries](../src/render/releaseStaleEntries.c "[[releaseStaleEntries]]") |
 | `S_dmaQueueActive` | 2 | 16 bytes | 0 | 2: [dmaWorkerLoop](../src/libultra/dmaWorkerLoop.c "[[dmaWorkerLoop]]"), [startDmaQueue](../src/libultra/startDmaQueue.c "[[startDmaQueue]]") |
