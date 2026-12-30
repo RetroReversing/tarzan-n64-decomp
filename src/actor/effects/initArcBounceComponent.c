@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     u8 pad00[0x04];
     s32 unk04;
@@ -99,4 +99,3 @@ extern Node *playerNode;
         D_8024E6E0 = (actor->unk38->unk14 - playerNode->unk14) >> 2;
     }
 }
-

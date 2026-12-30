@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0ED6B4.h"
+
 typedef struct {
     char pad0[0x38];
     SpawnComponent *child;
@@ -33,4 +33,3 @@ void initActorIdleTimer(void *actor) {
         self->bobIndex = 0;
     }
 }
-

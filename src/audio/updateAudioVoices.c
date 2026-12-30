@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003A728 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8023A558 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to updateVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -40,7 +40,7 @@ extern s32 D_8009E814;
 extern s32 D_8009E818;
 extern s32 audioTickStep;
 extern u8 ringVoiceCount;
-extern s32 voicePool;
+extern s32 voicePoolHead;
 /* Per-tick update of all audio voices: advances LFOs and envelopes, computes pitch, volume and pan gains, then steps the global fade slots. */ /* Per-tick update of all audio voices: advances LFOs and envelopes, computes pitch, volume and pan gains, then steps the global fade slots. */ void updateAudioVoices(s32 arg0)
 {
   u8 *var_a0;
@@ -102,7 +102,7 @@ extern s32 voicePool;
   u8 *voiceTail;
   s32 voiceCount;
   s32 pad[2];
-  voice = (u8 *) (&voicePool);
+  voice = (u8 *) (&voicePoolHead);
   voiceIdx = 0;
   voiceCount = ringVoiceCount;
   if (voiceCount > 0)
@@ -532,5 +532,3 @@ extern s32 voicePool;
   while (voiceIdx < 0x20);
   emptyAudioHookStub();
 }
-
-

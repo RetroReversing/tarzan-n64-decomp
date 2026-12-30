@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *spawnComponent(s32, s32, s32);
-extern s8 probeMode[];
+extern s8 selectedEntryIndex[];
 extern s32 assetBlockBase;
 
 /* Gives a freshly spawned component its sprite and draw parameters, then picks the sprite and animation base for the current probe mode (0xF or 0xC). */
@@ -28,16 +28,16 @@ void initProbeComponentSprite(s32 actor) {
         M2C_FIELD(component, s16 *, 0x10) = 0x4000;
         M2C_FIELD(component, s16 *, 0xC) = 0;
         M2C_FIELD(component, s16 *, 0x12) = 0xF0;
-        if (probeMode[0] == 0xF) {
+        if (selectedEntryIndex[0] == 0xF) {
             M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2298);
         }
-        if (probeMode[0] == 0xC) {
+        if (selectedEntryIndex[0] == 0xC) {
             M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2370);
         }
-        if (probeMode[0] == 0xF) {
+        if (selectedEntryIndex[0] == 0xF) {
             M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s16 *, 0xC) = 0x2002;
         }
-        if (probeMode[0] == 0xC) {
+        if (selectedEntryIndex[0] == 0xC) {
             M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s16 *, 0xC) = 0x2022;
         }
         body = M2C_FIELD(actor, void **, 0x38);
@@ -47,4 +47,3 @@ void initProbeComponentSprite(s32 actor) {
         M2C_FIELD(M2C_FIELD(actor, void **, 0x38), s32 *, 0x30) = 0xFFF;
     }
 }
-

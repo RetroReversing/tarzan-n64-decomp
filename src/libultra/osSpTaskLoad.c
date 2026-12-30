@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct RspTask {
     u32 type;
     u32 flags;
@@ -75,4 +75,3 @@ void osSpTaskLoad(RspTask *srcTask) {
     do {
     } while (__osSpRawStartDma(1, 0x04001000, (void *)task->boot, task->bootSize) == -1);
 }
-

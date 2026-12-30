@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void buildFreeActorList(void);
 extern s32 *actorListHead;
 extern s32 *actorPool;
@@ -42,4 +42,3 @@ typedef struct { s32 w[4]; } Blk4;
         tableOffset += 8;
     } while (tableOffset < 0x80);
 }
-

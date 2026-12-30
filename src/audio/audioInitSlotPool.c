@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioInitSlotPool in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct AudioSlot { struct AudioSlot *next; struct AudioSlot *prev; u8 *buf; s32 a, b; } AudioSlot;
 extern AudioSlot *audioSlotArray;
@@ -32,4 +32,3 @@ void osInvalDCache(void *, s32);
     D_80083338 = 0;
     audioSlotArray[i - 1].next = NULL;
 }
-

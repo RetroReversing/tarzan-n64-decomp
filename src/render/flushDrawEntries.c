@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743792.h"
+
 typedef union {
     struct {
         unsigned int w0;
@@ -24,7 +24,7 @@ typedef struct { u8 pad[0x13088]; u8 m[1][0x40]; } MatPool;
 extern MatPool *viewMtxAddr;
 extern Entry *drawEntryWritePtr;
 extern Entry drawEntries[];
-extern Gfx D_800A65B8;
+extern Gfx overlayMatrix;
 
 void queueSpriteRect(s32, s32, s32);
 
@@ -113,7 +113,7 @@ void flushDrawEntries(void) {
             mtx = e->mtx;
             if (mtx != prevMtx) {
                 if (mtx == -1) {
-                    gSPMatrix_raw(gfxWritePtr++, &D_800A65B8, 3);
+                    gSPMatrix_raw(gfxWritePtr++, &overlayMatrix, 3);
                 } else if (mtx & 0x8000) {
                     gSPMatrix2_raw(gfxWritePtr++, &viewMtxAddr->m[mtx & 0x7FFF], 0x0E);
                     gSPMoveWord_raw(gfxWritePtr++, 0xDB0C0000, 0x10000);
@@ -138,4 +138,3 @@ void flushDrawEntries(void) {
         }
     } while (best >= 0);
 }
-

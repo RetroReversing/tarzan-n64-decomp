@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osCreateViManager in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800613B0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800523D0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
@@ -166,4 +166,3 @@ static void viMgrMain(void* arg);
         osSetThreadPri(0 , oldPri);
     }
 }
-

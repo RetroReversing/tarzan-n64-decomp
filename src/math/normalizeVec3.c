@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in normalizeVec3 in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in normalizeVec3 in TWINE (matched), with its names changed by decompdecomp */
 
@@ -13,4 +13,3 @@
     vec[2] = vec[2] / length;
     return length;
 }
-

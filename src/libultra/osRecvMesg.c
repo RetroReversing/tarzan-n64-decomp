@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef void *OSMesg;
 typedef s32 OSPri;
 
@@ -57,4 +57,3 @@ s32 osRecvMesg(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     __osRestoreInt(savedInt);
     return 0;
 }
-

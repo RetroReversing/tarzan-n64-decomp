@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void drawActorTree(void *);
 void updateFollowCameraEffects(void);
 void releaseStaleEntries(u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
-s32 func_80161D9C_code_80161D9C(s32);
+s32 updateHighScoreView(s32);
 
 extern s8 bonusTickCounter;
 extern void *activeViewDesc;
@@ -19,7 +19,7 @@ extern u8 D_80168A94[];
     viewRect[0] = 0;
     viewRect[1] = 0;
     updateFollowCameraEffects();
-    func_80161D9C_code_80161D9C(0);
+    updateHighScoreView(0);
     setupEntryViewport(D_801676F0, (s32) viewRect, 0, *(u8 **)((u8 *)activeViewDesc + 0x1C) + 0x40, 0);
     drawActorTree(D_8016B770);
     releaseStaleEntries(D_80167714, 2);
@@ -28,4 +28,3 @@ extern u8 D_80168A94[];
         releaseStaleEntries(D_80168A94, 2);
     }
 }
-

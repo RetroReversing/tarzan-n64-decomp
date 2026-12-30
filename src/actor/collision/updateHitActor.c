@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 /* identical to updateActorContactAndCull (matched), with its names changed by decompdecomp */
 s32 freeActor(void *);
 s32 isComponentOutsideBounds(void *);
@@ -25,4 +25,3 @@ extern s32 contactActor;
  do { freeActor(actor); } while (0);
   }
 }
-

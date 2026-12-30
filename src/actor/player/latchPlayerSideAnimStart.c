@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     f32 x;
     f32 y;
@@ -40,4 +40,3 @@ extern u8 arcTanTable[];
     *(Vec3 **)(arcTanTable + 0x408) = sideAnimPos;
     playerStatusFlags |= 0x1000;
 }
-

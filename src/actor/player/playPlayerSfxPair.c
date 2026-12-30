@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -24,4 +24,3 @@ void playPlayerSfxPair(void) {
     playSfxAt(0x18D, 0, playerNode + 0x14);
     playSfxAt(0xA6, 0, playerNode + 0x14);
 }
-

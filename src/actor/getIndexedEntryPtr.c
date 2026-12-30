@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Returns a pointer into the 40-byte entry table: the entry is picked by the low 12 bits of obj+0xC, and the result is offset by the entry's own value at +0xC. */
 inline static int getEntryIndex(void *obj)
 {

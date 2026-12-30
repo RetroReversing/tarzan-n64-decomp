@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 queuePakCommand();
 extern u8 rumblePakStateBytes;
 extern char pakSlotInfo[];
@@ -9,7 +9,7 @@ extern s8 pakProbeFailed;
 extern s8 rumblePakFound;
 extern s32 pakResult;
 extern u8 pakCommand;
-extern u8 pakDetected[];
+extern u8 pakDetectAndObjTbl[];
 extern u8 rumblePakReady[];
 
 /* Rumble Pak probe step, one call per frame: clears the current slot's state, queues the pak probe and maps the result onto the probe state machine. Returns 1 when the probe is finished. */ s32 rumblePakProbeStep(void) {
@@ -18,7 +18,7 @@ extern u8 rumblePakReady[];
     switch (rumblePakStateBytes) {
         case 0:
             pakProbeFailed = 0;
-            pakDetected[pakSlot] = 0;
+            pakDetectAndObjTbl[pakSlot] = 0;
             rumblePakReady[pakSlot] = 0;
             rumblePakFound = 0;
             queuePakCommand(0xC, &pakSlotInfo[pakSlot * 0x68], pakSlot, 0, 0, 0, 0, 0);
@@ -39,15 +39,15 @@ extern u8 rumblePakReady[];
         case 2:
             if (pakCommand == 0) {
 if (pakResult == 0) {
-    pakDetected[pakSlot] = 1;
+    pakDetectAndObjTbl[pakSlot] = 1;
 } else switch (pakResult) {
     case 2:
-        pakDetected[pakSlot] = 1;
+        pakDetectAndObjTbl[pakSlot] = 1;
         pakProbeFailed = 1;
         rumblePakStateBytes = 0;
         break;
     case 0xA:
-        pakDetected[pakSlot] = 1;
+        pakDetectAndObjTbl[pakSlot] = 1;
         if (firstPakErrorSlot < 0) {
             firstPakErrorSlot = pakSlot;
         }
@@ -64,4 +64,3 @@ if (pakResult == 0) {
     }
     return ret;
 }
-

@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_local_source_296352746283.h"
 
 typedef struct {
     s32 x, y, z;
@@ -190,4 +189,3 @@ extern Actor *cameraTrackedActor;
         freeActor(arg0);
     }
 }
-

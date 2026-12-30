@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioVoiceApplyEnvelope in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct { s32 a; s32 b; u32 c; u32 max; } EnvA20C;
 typedef struct { u8 pad0[0x24]; s32 f24; u8 pad28[8]; u16 h30; u8 pad32[0x26]; s32 f58; s32 f5C; u8 pad60[3]; u8 b63; } VoiceA20C;
@@ -51,4 +51,3 @@ void audioVoiceSetup(u8, u32 *, s32);
 __shared_return_0:
     return 0;
 }
-

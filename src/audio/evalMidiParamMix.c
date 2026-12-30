@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80096A70 in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -129,5 +129,3 @@ s32 getMidiControllerValue();
     }
     return accum & 0xFFFF;
 }
-
-

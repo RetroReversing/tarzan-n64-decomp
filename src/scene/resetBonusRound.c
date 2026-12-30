@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 sLevelNameTable[];
 extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
-extern s32 D_80172140;
+extern s32 sceneState;
 extern s32 animSceneEntry;
 extern s8 coinCount;
 extern s32 score;
@@ -22,6 +22,5 @@ void resetBonusRound(void) {
     bonusTickCounter = 0;
     fadeOutDialogScene(&animSceneEntry);
     startScreenFade(2U, 0x100);
-    D_80172140 = 0x11;
+    sceneState = 0x11;
 }
-

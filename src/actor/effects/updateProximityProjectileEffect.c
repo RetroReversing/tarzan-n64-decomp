@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Vec3i {
     s32 x;
     s32 y;
@@ -157,4 +157,3 @@ extern void func_8000AD60(Unk28 *);
         obj->unk50--;
     }
 }
-

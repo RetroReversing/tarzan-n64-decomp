@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743575.h"
+
 typedef struct {
     u16 f0;
     u16 f2;
@@ -22,4 +22,3 @@ typedef struct {
     }
     return NULL;
 }
-

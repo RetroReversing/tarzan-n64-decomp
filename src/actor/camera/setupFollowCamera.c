@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8015FC1C_code_8015FC1C(void *, s32); /* matched callee */
+void setCameraStateValue(void *, s32); /* matched callee */
 M2C_UNK initCameraActor(M2C_UNK *);     /* extern */
 extern M2C_UNK D_80174750;
 extern M2C_UNK followCameraActor;
@@ -34,8 +34,7 @@ extern M2C_UNK stepArcBounce;
     initCameraActor(&followCameraActor);
     D_801748B8 = (unsigned char *)(&stepArcBounce) + 0x138;
     D_801748B4 = 0;
-    func_8015FC1C_code_8015FC1C(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x118));
+    setCameraStateValue(&D_80174750, (s32) ((unsigned char *)(&spawnFollowActor) + 0x118));
     D_801748C4 = -0x20;
     D_80174900 = D_80174903 | 0x400;
 }
-

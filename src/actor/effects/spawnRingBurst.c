@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct { s16 cos, sin; } CS;
 typedef struct { u8 pad0[0xC]; s32 unkC; } AnchorNode;
@@ -75,4 +75,3 @@ void spawnRingBurst(RingOwner *owner) {
         }
     }
 }
-

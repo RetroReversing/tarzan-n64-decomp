@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct EffectComponentActor {
     char pad0[0x38];
     SpawnComponent *component;
@@ -33,4 +33,3 @@ void initEffectComponentActorAlt(EffectComponentActor *actor) {
         freeActor(actor);
     }
 }
-

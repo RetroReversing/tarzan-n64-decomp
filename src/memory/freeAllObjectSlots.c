@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u8 pad[0x6C];
 } Unk;
@@ -29,4 +29,3 @@ extern Unk *assetBlockBase;
         }
     }
 }
-

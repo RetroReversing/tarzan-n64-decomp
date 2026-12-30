@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x20];
     s32 cur;
@@ -22,4 +22,3 @@ extern u8 *playerAnchorNode;
     *(s32 *)(playerAnchorNode + 0x0C) -= playerMeter->cur;
     return meterEmpty;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 count;
     u8 flags;
@@ -72,4 +72,3 @@ void drawBonusTableScreen(void) {
     setupEntryViewport((void *)((u8 *)&isBearingInBackHalf + 0x30), (s32)((u8 *)&updatePathSegmentProgress + 0x58), 1, (void *)(activeViewDesc->viewBase + 0x40), 0);
     setupEntryViewport((void *)((u8 *)&isBearingInBackHalf + 0x30), (s32)((u8 *)&updatePathSegmentProgress + 0x58), 0, (void *)(activeViewDesc->viewBase + 0x40), 0);
 }
-

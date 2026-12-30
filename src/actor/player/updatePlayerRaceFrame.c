@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -23,7 +23,7 @@ M2C_UNK func_80167E88_code_8015C000();              /* extern */
 M2C_UNK func_80169EA8_code_8015C000(void *);        /* extern */
 M2C_UNK advanceAnimScript();              /* extern */
 s32 func_80171BAC_code_8015C000();                  /* extern */
-M2C_UNK func_80241714_code_80240000_11C3C0();       /* extern */
+M2C_UNK advanceCamAnchorWithPlayer();       /* extern */
 extern M2C_UNK (*D_802459C4)();
 extern s32 bcdRaceTimer;
 extern u16 playerMode;
@@ -46,7 +46,6 @@ extern u16 prevPlayerMode;
         return;
     }
     stepPlayerMeterToTarget();
-    func_80241714_code_80240000_11C3C0();
+    advanceCamAnchorWithPlayer();
     advanceAnimScript();
 }
-

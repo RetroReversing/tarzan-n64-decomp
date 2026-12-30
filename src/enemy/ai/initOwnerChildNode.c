@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 void attachToOwner(void *);
 s32 initTaggedComponent(void *, void *);
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 assetBlockBase;
 extern char D_80249DAC[];
 
@@ -19,7 +19,7 @@ void initOwnerChildNode(void *owner) {
         *(s16 *)(node + 0xA6) = 1;
         *(s16 *)(node + 0x140) = 0;
         *(s32 *)(node + 0x10) = base + 0xEC4;
-        if (probeMode != 0xA) {
+        if (selectedEntryIndex != 0xA) {
             attachToOwner(node);
         }
         initTaggedComponent(owner, D_80249DAC + 4);

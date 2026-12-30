@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80061F20 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 inline static int aiStatusAtOrBelow(int limit)
 {
@@ -11,4 +11,3 @@ s32 isAiFifoFull(void)
 {
   return aiStatusAtOrBelow(0 - 1);
 }
-

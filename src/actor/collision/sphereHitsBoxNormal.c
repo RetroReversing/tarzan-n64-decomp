@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 int abs(int);
 void angleToRotMatrix(s16 *, s16 *);
 void mtxMulVec3(s16 *, s32 *, s32 *);
@@ -302,4 +302,3 @@ void rotateVectorByMatrix(s16 *, s16 *, s16 *);
 
     return distSq <= arg1[3] * arg1[3];
 }
-

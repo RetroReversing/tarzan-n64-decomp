@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 resetRumbleState(void);
 s32 updateControllers(void);
 s32 markBootReady(void);
@@ -38,4 +38,3 @@ void bootThreadEntry(void) {
     osViBlack(1);
     for (;;) {}
 }
-

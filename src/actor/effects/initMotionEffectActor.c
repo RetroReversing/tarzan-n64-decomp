@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 gEffectMotionTemplate[];
 extern u8 effectTagDesc[];
 extern s32 motionEffectSpawnCount;
@@ -83,4 +83,3 @@ void initMotionEffectActor(EffectActor2D58 *effect) {
     effect->unk4A = 0;
     motionEffectSpawnCount += 1;
 }
-

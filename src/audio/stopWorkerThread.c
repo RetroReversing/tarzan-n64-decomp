@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80038BA0 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802389D0 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to stopWorkerThread in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -40,7 +40,7 @@ extern s32 audioBufferNodes;
 extern volatile u16 audioPendingUnits;
 extern M2C_UNK (*audioWorkerCallback)();
 extern M2C_UNK (*audioSubmitFrameFn)(M2C_UNK *);
-extern M2C_UNK (*audioFreeBuffer)(s32);
+extern M2C_UNK (*audioFreeBufferFn)(s32);
 extern s32 audioBufferPtr;
 extern M2C_UNK updateAudioFrame;
 
@@ -60,28 +60,27 @@ extern M2C_UNK updateAudioFrame;
         }
         if (audioActiveStream != 0) {
             flushWorkerCallback();
-            audioFreeBuffer(audioActiveStream);
+            audioFreeBufferFn(audioActiveStream);
             audioActiveStream = 0;
         }
         if (audioStreamSampleBuf != 0) {
-            audioFreeBuffer(audioStreamSampleBuf);
+            audioFreeBufferFn(audioStreamSampleBuf);
         }
         do {
 
         } while (audioBufferReady != 0);
-        audioFreeBuffer(audioBufferPtr);
-        audioFreeBuffer(audioSlotBuffers);
-        audioFreeBuffer(audioSlotArray);
-        audioFreeBuffer(audioBufferNodes);
-        audioFreeBuffer(audioSampleBuffer);
-        audioFreeBuffer(audioMixCmdBufA);
-        audioFreeBuffer(audioMixBufB);
-        audioFreeBuffer(audioVoicesBlock);
-        audioFreeBuffer(audioStateBlockPtr);
+        audioFreeBufferFn(audioBufferPtr);
+        audioFreeBufferFn(audioSlotBuffers);
+        audioFreeBufferFn(audioSlotArray);
+        audioFreeBufferFn(audioBufferNodes);
+        audioFreeBufferFn(audioSampleBuffer);
+        audioFreeBufferFn(audioMixCmdBufA);
+        audioFreeBufferFn(audioMixBufB);
+        audioFreeBufferFn(audioVoicesBlock);
+        audioFreeBufferFn(audioStateBlockPtr);
         quitCode = 0xFF;
         osSendMesg(&workerMsgQueue, &quitCode, 1);
-        audioFreeBuffer(audioBufferRing);
-        audioFreeBuffer(audioWorkerStack);
+        audioFreeBufferFn(audioBufferRing);
+        audioFreeBufferFn(audioWorkerStack);
     }
 }
-

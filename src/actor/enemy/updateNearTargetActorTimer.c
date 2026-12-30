@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_125A38.h"
+
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -22,7 +22,7 @@ extern f32 m2c_fbits;
 s32 freeActor(void *); /* matched callee */
 void freeActorWithLinkedFlag(void *); /* matched callee */
 s32 isActorOutOfBounds(void *); /* matched callee */
-M2C_UNK func_80163F64_code_8015C000();              /* extern */
+M2C_UNK checkActorHitBoxes();              /* extern */
 extern s32 nearTargetTriggered;
 extern void *playerNode;
 
@@ -54,4 +54,3 @@ block_7:
         freeActor(actor);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern void *activeViewDesc;
 extern s32 colorBandEnabled;
 extern s16 colorBandTop;
@@ -40,4 +40,3 @@ extern u8 colorBandG;
 
     colorBandEnabled = 0;
 }
-

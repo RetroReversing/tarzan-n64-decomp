@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0x14];
     s32 unk14;
@@ -132,4 +132,3 @@ void *spawnComponent(void *obj, s32 size, s32 tag);
     D_801921C8->unkB0 = 0x1400;
     D_801921E0->unk2 |= 0x400;
 }
-

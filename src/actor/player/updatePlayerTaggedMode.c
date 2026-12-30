@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* adapted from similar verified C in updatePlayerLoopState (matched), with its names changed by decompdecomp */
 extern void *findComponentByTag(s32, s32);
 extern s32 startPlayerAnim(s32);

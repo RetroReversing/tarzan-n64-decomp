@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Binary search over count fixed-size records starting at base, stride bytes apart, using compare(key, record) which
  * returns 0 on a match, negative when the key sorts before the record and positive after it. Returns the matching
  * record, or 0 if none matches. */

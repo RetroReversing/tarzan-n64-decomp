@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void mtxMulVec3(void *, void *, void *);
 void *getActorBoundsBox(void *);
 void buildRotationMatrix(s16 *, s32 *);
@@ -66,4 +66,3 @@ void buildRotationMatrix(s16 *, s32 *);
     }
     return 0;
 }
-

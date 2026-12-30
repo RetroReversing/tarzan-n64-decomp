@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct VoiceHandle {
     u8 slot;            /* 0: voice slot, 0xFF when none */
     u8 chain;           /* 1: next handle in the owner chain, 0xFF when none */
@@ -62,4 +62,3 @@ void voiceReleaseHandles(VoiceUser *voice) {
         handle->state = 0U;
     }
 }
-

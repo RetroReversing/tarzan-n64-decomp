@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef s32 M2C_UNK;
 M2C_UNK updateObjectTransform(M2C_UNK *);
 extern s32 blendSourcePtr;
@@ -12,14 +12,13 @@ extern struct Rec {
     volatile u16 m4;
     volatile u16 m6;
 } *cameraViewportPtr;
-extern M2C_UNK D_800FE570;
+extern M2C_UNK cameraStateBlock;
 
 /* Copies the camera viewport size, clears the blend state, and updates the two camera transforms. */ void resetCameraViewport(void) {
     viewportW = cameraViewportPtr->m4;
     blendFlags = 0;
     blendSourcePtr = 0;
     viewportH = cameraViewportPtr->m6;
-    updateObjectTransform(&D_800FE570);
+    updateObjectTransform(&cameraStateBlock);
     updateObjectTransform(&camTargetPosX);
 }
-

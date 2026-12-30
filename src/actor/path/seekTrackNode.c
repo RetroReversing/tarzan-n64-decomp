@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 advanceTrackCursor(s32 *, s32, s32);
 void *findPathNode(s32, s32);
 extern struct { s32 value; } sTrackCursorPos;
@@ -32,4 +32,3 @@ extern s32 trackSlack;
     }
     return trackSeekNodePtr;
 }
-

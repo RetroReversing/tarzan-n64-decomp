@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *playSfxAt(s32, void **, void *);
 void releaseBankSlot(void *, s32);
 void func_8016C75C_code_8015C000(s32);
@@ -101,4 +101,3 @@ void resetPlayerToHurtMode(void) {
     playerHurtReactionPending = 0;
     playSfxAt(0x1B0, &playerHitSoundHandle, playerNode->pos);
 }
-

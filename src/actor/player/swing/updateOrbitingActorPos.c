@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s8 pad0[0x1C]; s32 unk1C;
     s8 pad20[0x4]; s32 unk24;
@@ -31,4 +31,3 @@ s32 arcTan2(s32 y, s32 x);
         orbitComp->unk30 &= 0xFFF;
     }
 }
-

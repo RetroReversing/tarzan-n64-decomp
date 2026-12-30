@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     unsigned char pad0[3];
     unsigned char mode;
@@ -31,4 +31,3 @@ typedef struct {
         break;
     }
 }
-

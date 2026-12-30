@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 u32 Rand_Range(u32);
 void appendActorChild(void *, void *);
 s32 freeActor(void *);
-s32 func_80240C20_code_80240000_122360(void *);
+s32 countEnemiesOfType14F(void *);
 s32 *spawnActor(s32, s32, s32, u16, u16);
 extern s16 sidestepVariantTable[];
 extern s32 sidestepRow;
@@ -31,7 +31,7 @@ void updateSidestepSpawner(void *owner) {
             }
         }
     } else if (*(s32 *) ((char *) playerAnchorNode + 0xC) >= -0x500) {
-        result = func_80240C20_code_80240000_122360(owner);
+        result = countEnemiesOfType14F(owner);
         sidestepLastResult = result;
         if (result == 0) {
             if (sidestepVariantTable[sidestepRow * 8] < 0) {

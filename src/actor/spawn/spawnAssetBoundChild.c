@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0xC];
     s16 unkC;
@@ -26,4 +26,3 @@ extern s32 spawnComponent(UnkArg_4754 *arg0, s32 arg1, s32 arg2);
         arg0->unk38->unk30 = 0xFFF;
     }
 }
-

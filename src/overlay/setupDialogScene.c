@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,7 +22,7 @@ void resetRenderBuffers(void *, void *); /* matched callee takes 2 args in calle
 void resetViewGlobals(void); /* matched callee */
 void setActiveViewport(void *); /* matched callee */
 M2C_UNK func_8001E930(M2C_UNK);                     /* extern */
-M2C_UNK func_8015CBB4_code_8015CBB4();              /* extern */
+M2C_UNK resetSceneInputHook();              /* extern */
 M2C_UNK noopDialogClipHook(s32);                    /* extern */
 M2C_UNK noopViewHook();                             /* extern */
 M2C_UNK playDialogClip(s32, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
@@ -35,10 +35,10 @@ extern M2C_UNK viewportAlt;
 extern s32 dialogVoiceSuppressed;
 extern s16 dialogInputFlags;
 extern s8 bonusTickCounter;
-extern u8 dmaReplyQueue[];
+extern u8 dmaReplyQueueBlock[];
 extern u8 followPathAt[];
 extern s32 hudRowFlags;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 displayConfigVariant;
 
 /* Starts a dialog scene: when bonusTickCounter selects a step entry, copies its probe mode and
@@ -52,7 +52,7 @@ void setupDialogScene(void) {
     step = NULL;
     if (bonusTickCounter >= 0) {
         step = (unsigned char *)(&dialogStepTable) + (bonusTickCounter * 0x3C);
-        probeMode = (s8) M2C_FIELD(step, s32 *, 0);
+        selectedEntryIndex = (s8) M2C_FIELD(step, s32 *, 0);
         rowState = M2C_FIELD(step, s32 *, 4);
         if (rowState != -1) {
             hudRowFlags = rowState;
@@ -61,8 +61,8 @@ void setupDialogScene(void) {
         }
     }
     dialogInputFlags = 0;
-    func_8015CBB4_code_8015CBB4();
-    resetRenderBuffers(followPathAt + 0x2A8, dmaReplyQueue + 0x18);
+    resetSceneInputHook();
+    resetRenderBuffers(followPathAt + 0x2A8, dmaReplyQueueBlock + 0x18);
     resetViewGlobals();
     noopViewHook();
     viewport = &viewportDefault;

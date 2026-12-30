@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void *attachActorDataBlock(s32, s32);
 extern void *playerNode;
 extern s32 cameraActor;
@@ -19,4 +19,3 @@ extern void *playerSnapshot;
         *(s16 *)((s8 *)playerNode + 0xA6) = 1;
     }
 }
-

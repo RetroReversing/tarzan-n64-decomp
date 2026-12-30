@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 x; s32 y; s32 z; } Vec3i;
 typedef struct { s8 pad0[0x8]; Vec3i pos; } AnchorNode;
 typedef struct { s8 pad0[0x14]; s32 x; s32 y; s32 z; } PosBlock;
@@ -36,4 +36,3 @@ void updateCameraTriggeredActor(Actor *actor) {
         }
     }
 }
-

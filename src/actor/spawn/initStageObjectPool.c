@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743643.h"
+
 typedef struct Entry {
     u16 unk0;
     u16 unk2;
@@ -27,16 +27,16 @@ extern char gEmptyItemCallbacks[];
 extern u16 actorPoolCount;
 extern s32 stageHeapSize;
 extern u16 actorPoolEnd;
-extern s32 D_800DD1F4;
+extern s32 stageCollisionMode;
 extern Obj *gStageObjectDef;
 extern void *itemCallbacks;
 extern TableRow * volatile stageObjectRowTable;
 extern s32 hudRowFlags;
 extern u16 activeObjectSlotSel;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern u16 actorPoolStart;
 
-/* Picks the stage table row matching probeMode and copies its pool bounds, default owner, callbacks and HUD defaults into the globals. */
+/* Picks the stage table row matching selectedEntryIndex and copies its pool bounds, default owner, callbacks and HUD defaults into the globals. */
 void initStageObjectPool(Entry *arg0) {
     u16 poolStart, poolEnd;
     s32 poolSize;
@@ -51,7 +51,7 @@ void initStageObjectPool(Entry *arg0) {
 
     rowIndex = 0;
     if (arg0->unk0 != 0x3E7) {
-        s32 key = probeMode;
+        s32 key = selectedEntryIndex;
         s32 end = 0x3E7;
         Entry *cursor = arg0;
 loop:
@@ -85,10 +85,9 @@ done:
     activeObjectSlotSel = hudDefault;
     e = gStageObjectDef->unk8;
     idx = hudRowFlags;
-    D_800DD1F4 = e;
+    stageCollisionMode = e;
     rowValue = row[idx].unk0;
     if (rowValue != -1) {
         activeObjectSlotSel = rowValue;
     }
 }
-

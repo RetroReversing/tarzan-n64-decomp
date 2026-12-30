@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80163754_code_80163754(void); /* matched callee */
+void loadMenuAssetRecords(void); /* matched callee */
 void requestMenuScreen(s32); /* matched callee */
 void loadAssetObjectFromRecord(void *); /* matched callee */
 void releaseSlotObject(s32); /* matched callee */
@@ -76,8 +76,7 @@ extern Slot D_801685AC[];
             presentFrameIfChanged(0, 1);
             loadAssetObjectFromRecord((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C);
             loadSlotScreenAssets();
-            func_80163754_code_80163754();
+            loadMenuAssetRecords();
         }
     }
 }
-

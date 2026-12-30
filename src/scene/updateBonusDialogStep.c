@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,7 +25,7 @@ s32 findFirstUncollectedBonus();                  /* extern */
 extern M2C_UNK dialogStepTable;
 extern u8 bonusTickCounter;
 extern s32 D_8016DC48;
-extern s32 D_80172140;
+extern s32 sceneState;
 extern M2C_UNK hudRowFlags;
 extern M2C_UNK updateProbeActor;
 extern s32 animSceneEntry;
@@ -34,10 +34,9 @@ extern s32 animSceneEntry;
     if (((M2C_FIELD(&hudRowFlags, u8 *, 4) & 0xF) == 0xF) && (bonusTickCounter & 1) && (M2C_FIELD(((unsigned char *)(&dialogStepTable) + ((s8) bonusTickCounter * 0x3C)), s32 *, 0) != -1)) {
         fadeOutDialogScene(&animSceneEntry);
         startScreenFade(2U, 0x100);
-        D_80172140 = 0x11;
+        sceneState = 0x11;
         return;
     }
     requestMenuScreen((s32) ((unsigned char *)(&updateProbeActor) + 0xC8));
     D_8016DC48 = findFirstUncollectedBonus() >> 1;
 }
-

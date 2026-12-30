@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8008F2D4 in TWINE (matched), with its names changed by decompdecomp */
 void initSoundHandlePool(void);
 void initVoiceAllocator(void);
@@ -16,12 +16,12 @@ extern s32 D_8009EB64;
 extern s8 D_8009ECE0;
 extern s32 D_800A5E0C;
 extern s32 audioOutputRate;
-extern u8 voicePool[];
+extern u8 voicePoolHead[];
 extern u8 voiceFlags[];
 extern u8 D_800DD2C0[];
 extern u8 voiceMinStealPriority[];
-extern u8 D_800DD2C8[];
-extern u8 D_800DD2D0[];
+extern u8 voiceEnvelopeLevel[];
+extern u8 voiceLevel[];
 extern u8 D_800DD2D8[];
 extern u8 D_800DD2DC[];
 extern u8 D_800DD2E0[];
@@ -35,9 +35,9 @@ extern u8 D_800DD331[];
 extern u8 D_800DD332[];
 extern u8 voiceInUseFlags[];
 extern u8 D_800DD356[];
-extern u8 D_800DD404[];
+extern u8 voiceLfo0Period[];
 extern u8 D_800DD408[];
-extern u8 D_800DD410[];
+extern u8 voiceLfo1Period[];
 extern u8 D_800DD414[];
 extern s16 D_800E18C6;
 
@@ -72,25 +72,25 @@ extern s16 D_800E18C6;
     cameraViewMode = 0;
     do {
         *(s32 *)(voiceHandles + offset) = noVoiceId;
-        *(s32 *)(voicePool + offset) = 0;
+        *(s32 *)(voicePoolHead + offset) = 0;
         *(s32 *)(voiceFlags + offset) = 0;
         *(s32 *)(D_800DD2C0 + offset) = 0;
         *(voiceMinStealPriority + offset) = 0;
         *(s16 *)(D_800DD300 + offset) = 0;
         *(D_800DD2E2 + offset) = unassignedFlag;
-        *(s32 *)(D_800DD2C8 + offset) = 0;
+        *(s32 *)(voiceEnvelopeLevel + offset) = 0;
         *(D_800DD331 + offset) = defaultThreshold;
         *(D_800DD332 + offset) = 0;
-        *(s32 *)(D_800DD2D0 + offset) = defaultLevel;
+        *(s32 *)(voiceLevel + offset) = defaultLevel;
         *(s32 *)(D_800DD2D8 + offset) = 0;
         *(s32 *)(D_800DD2DC + offset) = 0;
         *(D_800DD2E0 + offset) = 0;
         *(D_800DD2E1 + offset) = 0;
         *(voiceInUseFlags + offset) = 0;
         *(D_800DD356 + offset) = defaultKind;
-        *(s32 *)(D_800DD404 + offset) = 0;
+        *(s32 *)(voiceLfo0Period + offset) = 0;
         *(s16 *)(D_800DD408 + offset) = 0;
-        *(s32 *)(D_800DD410 + offset) = 0;
+        *(s32 *)(voiceLfo1Period + offset) = 0;
         *(s16 *)(D_800DD414 + offset) = 0;
         *(s32 *)(voiceRecPriority + offset) = defaultPriority;
         *(D_800DD330 + offset) = 0;
@@ -131,5 +131,3 @@ extern s16 D_800E18C6;
     } while (i >= 0);
     clearVoiceTables();
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void heapUnlinkFreeBlock();
 void heapInsertFreeBlock();
 
@@ -23,4 +23,3 @@ u8 *__repair_phase_temp_v1;
     } while (0);
     *(void **)(__repair_phase_temp_v1 + 0xC) = newBlock;
 }
-

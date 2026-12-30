@@ -30,9 +30,9 @@ extern s32 D_8019223C;
 extern B_ *playerAnimScript;
 extern s32 playerHitSoundHandle;
 extern u16 prevPlayerMode;
-extern s32 chargeActive;
+extern s32 playerChargeActive;
 extern s32 D_8023673C;
-extern s32 chargeFrames;
+extern s32 playerChargeFrames;
 extern s32 D_80192244;
 extern s32 playerSpeed;
 
@@ -153,17 +153,17 @@ static inline s32 tryMode4(void) {
             }
             if (!(playerStatusFlags & 0x2000)) {
                 if (buttonsHeld & 0x400000) {
-                    if (chargeActive == 0 && chargeFrames == 0) {
+                    if (playerChargeActive == 0 && playerChargeFrames == 0) {
                         playSfxAt(0xC6, &playerNode->sfxOwner, &playerNode->pos);
-                        chargeFrames = 0x3C;
-                        chargeActive = 1;
+                        playerChargeFrames = 0x3C;
+                        playerChargeActive = 1;
                     }
                 } else {
-                    if (chargeActive != 0) {
+                    if (playerChargeActive != 0) {
                         playSfxAt(0xC5, &playerNode->sfxOwner, &playerNode->pos);
                     }
-                    chargeFrames = 0;
-                    chargeActive = 0;
+                    playerChargeFrames = 0;
+                    playerChargeActive = 0;
                 }
             }
             if (D_8019223C > 0xA0) {

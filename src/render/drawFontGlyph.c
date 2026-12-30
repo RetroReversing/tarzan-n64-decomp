@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union {
     struct {
         u32 w0;
@@ -278,4 +278,3 @@ u8 drawFontGlyph(Sprite *glyph, s32 pos, s32 unused2, s32 colorFlags) {
 
     return glyph->unk10;
 }
-

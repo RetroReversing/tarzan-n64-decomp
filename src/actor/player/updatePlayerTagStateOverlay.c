@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 void tryPlayerHurtFlash(void);
 void playSfxAt(s32, s32, void *);
 s32 updateTaggedActorAnim(s32);
@@ -55,4 +55,3 @@ extern void (*D_8023C810)();
         D_8023C810();
     }
 }
-

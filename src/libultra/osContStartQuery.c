@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osContStartQuery in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContStartQuery in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -30,4 +30,3 @@ extern u8 __osContLastCmd;
     piAccessRelease();
     return result;
 }
-

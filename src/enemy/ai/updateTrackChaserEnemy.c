@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 checkSegmentPairCollision(void *, s32, void *, s32, s32 *, s32 *);
 void *findComponentByTag(void *, s32);
 s32 freeActor(void *);
@@ -11,7 +11,7 @@ void *playSfxAt(s32, void *, void *);
 void setSequenceIndex(void *, s32);
 void steerActorMotion(void *, s32);
 s16 stepActorTrack(void *);
-s32 func_80168A40_code_8015C000(s32 *, void *);
+s32 isWithinQuarterTurn(s32 *, void *);
 s32 recordHitScore(void *, s32);
 
 typedef struct {
@@ -74,7 +74,7 @@ extern s32 trackPathTable;
             pos.x = actor->body->pos.x;
             pos.y = actor->body->pos.y;
             pos.z = actor->body->pos.z - 0x100;
-            if (func_80168A40_code_8015C000((s32 *)&pos, &playerNode->pos) != 0) {
+            if (isWithinQuarterTurn((s32 *)&pos, &playerNode->pos) != 0) {
                 comp->state = 1;
             }
             break;
@@ -85,7 +85,7 @@ extern s32 trackPathTable;
             pos.x = actor->body->pos.x;
             pos.y = actor->body->pos.y;
             pos.z = actor->body->pos.z + 0x300;
-            if (func_80168A40_code_8015C000((s32 *)&pos, &playerNode->pos) != 0) {
+            if (isWithinQuarterTurn((s32 *)&pos, &playerNode->pos) != 0) {
                 comp->state = 1;
             }
             break;
@@ -101,7 +101,7 @@ extern s32 trackPathTable;
                 pos.x = actor->body->pos.x;
                 pos.y = actor->body->pos.y;
                 pos.z = actor->body->pos.z - 0xC8;
-                if (func_80168A40_code_8015C000((s32 *)&pos, &playerNode->pos) == 0) {
+                if (isWithinQuarterTurn((s32 *)&pos, &playerNode->pos) == 0) {
                     playerHurtActive = 1;
                     func_80235F94_code_80232010 = 4;
                     playerNode->flags |= 0x200;
@@ -157,4 +157,3 @@ extern s32 trackPathTable;
         freeActor(actor);
     }
 }
-

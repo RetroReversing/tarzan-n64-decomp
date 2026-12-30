@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E62E4.h"
+
 typedef struct {
     u8 pad0[0x14];
     s32 x;
@@ -103,4 +103,3 @@ void updateTurnTowardPlayerActor(Actor *actor) {
         freeActor(actor);
     }
 }
-

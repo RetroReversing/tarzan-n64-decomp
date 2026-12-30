@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 freeListHead;
 extern u32 heapStart;
 extern u32 heapEnd;

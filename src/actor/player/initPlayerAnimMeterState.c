@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -36,4 +36,3 @@ void initPlayerAnimMeterState(void) {
     M2C_FIELD(playerMeter, s32 *, 0x24) = 4;
     M2C_FIELD(playerMeter, s8 *, 0xD) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 u8 *memcpy(u8 *dst, u8 *src, s32 n);
 typedef struct {
     s32 srcOff;
@@ -69,4 +69,3 @@ void advanceScrollFrame(ScrollState *scroll, ScrollOwner *owner) {
         }
     }
 }
-

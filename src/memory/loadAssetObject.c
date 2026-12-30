@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 loadFileSizedSync(void *dest);
 void initAssetObject(void *asset, s32 header);
 void initPoolEntryBatch(void *batch);
@@ -9,4 +9,3 @@ void loadAssetObject(void *dest, void *asset) {
     initAssetObject(asset, loadFileSizedSync(dest));
     initPoolEntryBatch(asset);
 }
-

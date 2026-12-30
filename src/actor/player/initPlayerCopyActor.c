@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240008.h"
+
 void * initTaggedComponent(s32, void *); /* matched callee */
 s32 setActorTrack(s32, s32); /* matched callee */
 void updateTrackMotion(void *, s32); /* matched callee */
@@ -91,4 +91,3 @@ extern TzPlayer *playerNode;
     ((TzGlobals *)&initEffectEmitter)->f50 = 0;
     ((TzGlobals *)&initEffectEmitter)->f60 = 0;
 }
-

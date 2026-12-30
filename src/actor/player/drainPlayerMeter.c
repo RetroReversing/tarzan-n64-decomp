@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,4 +37,3 @@ extern void *D_801921E0;
     M2C_FIELD(D_801921E0, s32 *, 0xC) = (s32) (M2C_FIELD(D_801921E0, s32 *, 0xC) - meterValue);
     return isEmpty;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80049310 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80246D50 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startVoice in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -10,7 +10,7 @@ void voiceListRemove(void *);
 s32 allocSoundHandle(void *);
 void linkVoiceIntoGroup(void *, s32);
 s32 allocVoiceSlot(s32, s32, s32, u32);
-extern u8 voicePool[];
+extern u8 voicePoolHead[];
 inline static int inline_fn(unsigned char arg0)
 {
   return arg0 & 0xFF;
@@ -49,7 +49,7 @@ inline static int inline_fn2(s32 arg0)
         slot = allocVoiceSlot(inline_fn(prio), inline_fn(lowByte), arg1 & 0xFFFF, ((u32) inline_fn(volume)) >> 7);
         if (slot != (-1))
         {
-          voice = voicePool + (slot * 0x1A0);
+          voice = voicePoolHead + (slot * 0x1A0);
           voiceListRemove(voice);
           *((s32 *) (voice + 0x24)) = ((*((s32 *) (voice + 0x24))) & 0x10) | 2;
           if (audioVoiceIsActive(slot) & 0xFF)
@@ -107,6 +107,3 @@ bankShifted = bank << 0x10;
   }
   return -1;
 }
-
-
-

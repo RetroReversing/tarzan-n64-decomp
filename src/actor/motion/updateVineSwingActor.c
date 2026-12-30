@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102448.h"
+
 s32 arcTan2(s32, s32);
 s32 freeActor(void *);
 s32 isActorOutOfBounds(void *);
@@ -118,4 +118,3 @@ extern u16 prevPlayerMode;
         freeActor(arg0);
     }
 }
-

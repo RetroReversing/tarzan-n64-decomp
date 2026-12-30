@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 u32 Rand_Range(u32);
 void *spawnComponent(s32, s32, s32);
@@ -80,4 +80,3 @@ extern u16 D_801737A4;
         freeActor(actor);
     }
 }
-

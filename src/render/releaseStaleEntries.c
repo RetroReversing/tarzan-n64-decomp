@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 frameCounter;
 void releaseEntryHandle(void *);
 
@@ -22,4 +22,3 @@ void releaseEntryHandle(void *);
         remaining -= 1;
     } while (remaining != -1);
 }
-

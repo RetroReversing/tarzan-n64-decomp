@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct Block {
     struct Block *prev;
     struct Block *next;
@@ -109,4 +109,3 @@ extern Block *ownedHeapFreeStart;
     ownerList->flags |= 1;
     return NULL;
 }
-

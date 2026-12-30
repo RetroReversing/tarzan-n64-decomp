@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void clearInputSlots(void);
-void func_8015CB90_code_8015CB90(void);
+void runEmptyViewHooks(void);
 void initSlotHandles(void *);
 void initSoundEmitterPool(void);
 void loadAssetObjectFromRecord(void *);
@@ -12,7 +12,7 @@ void resetTextStateFont1(void *);
 void selectAnimTableForId(s32);
 void setActiveViewport(void *);
 void setScreenBlack(s32);
-void func_8015CC40_code_8015CC40(void);
+void noopStageViewHook(void);
 void initStageScreenState(void);
 void initStageState(void);
 void noopDialogHook(void);
@@ -27,14 +27,14 @@ extern s8 bonusTickCounter;
 extern s32 currentMenuScreen;
 extern void *pendingMenuScreen;
 extern s32 D_80171EDC;
-extern s32 D_80172140;
-extern s32 dmaReplyQueue;
+extern s32 sceneState;
+extern s32 dmaReplyQueueBlock;
 extern s32 D_80166730;
 extern s32 D_8016675C;
 extern s32 D_801667CC;
 extern s32 D_8016686C;
 extern s32 D_80166948;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 spawnTrailEffectAtComponent;
 extern s32 displayConfigVariant;
 extern s32 stepPathFollower;
@@ -52,8 +52,8 @@ void initStageViewports(void) {
     s32 *viewport;
     s32 entryIdx;
 
-    resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueue + 0x18);
-    func_8015CB90_code_8015CB90();
+    resetRenderBuffers(&D_80166948, (u8 *)&dmaReplyQueueBlock + 0x18);
+    runEmptyViewHooks();
     initSoundEmitterPool();
     if ((bonusTickCounter >= 0) && (((LevelEntry *)&dialogStepTable)[(entryIdx = bonusTickCounter + 1)].f0 == -1) && (dialogInputFlags == 0x8001)) {
         selectAnimTableForId(0x14);
@@ -77,18 +77,18 @@ void initStageViewports(void) {
     queueIdleLoadAndDrain(&D_801667CC);
     resetTextState(&D_801667CC);
     loadAssetObjectFromRecord(&D_80166730);
-    func_8015CC40_code_8015CC40();
+    noopStageViewHook();
     clearInputSlots();
     currentMenuScreen = 0;
     if (stageFirstEntryDone == 0) {
-        D_80172140 = 0;
+        sceneState = 0;
         stageFirstEntryDone = 1;
         loadAssetObjectFromRecord(&D_8016675C);
     } else {
-        D_80172140 = 0xF;
+        sceneState = 0xF;
     }
     if ((dialogInputFlags & 0x8080) == 0x8080) {
-        D_80172140 = 0x18;
+        sceneState = 0x18;
     }
     if (bonusTickCounter >= 0) {
         if (dialogInputFlags == 0x8001) {
@@ -104,7 +104,7 @@ void initStageViewports(void) {
             return;
         }
     }
-    probeMode = 0x15;
+    selectedEntryIndex = 0x15;
     pendingMenuScreen = (u8 *)&stepPathFollower + 0xD4;
     initStageScreenState();
     noopDialogHook();

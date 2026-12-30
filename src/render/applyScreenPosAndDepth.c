@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,4 +21,3 @@ void applyScreenPosAndDepth(void *obj) {
     setScreenPos(M2C_FIELD(obj, s32 *, 0x18), M2C_FIELD(obj, s32 *, 0x1C));
     setScreenDepth(M2C_FIELD(obj, s32 *, 0x20));
 }
-

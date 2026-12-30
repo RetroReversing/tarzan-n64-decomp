@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to voiceRelease in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,7 +21,7 @@ s32 voiceReleaseHandles();
 extern u8 freeChannelHead;
 extern u8 activeVoiceCountA;
 extern u8 activeVoiceCountB;
-extern char voicePool[];
+extern char voicePoolHead[];
 extern char voiceHandles[];
 extern char voiceInUseFlags[];
 extern u8 freeChannelTail;
@@ -42,7 +42,7 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
         }
         var_v0 = voiceIndex * 2;
         voiceOffset = (((var_v0 + voiceIndex) * 4) + voiceIndex) << 5;
-        voice = voiceOffset + voicePool;
+        voice = voiceOffset + voicePoolHead;
         *(s32 *)(voiceHandles + voiceOffset) = voiceIndex;
         voiceReleaseHandles(voice);
         channel = M2C_FIELD(voice, u8 *, 0x63);
@@ -71,4 +71,3 @@ typedef struct { unsigned char field_0; unsigned char field_1; unsigned short fi
         *(voiceInUseFlags + (voiceIndex * 0x1A0)) = 0;
     }
 }
-

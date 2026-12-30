@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 /* adapted from similar verified C in updateTouchingActor in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to updateActorContactAndCull (matched), with its names changed by decompdecomp */
 s32 func_8000AD60(void *);
@@ -26,4 +26,3 @@ extern s32 D_8019222C;
  do { func_8000AD60(actor); } while (0);
   }
 }
-

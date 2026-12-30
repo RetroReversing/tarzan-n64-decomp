@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -25,9 +25,9 @@ extern u16 toggleButtonMask;
 extern void *playerMeter;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
-extern M2C_UNK (*onPlayerModeEnd)(s32);
+extern M2C_UNK (*playerModeCallbacks)(s32);
 
-/* Ends the player's meter mode: clears the button latch, and if the meter has run low it leaves the mode and calls onPlayerModeEnd, otherwise it sets the anim state to 9. Then it resets the meter fields. */ void endPlayerMeterMode(void) {
+/* Ends the player's meter mode: clears the button latch, and if the meter has run low it leaves the mode and calls playerModeCallbacks, otherwise it sets the anim state to 9. Then it resets the meter fields. */ void endPlayerMeterMode(void) {
     u16 oldMode;
 
     if (buttonsPressed & 0x200000) {
@@ -40,7 +40,7 @@ extern M2C_UNK (*onPlayerModeEnd)(s32);
         oldMode = playerMode;
         playerMode = 0;
         prevPlayerMode = oldMode;
-        onPlayerModeEnd(buttonsPressed);
+        playerModeCallbacks(buttonsPressed);
     } else {
         setPlayerAnimState(9);
     }
@@ -51,4 +51,3 @@ extern M2C_UNK (*onPlayerModeEnd)(s32);
     M2C_FIELD(playerMeter, s32 *, 0x2C) = 0;
     M2C_FIELD(playerMeter, s8 *, 0xD) = 0;
 }
-

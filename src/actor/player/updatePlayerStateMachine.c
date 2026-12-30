@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80169EA8_code_8015C000(s32);
 s32 advanceAnimScript(void);
 s32 func_80171928_code_8015C000(void);
@@ -48,4 +48,3 @@ extern u16 prevPlayerMode;
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80045A04 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80243444 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to linkVoiceIntoGroup in TWINE (local match library) (matched), with its names changed by decompdecomp */

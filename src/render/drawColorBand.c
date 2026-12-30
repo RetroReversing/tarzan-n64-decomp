@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern char frameBufferBase[];
 extern s32 colorBandEnabled;
 extern s16 colorBandTop;
@@ -58,4 +58,3 @@ void drawColorBand(void) {
         gSPSetOtherMode(gfxWritePtr++, 0xe3, 20, 2, 0);
     }
 }
-

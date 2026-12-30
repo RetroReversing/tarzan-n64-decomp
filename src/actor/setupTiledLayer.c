@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -116,4 +116,3 @@ extern s32 quadBlockHeap;
         }
     }
 }
-

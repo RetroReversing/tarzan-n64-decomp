@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 /* identical to func_800C43FC in NBA Courtside 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A89D0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8040CF40 in South Park (local match library) (matched), with its names changed by decompdecomp */
@@ -17,4 +17,3 @@
 /* Table callback that always reports 0 (false). */ s32 returnFalseCallback(void) {
     return 0;
 }
-

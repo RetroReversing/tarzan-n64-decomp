@@ -1,8 +1,8 @@
 #include "common.h"
 
 s32 drawHighScoreTable(void); /* matched callee */
-s32 func_80026D50(s32); /* matched callee */
-void func_801627B4_code_801627B4(s32); /* matched callee */
+s32 pakMenuUpdate(s32); /* matched callee */
+void beginResultFade(s32); /* matched callee */
 void setupEntryViewport(void *, s32, s32, void *, s32); /* matched callee */
 extern s32 highScoreState;
 extern void *activeViewDesc;
@@ -30,15 +30,15 @@ extern u8 spawnTrailEffectAtComponent[];
     if (tableFlags & 2) {
         setupEntryViewport(TABLE, (s32)zeroPair, 0x18, VP, 0);
     }
-    resultCode = func_80026D50(2);
+    resultCode = pakMenuUpdate(2);
     switch (resultCode) {
     case 0x64:
         highScoreState = 1;
-        func_801627B4_code_801627B4(0);
+        beginResultFade(0);
         break;
     case 0x66:
         highScoreState = 3;
-        func_801627B4_code_801627B4(0);
+        beginResultFade(0);
         break;
     case 0x5A:
         setupEntryViewport(TABLE, (s32)zeroPair, 0, VP, 0);

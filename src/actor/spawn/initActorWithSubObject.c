@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DCCE4.h"
+
 /* identical to activateSpawnedEnemyActor (matched), with its names changed by decompdecomp */
 extern char activeActorList[];
 extern char D_80247028[];

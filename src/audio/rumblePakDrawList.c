@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void resetRumbleCursor(void);
 void setRumblePakScrollArrows(s32, s32);
 void appendDrawListText(void *, u8, u32);
@@ -60,4 +60,3 @@ extern s32 pakFileIndex;
     } while (entryIndex < 0x10);
     setRumbleFreeBlocks(freeBlocks, nameOffset, sizeOffset);
 }
-

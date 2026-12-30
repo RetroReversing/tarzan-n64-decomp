@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 allocFlaggedBlock(s32 *); /* matched callee */
 void appendActorChild(void *, void *); /* matched callee */
 s32 freeActor(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
-extern s32 D_800FE570;
+extern s32 cameraStateBlock;
 extern s32 assetBlockBase;
 extern s32 setActorMoveSpeed;
 
@@ -54,7 +54,7 @@ typedef struct {
         temp_a3 = ((Rec_func_8015C87C_code_8015C87C_arg0 *) arg0)->m38;
         ((Rec_func_8015C87C_code_8015C87C_arg0 *) arg0)->m28 |= 4;
         if (temp_a3 != NULL) {
-            ((Rec_func_8015C87C_code_8015C87C_temp_a3 *) temp_a3)->m100 = &D_800FE570;
+            ((Rec_func_8015C87C_code_8015C87C_temp_a3 *) temp_a3)->m100 = &cameraStateBlock;
             ((Rec_func_8015C87C_code_8015C87C_temp_a3 *) temp_a3)->mB4 = 1;
             ((Rec_func_8015C87C_code_8015C87C_temp_a3 *) temp_a3)->mA8 = 0xC00;
             ((Rec_func_8015C87C_code_8015C87C_temp_a3 *) temp_a3)->mAC = 0xC00;
@@ -79,4 +79,3 @@ typedef struct {
         }
     }
 }
-

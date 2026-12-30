@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern s32 assetBlockBase;
-extern u8 debrisDescAlt[];
+extern u8 debrisComponentDescAlt[];
 extern u8 debrisDescAlt2[];
 extern u32 Rand_Range(u32);
 extern void *allocFlaggedBlock(void *);
@@ -45,7 +45,7 @@ void spawnDebrisBurstAlt(void *actor) {
             case 1:
             case 3:
                 *(s32 *)((u8 *)trackOwner + 0x10) = assetBlockBase + 0x870;
-                component = initTaggedComponent(actor, debrisDescAlt);
+                component = initTaggedComponent(actor, debrisComponentDescAlt);
                 break;
             }
             if (component != NULL) {
@@ -58,5 +58,3 @@ void spawnDebrisBurstAlt(void *actor) {
         freeActor(actor);
     }
 }
-
-

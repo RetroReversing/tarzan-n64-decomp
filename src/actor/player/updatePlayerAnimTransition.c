@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     u8 pad0[0x74];
     u8 unk74;
@@ -28,4 +28,3 @@ void updatePlayerAnimTransition(void) {
         func_8024AD90(0x23);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
     s16 pad;
@@ -19,7 +19,7 @@ void angleToRotMatrixOrder0(void *, void *);
 void matrixMultiply(s16 *, s16 *, s16 *);
 void scaleMatrixRows(s16 *, void *);
 void applyScreenPosAndDepth(void *);
-extern s16 D_8005B4E4;
+extern s16 objScaleMatrix_m00;
 extern s16 objScaleMatrix_m01;
 extern s16 objScaleMatrix_m02;
 extern s16 objScaleMatrix_m10;
@@ -99,7 +99,7 @@ extern s16 *lastViewMatrix;
         }
         M2C_FIELD(obj, s32 *, 0x80) = offsetY;
     }
-    D_8005B4E4 = M2C_FIELD(obj, s32 *, 0x58);
+    objScaleMatrix_m00 = M2C_FIELD(obj, s32 *, 0x58);
     objScaleMatrix_m01 = 0;
     objScaleMatrix_m02 = 0;
     objScaleMatrix_m10 = 0;
@@ -111,4 +111,3 @@ extern s16 *lastViewMatrix;
 
     applyScreenPosAndDepth(obj);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in retargetMatchingVoices in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in retargetMatchingVoices in TWINE (matched), with its names changed by decompdecomp */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
@@ -8,7 +8,7 @@ void storeBankParam(u8, u8, u8);
 void voiceListRemove(void *, s32);
 s32 allocSoundHandle(void *);
 void registerVoiceGridSlot(void *);
-extern u8 voicePool[];
+extern u8 voicePoolHead[];
 extern u8 voiceNextHandle[];
 extern u8 ringVoiceCount;
 /* Retargets every active voice whose two ids match (matchIdA, matchIdB): resets its envelope state, links the voices into a chain and starts them; returns the first voice handle or -1. */ /* Retargets every active voice whose two ids match (matchIdA, matchIdB): resets its envelope state, links the voices into a chain and starts them; returns the first voice handle or -1. */ s32 retargetMatchingVoices(s32 newValue, u8 matchIdA, u8 matchIdB) {
@@ -29,13 +29,13 @@ u32 voiceIndex;
 u8 oldBase;
 void *voiceBase;
 firstVoiceHandle = -1;
-voiceCursor = voicePool;
+voiceCursor = voicePoolHead;
 voiceIndex = 0;
 wantIdA = matchIdA;
 wantIdB = matchIdB;
 if (voiceIndex < ringVoiceCount) {
 newValue16 = newValue & 0xFF;
-voiceFields = voicePool + 0x24;
+voiceFields = voicePoolHead + 0x24;
 voiceOffset = 0;
 do {
             if ((M2C_FIELD(voiceFields, s32 *, 0x3C) != -1) && (M2C_FIELD(voiceFields, u8 *, 0x26) == wantIdA) && (M2C_FIELD(voiceFields, u8 *, 0x27) == wantIdB)) {
@@ -44,7 +44,7 @@ do {
                     fracBits = M2C_FIELD(voiceFields, s8 *, 0x9C) << 0x10;
                     M2C_FIELD(voiceFields, s8 *, 0x9D) = (s8) M2C_FIELD(voiceFields, u16 *, 0x2C);
                     oldBase = M2C_FIELD(voiceFields, u8 *, 0x2B);
-                    voiceBase = voiceOffset + voicePool;
+                    voiceBase = voiceOffset + voicePoolHead;
                     oldPos = M2C_FIELD(voiceFields, u16 *, 0x2C);
                     matchedVoice = voiceCursor;
                     M2C_FIELD(voiceFields, s16 *, 0x2A) = newValue16;
@@ -78,4 +78,3 @@ storeBankParam(M2C_FIELD(matchedVoice, u8 *, 0x4A), M2C_FIELD(matchedVoice, u8 *
 }
 return firstVoiceHandle;
 }
-

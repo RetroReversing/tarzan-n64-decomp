@@ -34,7 +34,7 @@ typedef struct {
     char pad0[0x5];
     u8 m5;
 } Rec_flags;
-extern Rec_flags hudRowState;
+extern Rec_flags hudRowFlags;
 
 /* Per-frame hazard actor: spins its data block and, when it touches the player and the hit check passes, plays a hurt sound for the player's hurt type, sets the hurt flag, spawns a burst and frees itself. Frees it when it leaves the play bounds. */ void updateHazardActor(void *arg0) {
     void *hazardData;
@@ -63,7 +63,7 @@ extern Rec_flags hudRowState;
                 playSfxAt(0x199, 0, NULL);
                 break;
             }
-            hudRowState.m5 = (u8)(hudRowState.m5 | ((Rec_arg0 *)arg0)->m4C);
+            hudRowFlags.m5 = (u8)(hudRowFlags.m5 | ((Rec_arg0 *)arg0)->m4C);
             hudScrollSteps = 0x5A;
             spawnActor(((Rec_temp *)hazardData)->m14, ((Rec_temp *)hazardData)->m18, ((Rec_temp *)hazardData)->m1C, 0x15, 0x11);
             freeActorWithLinkedFlag(arg0);

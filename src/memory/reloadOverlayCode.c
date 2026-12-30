@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct CacheEnt {
     s32 a;
     s32 b;
@@ -13,12 +13,12 @@ void osInvalICache(void *addr, s32 size);
 void memsetBytes(void *addr, s32 b, s32 c);
 void dmaCopyFromRom(void *addr, s32 b, s32 c);
 
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern CacheEnt overlayLoadTable[];
 
-/* Reloads the code overlays for the current probeMode: writes back and invalidates the caches, then clears and copies both overlay regions using overlayLoadTable. */ /* Reloads the code overlays for the current probeMode: writes back and invalidates the caches, zeroes and copies both overlay regions from overlayLoadTable. */ void reloadOverlayCode(void) {
+/* Reloads the code overlays for the current selectedEntryIndex: writes back and invalidates the caches, then clears and copies both overlay regions using overlayLoadTable. */ /* Reloads the code overlays for the current selectedEntryIndex: writes back and invalidates the caches, zeroes and copies both overlay regions from overlayLoadTable. */ void reloadOverlayCode(void) {
     s32 codeSize;
-    s8 *modeIdx = &probeMode;
+    s8 *modeIdx = &selectedEntryIndex;
 
     if (overlayLoadTable[*modeIdx].c != 0) {
         codeSize = overlayLoadTable[*modeIdx].d - overlayLoadTable[*modeIdx].c;
@@ -35,4 +35,3 @@ extern CacheEnt overlayLoadTable[];
     osInvalICache((void *)0x80240000, codeSize);
     dmaCopyFromRom((void *)0x80240000, overlayLoadTable[*modeIdx].a, codeSize);
 }
-

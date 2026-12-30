@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern f32 viewportParams[];
-extern f32 D_800DC0CC[];
+extern f32 viewportHeightScaled[];
 extern f32 projCenterX;
 extern f32 projectScreenOriginY;
-extern f32 D_800DC0D8[];
+extern f32 projMatrixM00[];
 extern f32 projMatrixM10[];
 extern f32 projDepthRowX[];
 extern f32 projMatrixM01[];
@@ -21,7 +21,7 @@ extern f32 projTranslateZ;
 s32 projectToScreen(s16 *pos) {
     f32 x = pos[0], y = pos[1], z = pos[2];
     f32 num1, num2, a, b, den;
-    num1 = (D_800DC0D8[0] * x) + (projMatrixM01[0] * y) + (projMatrixM02[0] * z) + projTranslateX;
+    num1 = (projMatrixM00[0] * x) + (projMatrixM01[0] * y) + (projMatrixM02[0] * z) + projTranslateX;
     num2 = (projMatrixM10[0] * x) + (projMatrixM11[0] * y) + (projMatrixM12[0] * z) + projTranslateY;
     den = (projDepthRowX[0] * x) + (projDepthRowY[0] * y) + (projDepthRowZ[0] * z) + projTranslateZ;
     if (den == 0.0f) {
@@ -30,7 +30,6 @@ s32 projectToScreen(s16 *pos) {
     a = num1 / den;
     b = num2 / den;
     a = projCenterX + a * viewportParams[0];
-    b = projectScreenOriginY - b * D_800DC0CC[0];
+    b = projectScreenOriginY - b * viewportHeightScaled[0];
     return ((s32)a << 16) | ((s32)b & 0xFFFF);
 }
-

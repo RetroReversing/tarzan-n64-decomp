@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DA7F4.h"
+
 /* its saved C fitted to the target by autopilot */
 typedef struct { s32 x; s32 y; s32 z; } V3;
 typedef struct { char p[0x10]; s32 m10; V3 pos; char p2[0x86]; s16 mA6; } G_;
@@ -51,4 +51,3 @@ void func_8000EBA4(void *, s32);
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK copyEdlPayload(void *);                      /* extern */
-M2C_UNK func_8001EA18(void *);                      /* extern */
+M2C_UNK inflateDeflateStream(void *);                      /* extern */
 M2C_UNK parseEdlHeader();                            /* extern */
 
 /* Parses the EDL header, then, if the block's status at 0x1C is clear, unpacks it by type: type 0 is a stored copy and type 1 is a compressed block that is decoded. */ void processEdlBlock(void *block) {
@@ -29,9 +29,8 @@ M2C_UNK parseEdlHeader();                            /* extern */
             copyEdlPayload(block);
             return;
         case 1:
-            func_8001EA18(block);
+            inflateDeflateStream(block);
             break;
         }
     }
 }
-

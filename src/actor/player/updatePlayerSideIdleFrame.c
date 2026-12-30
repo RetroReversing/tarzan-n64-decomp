@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 extern s32 buttonsHeld;
 extern s32 buttonsPressed;
@@ -92,4 +92,3 @@ void updatePlayerSideIdleFrame(void) {
         D_80192310 = 0;
     }
 }
-

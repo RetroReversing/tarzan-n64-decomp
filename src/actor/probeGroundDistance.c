@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -65,7 +65,7 @@ typedef struct {
 
 extern Short4 groundSurfaceInfo;
 extern s32 groundHitFlag;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 s32 pointTriDistance(Vec3i *pos, Vert *v);
 s32 intSqrt(s32 x);
@@ -139,7 +139,7 @@ s32 probeGroundDistance(Arg0 *objList, Vec3i *probePos, s32 radius) {
                                             if (dist > 0 && dist < bestDist) {
                                                 bestDist = dist;
                                                 groundSurfaceInfo = info[2];
-                                                if (probeMode != 0xC) {
+                                                if (selectedEntryIndex != 0xC) {
                                                     if (bestDist <= radius && (vert[2].flags & 0x200)) {
                                                         groundHitFlag = 1;
                                                     }
@@ -167,4 +167,3 @@ s32 probeGroundDistance(Arg0 *objList, Vec3i *probePos, s32 radius) {
     }
     return bestDist - radius;
 }
-

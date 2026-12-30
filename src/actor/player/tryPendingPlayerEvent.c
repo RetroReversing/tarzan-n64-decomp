@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 s32 playSfxAt(s32, s32, s32);
 void setPlayerMode(s32);
 extern s32 playerNode;
@@ -16,4 +16,3 @@ s32 tryPendingPlayerEvent(void) {
     }
     return 0;
 }
-

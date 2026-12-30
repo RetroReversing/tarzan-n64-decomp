@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_103EF8.h"
+
 /* adapted from similar verified C in spawnOwnerBurstRing in TARZAN (matched), with its names changed by decompdecomp */
 u32 Rand_Range(u32);
 void *spawnComponent(void *, s32, s32);
@@ -87,4 +87,3 @@ typedef struct { char pad0[0x10]; s32 m10; s32 pad14; s32 m18; char pad1C[0x24];
         }
     }
 }
-

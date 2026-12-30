@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,4 +27,3 @@ void initAssetObject(void *asset, void *header) {
     M2C_FIELD(asset, s32 *, 4) = (s32) M2C_FIELD(M2C_FIELD(asset, void **, 0x10), u16 *, 0xA);
     initAssetTables(asset);
 }
-

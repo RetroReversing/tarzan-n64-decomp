@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_19af3a39e277a31509dc.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_1207F8.h"
+
 u32 Rand_Range(u32);
 void *spawnComponent(void *, s32, s32);
 void *initTaggedComponent(void *, void *);

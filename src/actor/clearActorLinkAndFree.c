@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_102E58.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,10 +19,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 freeActor(void *); /* matched callee */
-void clearActorLinkAndFree(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x4C) = 0;
-    if (M2C_FIELD(arg0, u16 *, 0x44) != 0) {
-        freeActor(arg0);
+/* Clears the link at actor+0x4C and frees the actor when its flag at +0x44 is set. */ void clearActorLinkAndFree(void *actor) {
+    M2C_FIELD(actor, s32 *, 0x4C) = 0;
+    if (M2C_FIELD(actor, u16 *, 0x44) != 0) {
+        freeActor(actor);
     }
 }
-

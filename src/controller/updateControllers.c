@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 contMsgQueue[];
 typedef struct {
     u16 button;
@@ -58,7 +58,7 @@ extern s32 pakParam2;
 extern s32 pakParam3;
 extern s32 pakParam4;
 extern s32 pakParam5;
-extern s32 D_80088BF8;
+extern s32 pakMsgTablePtr;
 extern s32 pakResult;
 extern u8 pakCommand;
 extern u8 rumblePakReady[4];
@@ -128,7 +128,7 @@ void updateControllers(void) {
                 }
             }
         }
-        D_80088BF8 = pakMsgPtrTable;
+        pakMsgTablePtr = pakMsgPtrTable;
         switch (pakCommand) {
         case 1:
             osEepromLongRead(contMsgQueue, eepromAddr, pakParam0, pakParam1);
@@ -176,4 +176,3 @@ void updateControllers(void) {
         osContStartReadData(contMsgQueue);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osMotorInit in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80053964 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osMotorInit in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */

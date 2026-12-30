@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { s32 data; u16 id; u16 ref; } CountedEntry;
 extern s32 countedEntryCount;
 extern CountedEntry countedEntryTable[];

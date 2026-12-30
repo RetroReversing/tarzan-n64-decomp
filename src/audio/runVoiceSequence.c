@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80047E84 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_802458C4 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to audioVoiceTick in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -976,12 +976,3 @@ static inline s32 voiceOwnsSlot(void *voice, s32 id)
     *((s32 *) (((char *) arg0) + 0x9C)) = 0U;
   }
 }
-
-
-
-
-
-
-
-
-

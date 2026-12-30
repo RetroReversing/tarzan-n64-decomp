@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to tickEnemyPatrol (matched), with its names changed by decompdecomp */
 s32 Rand_Range();
 void *findComponentByTag();
@@ -94,4 +94,3 @@ typedef struct MyActor {
         freeActor(actor);
     }
 }
-

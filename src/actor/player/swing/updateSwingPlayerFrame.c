@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     void (*init)(void);
     void (*update)(void);
@@ -26,4 +26,3 @@ s32 advanceAnimScript(void);
         *(s16 *)(playerAnimScript + 0x16) = -1;
     }
 }
-

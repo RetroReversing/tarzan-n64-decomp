@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 s32 freeActor(void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
-extern M2C_UNK D_800FE570;
+extern M2C_UNK cameraStateBlock;
 extern s32 assetBlockBase;
 extern char D_80166700[];
 
@@ -56,7 +56,7 @@ void setupChildActor(void *arg0) {
 
     child = (((OwnerActor *) arg0)->childActor);
     if (child != NULL) {
-        (((ChildActor *) child)->stateTable100) = &D_800FE570;
+        (((ChildActor *) child)->stateTable100) = &cameraStateBlock;
         (((ChildActor *) child)->speedA2) = -0x200;
         (((ChildActor *) child)->fieldB4) = 1;
         (((ChildActor *) child)->fieldA8) = 0xC00;
@@ -75,4 +75,3 @@ void setupChildActor(void *arg0) {
         freeActor(arg0);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_12282C.h"
+
 typedef struct { u16 typeId; s16 ownerFlags; s16 recordA, recordB, recordC, recordD; } ActorInitEntry;
 typedef struct { char pad0[0xC]; s16 typeId; char pad1[2]; s32 assetRef; char pad2[4]; s32 unk18, unk1C; char pad3[0x14]; s32 unk34, unk38; } ActorTemplateRecord;
 typedef struct { char pad0[0xC]; s16 typeId; char pad1[2]; s32 assetRef; char pad2[0x8E]; s16 facing; char pad3[2]; s16 pathStep; char pad4[0x60]; s32 active; char pad5[0x26]; u16 heading; } ActorComponent;
@@ -57,4 +57,3 @@ void initTableActor(ActorOwner *owner) {
         func_8000AD60(owner);
     }
 }
-

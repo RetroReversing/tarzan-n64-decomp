@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 heapFreeBlock(void *, void *);
 s32 releaseQuadBlockSlot(void *, void *);
 extern s32 quadBlockHeap;
@@ -36,4 +36,3 @@ extern s32 quadBlockHeap;
         } while (node != 0);
     }
 }
-

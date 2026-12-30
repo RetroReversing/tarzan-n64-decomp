@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void *spawnComponent(s8 *, s32, s32);
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 assetBlockBase;
 
-/* Spawns a probe component on the actor and sets its timing. The probe's asset offset and sprite id depend on probeMode. */
+/* Spawns a probe component on the actor and sets its timing. The probe's asset offset and sprite id depend on selectedEntryIndex. */
 void initProbeComponent(s8 *actor) {
     s8 *component;
     s8 *owner;
@@ -16,7 +16,7 @@ void initProbeComponent(s8 *actor) {
         *(s16 *)(component + 0x10) = 0x4000;
         *(s16 *)(component + 0xC) = 0;
         *(s16 *)(component + 0x12) = 0x78;
-        mode = &probeMode;
+        mode = &selectedEntryIndex;
         if (*mode == 0xF) {
             *(s32 *)(*(s8 **)(actor + 0x38) + 0x10) = assetBlockBase + 0x2298;
         }
@@ -36,4 +36,3 @@ void initProbeComponent(s8 *actor) {
         *(s32 *)(*(s8 **)(actor + 0x38) + 0x30) = 0xFFF;
     }
 }
-

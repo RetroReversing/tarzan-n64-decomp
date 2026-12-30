@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E65F0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -131,4 +131,3 @@ block_6:
     ownerNode = (((Rec_setupActorAnimation_arg0 *) arg0)->m38);
     (((Rec_setupActorAnimation_temp_v1_2 *) ownerNode)->m6C) -= 0x40;
 }
-

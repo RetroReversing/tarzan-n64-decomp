@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_122398.h"
+
 /* identical to resetSparkEffect (matched), with its names changed by decompdecomp */
 /* identical to func_801138E4_packed_overlay_EE2870 in Monaco Grand Prix (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80008748 in NHL 99 (local match library) (matched), with its names changed by decompdecomp */
@@ -25,8 +25,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK resetSidestepState();                            /* extern */
 extern s32 nearTargetTriggered;
 
-/* Resets the spray id counter to 0, then restarts the spark effect state. */ void clearNearTargetTrigger(void) {
+/* Clears the near-target trigger flag, then resets the sidestep state. */ /* Resets the spray id counter to 0, then restarts the spark effect state. */ void clearNearTargetTrigger(void) {
     nearTargetTriggered = 0;
     resetSidestepState();
 }
-

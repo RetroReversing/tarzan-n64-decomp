@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 isPointUnderBox(void *, void *);
 s32 isLinkInRange(void *, void *, s32, s32, s32 *);
 extern s32 D_8005B100;
@@ -33,4 +33,3 @@ block_7:
 block_8:
     return 0x80000000;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* its saved C fitted to the target by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -21,12 +21,12 @@ extern f32 m2c_fbits;
 
 void loadFollowCameraAssets(void); /* matched callee */
 void setupFollowCamera(void); /* matched callee */
-void func_80163754_code_80163754(void); /* matched callee */
+void loadMenuAssetRecords(void); /* matched callee */
 void initCameraState(u8 *, s32); /* matched callee */
 void resetTextRenderState(void); /* matched callee */
 void startScreenFade(u16, s16); /* matched callee */
 M2C_UNK loadSlotScreenAssets();              /* extern */
-M2C_UNK func_801644C8_code_801644C8();              /* extern */
+M2C_UNK enableCheatMaster();              /* extern */
 extern s32 gCheatFlags;
 extern s32 D_80168360;
 extern M2C_UNK D_8016857C;
@@ -45,10 +45,10 @@ extern M2C_UNK D_80168824;
 
     initCameraState(&camTargetPosX, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x20);
     if (gCheatFlags < 0) {
-        func_801644C8_code_801644C8();
+        enableCheatMaster();
     }
     loadFollowCameraAssets();
-    func_80163754_code_80163754();
+    loadMenuAssetRecords();
     loadSlotScreenAssets();
 
     D_80168360 = M2C_FIELD(((unsigned char *)(&D_8016857C) + (currentAnimIndex * 4)), s32 *, 0);
@@ -61,4 +61,3 @@ D_80171ED8 = 0;
     resetTextRenderState();
     startScreenFade(1U, 0x100);
 }
-

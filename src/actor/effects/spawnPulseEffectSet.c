@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 x; s32 y; s32 z; } Vec3i_3888;
 typedef struct { s8 pad0[0xC]; s16 unkC; } Sub3888;
 typedef struct { s8 pad0[0x38]; Sub3888 *unk38; } Actor3888;

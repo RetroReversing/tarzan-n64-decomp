@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 /* identical to func_8005D640 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068DE0 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to select_set_text_default in V-RALLY-PAL (matched), with its names changed by decompdecomp */
@@ -11,4 +11,3 @@ void stepActorTrack(s32);
     setTrackStep();
     stepActorTrack(actor);
 }
-

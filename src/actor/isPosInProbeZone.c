@@ -1,6 +1,6 @@
 #include "common_code_8015C000.h"
 
-/* Bounding box of one probeMode zone: world X/Z limits, compared with positions relative to playerNode. */
+/* Bounding box of one selectedEntryIndex zone: world X/Z limits, compared with positions relative to playerNode. */
 typedef struct ProbeZone {
     s32 minX;
     s32 maxX;
@@ -8,7 +8,7 @@ typedef struct ProbeZone {
     s32 maxZ;
 } ProbeZone;
 
-extern u8 probeMode;
+extern u8 selectedEntryIndex;
 extern void *playerNode;
 extern ProbeZone probeZoneMode4;
 extern ProbeZone probeZoneMode12;
@@ -16,7 +16,7 @@ extern ProbeZone probeZoneMode14;
 extern ProbeZone probeZoneMode15;
 extern ProbeZone probeZoneMode17;
 
-/* Returns 1 if pos lies inside the box for the current probeMode, measured from the player. */
+/* Returns 1 if pos lies inside the box for the current selectedEntryIndex, measured from the player. */
 s32 isPosInProbeZone(int unused, void *pos) {
     s32 rel[3];
     s32 *player;
@@ -25,7 +25,7 @@ s32 isPosInProbeZone(int unused, void *pos) {
     player = (s32 *) playerNode;
     rel[0] = ((s32 *) pos)[0] - player[5];
     rel[1] = ((s32 *) pos)[1] - player[6];
-    mode = probeMode - 4;
+    mode = selectedEntryIndex - 4;
     rel[2] = ((s32 *) pos)[2] - player[7];
     switch (mode) {
     case 8:

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 typedef struct {
     char pad0[0xC];
     s16 mC;
@@ -57,4 +57,3 @@ extern u8 D_8024D6E8[];
         owner->m38->mA6 = 0;
     }
 }
-

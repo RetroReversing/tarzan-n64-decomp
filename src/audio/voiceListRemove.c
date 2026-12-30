@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8004565C in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8024309C in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to voiceListRemove in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -63,4 +63,3 @@ extern s32 voiceRecHandleNode;
         }
     }
 }
-

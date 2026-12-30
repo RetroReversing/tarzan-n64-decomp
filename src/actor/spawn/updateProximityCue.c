@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -50,7 +50,7 @@ extern void *cameraActor;
 void *findComponentByTag(void *owner, s32 flagsAndTag);
 void angleToRotMatrixOrder0(s16 *angles, s16 *matrix);
 void mtxMulVec3(void *mtx, void *src, void *dst);
-void func_802427E8_code_80240000_142EF0(void *a, void *b, void *c);
+void noopProximityCueHook(void *a, void *b, void *c);
 
 typedef struct {
     s16 mtx[9];
@@ -97,7 +97,6 @@ void updateProximityCue(ProximityActor *zone) {
                 cueComp->unk10 = 0xFF - ((absX << 8) / (width >> 1));
             }
         }
-        func_802427E8_code_80240000_142EF0(&zone->sub->pos, &zoneComp->angleX, &zoneComp->unk14);
+        noopProximityCueHook(&zone->sub->pos, &zoneComp->angleX, &zoneComp->unk14);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 queueFileLoad(s32, s32, s32, s32, s32 *, s32);
 extern s32 attachFileLoadRequest(s32, s32);
 extern void drainFileLoadQueue(void);
@@ -12,4 +12,3 @@ extern s32 fileLoadRequestSlot;
     attachFileLoadRequest(fileLoadRequestSlot, slot);
     return 0;
 }
-

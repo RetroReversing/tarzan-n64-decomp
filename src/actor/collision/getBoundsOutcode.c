@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u16 f0;
     u16 f2;
@@ -49,4 +49,3 @@ s32 getBoundsOutcode(Bounds *box, Pt *point) {
     }
     return outcode;
 }
-

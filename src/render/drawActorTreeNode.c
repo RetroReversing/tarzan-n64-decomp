@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u8 pad0[0x8];
     u16 type;
@@ -27,7 +27,7 @@ typedef struct {
 } Arg0;
 
 s32 func_80015314(S0 *, u16);
-s32 func_80015CC0(S0 *, s32, s32, u16);
+s32 buildActorModelDisplayList(S0 *, s32, s32, u16);
 s32 isBoundingBoxVisible(void *);
 S0 *getOffsetRefValue(void *);
 
@@ -69,6 +69,5 @@ void drawActorTreeNode(Arg0 *node) {
         func_80015314(entry, flags);
         return;
     }
-    func_80015CC0(entry, 0, 0x70000000, drawFlags);
+    buildActorModelDisplayList(entry, 0, 0x70000000, drawFlags);
 }
-

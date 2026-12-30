@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 startSoundVoice(u32, s32, s32, u8, u8, u8, u8, u16, u16, u8, u8);
 void copyMixControllers(s32, s32);
-extern u8 voicePool[];
+extern u8 voicePoolHead[];
 extern s32 voiceNextHandle[];
 extern s32 D_800DD2AC[];
 
@@ -68,14 +68,13 @@ s32 audioCmdNoteOn(void *channel, void *noteCmd)
             u8 linked = FIELD(channel, u8, 0x4C);
             FIELD(channel, s32, 0x10) = voiceIndex;
             if (linked) {
-                copyMixControllers((s32)(voicePool + voiceOffset), (s32)channel);
+                copyMixControllers((s32)(voicePoolHead + voiceOffset), (s32)channel);
             }
         }
         if (0) {
-            copyMixControllers((s32)(voicePool + voiceOffset), (s32)channel);
+            copyMixControllers((s32)(voicePoolHead + voiceOffset), (s32)channel);
         }
     }
 
     return 0;
 }
-

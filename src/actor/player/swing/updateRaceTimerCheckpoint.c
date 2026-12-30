@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad0[0x14]; s32 x; s32 y; s32 z; u8 pad20[0x82]; u16 a2; } Comp;
 typedef struct { u8 pad0[0x38]; Comp *comp; } Actor;
 extern u32 bcdRaceTimer;
@@ -59,4 +59,3 @@ void func_80167D1C_code_8015C000(void *);
         }
     }
 }
-

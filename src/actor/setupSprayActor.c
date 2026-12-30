@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 Rand_Range(s32);
 void freeActor(void *);
 void freeActorWithLinkedFlag(void *);
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 assetBlockBase;
 extern u16 D_80173770[];
 extern u16 collectedFlags;
@@ -38,7 +38,7 @@ void setupSprayActor(void *arg0) {
             }
         } else {
             variant = 0;
-            if (probeMode != 9) {
+            if (selectedEntryIndex != 9) {
                 variant = Rand_Range(2);
             }
         }

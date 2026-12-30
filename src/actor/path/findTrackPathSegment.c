@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 unk0[0x1C]; } TrackPoint;
 typedef struct { u8 pad0[0x2]; u16 count; u8 pad4[0x2C]; TrackPoint points[1]; } TrackPath;
 extern s32 isPointBeyondSegment(TrackPoint *seg, s32 arg1, s32 arg2);

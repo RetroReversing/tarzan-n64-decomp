@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80079A40 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800433E0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800BBEF0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
@@ -22,4 +22,3 @@ s32 memsetBytes();
 /* Fills size bytes at dst with value, by passing them to memsetBytes. */ void fillBytes(s32 dst, s32 size, s32 value) {
     memsetBytes(dst, value, size);
 }
-

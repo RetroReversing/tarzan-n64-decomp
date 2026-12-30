@@ -1,9 +1,9 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void drawActorTree(void *);
 void updateObjectTransform(void *);
 void noopSceneEndHook(void);
-extern s32 D_800FE570;
+extern s32 cameraStateBlock;
 extern void *actorListHead;
 extern s32 camTargetPosX;
 
@@ -15,7 +15,7 @@ void drawActorList(void) {
 
     actor = actorListHead;
     updateObjectTransform(&camTargetPosX);
-    updateObjectTransform(&D_800FE570);
+    updateObjectTransform(&cameraStateBlock);
     if (actor != NULL) {
         do {
             part = *(s8 **)(actor + 0x38);

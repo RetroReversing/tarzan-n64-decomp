@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -18,9 +18,8 @@ M2C_UNK func_8000AAA4(s32);                         /* extern */
 s32 isPosInProbeZoneStrict(M2C_UNK *, s32);                  /* extern */
 extern M2C_UNK camTargetPosX;
 
-/* Calls func_8000AAA4 for probeMode when the camera target position lies inside that probe zone. */ void spawnActorIfInProbeZone(s32 probeMode) {
-    if (isPosInProbeZoneStrict(&camTargetPosX, probeMode) != 0) {
-        func_8000AAA4(probeMode);
+/* Calls func_8000AAA4 for selectedEntryIndex when the camera target position lies inside that probe zone. */ void spawnActorIfInProbeZone(s32 selectedEntryIndex) {
+    if (isPosInProbeZoneStrict(&camTargetPosX, selectedEntryIndex) != 0) {
+        func_8000AAA4(selectedEntryIndex);
     }
 }
-

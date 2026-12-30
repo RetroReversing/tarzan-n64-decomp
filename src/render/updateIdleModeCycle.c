@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_local_source_296352746144.h"
+
 extern s32 dialogVoiceSuppressed;
 extern s32 hudRowFlags;
 extern s8 bonusTickCounter;
 extern s32 animSceneEntry;
 extern s32 menuIdleFrames;
-extern s32 D_80172140;
+extern s32 sceneState;
 void fadeOutDialogScene(s32 *);
 void updateMenuChildObject(void *);
 void startScreenFade(u16 fadeFlags, s16 fadeRate);
@@ -35,7 +35,7 @@ void updateIdleModeCycle(void *arg0) {
         dialogVoiceSuppressed = *(s32 *)(gIdleModeTable + buttonsPressed.modeIndex * 0xC);
         fadeOutDialogScene(&animSceneEntry);
         startScreenFade(2U, 0x100);
-        D_80172140 = 0x12;
+        sceneState = 0x12;
     }
     updateMenuChildObject(arg0);
 }

@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
-extern s32 D_800DB628;
+#include "common_main.h"
+
+extern s32 fileLoadQueue;
 extern s32 fileLoadBuffer;
 extern s32 fileLoadQueueCount;
 
@@ -10,10 +10,9 @@ extern s32 fileLoadQueueCount;
     s32 pendingCount;
 
     baseCount = fileLoadQueueCount;
-    pendingCount = D_800DB628;
+    pendingCount = fileLoadQueue;
     if (fileLoadBuffer == 0) {
         return baseCount + pendingCount;
     }
     return baseCount + (pendingPlusOne = pendingCount + 1);
 }
-

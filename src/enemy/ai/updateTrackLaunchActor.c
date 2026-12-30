@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 typedef struct {
     s32 trackKey;
     s32 pathIndex;
@@ -21,7 +21,7 @@ s32 isActorOutOfBounds(void *);
 void *playSfxAt(s32, void **, void *);
 extern s32 * volatile trackPathTable;
 extern u8 updateBouncingDebris[];
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
@@ -91,7 +91,7 @@ void updateTrackLaunchActor(void *actor) {
             M2C_FIELD(body, s32 *, 0x18) += M2C_FIELD(actor, u16 *, 0x4A);
             break;
     }
-    if (probeMode == 0xD) {
+    if (selectedEntryIndex == 0xD) {
         if (isActorOutOfBounds(actor) != 0) {
             freeActorWithLinkedFlag(actor);
         }
@@ -99,4 +99,3 @@ void updateTrackLaunchActor(void *actor) {
         freeActor(actor);
     }
 }
-

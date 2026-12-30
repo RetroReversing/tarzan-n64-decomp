@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E52FC.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -27,4 +27,3 @@ extern M2C_UNK resetActorComponent;
     M2C_FIELD(M2C_FIELD(enemy, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x360);
     initTaggedComponent((s32) enemy, (unsigned char *)(&resetActorComponent) + 0x1C);
 }
-

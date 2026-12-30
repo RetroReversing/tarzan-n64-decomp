@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 intSqrt(M2C_UNK);                         /* extern */
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 /* If the distance (from distSq) is closer than radius, pushes the actor's offset fields back along the normal by the penetration depth, in the direction dirFlag picks. Returns 1 if it pushed, 0 if not. */ s32 applyPushbackOffset(void *actor, M2C_UNK distSq, s32 dirFlag, void *normal, s32 radius) {
     s32 pushed;
@@ -31,13 +31,13 @@ extern s8 probeMode;
         penetration = radius - dist;
         if (dirFlag == 0) {
             M2C_FIELD(actor, s32 *, 0x14) = (s32) (M2C_FIELD(actor, s32 *, 0x14) + ((s32) (M2C_FIELD(normal, s32 *, 0) * penetration) >> 0xC));
-            if (probeMode != 0xC) {
+            if (selectedEntryIndex != 0xC) {
                 M2C_FIELD(actor, s32 *, 0x1C) = (s32) (M2C_FIELD(actor, s32 *, 0x1C) + ((s32) (M2C_FIELD(normal, s32 *, 8) * penetration) >> 0xC));
             }
         }
         if (dirFlag == 1) {
             M2C_FIELD(actor, s32 *, 0x14) = (s32) (M2C_FIELD(actor, s32 *, 0x14) - ((s32) (M2C_FIELD(normal, s32 *, 0) * penetration) >> 0xC));
-            if (probeMode != 0xC) {
+            if (selectedEntryIndex != 0xC) {
                 M2C_FIELD(actor, s32 *, 0x1C) = (s32) (M2C_FIELD(actor, s32 *, 0x1C) - ((s32) (M2C_FIELD(normal, s32 *, 8) * penetration) >> 0xC));
             }
         }
@@ -47,4 +47,3 @@ extern s8 probeMode;
     }
     return pushed;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 cameraState;
 
 /* Marks the actor's child with flag 0x800, copies the camera state into it, and sets its mode from the linked actor's state. */ void syncCameraChildState(void *actor) {
@@ -24,4 +24,3 @@ extern s32 cameraState;
         }
     }
 }
-

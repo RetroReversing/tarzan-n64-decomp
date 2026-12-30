@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,4 +24,3 @@ s32 intSqrt(s32);                             /* extern */
     dz = M2C_FIELD(from, s32 *, 8) - M2C_FIELD(to, s32 *, 8);
     return intSqrt((dx * dx) + (dz * dz)) >> 6;
 }
-

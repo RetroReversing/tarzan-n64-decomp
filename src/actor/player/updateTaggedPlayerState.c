@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern void *findComponentByTag(s32, s32);
 extern s32 setPlayerAnimState(s32, void *);
 extern s32 playerLoopCount;

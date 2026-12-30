@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 validateSoundHandle(s32);
 extern s32 tryPlaySoundRecord(u16, s32, s32);
 extern s32 queuedSfxBlockTimer;
@@ -25,4 +25,3 @@ extern s32 queuedSfxHandle;
         }
     }
 }
-

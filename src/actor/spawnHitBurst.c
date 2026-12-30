@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 u32 Rand_Range(u32);
 void addToListHead(void **, void *);
 s32 playSfxAt(s32, s32, void *);
@@ -88,4 +88,3 @@ extern void *sActiveEffectList;
         }
     }
 }
-

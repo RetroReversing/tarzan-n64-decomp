@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -32,4 +32,3 @@ extern s32 sceneFadeTimer;
     bonusMenuState = 0;
     playSfxAt(M2C_FIELD(((unsigned char *)(&D_80166F18) + (Rand_Range(4U) * 4)), s32 *, 0), NULL, NULL);
 }
-

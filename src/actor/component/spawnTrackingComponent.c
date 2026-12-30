@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_11FA40.h"
+
 void *spawnComponent(void *, s32, s32);
 void *findComponentByTag(void *, s32);
 s32 encodeObjectRef(void *);

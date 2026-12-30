@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 initActorDefaults(s32 *);
 extern struct 
 {
@@ -238,5 +238,3 @@ void resetGlobalState(void)
   D_8008636C = 0;
   D_80086368 = 0;
 }
-
-

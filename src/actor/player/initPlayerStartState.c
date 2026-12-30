@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -52,5 +52,3 @@ typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
     }
     playSfxAt(0x171, NULL, NULL);
 }
-
-

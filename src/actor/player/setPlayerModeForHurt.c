@@ -3,7 +3,7 @@
 extern u16 playerHurtType;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
-extern s32 onPlayerModeEnd;
+extern s32 playerModeCallbacks;
 extern s32 D_8023C858;
 extern s32 resetPlayerMeterFields;
 extern s32 updatePlayerPadMove;
@@ -19,7 +19,7 @@ static inline void do_call(s32 mode, void *handlerTable) {
 }
 
 /* Sets the player mode for the current hurt type and calls that mode's handler from the matching table.
- * Each hurt type has its own handler table; unknown types use onPlayerModeEnd. */
+ * Each hurt type has its own handler table; unknown types use playerModeCallbacks. */
 void setPlayerModeForHurt(s32 mode) {
     switch (playerHurtType) {
     case 2:
@@ -37,7 +37,7 @@ void setPlayerModeForHurt(s32 mode) {
     case 1:
     case 3:
     default:
-        do_call(mode, &onPlayerModeEnd);
+        do_call(mode, &playerModeCallbacks);
         break;
     }
 }

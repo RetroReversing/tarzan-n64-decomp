@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 void addToListHead(void **, void *); /* matched callee */
 void * initTaggedComponent(s32, void *); /* matched callee */
 s32 countActorsWithId(void *, s32); /* matched callee */
@@ -8,7 +8,7 @@ void freeEntryById(s32); /* matched callee */
 void *createLinkedSpawnChild(void *);   /* extern */
 extern void *activeActorList;
 extern s32 assetBlockBase;
-extern s32 func_80217778;
+extern s32 updateReturnHomeEnemy;
 extern s32 tickTrackPathEnemyState;
 
 typedef struct {
@@ -36,7 +36,7 @@ void activateLinkedSpawn(SpawnedEnemy *actor) {
             comp->unkA6 = 1;
             comp->unk140 = 0;
             comp->unk10 = (s32) (assetBlockBase + 0xA8C);
-            initTaggedComponent((s32) actor, (unsigned char *)(&func_80217778) + 0x830);
+            initTaggedComponent((s32) actor, (unsigned char *)(&updateReturnHomeEnemy) + 0x830);
             child = createLinkedSpawnChild(actor);
             if (child != NULL) {
                 child->handler = &tickTrackPathEnemyState;
@@ -49,4 +49,3 @@ void activateLinkedSpawn(SpawnedEnemy *actor) {
         addToListHead(&activeActorList, actor);
     }
 }
-

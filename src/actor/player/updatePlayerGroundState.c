@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -126,4 +126,3 @@ static inline s32 tryState5(void) {
         M2C_FIELD(&setPlayerSideAnim, void (**)(), 4)();
     }
 }
-

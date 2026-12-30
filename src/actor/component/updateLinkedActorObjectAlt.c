@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 s32 func_80005EB0(s32, s32, void *);
 s32 func_8000B3E8(void *, void *);
 void *spawnComponent(void *, s32, s32);
@@ -45,4 +45,3 @@ extern u8 tickPlayerHurtInvuln[];
         func_8000B3E8(D_8009ED00, actor);
     }
 }
-

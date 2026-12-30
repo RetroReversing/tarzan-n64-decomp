@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { s32 w[8]; } Blk32;
 void *allocOwnedBlock(s32 *, s32, s32, void *);
 extern Blk32 sTemplateOwnedBlk;
@@ -14,4 +14,3 @@ extern Blk32 sTemplateOwnedBlk;
     }
     return block;
 }
-

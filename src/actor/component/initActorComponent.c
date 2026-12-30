@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E6AF0.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,7 +24,7 @@ void setSequenceIndex(void *, s32); /* matched callee */
 void * spawnComponent(void *, s32, s32); /* matched callee */
 extern s32 assetBlockBase;
 extern M2C_UNK initChildActorState;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 /* Sets up the actor's main component and the child component variant that matches its parent's kind (0-3), then clears the shared state fields. */ void initActorComponent(void *owner) {
     s32 parentKind;
@@ -39,7 +39,7 @@ extern s8 probeMode;
 
     comp = spawnComponent(owner, 0x34, 0x10000000);
     if (comp != NULL) {
-        if (probeMode == 4) {
+        if (selectedEntryIndex == 4) {
             ownerData = M2C_FIELD(owner, M2C_UNK **, 0x38);
             M2C_FIELD(ownerData, u16 *, 0xE) = (u16) (M2C_FIELD(ownerData, u16 *, 0xE) | 0x800);
         }
@@ -102,4 +102,3 @@ extern s8 probeMode;
         M2C_FIELD(comp, s32 *, 0x24) = 2;
     }
 }
-

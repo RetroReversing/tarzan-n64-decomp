@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743778.h"
+
 extern s32 collisionCellSizeX;
 extern s32 collisionCellSizeY;
 extern s32 collisionCellSizeZ;
@@ -36,4 +36,3 @@ extern s32 collisionCellSizeZ;
     cellPos[1] /= collisionCellSizeY;
     cellPos[2] /= collisionCellSizeZ;
 }
-

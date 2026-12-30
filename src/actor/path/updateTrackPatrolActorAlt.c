@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
 void setActorMoveSpeed(void *, void *, s32, s32);
 void applyActorCommand(void *, void *, s16);
 s32 isTouchingPlayer(void *);
-s32 func_80163F64_code_8015C000(void *);
+s32 checkActorHitBoxes(void *);
 void func_80167498_code_8015C000(void *, s32);
 void setSequenceIndex(void *, s32);
 s32 isActorOutOfBounds(void *);
@@ -39,7 +39,7 @@ extern s32 trackPathTable;
             if (isTouchingPlayer(body) != 0) {
                 contactActor = body;
             }
-            if (func_80163F64_code_8015C000(actor) != 0) {
+            if (checkActorHitBoxes(actor) != 0) {
                 func_80167498_code_8015C000(actor, cameraActor);
             }
             switch (*(u16 *)((s8 *)actor + 0x48)) {
@@ -79,4 +79,3 @@ extern s32 trackPathTable;
         freeActor(actor);
     }
 }
-

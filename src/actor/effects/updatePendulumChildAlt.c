@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to updatePendulumChild (matched), with its names changed by decompdecomp */
 void *findComponentByTag(void *, s32);
 s16 stepActorTrack(void *);
@@ -79,4 +79,3 @@ typedef struct {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s16 arcTan2(s32, s32);
 extern s32 camTargetPosX;
 extern s32 camTargetPosY;
@@ -25,4 +25,3 @@ extern s32 camTargetSlots;
     *(s16 *)(cam + 0x52) = yaw;
     *(s16 *)(cam + 0x50) = pitch;
 }
-

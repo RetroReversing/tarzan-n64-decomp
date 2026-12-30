@@ -1,7 +1,7 @@
 #include "common_code_8015C000.h"
 
 s32 angleDelta(s32, s32);
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern u16 dialHoldFlags;
 extern s8 coinCount;
 extern s32 D_8017362C[];
@@ -43,14 +43,14 @@ extern u16 playerHurtType;
         case 6:
         case 10:
         case 12:
-            *((s8 *) &hudRowState + 6) = 2;
+            *((s8 *) &hudRowFlags + 6) = 2;
             ((s16 *) D_80190D90)[6] = 0x2017;
             break;
         case 2:
         case 8:
         case 9:
         case 11:
-            *((s8 *) &hudRowState + 6) = 1;
+            *((s8 *) &hudRowFlags + 6) = 1;
             ((s16 *) D_80190D90)[6] = 0x2030;
             break;
         }
@@ -74,16 +74,16 @@ extern u16 playerHurtType;
     case 6:
     case 10:
     case 12:
-        *((s8 *) &hudRowState + 6) = 2;
+        *((s8 *) &hudRowFlags + 6) = 2;
         return;
     case 2:
     case 8:
     case 9:
     case 11:
-        *((s8 *) &hudRowState + 6) = 1;
+        *((s8 *) &hudRowFlags + 6) = 1;
         return;
     default:
-        *((s8 *) &hudRowState + 6) = 0;
+        *((s8 *) &hudRowFlags + 6) = 0;
         return;
     }
 }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 __osMotorAccess(void *, s32);
 s32 osMotorInit(void *, void *, int);
 extern char contMsgQueue[];

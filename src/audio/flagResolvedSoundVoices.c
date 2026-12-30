@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 soundResolveHandle(void);
 extern u8 sceneGroupsReady;
 extern s32 voiceNextHandle;
@@ -28,4 +28,3 @@ s32 flagResolvedSoundVoices(void) {
     }
     return status;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct EdlReader {
     u32 unused;
     void *header;
@@ -28,4 +28,3 @@ s32 getDecompressedSize(void *header) {
     }
     return size;
 }
-

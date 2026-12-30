@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 s32 lerpTrackValue(s32, void *);
 s32 moveTrackFollower(s32, s32, void *);
@@ -110,4 +110,3 @@ void updatePlayerGrabTarget(void) {
         }
     }
 }
-

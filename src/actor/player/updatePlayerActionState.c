@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* identical to updatePlayerAnimCue (matched), with its names changed by decompdecomp */
 s32 advanceAnimScript(void);
 void updateActorMotion(s32);
@@ -81,5 +81,3 @@ extern void (*playerModeChangeCallback)(void);
     }
     updateActorMotion(1);
 }
-
-

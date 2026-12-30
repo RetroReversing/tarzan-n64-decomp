@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in func_8008DA88 in NBA SHOWTIME (matched), with its names changed by decompdecomp */
 /* identical to func_80213A7C in HYDRO THUNDER (matched), with its names changed by decompdecomp */
 s32 __osMotorAccess(void *, s32);

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern unsigned char pakChecksumStep;
 s32 computeSaveChecksum();
 s32 queuePakCommand();
@@ -37,4 +37,3 @@ extern u8 pakCommand;
     }
     return done;
 }
-

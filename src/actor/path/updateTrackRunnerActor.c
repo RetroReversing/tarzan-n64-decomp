@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E67A8.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -144,4 +144,3 @@ extern s32 *trackPathTable;
         freeActor(arg0);
     }
 }
-

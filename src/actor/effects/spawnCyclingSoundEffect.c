@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0xA6];
     s16 unkA6;
@@ -50,4 +50,3 @@ void spawnCyclingSoundEffect(Obj3394 *actor) {
     }
     func_80001530(D_802469BC[D_80246914], (u8 *)actor->unk38 + 0x104, (u8 *)actor->unk38 + 0x14);
 }
-

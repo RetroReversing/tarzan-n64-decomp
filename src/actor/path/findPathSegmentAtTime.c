@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Returns the path record whose time span contains time; the segment flagged 0x2000 ends the search early. */ void *findPathSegmentAtTime(u8 *path, s32 time) {
     u8 *entry;
     void *found;
@@ -23,4 +23,3 @@ block_4:
     found = record - 0x1C;
     return found;
 }
-

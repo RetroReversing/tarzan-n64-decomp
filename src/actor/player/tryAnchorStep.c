@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct { s32 x, y, z; } Vec3;
 typedef struct { u8 pad0[8]; s32 f8; s32 fc; s32 f10; } S_E0;
 typedef struct S_Node S_Node;
@@ -76,4 +76,3 @@ static inline void unlink_node(S_Node *n) {
     }
     return 1;
 }
-

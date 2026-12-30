@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 /* adapted from similar verified C in tryStartPlayerHurtInvuln in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to tryPlayerHurtFlash (matched), with its names changed by decompdecomp */
 void playSfxAt(s32, s32, s32);
@@ -19,4 +19,3 @@ extern s16 playerFlashTimer;
     }
     return 0;
 }
-

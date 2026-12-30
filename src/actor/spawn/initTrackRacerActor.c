@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 *assetBlockBase;
 extern u8 updateTrackRacer[];
 void *spawnComponent(void *, s32, s32);

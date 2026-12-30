@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 typedef struct {
     char pad0[0x10];
     s32 unk10;
@@ -35,4 +35,3 @@ void startPlayerMeterAnimFromPrev(void) {
     playerMeter->value = 0;
     playerMeter->maxValue = 0;
 }
-

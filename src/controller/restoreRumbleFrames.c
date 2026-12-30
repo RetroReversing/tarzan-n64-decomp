@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u16 rumbleFramesLeft[];
 extern u16 rumbleFramesSaved[];
 extern u8 rumblePakReady[];
@@ -17,4 +17,3 @@ extern u8 rumblePakReady[];
         port += 1;
     } while ((u8)port < 4);
 }
-

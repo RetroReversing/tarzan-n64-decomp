@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 f0;
     void (*f4)(s8);
@@ -20,7 +20,7 @@ s32 finishFrame();
 s32 updateControllers();
 extern char modeTable[];
 extern EntryT *currentMode;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 /* Selects the mode at modeIndex in modeTable, then runs its frame loop until the mode's update callback reports it is done. */ void runModeLoop(s32 modeIndex) {
     currentMode = (EntryT *) (modeTable + modeIndex * 0x14);
@@ -28,7 +28,7 @@ extern s8 probeMode;
     drainFileLoadQueue();
     unloadCurrentAnimBlockWrapper();
     loadCodeOverlay(modeIndex);
-    currentMode->f4(probeMode);
+    currentMode->f4(selectedEntryIndex);
 loop_1:
     buildFrameDisplayList(0);
     updateControllers();
@@ -44,4 +44,3 @@ loop_1:
     finishFrame(2);
     goto loop_1;
 }
-

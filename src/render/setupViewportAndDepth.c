@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8001D6B4(void *, M2C_UNK);             /* extern */
+M2C_UNK drawTiledLayer(void *, M2C_UNK);             /* extern */
 extern u16 viewportX;
 extern u16 viewportY;
 extern u16 viewportW;
@@ -32,6 +32,5 @@ extern s16 depthMax;
     viewportY = M2C_FIELD(viewport, u16 *, 2);
     viewportW = M2C_FIELD(viewport, u16 *, 4);
     viewportH = M2C_FIELD(viewport, u16 *, 6);
-    func_8001D6B4(slot, arg2);
+    drawTiledLayer(slot, arg2);
 }
-

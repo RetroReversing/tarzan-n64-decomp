@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -36,4 +36,3 @@ void registerVoiceGridSlot(void *voice) {
         *((gridRow * 0x10) + gridBase + gridColumn) = (s8) voiceIndex;
     }
 }
-

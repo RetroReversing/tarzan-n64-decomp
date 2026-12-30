@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u16 unk0;
     u16 unk2;
@@ -21,7 +21,7 @@ extern s32 startPadRumble(s32, u16, u8);
 extern u32 frameCounter;
 extern Struct_8009ED04 *lastHitSource;
 extern s32 gCheatFlags;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern Struct_8018FAC0 D_8018FAC0[];
 extern u16 playerStatusFlags;
 extern u16 playerHurtDamage;
@@ -106,7 +106,7 @@ extern u16 playerFlashTimer;
                 }
                 return;
             }
-            switch (probeMode) {
+            switch (selectedEntryIndex) {
             case 4:
             case 7:
             case 12:
@@ -117,4 +117,3 @@ extern u16 playerFlashTimer;
         }
     }
 }
-

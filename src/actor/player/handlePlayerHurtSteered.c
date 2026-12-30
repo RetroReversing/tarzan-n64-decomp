@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 steerPlayerTowardContact(void); /* matched callee */
 extern u16 playerMode;
 extern u16 playerHitFlags;
@@ -41,4 +41,3 @@ extern void (*D_8023850C)(void);
     }
     return 0;
 }
-

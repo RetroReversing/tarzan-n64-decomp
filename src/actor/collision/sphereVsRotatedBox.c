@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -394,4 +394,3 @@ int abs(int);
     }
     return 0;
 }
-

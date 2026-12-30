@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800117E0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80075210 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80043350 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -25,4 +25,3 @@ extern M2C_UNK heapMesgQueue;
 /* Posts an empty message to the heap message queue so a thread waiting on the heap wakes up. */ void signalHeapMesgQueue(void) {
     osSendMesg(&heapMesgQueue, 0, 0);
 }
-

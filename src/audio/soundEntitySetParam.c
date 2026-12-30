@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to soundEntitySetParam in TWINE (local match library) (matched), with its names changed by decompdecomp */
 typedef struct {
     s32 id;            /* 0x000 */

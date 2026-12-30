@@ -1,8 +1,8 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern void updateItemPool(void);
 extern s32 actorPool;
-extern struct { u8 pad[4]; struct { s32 count; } *tbl; } pakDetected;
+extern struct { u8 pad[4]; struct { s32 count; } *tbl; } pakDetectAndObjTbl;
 extern u16 actorPoolEnd;
 extern void *itemCallbacks;
 extern u16 actorPoolStart;
@@ -17,7 +17,7 @@ void updateObjectPool(void) {
     u8 *obj;
 
     objectUpdateCtx.state = 1;
-    pakDetected.tbl->count = 0;
+    pakDetectAndObjTbl.tbl->count = 0;
     vineList.tbl->count = 0;
     updateItemPool();
     fn = *(void (**)(void))((u8 *)itemCallbacks + 0x14);
@@ -32,7 +32,7 @@ void updateObjectPool(void) {
                 (*(void (**)(void *))(obj + 0x30))(obj);
             }
             if (flags & 2) {
-                ((void **)pakDetected.tbl)[++pakDetected.tbl->count] = obj;
+                ((void **)pakDetectAndObjTbl.tbl)[++pakDetectAndObjTbl.tbl->count] = obj;
             }
             if (flags & 0x1000) {
                 ((void **)vineList.tbl)[++vineList.tbl->count] = obj;
@@ -41,4 +41,3 @@ void updateObjectPool(void) {
     }
     objectUpdateCtx.state = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DC990.h"
+
 /* identical to initEnemyWithOwner (matched), with its names changed by decompdecomp */
 extern char D_80246EE0[];
 extern void attachToOwner();
@@ -25,5 +25,3 @@ extern char enemyList[];
     }
     addToListHead(enemyList, actor);
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 getSegmentEntries();
 s32 spheresOverlap(void *, s32, void *, s32);
 void mtxMulVec3(void *, void *, void *);
@@ -48,4 +48,3 @@ phase2:
     }
     return 0;
 }
-

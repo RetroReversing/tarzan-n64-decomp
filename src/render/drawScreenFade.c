@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s16 screenFadeFlags;
 extern s16 screenFadeTimer;
@@ -47,5 +47,3 @@ extern Gfx *gfxWritePtr;
         gSPTextureRectangle(gfxWritePtr++, 0, 0, (screenWidth - 1) * 4, (screenHeight - 1) * 4, 0, 0, 0, 1, 1);
     }
 }
-
-

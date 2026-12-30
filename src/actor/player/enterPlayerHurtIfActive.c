@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 playerHurtActive;
 extern u16 playerStatusFlags;
 extern u16 playerMode;
@@ -18,4 +18,3 @@ extern void (*D_802365BC)(void);
     D_802365BC();
     return 1;
 }
-

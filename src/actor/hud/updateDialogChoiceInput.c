@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void fadeOutDialogScene(void *);
 void * playSfxAt(s32, void **, void *);
 void startScreenFade(u16, s16);
@@ -9,7 +9,7 @@ extern s8 bonusTickCounter;
 extern u8 D_800DD259[];
 extern s32 D_8016DC30;
 extern s32 D_8016DC48;
-extern s32 D_80172140;
+extern s32 sceneState;
 extern s32 inputSlotMask;
 extern s32 inputSlotRaw;
 
@@ -27,9 +27,9 @@ void updateDialogChoiceInput(void) {
                 bonusTickCounter = D_8016DC48 * 2;
                 fadeOutDialogScene(&animSceneEntry);
                 startScreenFade(2U, 0x100);
-                D_80172140 = 0x11;
+                sceneState = 0x11;
             } else {
-                D_80172140 = 0x26;
+                sceneState = 0x26;
                 startScreenFade(2U, 0x80);
                 fadeOutDialogScene(&animSceneEntry);
             }
@@ -47,4 +47,3 @@ void updateDialogChoiceInput(void) {
         }
     }
 }
-

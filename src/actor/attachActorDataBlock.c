@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { s32 w[0x51]; } Blk324;
 typedef struct Obj {
     s32 flags;          /* 0x00 */
@@ -11,17 +11,17 @@ typedef struct Obj {
 } Obj;
 
 void *allocOwnedBlock(Obj *arg0, s32 size, s32 flag, void *src);
-extern Blk324 defaultDataBlock;
+extern Blk324 defaultActorDataTemplate;
 
-/* Allocates a 0x144-byte data block for the actor, copies defaultDataBlock into it, marks the actor with 0x100, and returns the block (NULL if the allocation failed). */ void *attachActorDataBlock(Obj *arg0, s32 blockFlags) {
+/* Allocates a 0x144-byte data block for the actor, copies defaultActorDataTemplate into it, marks the actor with 0x100, and returns the block (NULL if the allocation failed). */ void *attachActorDataBlock(Obj *arg0, s32 blockFlags) {
     void *block;
     Obj *cur;
     Obj *node;
 
-    block = allocOwnedBlock(arg0, 0x144, blockFlags | 0x100, &defaultDataBlock);
+    block = allocOwnedBlock(arg0, 0x144, blockFlags | 0x100, &defaultActorDataTemplate);
     if (block != NULL) {
         arg0->flags |= 0x100;
-        *(Blk324 *)block = defaultDataBlock;
+        *(Blk324 *)block = defaultActorDataTemplate;
         cur = arg0->unk38;
         if (cur == NULL) {
             arg0->unk38 = block;
@@ -38,4 +38,3 @@ extern Blk324 defaultDataBlock;
     }
     return block;
 }
-

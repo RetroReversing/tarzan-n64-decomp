@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void collectCoin(void);
 extern s16 angleSinTable;
 extern s32 coinHudBaseX;
@@ -83,4 +83,3 @@ extern s32 coinsNeeded;
         }
     }
 }
-

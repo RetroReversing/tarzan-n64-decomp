@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad[8];
     s32 x;
@@ -53,4 +53,3 @@ extern void (*D_80235F34)(void);
         playerAnchorNode->z += 4;
     }
 }
-

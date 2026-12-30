@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 file;
     s32 offset;
@@ -35,12 +35,12 @@ typedef struct {
 } Pool;
 
 extern Pool quadBlockHeap;
-extern CacheQueue D_800DB628;
+extern CacheQueue fileLoadQueue;
 
 /* Pumps the file load queue: waits out the delay, finishes the current read,
    then starts the next queued load. Returns the number of pending loads. */
 s32 updateFileLoadQueue(void) {
-    CacheQueue *q = &D_800DB628;
+    CacheQueue *q = &fileLoadQueue;
     CacheEntry *entry;
     s32 status;
     s32 bufSize;

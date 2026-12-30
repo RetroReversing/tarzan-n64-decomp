@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 D_80244504;
 extern s32 D_8024469C;
 extern u16 playerMode;
@@ -54,4 +54,3 @@ void updatePlayerSwingFrame(void) {
         func_802428DC_code_80240000_13E820();
     }
 }
-

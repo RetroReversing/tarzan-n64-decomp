@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_1e117e2e3ec1506bd3c3.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FEE20.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -61,4 +61,3 @@ typedef struct {
         M2C_FIELD((((Rec_setupEnemyComponent_arg0 *) enemy)->m38), s16 *, 0xA6) = 0;
     }
 }
-

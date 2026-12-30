@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0xC];
     s16 unkC;
@@ -53,4 +53,3 @@ void initSpawnedSubObjectAlt(Obj50A0 *owner) {
         spawned->unk14 = 0;
     }
 }
-

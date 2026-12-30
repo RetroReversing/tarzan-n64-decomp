@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c0e268ed87f2db6314ee.h"
-#line 1 "func.c"
+#include "common_code_80240000_112060.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -25,7 +25,7 @@ void freeEntryById(s32); /* matched callee */
 void *createLinkedSpawnChild(void *);   /* extern */
 extern void *activeActorList;
 extern s32 assetBlockBase;
-extern M2C_UNK func_80217778;
+extern M2C_UNK updateReturnHomeEnemy;
 extern M2C_UNK updateEnemyAimedShotAiAlt;
 
 typedef struct {
@@ -67,7 +67,7 @@ void updateTaggedActorSpawn(void *actor) {
         if (child != NULL) {
             (((TaggedActorChild *) child)->mA6) = 1;
             (((TaggedActorChild *) child)->m10) = (s32) (assetBlockBase + 0xA8C);
-            initTaggedComponent((s32) actor, (unsigned char *)(&func_80217778) + 0x830);
+            initTaggedComponent((s32) actor, (unsigned char *)(&updateReturnHomeEnemy) + 0x830);
             linked = createLinkedSpawnChild(actor);
             if (linked != NULL) {
                 (((TaggedLinkedChild *) linked)->m10) = &updateEnemyAimedShotAiAlt;
@@ -76,4 +76,3 @@ void updateTaggedActorSpawn(void *actor) {
         addToListHead(&activeActorList, actor);
     }
 }
-

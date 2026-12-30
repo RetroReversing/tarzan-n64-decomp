@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8000BC20 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPiStartDma in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -39,4 +39,3 @@ extern s32 __osPiDevMgr;
     }
     return osJamMesg(osPiGetCmdQueue(dramAddr), mesg, 0);
 }
-

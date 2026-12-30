@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80055D58 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osRepairPackId in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osRepairPackId in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -191,4 +191,3 @@ static inline static u16 inline_fn(u16 *arg0)
 
   return 0;
 }
-

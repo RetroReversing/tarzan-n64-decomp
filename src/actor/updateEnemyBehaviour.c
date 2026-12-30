@@ -14,7 +14,7 @@ M2C_UNK updatePathMover(void *, u16);
 M2C_UNK recordHitScore(void *, M2C_UNK);
 s32 isTouchingPlayer(void *);
 typedef struct { s32 count; s32 offsets[1]; } TableA7A8; extern TableA7A8 * volatile trackPathTable;
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern void *contactActor;
 
 typedef struct {
@@ -106,7 +106,7 @@ void updateEnemyBehaviour(void *obj) {
 
     enemy = ((Rec_arg0 *) obj)->m38;
     if (enemy != NULL) {
-        if (probeMode == 0xD) {
+        if (selectedEntryIndex == 0xD) {
             if (isActorWithinCameraArc(enemy, 0x258) != 0) {
                 enemy->mE &= 0x7FFF;
             } else {

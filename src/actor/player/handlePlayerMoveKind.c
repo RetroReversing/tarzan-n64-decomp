@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 playerSpeedScale;
 extern u16 playerMode;
 extern u16 prevPlayerMode;
@@ -39,4 +39,3 @@ extern void recordHitScore(s32, s32);
         return 0;
     }
 }
-

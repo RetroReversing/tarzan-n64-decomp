@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 extern s32 isActorOutOfBounds(void *);
 extern void freeActor(void *);
 extern s16 angleCosTable[];
@@ -35,4 +35,3 @@ void updateSwingActor(void *actor) {
         freeActor(actor);
     }
 }
-

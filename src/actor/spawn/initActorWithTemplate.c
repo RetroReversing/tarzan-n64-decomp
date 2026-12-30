@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0CC078.h"
+
 typedef struct TemplateActor {
     char pad0[0x28];
     s32 flags28;
@@ -36,4 +36,3 @@ void initActorWithTemplate(TemplateActor *actor) {
     }
     addToListHead((void **)activeActorList, actor);
 }
-

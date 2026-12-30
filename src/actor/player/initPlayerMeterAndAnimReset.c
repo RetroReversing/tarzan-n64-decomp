@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad[0x24]; s32 unk24; s32 unk28; s32 unk2C; } Meter;
 typedef struct { u8 pad0[0xC]; void *unkC; u8 pad10[4]; s16 unk14; s16 unk16; u8 pad18[4]; s16 unk1C; s16 unk1E; } AnimScript;
 typedef struct { u16 unk0; } Anchor;
@@ -33,4 +33,3 @@ void initPlayerMeterAndAnimReset(void) {
     } while (0);
     advanceAnimScript();
 }
-

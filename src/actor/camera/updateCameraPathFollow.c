@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -55,7 +55,7 @@ typedef struct {
 } Vec3s;
 
 s32 func_80168858_code_8015C000(void *, void *);
-void func_802428CC_code_80240000_13E820(void);
+void noopCameraPathEndCallback(void);
 s32 intSqrt(s32);
 s32 arcTan2(s32, s32);
 s32 angleDelta(s32, s32);
@@ -112,7 +112,7 @@ extern s32 *D_8008A7A8;
 
     if (target.z > D_80244630->z) {
         D_80244624 = 0;
-        func_802428CC_code_80240000_13E820();
+        noopCameraPathEndCallback();
         return;
     }
 
@@ -179,4 +179,3 @@ extern s32 *D_8008A7A8;
         cam->unk14 = 0;
     } while (0);
 }
-

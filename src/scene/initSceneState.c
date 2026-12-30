@@ -1,10 +1,10 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-void func_8015FC1C_code_8015FC1C(void *, s32);
-void func_80163780_code_80163780(void);
+void setCameraStateValue(void *, s32);
+void releaseMenuAssets(void);
 void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
 void releaseSlotObject(s32);
@@ -47,7 +47,7 @@ extern Actor D_80174758;
 
 // Resets the scene's shared state and actor defaults, then sets up the camera and its follow target.
 void initSceneState(void) {
-    func_80163780_code_80163780();
+    releaseMenuAssets();
     releaseSceneObjectSlots();
     releaseSlotObject((s32) ((unsigned char *)(&spawnTrailEffectAtComponent) + 0x2C));
     noopPoolCallbackC();
@@ -71,5 +71,5 @@ void initSceneState(void) {
     D_80174758.f58 = 0x5C;
     D_80174758.f5C = 0;
     initCameraState(&camTargetPosX, M2C_FIELD(activeViewDesc, s32 *, 0x1C) + 0x20);
-    func_8015FC1C_code_8015FC1C(&D_8017489C, (s32) ((unsigned char *)(&spawnActorAtEnemyOffset) + 0x30));
+    setCameraStateValue(&D_8017489C, (s32) ((unsigned char *)(&spawnActorAtEnemyOffset) + 0x30));
 }

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern u32 Rand_Range(u32);
 extern void initTaggedComponent(void *, void *);
 extern void setActorTrack(void *, s32);
@@ -39,4 +39,3 @@ extern u8 D_80173A2C[];
     initTaggedComponent(actor, D_80173A2C);
     setActorTrack(actor, 0);
 }
-

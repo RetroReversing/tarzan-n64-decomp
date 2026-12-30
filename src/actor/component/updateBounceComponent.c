@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern void *findComponentByTag(void *, s32);
 
 /* Steps an actor's bounce component: applies its velocity and drift to the owner's position, and when the owner drops to the floor level, reflects the bounce (halved if the damping flag is set) and reports whether a bounce happened. */ s32 updateBounceComponent(void *actor) {
@@ -53,4 +53,3 @@ extern void *findComponentByTag(void *, s32);
     hasBounced = *(s32 *)(bounce + 0x48);
     return hasBounced;
 }
-

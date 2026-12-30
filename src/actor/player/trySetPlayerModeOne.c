@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0C6B74.h"
+
 extern s32 buttonsHeld;
 extern s32 gCheatFlags;
 extern u16 playerMode;
@@ -24,4 +24,3 @@ extern void (*D_80235F1C)(void);
     D_80235F1C();
     return 1;
 }
-

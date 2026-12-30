@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void loadFollowCameraAssets(void);
 void initActorDefaults(void *);
 void initCameraState(u8 *, s32);
@@ -151,4 +151,3 @@ extern u8 updateProbeActor[];
     recordProbeBonus(score);
     waitForViewGfxIfActive();
 }
-

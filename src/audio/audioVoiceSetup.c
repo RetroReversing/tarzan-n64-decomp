@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to audioVoiceSetup in TWINE (local match library) (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -75,4 +75,3 @@ void audioVoiceSetup(s32 voiceId, void *desc, s32 resetGain) {
         M2C_FIELD(flagsRecord, u16 *, 2) = (u16) (M2C_FIELD(flagsRecord, u16 *, 2) | 1);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80046FD4 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80244A14 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to adjustVoiceLevelAndRefreshClip in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -102,4 +102,3 @@ s32 adjustVoiceLevelAndRefreshClip(void *voice, u32 *event)
   *event = 4;
   return audioUpdateClipSelection(voice, event) & 0xFF;
 }
-

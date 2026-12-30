@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80011520 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074910 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047E30 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -46,4 +46,3 @@ extern void bzero(void *, s32);
     *(volatile u32 *)0xA4400000 = 0;
     osViSwapContext();
 }
-

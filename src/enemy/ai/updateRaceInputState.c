@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 void func_80240B08_code_80240000(s16);
 void func_80240BCC_code_80240000(s32, s32);
 void func_80240EB8_code_80240000(s32);
@@ -49,4 +49,3 @@ extern s16 pendingPlayerModeB;
     ((void (*)()) *(&D_802494E0 + playerEventStep))(frameCtx);
     func_80240EB8_code_80240000(frameCtx);
 }
-

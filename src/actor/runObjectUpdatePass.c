@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct Obj {
     s32 flags;
     s32 pad[11];
@@ -23,7 +23,7 @@ typedef struct {
 
 void updateHudFrame(void);
 void updateTimerHud(void);
-extern S800A65A8 pakDetected;
+extern S800A65A8 pakDetectAndObjTbl;
 extern S800E185C objectUpdateCtx;
 
 /* Runs one update pass over the object table: sets the update state, calls the update function of
@@ -34,9 +34,9 @@ void runObjectUpdatePass(void) {
 
     objectUpdateCtx.state = 2;
     index = 0;
-    while (index < pakDetected.tbl->count) {
+    while (index < pakDetectAndObjTbl.tbl->count) {
         index++;
-        obj = ((Obj **)pakDetected.tbl)[index];
+        obj = ((Obj **)pakDetectAndObjTbl.tbl)[index];
         if (obj->flags & 1) {
             obj->fn(obj);
         }

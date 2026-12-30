@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 angleDelta(s32, s32); /* matched callee */
 s32 updateMovingObject(s32, s32, void *); /* matched callee */
 int abs(int);
@@ -32,4 +32,3 @@ int abs(int);
         }
     }
 }
-

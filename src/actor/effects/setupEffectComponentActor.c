@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to initEffectComponentActor (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -44,4 +44,3 @@ typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[146
     }
     freeActor(actor);
 }
-

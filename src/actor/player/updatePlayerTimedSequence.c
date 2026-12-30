@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 s32 playSfxAt(s32, s32, s32);
 s32 advanceAnimScript(void);
 extern u16 dialogInputFlags;
@@ -7,7 +7,7 @@ extern u16 playerMode;
 extern s32 playerNode;
 extern u16 *playerAnchorNode;
 extern u16 prevPlayerMode;
-extern s32 (*onPlayerModeEnd)(void);
+extern s32 (*playerModeCallbacks)(void);
 extern s16 timedSequenceStarted;
 extern u16 passedCheckpoints;
 
@@ -33,7 +33,7 @@ extern u16 passedCheckpoints;
             prevMode = playerMode;
             playerMode = 0;
             prevPlayerMode = prevMode;
-            onPlayerModeEnd();
+            playerModeCallbacks();
             if (passedCheckpoints & 4) {
                 u16 *flagsPtr = &dialogInputFlags;
                 *flagsPtr |= 0x8001;
@@ -41,4 +41,3 @@ extern u16 passedCheckpoints;
         }
     }
 }
-

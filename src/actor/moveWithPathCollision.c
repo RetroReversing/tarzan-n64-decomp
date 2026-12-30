@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -15,7 +15,7 @@ typedef struct {
 s32 probeGroundDistance(void *, Vec3 *, s32);
 s32 collidePathSegments(Obj *, Vec3 *, s32, Vec3 *);
 extern u8 cameraState[];
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 
 // Moves obj from `from` by `delta` and resolves the result against the path
 // collision segments. Retries while the object is in state 2; if the move is
@@ -54,7 +54,7 @@ s32 moveWithPathCollision(Obj *obj, Vec3 *from, Vec3 *delta, Vec3 *out) {
 block_9:
         if (obj->state == 2) {
             s32 y;
-            if (probeMode != 0xB) {
+            if (selectedEntryIndex != 0xB) {
                 y = probeGroundDistance(&cameraState, out, 0xC8);
             } else {
                 y = -target.y;

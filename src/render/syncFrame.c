@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 u64 osGetTime(void);
 u64 func_80047610(u64, u64);
 s32 osRecvMesg(void *, void *, s32);
@@ -22,4 +22,3 @@ s32 syncFrame(s32 mode) {
     lastRetraceCount = viRetraceCount[0];
     return viRetraceCount[0];
 }
-

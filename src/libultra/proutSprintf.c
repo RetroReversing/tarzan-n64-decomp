@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8000C1B8 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to proutSprintf in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A6168 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -23,4 +23,3 @@
     memcpy(dstBuf, srcBuf, byteCount);
     return dstBuf + byteCount;
 }
-

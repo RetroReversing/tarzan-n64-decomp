@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* its saved C fitted to the target by autopilot */
 #define FLD(p, T, off) (*(T *)((u8 *)(p) + (off)))
 
@@ -9,17 +9,17 @@ s32 freeActorWithLinkedFlag(void *a);
 void *findComponentByTag(void *a, s32 b);
 s32 isActorOutOfBounds(void *a);
 s32 updateBounceComponent(void *a);
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern s32 assetBlockBase;
 
-/* Per-frame update for a bouncing actor: when its bounce component finishes, spawns an effect actor in probeMode 4 and frees the actor; otherwise applies the component's velocity and frees the actor once it leaves bounds. */ void updateBounceActorTick(void *arg0) {
+/* Per-frame update for a bouncing actor: when its bounce component finishes, spawns an effect actor in selectedEntryIndex 4 and frees the actor; otherwise applies the component's velocity and frees the actor once it leaves bounds. */ void updateBounceActorTick(void *arg0) {
     void *bounceComp;
     void *spawned;
 
     bounceComp = findComponentByTag(arg0, 0x20000000);
     if (bounceComp != NULL) {
         if (updateBounceComponent(arg0) != 0) {
-            if (probeMode == 4) {
+            if (selectedEntryIndex == 4) {
                 void *t = FLD(arg0, void *, 0x38);
                 spawned = spawnActor(FLD(t, s32, 0x14), FLD(t, s32, 0x18) + 0x100, FLD(t, s32, 0x1C), 0x177, 0x11);
                 if (spawned != NULL) {
@@ -43,4 +43,3 @@ FLD(spawned, s32, 0x524) = 0x100;
         freeActor(arg0);
     }
 }
-

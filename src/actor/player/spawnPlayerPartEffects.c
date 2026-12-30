@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 s32 getNodeWorldPos(s32, s32, s32 *);
 void *spawnActor(s32, s32, s32, s32, s32);
 extern s32 playerNode;
@@ -29,4 +29,3 @@ extern void *playerAnchorNode;
         spawnActor(nodePos, FLD(playerAnchorNode, s32, 0xC), nodeAux, 0x7D, 0x11);
     }
 }
-

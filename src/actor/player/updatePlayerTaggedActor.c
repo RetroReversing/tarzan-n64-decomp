@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 s32 tryPlayerHurtFlash(void);
 s32 updateTaggedActorAnim(s32 actor);
 extern s32 playerTaggedActor;
@@ -11,4 +11,3 @@ void updatePlayerTaggedActor(void) {
         updateTaggedActorAnim(playerTaggedActor);
     }
 }
-

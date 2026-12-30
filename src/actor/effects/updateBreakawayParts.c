@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0E5EA0.h"
+
 typedef struct {
     u8 pad0[0xE];
     u16 flags;

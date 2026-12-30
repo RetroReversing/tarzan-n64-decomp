@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8004500C in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseEntryRef in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to releaseEntryRef in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -99,4 +99,3 @@ extern TableEntry sortedEntries[];
 done: workerLockRelease();
   return 0;
 }
-

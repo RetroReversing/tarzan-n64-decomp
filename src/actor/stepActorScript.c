@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u16 cmd;
     u16 val;
@@ -184,4 +184,3 @@ s16 stepActorScript(void *owner, Arg1 *state, Arg2 *script) {
     }
     return result;
 }
-

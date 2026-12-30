@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,4 +22,3 @@ M2C_UNK attachFileLoadRequest(M2C_UNK, void *);             /* extern */
     block = M2C_FIELD(owner, void **, 0xC);
     attachFileLoadRequest(request, block + (M2C_FIELD(block, s32 *, 0x24) + 0x24) + ((index * 0x10) + 4) + 8);
 }
-

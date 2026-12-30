@@ -1,11 +1,11 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-void func_8001D6B4(void *, s32 *, void *);
+void drawTiledLayer(void *, s32 *, void *);
 extern void *blendSourcePtr;
 extern s32 blendWeight;
 extern u16 viewportX;
@@ -59,6 +59,5 @@ extern s16 depthMax;
     viewportY = (u16)M2C_FIELD(arg2, u16 *, 2);
     viewportW = (u16)M2C_FIELD(arg2, u16 *, 4);
     viewportH = (u16)M2C_FIELD(arg2, u16 *, 6);
-    func_8001D6B4(arg0, viewOffset, arg2);
+    drawTiledLayer(arg0, viewOffset, arg2);
 }
-

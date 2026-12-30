@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 s32 func_80246050(void *, void *, s32);
 extern void *D_8009ED00;
 
@@ -20,4 +20,3 @@ extern void *D_8009ED00;
     }
     return 0;
 }
-

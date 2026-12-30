@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     u16 type;
     u8 status;
@@ -19,7 +19,7 @@ extern s8 pakProbeFailed;
 extern s8 rumblePakFound;
 extern u8 pakCommand;
 extern u8 sPakSlotPresent[];
-extern u8 pakDetected[];
+extern u8 pakDetectAndObjTbl[];
 extern u8 rumblePakReady[];
 
 /* Steps through the four pak slots one state at a time; returns 1 when the scan is complete. */ s32 scanControllerPaks(void) {
@@ -41,7 +41,7 @@ extern u8 rumblePakReady[];
             }
             break;
         case 2:
-            sPakSlotPresent[pakSlot] = pakDetected[pakSlot] = rumblePakReady[pakSlot] = 0;
+            sPakSlotPresent[pakSlot] = pakDetectAndObjTbl[pakSlot] = rumblePakReady[pakSlot] = 0;
             if (contStatusData[pakSlot].err == 0
                 && (contStatusData[pakSlot].type & 5) == 5
                 && !(contStatusData[pakSlot].status & 4)) {
@@ -85,4 +85,3 @@ extern u8 rumblePakReady[];
     }
     return scanDone;
 }
-

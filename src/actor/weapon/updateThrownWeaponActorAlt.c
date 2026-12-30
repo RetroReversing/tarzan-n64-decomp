@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,7 +26,7 @@ void * playSfxAt(s32, void **, void *); /* matched callee */
 s32 * spawnActor(s32, s32, s32, u16, u16); /* matched callee */
 void startPadRumble(s32, s32, u8); /* matched callee */
 M2C_UNK func_801609BC_code_8015C000(void *, u16, u16, u16); /* extern */
-M2C_UNK func_80163F64_code_8015C000(void *);        /* extern */
+M2C_UNK checkActorHitBoxes(void *);        /* extern */
 extern M2C_UNK cameraAngles;
 extern M2C_UNK angleCosTable;
 extern M2C_UNK angleSinTable;
@@ -91,10 +91,9 @@ block_8:
             }
         }
 block_13:
-        func_80163F64_code_8015C000(actor);
+        checkActorHitBoxes(actor);
     }
     if (isActorOutOfBounds(actor) != 0) {
         freeActor(actor);
     }
 }
-

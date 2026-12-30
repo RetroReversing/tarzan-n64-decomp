@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* Compares two NUL-terminated strings like strcmp, scanning a word at a time once aligned. */
 s32 stringCompare(const u8 *lhs, const u8 *rhs) {
     s32 diff;
@@ -46,4 +46,3 @@ s32 stringCompare(const u8 *lhs, const u8 *rhs) {
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_800135A0 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074BA0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80046760 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
@@ -23,4 +23,3 @@ extern s32 piCmdQueuePtr;
   }
   return piCmdQueuePtr;
 }
-

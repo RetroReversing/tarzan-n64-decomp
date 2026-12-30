@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -29,4 +29,3 @@ extern void *playerMeter;
     M2C_FIELD(playerMeter, s32 *, 0x14) = 4;
     M2C_FIELD(playerMeter, s32 *, 0x1C) = 0x30;
 }
-

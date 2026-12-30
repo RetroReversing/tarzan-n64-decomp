@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_32c2afa93b61561abd60.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DB244.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -43,4 +43,3 @@ extern s32 assetBlockBase;
         M2C_FIELD(part, s32 *, 0x14) = 0;
     }
 }
-

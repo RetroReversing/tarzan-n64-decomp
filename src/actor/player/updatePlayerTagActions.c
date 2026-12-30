@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 extern void updateTaggedActorAnim(s32);
 extern s32 advanceAnimScript(void);
 extern void updateActorMotion(s32);
@@ -148,4 +148,3 @@ static inline s32 helper3(void) {
     }
     updateActorMotion(0);
 }
-

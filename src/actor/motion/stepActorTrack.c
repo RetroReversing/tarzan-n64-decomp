@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void *findComponentByTag(void *, s32);
 s16 stepSequenceTrack(void *, void *, void *);
 s16 stepActorScript(void *, void *, void *);
@@ -27,4 +27,3 @@ s16 stepActorScript(void *, void *, void *);
     }
     return 1;
 }
-

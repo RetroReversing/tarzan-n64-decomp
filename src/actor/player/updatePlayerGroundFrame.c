@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 s32 advanceAnimScript(void);
 void updatePlayerMeter(s32);
 s32 snapPlayerToFloor(void);
@@ -31,4 +31,3 @@ extern void (*updatePlayerTagReturn[1])(void);
     }
     advanceAnimScript();
 }
-

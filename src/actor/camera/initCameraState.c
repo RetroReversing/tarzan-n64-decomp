@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ec47390c61979808d2f8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743440.h"
+
 void setCameraCenterFromBounds(void *);
 extern s32 cameraSpeedOverrideFrames;
 
@@ -42,4 +42,3 @@ extern s32 cameraSpeedOverrideFrames;
     *(s32 *)(camera + 0x3C) = 0;
     *(s32 *)(camera + 0x40) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern u8 rumblePakStateBytes[];
 extern u8 rumblePakTimer;
 extern char D_80069858[];
@@ -8,7 +8,7 @@ extern s8 D_800699FE;
 extern s8 rumblePakFound;
 extern s32 pakResult;
 extern u8 pakCommand;
-extern u8 pakDetected[];
+extern u8 pakDetectAndObjTbl[];
 extern u8 rumblePakReady[];
 
 s32 isRumbleSlotReady(void) __attribute__((const));
@@ -33,7 +33,7 @@ s32 rumblePakUpdate(void) {
     case 0x0:
         switch (pakResult) {
         case 1:
-            pakDetected[D_800699FE] = 0;
+            pakDetectAndObjTbl[D_800699FE] = 0;
             rumblePakReady[D_800699FE] = 0;
             ret = 0x5A;
             goto L_clr;
@@ -303,4 +303,3 @@ s32 rumblePakUpdate(void) {
 L_ret:
     return ret;
 }
-

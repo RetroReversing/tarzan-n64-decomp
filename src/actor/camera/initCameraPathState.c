@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 /* Resets the camera path state when a camera sequence starts: clears sound and mode globals, centres
  * the camera on the player, attaches the path follower and the two probe components, and rebuilds
  * the arc height table. */
@@ -239,4 +239,3 @@ void initCameraPathState(void) {
     D_8024D6A4 = 0;
     D_8024D6A8 = 0;
 }
-

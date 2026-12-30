@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 id;            /* 0x000 */
     u8 pad4[0x10C];
@@ -60,4 +60,3 @@ void setSoundEntityValues(s32 id, s32 value1, s32 value2) {
         }
     }
 }
-

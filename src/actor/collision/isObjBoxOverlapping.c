@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_08b0940f744d65d9e994.h"
-#line 1 "func.c"
+#include "common_code_80240000_F2B90.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -135,4 +135,3 @@ void angleToRotMatrix(s16 *, void *);
     }
     return 0;
 }
-

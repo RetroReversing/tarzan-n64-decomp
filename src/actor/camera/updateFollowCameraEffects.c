@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 #endif
 
 u32 Rand_Range(u32); /* matched callee */
-void func_8015FC14_code_8015FC14(void *, s32); /* matched callee */
+void setObjectWordAt4(void *, s32); /* matched callee */
 M2C_UNK stepTimedScript(M2C_UNK *, void *); /* extern */
 extern M2C_UNK D_801676C0;
 extern M2C_UNK D_8017489C;
@@ -32,9 +32,9 @@ void updateFollowCameraEffects(void) {
     M2C_FIELD(&camTargetSlots, s32 *, 0xC) = 0x280;
     stepTimedScript(&D_8017489C, (unsigned char *)(&updateFollowCamera) + 0x11C);
     if (Rand_Range(0x15EU) == 0) {
-        func_8015FC14_code_8015FC14(&D_8017489C, M2C_FIELD(((unsigned char *)(&D_801676C0) + (Rand_Range(8U) * 4)), s32 *, 0));
+        setObjectWordAt4(&D_8017489C, M2C_FIELD(((unsigned char *)(&D_801676C0) + (Rand_Range(8U) * 4)), s32 *, 0));
     }
     if (D_801748A0 == 0) {
-        func_8015FC14_code_8015FC14(&D_8017489C, (s32) ((unsigned char *)(&spawnActorAtEnemyOffset) + 0x30));
+        setObjectWordAt4(&D_8017489C, (s32) ((unsigned char *)(&spawnActorAtEnemyOffset) + 0x30));
     }
 }

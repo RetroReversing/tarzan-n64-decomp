@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 updateMovingObject(void *, s32, void *);
 extern void *playerNode;
 extern void *playerAnchorNode;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_50d655fce53936df324a.h"
-#line 1 "func.c"
+#include "common_code_80240000_1285A0.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -37,7 +37,7 @@ extern void *cameraTarget;
 extern s32 D_8024D650;
 extern s32 D_8024D654;
 extern s32 D_8024D664;
-extern s32 D_8024D668;
+extern s32 lastActiveActorCount;
 extern s32 D_8024D66C;
 extern s32 D_8024D670;
 extern s32 D_8024D688;
@@ -209,7 +209,7 @@ block_5:
     }
     D_8024EB74 = 0;
     D_8024EB78 = 0;
-    D_8024D668 = 0;
+    lastActiveActorCount = 0;
     kind2SpriteActor = 0;
     kind1SpriteActor = 0;
     D_8024D6A4 = 0;
@@ -218,4 +218,3 @@ block_5:
     D_8024D694 = 0;
     D_8024E024 = 0;
 }
-

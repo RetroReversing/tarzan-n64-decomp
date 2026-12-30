@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -31,4 +31,3 @@ void resetPlayerIdleMeter(void) {
     M2C_FIELD(playerMeter, s8 *, 0xD) = 0;
     D_80192310 = 0;
 }
-

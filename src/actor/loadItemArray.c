@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3i;
@@ -69,7 +69,7 @@ typedef struct {
 void actorUpdateTransform(void *);
 Item *allocQuadBlock(s32, s32 *);
 
-extern Struct80086008 defaultDataBlock;
+extern Struct80086008 defaultActorDataTemplate;
 extern s32 quadBlockHeap;
 typedef struct { s32 count; ItemSrc items[1]; } SrcList;
 extern SrcList *itemSpawnList;
@@ -84,7 +84,7 @@ extern s32 itemArrayCount;
  * allocated once; later calls refresh just the entries flagged 0x8. */
 void loadItemArray(void) {
     s32 isNew = 1;
-    Struct80086008 spawnState = defaultDataBlock;
+    Struct80086008 spawnState = defaultActorDataTemplate;
     TableInfo *info = gStageObjectDef->info;
     u16 *table = info->table;
     s32 tableCount = info->count;
@@ -165,4 +165,3 @@ void loadItemArray(void) {
         }
     }
 }
-

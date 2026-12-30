@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 u16 *getBlockEntry(void);
 
 /* Returns the current heap block entry, or NULL if the entry is flagged with 0x8 or 0x2 (locked or not usable). */ u16 *getUnlockedBlockEntry(void) {
@@ -19,4 +19,3 @@ u16 *getBlockEntry(void);
     }
     return result;
 }
-

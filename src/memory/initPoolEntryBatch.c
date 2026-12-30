@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 initPoolEntry(s32, s32);
 
 /* Runs initPoolEntry on each entry of a batch: the count is at +4, the first entry at +0xC (12-byte stride) and the shared argument at +0x10. */ void initPoolEntryBatch(void *batch) {
@@ -19,4 +19,3 @@ s32 initPoolEntry(s32, s32);
         } while (remaining != -1);
     }
 }
-

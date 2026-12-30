@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void freeHeapBlock(void *);
 
 /* Walks the block chain from the head to its last block and frees the blocks back to the head, then stores the head's type byte (+3) in its first word. */ void freeActorBlockChain(void *head) {
@@ -17,4 +17,3 @@ void freeHeapBlock(void *);
     }
     *(s32 *)head = *(u8 *)((char *)head + 3);
 }
-

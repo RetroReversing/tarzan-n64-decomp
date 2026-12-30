@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 dispatchTrackCursor(s32 *, s32, s32);
 s32 findPathNode(s32, s32);
 s32 interpolatePathSegment(s32, void *);
@@ -126,4 +126,3 @@ else_1:
     }
     return 1;
 }
-

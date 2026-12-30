@@ -6,7 +6,7 @@ void actorUpdateTransform(void *);
 s32 trackFindIndex(s32);
 extern s32 * volatile trackPathTable;
 extern s32 stageObjectRowTable;
-extern s32 hudRowState;
+extern s32 hudRowFlags;
 extern s16 playerHurtType;
 extern void *playerNode;
 extern s16 playerHurtTimer;
@@ -66,7 +66,7 @@ typedef struct {
     u16 m132;
 } Rec_arg0;
 
-/* Loads the current movement segment (record hudRowState of the stageObjectRowTable table) into actorSegmentRec and sets up the actor's position, heading and path state for that segment type. Returns the segment's type code. */ u32 setupActorSegment(Rec_arg0 *actor) {
+/* Loads the current movement segment (record hudRowFlags of the stageObjectRowTable table) into actorSegmentRec and sets up the actor's position, heading and path state for that segment type. Returns the segment's type code. */ u32 setupActorSegment(Rec_arg0 *actor) {
     s32 pathKey;
     s32 found;
     s32 pathIndex;
@@ -76,7 +76,7 @@ typedef struct {
     Rec_temp_a0_2 *pathEntry;
     void *rec;
 
-    rec = (void *) (stageObjectRowTable + (hudRowState * 0x24));
+    rec = (void *) (stageObjectRowTable + (hudRowFlags * 0x24));
     result = ((Rec_temp_v1 *) rec)->m10;
     pathIndex = 0;
     playerHurtReactionPending = 0;

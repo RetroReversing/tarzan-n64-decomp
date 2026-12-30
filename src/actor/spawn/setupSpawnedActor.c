@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_8a50d14bbcf0b1ae4002.h"
-#line 1 "func.c"
+#include "common_code_801E38B8_0FD0E8.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct Obj {
     s32 flags;
@@ -61,4 +61,3 @@ typedef struct {
         freeActor(arg0);
     }
 }
-

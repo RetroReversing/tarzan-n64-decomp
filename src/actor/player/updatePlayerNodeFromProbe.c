@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -22,7 +22,7 @@ void updateMovingObject(s32, s32, S_C8 *, S_Hit *);
 S_Hit *getNodeWorldPos(S_C8 *, s32, Vec3i *);
 void applyPlayerStateChange(void);
 
-extern s8 probeMode;
+extern s8 selectedEntryIndex;
 extern S_C8 *playerNode;
 extern Vec3i playerProbePos;
 
@@ -38,9 +38,8 @@ extern Vec3i playerProbePos;
             moveDelta = ~moveDelta + 1;
         }
         updateMovingObject(moveDelta, 0, playerNode, hit);
-        if (probeMode == 0xB) {
+        if (selectedEntryIndex == 0xB) {
             applyPlayerStateChange();
         }
     }
 }
-

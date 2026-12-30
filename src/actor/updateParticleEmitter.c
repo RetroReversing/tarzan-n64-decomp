@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* Updates the particle emitter on an actor: spawns particles in a ring of angles when the spawn timer runs out, moves live particles under gravity, and calls the actor's cleanup once its vertical offset falls below the cut-off. */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

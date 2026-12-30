@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 osContStartReadData(s32);
 void osCreateMesgQueue(void *, s32, s32);
 s32 osEepromProbe(s32);
@@ -22,7 +22,7 @@ extern s8 startButtonHeld;
 extern s8 rumblePakRetryFlag;
 extern s8 contInitStatus;
 extern s8 eepromPresent;
-extern s32 D_80088BF8;
+extern s32 pakMsgTablePtr;
 extern s8 pakCommand;
 extern s8 pakSaveDoneFlag;
 extern u8 rumblePakReady[];
@@ -50,7 +50,7 @@ extern u8 tvNotPal;
         rumblePakRetryCooldown[i] = 0;
         rumbleFlags[i] = 2;
     }
-    D_80088BF8 = pakMsgPtrTable;
+    pakMsgTablePtr = pakMsgPtrTable;
     osCreateMesgQueue(contMsgQueue, (s32)contMsgBuf, 1);
     osSetEventMesg(5, contMsgQueue, 1);
     contInitStatus = osContInit(contMsgQueue, &connectedPads, contStatusData);

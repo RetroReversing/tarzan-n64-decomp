@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void clearSlotHandleFields(void *);
 /* Resets a slot: sets its id and count to -1 and 0, clears seven {-1, 0} handle pairs at +0x30, clears the flag at +0x68, then calls clearSlotHandleFields on the sub-block at +0x10. */ void initSlotHandles(void *slot) {
     s32 i;
@@ -16,4 +16,3 @@ void clearSlotHandleFields(void *);
     *(s32 *)((s8 *)slot + 0x68) = 0;
     clearSlotHandleFields((s8 *)slot + 0x10);
 }
-

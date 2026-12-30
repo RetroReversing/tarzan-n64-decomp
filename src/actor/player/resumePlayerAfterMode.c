@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     char pad_0[0xD];
     u8 mD;
@@ -82,4 +82,3 @@ void advanceAnimScript(void);
     script->cmds = D_80235F78;
     advanceAnimScript();
 }
-

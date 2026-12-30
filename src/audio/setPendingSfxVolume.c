@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,16 +16,15 @@ typedef s32 M2C_UNK32;
 
 s32 getQueueBacklog();                                /* extern */
 M2C_UNK setQueuedSfxVolume(M2C_UNK);                     /* extern */
-extern s32 D_800DB628;
+extern s32 fileLoadQueue;
 extern s32 pendingSfxVolume;
 
 /* Records the volume for the next queued sound. If the cache queue is idle, silences the queued sfx and clears the pending state. */ void setPendingSfxVolume(s32 volume) {
     if (getQueueBacklog() == 0) {
         setQueuedSfxVolume(0);
-        D_800DB628 = 0;
+        fileLoadQueue = 0;
         pendingSfxVolume = 0;
         return;
     }
     pendingSfxVolume = volume;
 }
-

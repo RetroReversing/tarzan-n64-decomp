@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_B42F8.h"
+
 /* identical to endPlayerTagging (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -93,4 +93,3 @@ typedef struct {
     (((Rec_func_80238130_code_80232010_D_80192188 *) playerMeter)->m20) = 0;
     (((Rec_func_80238130_code_80232010_D_80192188 *) playerMeter)->m24) = 0;
 }
-

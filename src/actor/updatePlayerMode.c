@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232010.h"
+
 extern s32 advanceAnimScript(void);
 extern s32 func_8023232C_code_80232010(void);
 extern s32 func_80232A20_code_80232010(void);
@@ -30,7 +30,7 @@ extern u16 pendingPlayerMode;
 extern s16 playerFlashTimer;
 extern u16 prevPlayerMode;
 
-extern void (*onPlayerModeEnd[])(void);
+extern void (*playerModeCallbacks[])(void);
 extern void (*D_8023C748)(void);
 extern void (*D_8023C760)(void);
 extern void (*playerIdleEnterHook)(void);
@@ -78,7 +78,7 @@ static __inline__ s32 helper_2(void) {
         prevPlayerMode = playerMode;
         playerAnimId = 4;
         playerMode = idx;
-        onPlayerModeEnd[idx * 2]();
+        playerModeCallbacks[idx * 2]();
         pendingPlayerMode = 0;
         return 1;
     }
@@ -172,4 +172,3 @@ static __inline__ s32 helper_3(void) {
         D_8023C748();
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801AC9D8_0C8480.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 M2C_UNK advanceAnimScript();                            /* extern */
 M2C_UNK updateActorMotion(M2C_UNK);                     /* extern */
 
-/* Advances the actor motion by one step (flag 1), then runs the animation script. */ void stepActorAnimation(void) {
+/* Advances actor motion by one step, then runs the animation script. */ /* Advances the actor motion by one step (flag 1), then runs the animation script. */ void stepActorAnimation(void) {
     updateActorMotion(1);
     advanceAnimScript();
 }

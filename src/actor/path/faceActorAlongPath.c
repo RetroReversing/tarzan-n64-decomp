@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 s32 arcTan2();
 void *findPathNode();
 s32 intSqrt();
@@ -31,4 +31,3 @@ void faceActorAlongPath(s32 unusedArg0, void *actor) {
     *(s16 *)((s8 *)actor + 0xA0) = (s16)(arcTan2(dy, intSqrt((dx * dx) + (dz * dz), pathNode, targetNode) >> 6) & 0xFFF);
     *(s16 *)((s8 *)actor + 0xA2) = (s16)((arcTan2(dx, dz) + 0x800) & 0xFFF);
 }
-

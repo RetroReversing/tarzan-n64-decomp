@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to __osMotorAccess in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osMotorAccess in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osMotorAccess in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -68,4 +68,3 @@ static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
     return result;
 }
-

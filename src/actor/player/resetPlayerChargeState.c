@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 typedef struct { char p[0xD]; u8 mD; char p1[6]; s32 m14, m18, m1C, m20, m24, p2, m2C; } A_;
 typedef struct { char p[0xC]; s32 mC; char p2[4]; s16 m14, m16; } B_;
@@ -40,4 +40,3 @@ typedef struct {
         playerChargeActive = 0;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 voiceResetSlot();
 s32 voiceListRemove();
 s32 voiceReleaseHandles();
@@ -8,7 +8,7 @@ extern void *soundHandleList;
 extern u8 freeChannelHead;
 extern u8 activeVoiceCountA;
 extern u8 activeVoiceCountB;
-extern char voicePool[];
+extern char voicePoolHead[];
 extern char voiceNextHandle[];
 extern char voiceHandles[];
 extern u8 freeChannelTail;
@@ -67,8 +67,8 @@ no_head:
             poolOffset = slotIndex * 0x1A0;
             nextHandle = *(s32 *)(voiceNextHandle + poolOffset);
             if (*(s32 *)(voiceHandles + poolOffset) == handle) {
-                if (*(s32 *)(voicePool + poolOffset) != 0) {
-                    voice = voicePool + poolOffset;
+                if (*(s32 *)(voicePoolHead + poolOffset) != 0) {
+                    voice = voicePoolHead + poolOffset;
                     voiceListRemove(voice);
                     *(s32 *)(voice + 0x28) = 0;
                     *(s32 *)(voice + 0x24) &= ~3;
@@ -105,4 +105,3 @@ no_head:
     }
     return result;
 }
-

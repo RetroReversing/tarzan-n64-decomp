@@ -1,7 +1,7 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void * playSfxAt(s32, void **, void *); /* matched callee */
-void func_80165078_code_80165078(void *, s32); /* extern */
+void turnActorHeadingLimited(void *, s32); /* extern */
 extern s32 hudRowsDoneMask;
 extern void *hudRowEntries[];
 extern s32 hudCompleteAllRows;
@@ -35,7 +35,7 @@ void updateHudRow(s32 rowIndex) {
         }
         *(s32 *)(row + 0x58) = *(u8 *)(row + 0x5B) | 0x4E00;
     }
-    func_80165078_code_80165078(row, 0x3C);
+    turnActorHeadingLimited(row, 0x3C);
     if ((hudRowFlags[5] >> rowIndex) & 1) {
         *(u16 *)(row + 0xE) &= 0xFBDE;
         return;

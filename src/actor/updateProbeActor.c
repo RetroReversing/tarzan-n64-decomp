@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,19 +20,19 @@ extern f32 m2c_fbits;
 
 void * initTaggedComponent(s32, void *); /* matched callee */
 M2C_UNK stepActorTrack(void *);                      /* extern */
-extern s8 probeMode[];
+extern s8 selectedEntryIndex[];
 extern s32 assetBlockBase;
 extern M2C_UNK D_80173B28;
 extern M2C_UNK D_80173B40;
 
-/* Updates a probe actor: picks its tagged component template from probeMode, steps its track, then sets the component's flags, timer and state. */ void updateProbeActor(void *actor) {
+/* Updates a probe actor: picks its tagged component template from selectedEntryIndex, steps its track, then sets the component's flags, timer and state. */ void updateProbeActor(void *actor) {
     void *component;
 
-    if (((probeMode[0] == 0xC) | (probeMode[0] == 0x11)) != 0) {
+    if (((selectedEntryIndex[0] == 0xC) | (selectedEntryIndex[0] == 0x11)) != 0) {
         M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2370);
         initTaggedComponent((s32) actor, &D_80173B28);
     }
-    if (probeMode[0] == 4) {
+    if (selectedEntryIndex[0] == 4) {
         M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x10) = (s32) (assetBlockBase + 0x2E68);
         initTaggedComponent((s32) actor, &D_80173B40);
     }
@@ -42,4 +42,3 @@ extern M2C_UNK D_80173B40;
     M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s32 *, 0x30) = 0x800;
     M2C_FIELD(M2C_FIELD(actor, M2C_UNK **, 0x38), s16 *, 0xA6) = 3;
 }
-

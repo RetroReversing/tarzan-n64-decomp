@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x, y, z;
 } Vec3i;
@@ -169,4 +169,3 @@ void enterTrackPlayMode(void) {
     *(volatile s16 *)&D_80246E76 = D_801921C8->unkA2 - 0x800;
     *(volatile s16 *)&D_80246E76 = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_80007CCC in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007486C in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osSpTaskStartGo in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
@@ -33,4 +33,3 @@ void __osSpSetStatus(u32 value);
     } while (__osSpGetStatus() != 0);
     __osSpSetStatus(0x125);
 }
-

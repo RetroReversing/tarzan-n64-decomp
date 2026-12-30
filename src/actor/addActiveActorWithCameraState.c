@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F0024.h"
+
 typedef struct Obj {
     s32 flags;
     u8 pad04[8];
@@ -53,4 +53,3 @@ void addActiveActorWithCameraState(Obj *actor) {
         freeActor(actor);
     }
 }
-

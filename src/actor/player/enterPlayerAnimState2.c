@@ -1,5 +1,4 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
 
 typedef struct { u8 pad0[0xC]; s32 script; u8 pad10[4]; s16 f14; s16 f16; u8 pad18[4]; s16 f1C; s16 f1E; } AnimScript;
 extern AnimScript *playerAnimScript; extern u8 *playerAnchorNode; extern u8 *playerNode; extern s16 playerAnimId;

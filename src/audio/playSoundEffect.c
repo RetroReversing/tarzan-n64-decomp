@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 s32 workerLockAcquire();                            /* extern */
 s32 workerLockRelease();                            /* extern */
 s32 computeSourceAttenuation(s32 *, f32 *, f32 *, s32 *, s32 *, f32 *); /* extern */
@@ -68,4 +68,3 @@ s32 playSoundEffect(s32 *voice, void *pos, void *vel, f32 pitch, f32 reverb, s32
     }
     return -1;
 }
-

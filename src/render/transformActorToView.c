@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_local_source_296352743785.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -56,4 +56,3 @@ RetStruct *transformActorToView(void *actor, void *view) {
     do { lastActorPos = actorMatrix.pos; } while (0);
     return &actorMatrix;
 }
-

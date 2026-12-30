@@ -1,6 +1,6 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
-extern s8 probeMode;
+#include "common.h"
+
+extern s8 selectedEntryIndex;
 extern s32 *trackPathTable;
 extern s32 D_80246998;
 extern s32 D_8024699C;
@@ -58,7 +58,7 @@ void updateTrackProbes(Entry060C *entries, s32 count) {
     s32 i;
     Out060C *out;
 
-    if (probeMode == 0xF) {
+    if (selectedEntryIndex == 0xF) {
         p1 = (u8 *)trackPathTable + (D_80246998 * 4 + 4) + (*(volatile s32 **)&trackPathTable)[D_80246998 + 1];
         p2 = (u8 *)trackPathTable + (D_8024699C * 4 + 4) + (*(volatile s32 **)&trackPathTable)[D_8024699C + 1];
         p3 = (u8 *)trackPathTable + (trackPathIndex * 4 + 4) + (*(volatile s32 **)&trackPathTable)[trackPathIndex + 1];

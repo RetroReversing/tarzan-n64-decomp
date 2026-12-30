@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct { s32 w[19]; } Blk76;
 void *allocOwnedBlock(s32 *, s32, s32, void *);
 extern Blk76 actorBlockPool;
@@ -14,4 +14,3 @@ extern Blk76 actorBlockPool;
     }
     return block;
 }
-

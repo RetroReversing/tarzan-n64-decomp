@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     u8 pad[0x54];
 } Elem54;
@@ -37,8 +37,8 @@ extern char *actorPool;
 extern u16 actorPoolCount;
 extern ObjA780 cameraState;
 extern s32 stageHeapSize;
-extern char pakDetected[];
-extern s32 D_800DD1F4;
+extern char pakDetectAndObjTbl[];
+extern s32 stageCollisionMode;
 extern Obj1F8 *gStageObjectDef;
 extern Elem24 *stageObjectRowTable;
 extern s32 hudRowFlags;
@@ -69,7 +69,7 @@ extern s32 D_80190654;
     actorPool = allocQuadBlock(actorPoolCount * 0x54, quadBlockHeap);
     *(void **)(textLineStartX + 2) = actorPool + ((actorPoolCount * 0x54) - 0x54);
     ptr = allocQuadBlock(actorPoolCount * 4, quadBlockHeap);
-    *(s32 **)(pakDetected + 4) = ptr;
+    *(s32 **)(pakDetectAndObjTbl + 4) = ptr;
     *ptr = 0;
     ptr = allocQuadBlock(actorPoolCount * 4, quadBlockHeap);
     *(s32 **)(vineList + 4) = ptr;
@@ -79,7 +79,7 @@ extern s32 D_80190654;
         *q = 0;
     }
     if (activeObjectSlotSel != 0) {
-        initCollisionGrid(&cameraState, activeObjectSlotSel == 0x8000 ? cameraState.a : assetBlockBase + (activeObjectSlotSel * 0x6C), D_800DD1F4);
+        initCollisionGrid(&cameraState, activeObjectSlotSel == 0x8000 ? cameraState.a : assetBlockBase + (activeObjectSlotSel * 0x6C), stageCollisionMode);
     }
     p = gStageObjectDef->list;
     while (*p >= 0) {
@@ -98,4 +98,3 @@ extern s32 D_80190654;
         }
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -47,7 +47,7 @@ typedef struct {
 s32 arcTan2(s32, s32);
 s32 distToPathSegment(Node *, Vec4 *, Vec4 *);
 extern s32 * volatile trackPathTable;
-extern s8 probeMode[];
+extern s8 selectedEntryIndex[];
 
 /* Finds the path node nearest pos within 3 nodes of the follower's current node, and sets its heading.
  * In probe mode 4 it also loads the linked path and checks the segment ahead. Returns the best squared distance. */
@@ -75,7 +75,7 @@ s32 updatePathFollow(PathFollower *follower, Vec4 *pos) {
     checkNode = &nodes[follower->bestIdx];
     bestIdx = 0;
 
-    if (probeMode[0] == 4) {
+    if (selectedEntryIndex[0] == 4) {
         if (checkNode->linkPath != 0) {
             follower->nextPathIdx = checkNode->linkPath;
             follower->nextNodeIdx = checkNode->linkNode;
@@ -108,7 +108,7 @@ s32 updatePathFollow(PathFollower *follower, Vec4 *pos) {
     follower->bestVec = bestVec;
     follower->bestDist = bestDist;
 
-    if (probeMode[0] == 4) {
+    if (selectedEntryIndex[0] == 4) {
         if (follower->nextPathIdx != 0) {
             Node *nextNode = follower->nextNode;
             follower->nextDist = distToPathSegment(&nextNode[1], pos, &tmpVec);
@@ -129,4 +129,3 @@ s32 updatePathFollow(PathFollower *follower, Vec4 *pos) {
 
     return bestDist;
 }
-

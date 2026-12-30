@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to piReadDomainWord in TWINE (local match library) (matched), with its names changed by decompdecomp */
 extern s32 piDomainCfgCache[];
 extern s32 D_A0000000;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to func_8003A028 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80239E58 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to startSoundRegionVoices in TWINE (local match library) (matched), with its names changed by decompdecomp */
@@ -10,7 +10,7 @@ s32 allocSoundHandle(void *);
 s32 startSoundVoice(u32, u16, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 D_800DD2AC[];
 extern u8 voiceNextHandle[];
-extern u8 voicePool[];
+extern u8 voicePoolHead[];
 /* Starts one voice for each region of a sound whose key range contains the note, links the started voices into a chain, and returns the first voice handle or -1. */ /* Starts a voice for each region of a sound whose key range contains the note, chaining the started voices together; returns the first voice handle or -1. */ s32 startSoundRegionVoices(u32 soundId, u16 flags, u8 note, int velocity, u8 volumeOffset, u8 group, u8 subGroup, u16 arg7, u16 arg8, u8 arg9)
 {
   u16 regionTotal;
@@ -114,7 +114,7 @@ do {
 do {
             if (lastVoice != firstVoice)
             {
-              firstVoice = allocSoundHandle(((lastVoice & 0xFF) * 0x1A0) + voicePool);
+              firstVoice = allocSoundHandle(((lastVoice & 0xFF) * 0x1A0) + voicePoolHead);
             }
 } while (0);
           }
@@ -166,6 +166,3 @@ do {
   }
   return voiceHandle;
 }
-
-
-

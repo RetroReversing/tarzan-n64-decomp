@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 cameraFadeBlendLevel;
 extern s32 D_80086704;
 extern s32 D_80086708;
@@ -40,4 +40,3 @@ void startScreenFade(u16 fadeFlags, s16 fadeRate) {
     cameraFadeBlendLevel = 0x1000;
     cameraFadeBlendLevelMirror = 0x1000;
 }
-

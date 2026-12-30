@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 bcdRaceTimer;
 extern s32 raceTimerCueDone;
 extern s32 racePhase;

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,12 +21,12 @@ typedef struct {
 } RetStruct;
 
 M2C_UNK func_80015314(void *, M2C_UNK);             /* extern */
-M2C_UNK func_80015CC0(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK buildActorModelDisplayList(void *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 s32 isBoundingBoxVisible(void *);    /* extern */
 RetStruct *transformActorToView(void *, void *);     /* extern */
 extern s16 depthBias;
 extern s16 actorDrawGate;
-extern M2C_UNK D_8005B4E4;
+extern M2C_UNK objScaleMatrix_m00;
 extern s32 actorViewPosX;
 extern s32 visibilityViewOffsetY;
 extern s32 actorCamRelZ;
@@ -64,7 +64,7 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
         actorViewPosX += M2C_FIELD(cam, s32 *, 0x7C);
         visibilityViewOffsetY += M2C_FIELD(cam, s32 *, 0x80);
         actorCamRelZ += M2C_FIELD(cam, s32 *, 0x84);
-        viewRec = (RetStruct *)&D_8005B4E4;
+        viewRec = (RetStruct *)&objScaleMatrix_m00;
     } else {
         viewRec = transformActorToView(actor, cam);
     }
@@ -77,15 +77,14 @@ void renderActorIfVisible(void *actor, void *entry, void *cam) {
             if (M2C_FIELD(entry, u16 *, 8) == 2) {
                 func_80015314(entry, 0x800);
             } else {
-                func_80015CC0(entry, 0, 0x70000000, 0x800);
+                buildActorModelDisplayList(entry, 0, 0x70000000, 0x800);
             }
         } else {
             if (M2C_FIELD(entry, u16 *, 8) == 2) {
                 func_80015314(entry, 0x800);
             } else {
-                func_80015CC0(entry, 0, 0x70000000, 0x800);
+                buildActorModelDisplayList(entry, 0, 0x70000000, 0x800);
             }
         }
     }
 }
-

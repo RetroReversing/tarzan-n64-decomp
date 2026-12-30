@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osEepromProbe in TWINE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromProbe in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osEepromProbe in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
@@ -35,4 +35,3 @@ s32 __osEepStatus();
     piAccessRelease();
     return result;
 }
-

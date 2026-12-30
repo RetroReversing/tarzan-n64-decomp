@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct NearTargetComponent {
     char pad0[0xC];
     s16 flags;
@@ -49,4 +49,3 @@ void setupNearTargetActor(NearTargetActor *actor) {
         freeActor(actor);
     }
 }
-

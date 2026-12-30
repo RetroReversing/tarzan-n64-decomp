@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* identical to osContGetQuery in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetQuery in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osContGetQuery in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
@@ -19,4 +19,3 @@ s32 osContGetInitData(s32 *, s32);
 
     osContGetInitData(&initData, (s32)queryBuf);
 }
-

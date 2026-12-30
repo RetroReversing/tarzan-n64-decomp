@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef struct {
     s16 m[3][3];
 } Rot3;
@@ -47,7 +47,7 @@ extern GlobalBlock boneTransformState;
 extern Mat *lastViewMatrix;
 extern Vec3 lastActorPos;
 
-s32 func_80015CC0(s32, s32, s32, s32);
+s32 buildActorModelDisplayList(s32, s32, s32, s32);
 void angleToRotMatrix(s16 *, Rot3 *);
 void matrixMultiply(Mat *, Rot3 *, Mat *);
 
@@ -123,7 +123,7 @@ void buildTransformStack(void) {
                 lastViewMatrix = boneTransformState.unk64;
             }
             lastActorPos = boneTransformState.unk64->t;
-            boneTransformState.unk64->unk20 = func_80015CC0((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
+            boneTransformState.unk64->unk20 = buildActorModelDisplayList((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
             if (flags & 8) {
                 if (boneTransformState.unk64 > boneTransformState.unk68) {
                     boneTransformState.unk64--;
@@ -140,7 +140,7 @@ void buildTransformStack(void) {
                 lastViewMatrix = boneTransformState.unk64 + 1;
             }
             lastActorPos = boneTransformState.unk64[1].t;
-            boneTransformState.unk64[1].unk20 = func_80015CC0((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
+            boneTransformState.unk64[1].unk20 = buildActorModelDisplayList((s32)((u8 *)boneTransformState.unk8 + (boneTransformState.unk8->unk4 + 4)), boneTransformState.unk64->unk20, 0x80000000, 0);
             if (!(flags & 8)) {
                 if (flags & 0x20) {
                     *(Rot3A *)&boneTransformState.unk64[1].m = *(Rot3A *)&boneTransformState.unk64[0].m;
@@ -158,4 +158,3 @@ void buildTransformStack(void) {
         boneTransformState.unk8++;
     }
 }
-

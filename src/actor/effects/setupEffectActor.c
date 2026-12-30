@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0F02E8.h"
+
 typedef struct AssetRef {
     char pad0[0x10];
     s8 *values;
@@ -50,4 +50,3 @@ void setupEffectActor(EffectActor *actor) {
         freeActor(actor);
     }
 }
-

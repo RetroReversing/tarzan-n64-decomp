@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 typedef struct {
     u32 w0;
@@ -33,7 +33,7 @@ extern f64 f64U32Bias;
 extern s32 *drawEntryWritePtr;
 extern s32 drawEntryIndex;
 extern char drawEntries[];
-extern char D_800A65B8[];
+extern char overlayMatrix[];
 extern Gfx *sFrameEndGfx;
 extern u8 *frameState;
 extern char frameBufferPool[];
@@ -103,7 +103,7 @@ typedef struct {
     (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m10) = 0xDE000000;
     (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m14) = frameSetupDl;
     if (overlayInitPending != 0) {
-        void *overlayData = D_800A65B8;
+        void *overlayData = overlayMatrix;
         overlayInitPending = 0;
         gfxWritePtr = cmdSetup + 4;
         (((Rec_func_800221D4_temp_a2 *) cmdSetup)->m1C) = overlayInitDl;
@@ -143,5 +143,3 @@ typedef struct {
     sFrameEndGfx = cmdEnd;
     cmdEnd->words.w1 = (u32) &frameTailDisplayList;
 }
-
-

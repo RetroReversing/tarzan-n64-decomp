@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 /* adapted from similar verified C in osViSwapContext in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct {
     u16 flags; u16 pad; s32 buffer; struct Mode *mode; s32 control; u8 pad10[16];
@@ -77,4 +77,3 @@ extern s32 osVirtualToPhysical(s32);
     VI_CONTROL = ctrl;
     __builtin_memcpy(active, pending, sizeof(ViContext));
 }
-

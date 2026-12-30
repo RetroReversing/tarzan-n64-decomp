@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 void normalizeVectorFixed(s32 *, void *);
 
 /* Writes the unit normal of the triangle (v0, v1, v2) to out, as a fixed-point vector

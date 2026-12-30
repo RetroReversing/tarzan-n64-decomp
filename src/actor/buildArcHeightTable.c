@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 extern s32 arcHeightTable;
 
 /* Fills arcHeightTable[0..256] with a parabolic jump arc: linearStep*i minus quadScale*i*i/2. */ void buildArcHeightTable(void) {
@@ -21,4 +21,3 @@ extern s32 arcHeightTable;
         linearTerm += linearStep;
     } while (index < 0x101);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80202EB0_1223B8.h"
+
 void *playSfxAt(s32, void **, void *); /* matched callee */
 s32 trackFindIndex(s32); /* matched callee */
 extern s32 D_8005B110;
@@ -66,4 +66,3 @@ void resetSidestepState(void) {
     D_80246264 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
     D_80246274 = (s16) ((TrackEntry *)((u8 *)entryBase + ((TrackOffset *)entryBase)->m4))->m8;
 }
-

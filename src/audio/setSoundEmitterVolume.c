@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 extern s32 screenFadeLevel;
 s32 setSoundVolumeLocked(s32, s32);
 
@@ -17,4 +17,3 @@ s32 setSoundVolumeLocked(s32, s32);
         }
     }
 }
-

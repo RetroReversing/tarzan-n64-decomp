@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ M2C_UNK stepActorTrackFollower(s32, M2C_UNK);                     /* extern */
 /* Advances an actor along its track with the standard step value 0x40. */ void stepActorOnTrack(s32 arg0) {
     stepActorTrackFollower(arg0, 0x40);
 }
-

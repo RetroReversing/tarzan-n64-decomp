@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80169EA8_code_8015C000(s32);           /* extern */
 s32 advanceAnimScript(void);          /* extern */
 s32 func_80171034_code_8015C000(s32);           /* extern */

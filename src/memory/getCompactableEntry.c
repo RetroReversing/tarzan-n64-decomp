@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_accd36b25aa1444969c8.h"
-#line 1 "func.c"
+#include "common_main.h"
+
 u16 *getBlockEntry(void *arg0);
 extern s32 frameCounter;
 /* Returns the block's table entry unless it is locked (flag 0x8) or skipped on this frame's parity (flag 0x2); NULL otherwise. */

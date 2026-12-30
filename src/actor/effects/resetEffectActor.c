@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_D1E20.h"
+
 /* draft from the matched look-alike initOwnedActor (100% similar), tried by autopilot */
 /* identical to resetEffectActor (matched), with its names changed by decompdecomp */
 void attachToOwner(void *);
@@ -27,5 +27,3 @@ extern char D_80246F3C[];
         *(s16 *)((s8 *)actor + 0x4A) = 0;
     }
 }
-
-

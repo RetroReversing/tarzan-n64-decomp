@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80240000_109C50.h"
+
 s32 freeActor(void *);
 void releaseSoundEmitterSlot(s32 *);
 void appendActorChild(void *, void *);
@@ -42,4 +42,3 @@ extern s32 D_80248410;
         }
     }
 }
-

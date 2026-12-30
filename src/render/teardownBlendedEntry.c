@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 void releaseStaleEntries(u8 *, s32);
 void setupEntryViewport(void *, s32, s32, void *, s32);
 extern void *activeViewDesc;
@@ -40,4 +40,3 @@ void teardownBlendedEntry(void *owner) {
         releaseStaleEntries((s8 *)(*(void **)((s8 *)owner + 0)) + 4, 1);
     }
 }
-

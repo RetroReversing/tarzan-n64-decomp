@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* Digit display object: glyph index at +0xC, flags at +0xE (0x8000 = shown). */
 typedef struct {
     /* 0x000 */ u8 pad0[0xC];

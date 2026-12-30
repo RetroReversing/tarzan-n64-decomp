@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_80232018_BF808.h"
+
 /* adapted from similar verified C in tryEnterAnchoredIdleMode in TARZAN (matched), with its names changed by decompdecomp */
 /* identical to tryEnterAnchoredMode (matched), with its names changed by decompdecomp */
 s32 tryAnchorStep(void);
@@ -19,4 +19,3 @@ extern void (*D_802384E4)(void);
     }
     return 0;
 }
-

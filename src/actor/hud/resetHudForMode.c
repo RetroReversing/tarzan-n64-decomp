@@ -10,9 +10,9 @@ typedef struct {
 
 extern s8 D_800DD224;
 extern s8 D_800DD225;
-extern u8 probeMode;
-extern Struct80190F00 defaultDataBlock;
-extern u8 D_800FE570[];
+extern u8 selectedEntryIndex;
+extern Struct80190F00 defaultActorDataTemplate;
+extern u8 cameraStateBlock[];
 extern Struct80190F00 D_80190F00[];
 extern s32 raceTimerHudObj;
 extern s32 hudSecondaryObj;
@@ -57,15 +57,15 @@ void initHudTallyState(void);
     for (slot = 0; slot < 0xD; slot++) {
         Struct80190F00 *hudSlot = &D_80190F00[slot];
 
-        *hudSlot = defaultDataBlock;
+        *hudSlot = defaultActorDataTemplate;
         hudSlot->f0E = 0;
-        hudSlot->f100 = D_800FE570;
+        hudSlot->f100 = cameraStateBlock;
     }
 
     coinMeterActive = 0;
     resetHealthBarSegments();
 
-    switch ((s8)probeMode) {
+    switch ((s8)selectedEntryIndex) {
         case 0xE:
         case 0xF:
         case 0x10:

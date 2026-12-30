@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -20,7 +20,7 @@ extern f32 m2c_fbits;
 
 void initFontSystem(s32); /* matched callee */
 void setEntryListMode(s32); /* matched callee */
-M2C_UNK func_80161D9C_code_80161D9C(M2C_UNK);       /* extern */
+M2C_UNK updateHighScoreView(M2C_UNK);       /* extern */
 M2C_UNK noopActorCallbackA(void *);                 /* extern */
 extern s32 D_80166EE0;
 extern s32 screenFadeState;
@@ -38,7 +38,6 @@ void initHighScoreEntry(void) {
     noopActorCallbackA((unsigned char *)(&followPathAt) + 0x1CC);
     textFontId = 1;
     setEntryListMode(2);
-    func_80161D9C_code_80161D9C(1);
+    updateHighScoreView(1);
     M2C_FIELD(&camTargetSlots, s32 *, 0xC) = 0x280;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     void (*fn)(void);
     s32 unk4;
@@ -66,4 +66,3 @@ void updateTrackPathCamera(void) {
         func_80169CE0_code_8015C000(playerNode, camComp->unk10, 0, &camComp->unk18, speed);
     }
 }
-

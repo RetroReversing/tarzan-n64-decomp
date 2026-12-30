@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 void *findComponentByTag();
 s32 intSqrt();
 inline static s32 inline_fn(s32 arg0, int arg1, int arg2)
@@ -60,4 +60,3 @@ s32 updateBounceDrop(void *actor)
   }
   return *((s32 *) (((char *) bounce) + 0x48));
 }
-

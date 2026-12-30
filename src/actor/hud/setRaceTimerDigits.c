@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_b5b6232ed1bfa20c44c7.h"
-#line 1 "func.c"
+#include "common_code_8015C000.h"
+
 typedef struct {
     s32 x;
     s32 y;
@@ -98,4 +98,3 @@ extern Vec3i D_8019213C;
         raceTimerDrawList.entries[i].f02 |= 0x8000;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ad430c89f4452f1dc167.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 pad0[0x10]; s32 cur; s32 inc; s32 dec; s32 target; } Meter;
 typedef struct { u8 pad0[0xE]; u16 unkE; } LaunchObj;
 typedef struct { s32 count; s32 offsets[1]; } PathTable;
@@ -72,4 +72,3 @@ void initTrackCameraPlayState(void) {
     D_80244668 = 0;
     D_80244500 = 8;
 }
-

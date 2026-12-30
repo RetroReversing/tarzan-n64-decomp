@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_78c95a209fd89b0c4ebe.h"
-#line 1 "func.c"
+#include "common_code_801C0380_0DF8F8.h"
+
 extern char activeActorList[];
 extern s32 assetBlockBase;
 void addToListHead(void **listHead, void *node);
@@ -25,4 +25,3 @@ void activateOwnedActor(void *actor) {
         *(s16 *)((char *)actor + 0x4A) = 0;
     }
 }
-
