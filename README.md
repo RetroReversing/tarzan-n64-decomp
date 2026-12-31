@@ -26,6 +26,8 @@ compiler turns back into exactly the original bytes. Made with [decompdecomp](ht
 
 ![Decompilation completion and function map](progress/decompdecomp-function-map.svg)
 
+![Map of the game's ROM by type of data](progress/decompdecomp-rom-map.svg)
+
 Green: matched. Gold: attempted. Grey: open. Red: set aside.
 <!-- decompdecomp:visuals:end -->
 
@@ -39,7 +41,7 @@ A native build of the game (Windows, Linux, macOS) needs these steps. The game's
 | The game's code in C | ⬜ in progress | 2,868 in C, 101 not in C (open or set aside) |
 | Compiles for a PC | ⬜ not checked |  |
 | Links for a PC | ⬜ not checked |  |
-| Assets extracted | ⬜ not checked |  |
+| Assets extracted | ⬜ in progress | 69 resources mapped |
 
 **Runtimes:** WebAssembly: ready to play; libultraship: needs the game's code in c, compiles for a pc, links for a pc; N64ModernRuntime: needs the game's code in c, compiles for a pc, links for a pc
 <!-- decompdecomp:port:end -->

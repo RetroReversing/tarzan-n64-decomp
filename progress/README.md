@@ -13,6 +13,8 @@
 
 ![Decompilation completion and function map](decompdecomp-function-map.svg)
 
+![Map of the game's ROM by type of data](decompdecomp-rom-map.svg)
+
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
 The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->
